@@ -16,9 +16,9 @@ sources:
 
 ## 2. Các module
 
-| Module | Mục đích | Phụ thuộc |
-|---|---|---|
-| {Module} | {…} | {đọc / gọi module nào} |
+| Module | Mục đích | Phụ thuộc | Căn cứ |
+|---|---|---|---|
+| {Module} | {…} | {đọc / gọi module nào} | {Discovery Note / mã BR, DEC / `[giả định]`} |
 
 ## 3. Luồng tổng
 

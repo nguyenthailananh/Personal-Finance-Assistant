@@ -43,7 +43,7 @@ Mỗi vòng là **1 tin nhắn**, mở đầu bằng **"Đã chốt: … · Cầ
 
 | Vòng | Chủ đề | AI chuẩn bị sẵn |
 |---|---|---|
-| 1 | **Tóm tắt & các module** | Tóm tắt sản phẩm 2–3 câu; bảng module: mục đích, phụ thuộc vào module nào |
+| 1 | **Tóm tắt & các module** | Tóm tắt sản phẩm 2–3 câu; bảng module: mục đích, phụ thuộc vào module nào, căn cứ (Discovery Note / mã / `[giả định]`) |
 | 2 | **Luồng tổng** | Vẽ nháp luồng giữa các module bằng ASCII: điểm vào, module nào gọi / đọc dữ liệu của module nào. Chỗ chưa có căn cứ đánh dấu `[giả định]` hoặc `(Q-xx)`. BA sửa, tối đa 3 lần vẽ lại |
 | 3 | **Giả định & câu hỏi mở** | Liệt kê giả định cấp sản phẩm; câu hỏi mở mới (đánh số tiếp theo bảng theo dõi) và câu hỏi đã đóng |
 
