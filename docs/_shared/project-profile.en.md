@@ -1,39 +1,97 @@
 ---
 type: project-profile
+feature: _shared
 status: draft
 updated: 2026-12-13
-links: []
+sources:
+  - docs/_product/product-scope.md
+  - docs/expense-tracking/discovery/expense-tracking-discovery.md
 lang: en
 source: project-profile.md
 ---
 
-# Project Profile
+# Project Profile — Personal Finance Assistant
 
-> Project-level knowledge base, built up over time — when a skill lacks information it asks, then records it here,
-> so later skills reuse it without asking again (see `.claude/rules/project-profile.md`). Only add a section when
-> there is real content; each entry carries its date.
+## 1. Product overview
 
-## Domain
+| | |
+|---|---|
+| **Name** | Personal Finance Assistant |
+| **Type** | AI-assisted personal finance management app |
+| **Platform** | Mobile app |
+| **Market** | Vietnam |
+| **Currency** | VND only |
+| **UI language** | Vietnamese |
 
-Personal Finance Assistant — an app that helps individuals record income and expenses, have AI auto-categorize transactions, view financial analytics, and ask questions through a chatbot. (2026-12-13)
+## 2. Market problem
 
-## Users & terminology
+- Individual users cannot keep track of their spending; by the end of the month they do not know where the money went.
+- Manual tracking (notebook, Excel) is effortful and easy to forget, so it is usually abandoned after a few days — not enough data to see spending habits.
+- Categorizing each expense by hand is the most off-putting step of data entry.
 
-| User group | Name used in docs | Notes | Date |
+## 3. Target users
+
+| User group | Called in documents | Characteristics | Main need |
 |---|---|---|---|
+| Individual user | "người dùng" / "user" | Employed, monthly income, small daily spending; not a household business or company | Record income/expenses quickly, know where the money goes, get hints to spend more sensibly |
 
-## Competitors / benchmark
+- **Expected scale:** about 1,000 users (assumption).
+- No admin role in the current scope.
 
-| Name | Strong at | Monetization | Source / date |
-|---|---|---|---|
-| Money Lover | Recurring transactions auto-recorded when due; create category while entering; merge categories; delete transaction with confirmation | TBD | moneylover.zendesk.com, note.moneylover.me / 2026-12-13 |
-| Wallet by BudgetBakers | Recurring payments set to Automatic or Manual (awaiting approval); detects repeating entries | TBD | support.budgetbakers.com / 2026-12-13 |
-| YNAB | Editing a scheduled transaction only affects future occurrences, not past ones | TBD | support.ynab.com / 2026-12-13 |
-| Quicken | Recurring edit: "only this one" or "this and all future ones" | TBD | info.quicken.com / 2026-12-13 |
-| Copilot Money | AI categorization, learns from user corrections, auto-generates personal rules | TBD | moneycrashers.com, robberger.com / 2026-12-13 |
-| Monarch Money | AI reads receipts/orders to assign categories; user-defined rules | TBD | robberger.com / 2026-12-13 |
+## 4. Differentiators
 
-## Other notes
+- **AI suggests a category during entry** — removes the most off-putting step; the user only keeps or changes the suggestion.
+- **Finance Q&A chatbot in Vietnamese** — ask in plain words instead of reading reports.
+- **Fast entry:** target ≤ 15 seconds per transaction; recurring transactions recorded automatically.
 
-| Question | Answer | Date | Asked by skill |
-|---|---|---|---|
+## 5. Modules
+
+| Module | Description |
+|---|---|
+| Expense Tracking | Add, view, edit, delete income/expense transactions; recurring transactions; category management |
+| AI Categorization | Suggest a category when the category field is empty |
+| Finance Analytics | Income/expense reports by period and by category; data export |
+| AI Chatbot | Answer users' questions about their own finances |
+
+End-to-end flow between modules: [product-scope.en.md](../_product/product-scope.en.md).
+
+## 6. General constraints
+
+| Constraint | Source |
+|---|---|
+| Login required; each account used on 1 device only | DEC-08, BR-01 (Expense Tracking) |
+| Online only, no offline mode | DEC-08 |
+| VND only, no multiple currencies | Expense Tracking Discovery |
+| Mobile app only | Expense Tracking Discovery |
+
+## 7. External services
+
+| Service | Purpose |
+|---|---|
+| AI service | Suggest transaction categories (AI Categorization); answer questions (AI Chatbot) |
+| Push notification service | Recurring transaction reminders / notices at 8:00 |
+
+## 8. Competitors
+
+Reference prices as of the research date (2026-12-13); they may vary by region and promotion.
+
+| Product | Market | Strengths | Monetization | Source |
+|---|---|---|---|---|
+| Sổ Thu Chi MISA (MISA MoneyKeeper) | Vietnam | Local app, Vietnamese UI, bank balance sync | Free + Premium: 25,000 VND/month, 149,000 VND/year, 699,000 VND lifetime | [App Store VN](https://apps.apple.com/vn/app/s%E1%BB%95-thu-chi-misa-qu%E1%BA%A3n-l%C3%BD-ti%E1%BB%81n/id865818973?l=vi), [moneykeeper.misa.vn](https://moneykeeper.misa.vn/) |
+| Money Lover | Vietnam + international | Recurring transactions recorded automatically; create a category during entry; delete with confirmation | Free + Premium (lifetime USD 19.99 on the US App Store; 14-day trial) | [App Store](https://apps.apple.com/us/app/id486312413?l=en-us), [Help Center](https://moneylover.zendesk.com/hc/en-us/articles/35836986998809-Premium-Main-features-and-purchase-instructions) |
+| Wallet by BudgetBakers | International | Recurring Automatic / Manual; detects repeating entries | Free (limited) + Premium monthly / yearly / lifetime; prices vary by region — current price not verified | [Support](https://support.budgetbakers.com/hc/en-us/articles/7151349344018), [TechRadar](https://www.techradar.com/reviews/wallet-finance-management) |
+| YNAB | International (mainly US) | Budgeting method; recurring edits affect future occurrences only | Subscription: USD 14.99/month or USD 109/year; 34-day trial | [Penny Hoarder](https://www.thepennyhoarder.com/budgeting/ynab-review/), [Costbench](https://costbench.com/software/personal-finance/ynab/) |
+| Quicken | International (mainly US) | Edit recurring "this occurrence only / this and future" | Subscription: Classic USD 47.88–131.88/year by tier (2024 price list); Simplifi USD 71.88/year list price | [Quicken 2024 Price Change](https://quicken.com/support/2024-quicken-price-change), [Capterra](https://capterra.com/p/151854/Quicken/pricing/) |
+| Copilot Money | US (iOS) | AI categorization that learns from user corrections | Subscription; sources conflict (USD 95/year on the App Store, USD 109/year in some 2026 articles) — not verified | [App Store](https://apps.apple.com/us/app/id1447330651), [Penny Hoarder](https://www.thepennyhoarder.com/budgeting/budgeting-copilot-money-review/) |
+| Monarch Money | US | AI reads receipts / orders to assign categories; one plan shared by 2 people | Subscription: USD 14.99/month or USD 99.99/year | [monarch.com/pricing](https://monarch.com/pricing), [Costbench](https://costbench.com/compare/monarch-money-vs-copilot-money/) |
+
+**Observations:**
+- Vietnamese apps (MISA, Money Lover) use a **free + Premium** model at low prices (MISA 149,000 VND/year). US apps are mostly **subscription-only**, around USD 95–110/year.
+- AI transaction categorization is currently mainly found in US apps (Copilot, Monarch); the two Vietnamese apps in the table do not appear to emphasize it (not fully verified).
+
+## 9. Project-level open questions
+
+- [ ] Q-01: Which module owns login / sign-up / the one-device rule? (Expense Tracking Discovery)
+- [ ] Q-05: Does Finance Analytics include budgets per category / per month? (product-scope)
+- [ ] Q-06: Can the AI Chatbot add transactions via chat, or is it Q&A only? (product-scope)
+- [ ] Q-07: Which monetization model does the app use (fully free / free + Premium / subscription)?

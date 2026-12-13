@@ -21,13 +21,14 @@ Discovery → SRS → User Story → Wireframe → FRD → Test case → CR → 
 
 ## Key documents
 
-| Document | Vietnamese | English |
-|---|---|---|
-| Discovery Note — Expense Tracking (17 rules, 18 messages, 11 decisions) | [expense-tracking-discovery.md](docs/expense-tracking/discovery/expense-tracking-discovery.md) | [.en.md](docs/expense-tracking/discovery/expense-tracking-discovery.en.md) |
-| Project profile + benchmark of 6 competitor apps | [project-profile.md](docs/_shared/project-profile.md) | [.en.md](docs/_shared/project-profile.en.md) |
-| VI ↔ EN glossary | [glossary.md](docs/_shared/glossary.md) | [.en.md](docs/_shared/glossary.en.md) |
-| Per-document history (automatic) | [history.md](docs/_shared/history.md) | [.en.md](docs/_shared/history.en.md) |
-| Document set versions | [CHANGELOG.md](CHANGELOG.md) | [.en.md](CHANGELOG.en.md) |
+| Document | Content | Vietnamese | English |
+|---|---|---|---|
+| Project Profile | Product context, target users, general constraints, 7 competitor apps | [project-profile.md](docs/_shared/project-profile.md) | [.en.md](docs/_shared/project-profile.en.md) |
+| Product Scope | 4 modules, end-to-end flow between modules | [product-scope.md](docs/_product/product-scope.md) | [.en.md](docs/_product/product-scope.en.md) |
+| Discovery Note — Expense Tracking | 17 rules, 18 messages, 11 decisions | [expense-tracking-discovery.md](docs/expense-tracking/discovery/expense-tracking-discovery.md) | [.en.md](docs/expense-tracking/discovery/expense-tracking-discovery.en.md) |
+| Glossary | VI ↔ EN terms, BR / MSG / Q / DEC identifier codes | [glossary.md](docs/_shared/glossary.md) | [.en.md](docs/_shared/glossary.en.md) |
+
+**Version management:** [CHANGELOG](CHANGELOG.en.md) · [per-document history](docs/_shared/history.en.md) (automatic)
 
 ## How I use AI
 

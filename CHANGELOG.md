@@ -22,6 +22,7 @@
 - Script `_scripts/check-before-push.sh`: kiểm tra không lộ nội dung bản quyền / email trước khi push.
 - Giấy phép CC BY-NC 4.0: `LICENSE` (toàn văn chính thức) + tóm tắt `LICENSE.vi.md` / `LICENSE.en.md`.
 - Phạm vi sản phẩm + luồng tổng 4 module (`docs/_product/product-scope.md`); Q-05..06.
+- Viết lại `project-profile` (VI/EN): 9 mục, thêm Sổ Thu Chi MISA, mô hình thu phí 7 app đối thủ có nguồn; Q-07.
 - Chuyển repo sang **public**; làm mới lịch sử git (1 commit sạch) để không còn nội dung BA-Kit trong lịch sử.
 
 ### Changed

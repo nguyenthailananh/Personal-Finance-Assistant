@@ -21,13 +21,14 @@ Discovery → SRS → User Story → Wireframe → FRD → Test case → CR → 
 
 ## Tài liệu nổi bật
 
-| Tài liệu | Bản Việt | Bản Anh |
-|---|---|---|
-| Discovery Note — Expense Tracking (17 quy tắc, 18 thông báo, 11 quyết định) | [expense-tracking-discovery.md](docs/expense-tracking/discovery/expense-tracking-discovery.md) | [.en.md](docs/expense-tracking/discovery/expense-tracking-discovery.en.md) |
-| Project profile + tham khảo 6 app đối thủ | [project-profile.md](docs/_shared/project-profile.md) | [.en.md](docs/_shared/project-profile.en.md) |
-| Glossary VI ↔ EN | [glossary.md](docs/_shared/glossary.md) | [.en.md](docs/_shared/glossary.en.md) |
-| Lịch sử từng tài liệu (tự động) | [history.md](docs/_shared/history.md) | [.en.md](docs/_shared/history.en.md) |
-| Các phiên bản bộ tài liệu | [CHANGELOG.md](CHANGELOG.md) | [.en.md](CHANGELOG.en.md) |
+| Tài liệu | Nội dung | Bản Việt | Bản Anh |
+|---|---|---|---|
+| Project Profile | Bối cảnh sản phẩm, người dùng mục tiêu, ràng buộc chung, 7 app đối thủ | [project-profile.md](docs/_shared/project-profile.md) | [.en.md](docs/_shared/project-profile.en.md) |
+| Product Scope | 4 module, luồng tổng giữa các module | [product-scope.md](docs/_product/product-scope.md) | [.en.md](docs/_product/product-scope.en.md) |
+| Discovery Note — Expense Tracking | 17 quy tắc, 18 thông báo, 11 quyết định | [expense-tracking-discovery.md](docs/expense-tracking/discovery/expense-tracking-discovery.md) | [.en.md](docs/expense-tracking/discovery/expense-tracking-discovery.en.md) |
+| Glossary | Thuật ngữ Việt ↔ Anh, mã định danh BR / MSG / Q / DEC | [glossary.md](docs/_shared/glossary.md) | [.en.md](docs/_shared/glossary.en.md) |
+
+**Quản lý phiên bản:** [CHANGELOG](CHANGELOG.md) · [lịch sử từng tài liệu](docs/_shared/history.md) (tự động)
 
 ## Cách tôi dùng AI
 

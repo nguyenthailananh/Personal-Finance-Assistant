@@ -22,6 +22,7 @@
 - Script `_scripts/check-before-push.sh`: checks that no copyrighted content / email leaks before pushing.
 - CC BY-NC 4.0 license: `LICENSE` (official full text) + summaries `LICENSE.vi.md` / `LICENSE.en.md`.
 - Product scope + end-to-end flow of the 4 modules (`docs/_product/product-scope.md`); Q-05..06.
+- Rewrote `project-profile` (VI/EN): 9 sections, added Sổ Thu Chi MISA, monetization of 7 competitor apps with sources; Q-07.
 - Repo made **public**; git history reset (1 clean commit) so no BA-Kit content remains in history.
 
 ### Changed
