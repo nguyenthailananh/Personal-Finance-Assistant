@@ -33,5 +33,5 @@ Mã giữ nguyên qua mọi tài liệu (Discovery, SRS, User Story, Test case, 
 |---|---|---|
 | BR-xx | Quy tắc nghiệp vụ (Business Rule) | BR-02: Danh mục bắt buộc và phải cùng loại với giao dịch (Thu/Chi) |
 | MSG-xx | Thông báo hiển thị trên app: 01–09 lỗi, 10–19 thành công, 20–29 thông tin | MSG-10: "Đã lưu giao dịch thành công" |
-| Q-xx | Câu hỏi mở — điều chưa biết, chưa chốt; trả lời xong thường thành DEC hoặc BR | Q-02: Bộ danh mục mặc định gồm những gì? |
+| Q-xx | Câu hỏi mở — điều chưa biết, chưa chốt; trả lời xong thường thành DEC hoặc BR | Q-01: Đăng nhập thuộc module nào? |
 | DEC-xx | Quyết định đã chốt, kèm lý do và phương án đã bỏ | DEC-04: Xoá giao dịch là xoá hẳn, có hỏi xác nhận |

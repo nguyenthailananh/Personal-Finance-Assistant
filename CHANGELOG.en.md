@@ -18,7 +18,7 @@
 - Rule `bilingual-docs`: every document has a Vietnamese (`.md`) + English (`.en.md`) version.
 - Hook `doc-history.js`: auto-writes bilingual history `docs/_shared/history.md` + `.en.md`.
 - `AI-WORKFLOW.md` + `.en.md`: case study on using AI in the BA process.
-- Expense Tracking Discovery Note (VI + EN): 16 rules, 17 messages, 8 decisions, 4 open questions; 6 competitor apps benchmarked.
+- Expense Tracking Discovery Note (VI + EN): 17 rules, 18 messages, 11 decisions, 1 open question; 6 competitor apps benchmarked.
 - Script `_scripts/check-before-push.sh`: checks that no copyrighted content / email leaks before pushing.
 - CC BY-NC 4.0 license: `LICENSE` (official full text) + summaries `LICENSE.vi.md` / `LICENSE.en.md`.
 - Product scope + end-to-end flow of the 4 modules (`docs/_product/product-scope.md`); Q-05..06.

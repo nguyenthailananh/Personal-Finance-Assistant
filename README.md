@@ -23,7 +23,7 @@ Discovery → SRS → User Story → Wireframe → FRD → Test case → CR → 
 
 | Tài liệu | Bản Việt | Bản Anh |
 |---|---|---|
-| Discovery Note — Expense Tracking (16 quy tắc, 17 thông báo, 8 quyết định) | [expense-tracking-discovery.md](docs/expense-tracking/discovery/expense-tracking-discovery.md) | [.en.md](docs/expense-tracking/discovery/expense-tracking-discovery.en.md) |
+| Discovery Note — Expense Tracking (17 quy tắc, 18 thông báo, 11 quyết định) | [expense-tracking-discovery.md](docs/expense-tracking/discovery/expense-tracking-discovery.md) | [.en.md](docs/expense-tracking/discovery/expense-tracking-discovery.en.md) |
 | Project profile + tham khảo 6 app đối thủ | [project-profile.md](docs/_shared/project-profile.md) | [.en.md](docs/_shared/project-profile.en.md) |
 | Glossary VI ↔ EN | [glossary.md](docs/_shared/glossary.md) | [.en.md](docs/_shared/glossary.en.md) |
 | Lịch sử từng tài liệu (tự động) | [history.md](docs/_shared/history.md) | [.en.md](docs/_shared/history.en.md) |

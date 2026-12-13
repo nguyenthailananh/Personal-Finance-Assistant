@@ -6,6 +6,7 @@ updated: 2026-12-13
 sources:
   - docs/_shared/project-profile.md
   - docs/_shared/glossary.md
+  - docs/_product/product-scope.md
 lang: en
 source: expense-tracking-discovery.md
 ---
@@ -16,148 +17,163 @@ source: expense-tracking-discovery.md
 
 | | |
 |---|---|
-| **Problem** | Individual users cannot keep track of their spending; by month-end they don't know where the money went; manual tracking is easy to forget and tedious |
-| **Goal** | Record daily income and expenses very quickly, categorize correctly, review history — the data source for AI Categorization, Finance Analytics, AI Chatbot |
+| **Problem** | Individual users cannot keep track of their spending and do not know where their money went by the end of the month; manual tracking (notebook, Excel) is easy to forget and tedious, so the data is incomplete |
+| **Goal** | Record every income and expense on the phone in a few seconds, categorized — the data source for AI Categorization, Finance Analytics, AI Chatbot |
 | **In scope** | Add / view / filter / edit / delete income and expense transactions; AI category suggestion; recurring transactions; category management |
-| **Out of scope** | Login / sign-up (Q-01); Excel/CSV export (Finance Analytics); reports, budget alerts (Finance Analytics); multiple currencies; offline use |
+| **Out of scope** | Login / sign-up (Q-01); reports, charts, budgets, Excel/CSV export (Finance Analytics); multiple currencies; offline use; multiple devices at once |
 
 ## 2. Users & context
 
 | Role | Main need | Access condition |
 |---|---|---|
-| Individual user | Record an income/expense in seconds, know where the money goes | Logged in; 1 device per account (BR-01) |
+| Individual user (employed, monthly income, small daily spending) | Record an income/expense in seconds, know where the money goes | Logged in; one device per account (BR-01) |
 
-- **Platform:** mobile app
-- **Entry point:** "+" button always shown on the home screen
+- **Platform:** mobile app, online only
+- **Entry point:** "+" button always shown on the home screen; transaction list on the main tab
 - **Expected scale:** about 1,000 users (assumption)
-- **Context:** Expense Tracking is the foundation feature of the Personal Finance Assistant app
+- **Why first:** the other 3 modules all need transaction data — without Expense Tracking the AI has nothing to categorize, reports have no figures and the chatbot has nothing to answer about
 
-## 3. Market benchmark
+## 3. Market reference
 
 | Product | What they do | Applied to us | Source |
 |---|---|---|---|
-| Money Lover | Deleting a transaction requires confirmation; create a category while picking one; recurring transactions auto-recorded when due | Delete with confirmation (BR-08); create category inside the form (5.1) | [Help Center](https://moneylover.zendesk.com/hc/en-us/articles/33742206448793-Create-edit-delete-and-merge-categories), [Recurring](https://note.moneylover.me/how-to-add-frequently-incurred-transactions) |
-| Wallet by BudgetBakers | Recurring set to Automatic or Manual (awaiting approval); day 31 in a shorter month is skipped; detects repeating entries | Choose Automatic / Confirm-reminder (BR-09); days 29–31 move to month-end instead of being skipped (BR-11); repeat detection kept as Could | [Planned Payments](https://support.budgetbakers.com/hc/en-us/articles/7149523920786) |
-| Quicken | Recurring edit: "only this one" or "this and all future ones" | Adopted as-is (BR-12) | [Quicken Mac Help](https://info.quicken.com/mac/edit-an-existing-scheduled-transaction-in-the-regi) |
-| YNAB | Editing a scheduled transaction only affects future ones, never past ones | Recorded occurrences are never changed (BR-12) | [YNAB Support](https://support.ynab.com/en_us/editing-and-deleting-scheduled-transactions-a-guide-Skru9yNJo.md) |
-| Copilot Money | AI categorization that learns from user corrections | Record whether the user kept or changed the AI suggestion (BR-04) so the AI can learn | [Review](https://www.moneycrashers.com/copilot-money-review/) |
-| Monarch Money | AI reads receipts / orders to assign categories | Not adopted — receipt photos are stored only, not sent to AI (data risk) | [Review](https://robberger.com/best-ai-budgeting-apps/) |
+| Money Lover | Deleting a transaction requires confirmation; create a category while picking one; recurring transactions recorded automatically when due | Delete with confirmation (BR-09); create a category inside the form (5.1) | [Help Center](https://moneylover.zendesk.com/hc/en-us/articles/33742206448793-Create-edit-delete-and-merge-categories), [Recurring](https://note.moneylover.me/how-to-add-frequently-incurred-transactions) |
+| Wallet by BudgetBakers | Recurring: Automatic or Manual (awaiting approval); day 31 in a shorter month is skipped; detects repeating entries | Automatic / Confirm reminder choice (BR-10); days 29–31 move to month end instead of skipping (BR-12); repeat detection kept as Could | [Planned Payments](https://support.budgetbakers.com/hc/en-us/articles/7149523920786) |
+| Quicken | Edit recurring: "this occurrence only" or "this and future occurrences" | Adopted as is (BR-13) | [Quicken Mac Help](https://info.quicken.com/mac/edit-an-existing-scheduled-transaction-in-the-regi) |
+| YNAB | Editing recurring affects future occurrences only, past ones unchanged | Never edit recorded occurrences (BR-13) | [YNAB Support](https://support.ynab.com/en_us/editing-and-deleting-scheduled-transactions-a-guide-Skru9yNJo.md) |
+| Copilot Money | AI categorization that learns from user corrections | Record the category source (BR-04) so the AI can learn | [Review](https://www.moneycrashers.com/copilot-money-review/) |
+| Monarch Money | AI reads receipts / orders to assign categories | Not adopted — receipt photo is only Could, stored only, not sent to AI | [Review](https://robberger.com/best-ai-budgeting-apps/) |
 
-Not verified: which apps suggest a category while the user is manually entering a transaction.
+Not verified: which app shows a category suggestion while the user is entering a transaction manually.
 
 ## 4. Features (MoSCoW)
 
-- **Must:** add income/expense transactions; mandatory category; pick an existing category or create one inside the form; optional fields (time, note, wallet, receipt photo); view list + filter by date / type / category; edit; permanent delete with confirmation; balance and monthly spending update immediately.
-- **Should:** AI category suggestion; record category source; recurring transactions (Automatic / Confirm-reminder, push at 8:00); category management (default + custom).
-- **Could:** AI detects repeating entries and suggests creating a recurring transaction.
-- **Won't (this time):** multiple currencies; offline use; multi-device sync; data export; recycle bin for transactions.
+- **Must:** add, list, edit, delete income/expense transactions; mandatory category; AI category suggestion when the category field is empty.
+- **Should:** recurring transactions; custom category management; filter / search transactions.
+- **Could:** attach 1 receipt photo; detect repeating expenses and suggest a recurring transaction.
+- **Won't (this time):** multiple currencies; offline use; multiple devices at once.
 
 ## 5. Business flows
 
 ### 5.1 Add a transaction
 
 1. User taps "+" on the home screen.
-2. System opens the form: type = Expense, date = today, time = now.
-3. User picks Income/Expense, enters the amount, (optional) note, wallet, receipt photo.
-4. User opens the category field. If it is empty → system sends the note, amount, time and user's history to the AI → shows 1 suggested category if the AI responds within 3 seconds (BR-03).
-5. User picks: the AI suggestion / an existing category / "+ Create new category".
-6. User taps "Save" → system validates data (section 8) and network (BR-06).
-7. Valid → transaction saved with its category source (BR-04) → MSG-10 + [Back to list] [Add another]; balance updates immediately.
+2. System opens the form: type = Expense, date = today.
+3. User picks Income/Expense, enters amount, date, (optional) note, photo. System validates the amount (section 8); if invalid, shows an error and keeps the form.
+4. User opens the category field. If it is empty → system calls AI Categorization; if the AI answers within 3 seconds, 1 suggestion is shown at the top of the list, otherwise only the list is shown with MSG-21 (BR-03).
+5. User chooses: keep the AI suggestion / pick an existing category / "+ Create new category".
+6. User taps "Save" → system validates data (section 8) and connectivity (BR-06); if offline, shows MSG-05 and keeps the form.
+7. Valid → save the transaction with its category source (BR-04) → MSG-10 + [Back to list] [Add another].
 
 ```
- USER                         SYSTEM                          AI (external service)
-  ├─ Tap "+" ──────────────► Open form (Expense, today)
-  ├─ Enter type, amount, note...
-  ├─ Open category field
-  │                    ┌──────────────────────┐
-  │                    │ Category empty?      │
-  │                    └──────────────────────┘
-  │                      │ No             │ Yes
-  │                      │                ▼
-  │                      │     Send transaction info ────────► Suggest 1 category
-  │                      │     Show suggestion ◄────────────── (over 3 seconds → MSG-21)
-  ├─ Pick: AI suggestion / existing category / + create new
-  ├─ Tap "Save" ───────────► Validate data ── invalid ──► MSG-01…06 at the field
-  │                                │ valid
-  │                          Online? ── no ──► MSG-07, keep data on form
-  │                                │ yes
-  │                          Save transaction + category source
-  ◄── MSG-10 + [Back to list] [Add another]
+ USER                                   SYSTEM
+ ────                                   ──────
+ (1) Tap "+"
+        │
+        ▼
+ (2) Enter: Income/Expense, amount ───► Amount valid? ──No──► Show error, keep form
+     date (default today),                       │Yes
+     note, photo (optional)                      ▼
+        │
+        ▼
+ (3) Open Category field
+        │
+        ├── Field empty? ──Yes──────────► Call AI CATEGORIZATION
+        │                                 ┌─ Result within 3 s? ─┐
+        │                                 │Yes                   │No
+        │                                 ▼                      ▼
+        │                        Show 1 suggestion at     Show list only
+        │                        top of the list           + MSG-21
+        │                                 │                      │
+        ▼                                 └──────────┬───────────┘
+ (4) Choose: keep AI suggestion / pick existing / create new category
+        │
+        ▼
+ (5) Tap "Save" ──────────────────────► Online? ──No──► MSG-05, keep form
+                                                │Yes
+                                                ▼
+                                        Save transaction + category source (AI / user)
+                                                │
+                                                ▼
+ (6) See MSG-10 + 2 buttons: [Back to list] [Add another]
 ```
 
-### 5.2 View, edit, delete transactions
+### 5.2 View, filter, edit, delete transactions
 
-1. User opens the transaction list, filters by date range / type / category.
-2. **Edit:** select a transaction → edit → "Save" → validated as in 5.1 → MSG-11.
-3. **Delete:** select a transaction → "Delete" → MSG-20 asks for confirmation → [Delete] → permanently deleted (BR-08) → MSG-12; balance updates immediately.
+1. User opens the Transactions tab.
+2. System shows the newest transactions first, grouped by day, with the month's total income and total expense.
+3. User filters by month, by Income/Expense, by category, or searches by note.
+4. **Edit:** select a transaction → edit → "Save" → validated as in 5.1 → MSG-11.
+5. **Delete:** select a transaction → "Delete" → MSG-20 asks for confirmation → [Delete] → permanently deleted, no recycle bin (BR-09) → MSG-12.
 
 ### 5.3 Recurring transactions
 
-1. User creates a recurring transaction: same input as a normal one + cycle + mode (BR-09).
-2. At 8:00 AM on the due date (BR-10), even if the user doesn't open the app:
-   - **Automatic:** create the transaction + push MSG-23.
-   - **Confirm-reminder:** push MSG-22 + add to "Pending confirmation"; [Record] → transaction created, [Skip] → not created.
-3. Due day 29–31 missing in the month → last day of the month (BR-11).
-4. Editing a recurring transaction → ask "Only this one / This and all future ones" (BR-12).
+1. User creates a template: entered like a normal transaction + cycle (daily / weekly / monthly / yearly) + mode (Automatic / Confirm reminder, default Confirm reminder) (BR-10) → MSG-13.
+2. At 8:00 on the due date (BR-11), even if the user does not open the app:
+   - **Automatic:** system records the transaction + sends push MSG-23.
+   - **Confirm reminder:** sends push MSG-22 + adds it to the "Awaiting confirmation" list; [Record] → creates the transaction with the due date, [Skip] → not created.
+3. Due date 29–31 in a month without that day → last day of the month (BR-12).
+4. Editing a recurring transaction → ask "This occurrence only / This and future occurrences" (BR-13).
 
 ```
- SYSTEM (8:00 on due date)                              USER
-  ├─ Compute due date (29–31 missing → month-end)
+ SYSTEM (8:00 on due date)                             USER
+  ├─ Compute due date (29–31 missing → month end)
   │        ┌──────────────────┐
   │        │ Automatic mode?  │
   │        └──────────────────┘
   │          │ Yes            │ No
   │          ▼                ▼
-  │   Create transaction  Add to "Pending confirmation"
-  │   Push MSG-23 ───►    Push MSG-22 ─────────────────► Open notification
-  │                                                      ├─ [Record] → create transaction
-  │                                                      └─ [Skip]   → not created
-  │                     (not handled → stays "Pending confirmation", never auto-cancelled — BR-13)
+  │   Record transaction  Add to "Awaiting confirmation"
+  │   Push MSG-23 ───►  Push MSG-22 ────────────────► Open notification
+  │                                                     ├─ [Record] → create transaction (due date)
+  │                                                     └─ [Skip]   → not created
+  │                     (no action → stays "Awaiting confirmation", never auto-cancelled — BR-14)
 ```
 
 ### 5.4 Category management
 
-1. The system ships a default category set for Income and Expense (Q-02).
-2. Default categories: rename, change icon, hide — not delete (BR-14).
-3. Custom categories: created from the management screen or inside the form; can be edited and deleted.
-4. Deleting a custom category that has transactions → user picks a category to move them to, default "Khác" / Other (BR-15).
+1. The system ships a default category set: 10 Expense categories, 5 Income categories (section 8).
+2. Default categories: rename, change icon, hide — cannot be deleted (BR-15).
+3. Custom categories: created on the management screen or inside the form; can be edited and deleted.
+4. Deleting a custom category that has transactions → MSG-24, user picks a category to move the transactions and recurring templates to, default "Khác" (Other) (BR-16).
 
 ## 6. Business rules
 
 | Code | Rule | Applies to flow |
 |---|---|---|
-| BR-01 | Login required. Each account is logged in on only 1 device; logging in on a new device logs out the old one (MSG-24) | All |
+| BR-01 | Login required. Each account is logged in on 1 device only; logging in on a new device logs out the old one (MSG-25) | All |
 | BR-02 | Category is mandatory and must match the transaction type (Income/Expense) | 5.1, 5.2 |
-| BR-03 | AI suggests when the user opens an empty category field; shows 1 suggestion; waits at most 3 seconds, then skips | 5.1 |
-| BR-04 | Each transaction records its category source: AI suggestion / picked / newly created | 5.1, 5.2 |
+| BR-03 | AI suggests when the user opens an empty category field; shows 1 suggestion; waits at most 3 seconds, then skips and shows MSG-21 | 5.1 |
+| BR-04 | Each transaction records its category source: kept AI suggestion / picked / created new | 5.1, 5.2 |
 | BR-05 | Transaction date cannot be in the future (future items use recurring) | 5.1, 5.2 |
-| BR-06 | Network required to save | 5.1, 5.2 |
-| BR-07 | Tapping "Save" several times in a row creates only 1 transaction | 5.1 |
-| BR-08 | Deleting a transaction is permanent and always asks for confirmation first | 5.2 |
-| BR-09 | Recurring: daily / weekly / monthly / yearly cycle; Automatic or Confirm-reminder mode (default Confirm-reminder) | 5.3 |
-| BR-10 | Create the transaction or send the reminder at 8:00 AM on the due date, via push | 5.3 |
-| BR-11 | Due day 29–31 missing in the month → record on the last day of the month | 5.3 |
-| BR-12 | Editing recurring: "Only this one" or "This and all future ones"; recorded occurrences are never changed | 5.3 |
-| BR-13 | A "Pending confirmation" occurrence is never auto-cancelled | 5.3 |
-| BR-14 | Default categories can only be renamed / re-iconed / hidden, not deleted | 5.4 |
-| BR-15 | Deleting a custom category with transactions → its transactions must be moved to another category (default "Khác" / Other) | 5.4 |
-| BR-16 | Switching Income ↔ Expense after choosing a category → category cleared, user picks again | 5.1, 5.2 |
+| BR-06 | Saving requires a network connection | 5.1, 5.2 |
+| BR-07 | Tapping "Save" repeatedly creates only 1 transaction | 5.1 |
+| BR-08 | Switching Income ↔ Expense after choosing a category → category is cleared, user picks again | 5.1, 5.2 |
+| BR-09 | Deleting a transaction is permanent and always asks for confirmation first | 5.2 |
+| BR-10 | Recurring: cycle daily / weekly / monthly / yearly; mode Automatic or Confirm reminder (default Confirm reminder) | 5.3 |
+| BR-11 | Record the transaction or send the reminder at 8:00 on the due date, via push notification | 5.3 |
+| BR-12 | Due date 29–31 in a month without that day → recorded on the last day of the month | 5.3 |
+| BR-13 | Edit recurring: "This occurrence only" or "This and future occurrences"; recorded occurrences are never edited | 5.3 |
+| BR-14 | An "Awaiting confirmation" occurrence is never auto-cancelled; late confirmation still records it on the due date | 5.3 |
+| BR-15 | Default categories can only be renamed / re-iconed / hidden, not deleted | 5.4 |
+| BR-16 | Deleting a custom category that has transactions → its transactions and recurring templates must move to another category (default "Khác") | 5.4 |
+| BR-17 | Per-account limits: 50 custom categories, 20 recurring transactions, 200 transactions/day; exceeding is blocked with MSG-08 | 5.1, 5.3, 5.4 |
 
 ## 7. Data & states
 
 **Information to store:**
-- Transaction: type, amount, category, date, time, note, wallet, receipt photo, category source (AI / picked / new).
-- Category: name, icon, type (Income/Expense), default or custom, hidden or visible.
-- Recurring transaction: template transaction info, cycle, mode, start date.
-- Recurring occurrence: due date, state.
+- Transaction: type, amount, date, category, category source (kept AI suggestion / picked / created new), note, photo, linked recurring template (if any), created and last-edited time.
+- Category: name, icon, type (Income/Expense), default or custom, hidden or shown.
+- Recurring template: template transaction details, cycle, mode, start date.
+- Recurring occurrence: due date, status.
 
 | Object | From state | To | When |
 |---|---|---|---|
-| Recurring occurrence | Not due | Pending confirmation | 8:00 on due date, Confirm-reminder mode |
+| Recurring occurrence | Not due | Awaiting confirmation | 8:00 on due date, Confirm reminder mode |
 | Recurring occurrence | Not due | Recorded | 8:00 on due date, Automatic mode |
-| Recurring occurrence | Pending confirmation | Recorded | User taps [Record] |
-| Recurring occurrence | Pending confirmation | Skipped | User taps [Skip] |
-| Default category | Visible | Hidden (can be shown again) | User hides the category |
+| Recurring occurrence | Awaiting confirmation | Recorded | User taps [Record] |
+| Recurring occurrence | Awaiting confirmation | Skipped | User taps [Skip] |
+| Default category | Shown | Hidden (can be shown again) | User hides the category |
 
 ## 8. Validation & limits
 
@@ -165,18 +181,19 @@ Not verified: which apps suggest a category while the user is manually entering 
 |---|---|---|
 | Type | ✅ | Income or Expense; default Expense |
 | Amount | ✅ | VND, integer, 1,000 – 10,000,000,000 |
-| Category | ✅ | Same type as the transaction (BR-02) |
 | Date | ✅ | Default today; not in the future (BR-05) |
-| Time | — | Default current time |
+| Category | ✅ | Same type as the transaction (BR-02) |
 | Note | — | Max 200 characters |
-| Wallet / payment source | — | Cash / Card / E-wallet |
 | Receipt photo | — | Max 1 photo, ≤ 5MB, JPG/PNG |
-| New category name | ✅ when creating | 2–30 characters, not duplicating an existing category |
+| Custom category name | ✅ when creating | 2–30 characters, unique within the same type |
 | Recurring cycle | ✅ when creating | Daily / Weekly / Monthly / Yearly |
 | Max custom categories | | 50 / account |
 | Max recurring transactions | | 20 / account |
+| Max transactions per day | | 200 / account |
 | AI wait time | | 3 seconds |
-| AI suggestions shown | | 1 |
+| Number of AI suggestions | | 1 |
+| Default Expense categories (10) | | Ăn uống (Food & drink), Di chuyển (Transport), Mua sắm (Shopping), Hoá đơn & tiện ích (Bills & utilities), Nhà ở (Housing), Sức khoẻ (Health), Giáo dục (Education), Giải trí (Entertainment), Gia đình & quà tặng (Family & gifts), Khác (Other) |
+| Default Income categories (5) | | Lương (Salary), Thưởng (Bonus), Kinh doanh (Business), Được tặng (Gifts received), Khác (Other) |
 
 ## 9. Messages
 
@@ -184,71 +201,73 @@ App UI strings are in Vietnamese; the English translation is given for reference
 
 | Code | Type | When | Wording (VI — shown in app) | English translation |
 |---|---|---|---|---|
-| MSG-01 | Error | Amount missing | "Vui lòng nhập số tiền" | "Please enter an amount" |
-| MSG-02 | Error | Amount out of range | "Số tiền phải từ 1.000đ đến 10.000.000.000đ" | "Amount must be between 1,000đ and 10,000,000,000đ" |
-| MSG-03 | Error | Category missing | "Vui lòng chọn danh mục" | "Please choose a category" |
-| MSG-04 | Error | Future date chosen | "Không thể chọn ngày trong tương lai" | "Cannot choose a future date" |
-| MSG-05 | Error | Duplicate category name | "Danh mục này đã tồn tại" | "This category already exists" |
-| MSG-06 | Error | Photo over 5MB | "Ảnh vượt quá 5MB, vui lòng chọn ảnh khác" | "Photo exceeds 5MB, please choose another" |
-| MSG-07 | Error | No network on save | "Không có kết nối mạng. Vui lòng thử lại" | "No network connection. Please try again" |
+| MSG-01 | Error | Amount not entered | "Vui lòng nhập số tiền" | "Please enter an amount" |
+| MSG-02 | Error | Amount out of range | "Số tiền phải từ 1.000 đến 10.000.000.000 đ" | "Amount must be between 1,000 and 10,000,000,000 VND" |
+| MSG-03 | Error | No category chosen | "Vui lòng chọn danh mục" | "Please choose a category" |
+| MSG-04 | Error | Future date chosen | "Không thể chọn ngày trong tương lai" | "You cannot choose a future date" |
+| MSG-05 | Error | Offline when saving | "Không có kết nối mạng. Vui lòng thử lại" | "No network connection. Please try again" |
+| MSG-06 | Error | Photo wrong format or over 5MB | "Ảnh phải là JPG/PNG và không quá 5MB" | "Photo must be JPG/PNG and no larger than 5MB" |
+| MSG-07 | Error | Category name duplicate or wrong length | "Tên danh mục phải từ 2–30 ký tự và chưa tồn tại" | "Category name must be 2–30 characters and not already exist" |
+| MSG-08 | Error | Limit reached (categories / recurring / transactions per day) | "Bạn đã đạt giới hạn {số} {loại}" | "You have reached the limit of {number} {type}" |
 | MSG-10 | Success | Transaction saved | "Đã lưu giao dịch thành công" + [Về danh sách] [Thêm khoản khác] | "Transaction saved successfully" + [Back to list] [Add another] |
 | MSG-11 | Success | Transaction edited | "Đã cập nhật giao dịch" | "Transaction updated" |
 | MSG-12 | Success | Transaction deleted | "Đã xoá giao dịch" | "Transaction deleted" |
-| MSG-13 | Success | Category created | "Đã tạo danh mục {tên}" | "Category {name} created" |
-| MSG-20 | Info | Delete confirmation | "Bạn chắc chắn muốn xoá giao dịch này? Hành động này không thể hoàn tác." [Huỷ] [Xoá] | "Are you sure you want to delete this transaction? This action cannot be undone." [Cancel] [Delete] |
+| MSG-13 | Success | Recurring transaction created | "Đã tạo giao dịch định kỳ" | "Recurring transaction created" |
+| MSG-20 | Info | Delete confirmation | "Xoá giao dịch này? Bạn không thể khôi phục lại" [Huỷ] [Xoá] | "Delete this transaction? You cannot restore it" [Cancel] [Delete] |
 | MSG-21 | Info | AI over 3 seconds | "Chưa có gợi ý, vui lòng chọn danh mục" | "No suggestion yet, please choose a category" |
-| MSG-22 | Info | Recurring reminder | "Đến hạn: {tên} {số tiền}. Ghi nhận ngay?" [Bỏ qua] [Ghi nhận] | "Due: {name} {amount}. Record now?" [Skip] [Record] |
-| MSG-23 | Info | Automatic recurring recorded | "Đã tự ghi {tên} {số tiền}" | "Auto-recorded {name} {amount}" |
-| MSG-24 | Info | Logged out by login on another device | "Tài khoản đã đăng nhập trên thiết bị khác" | "Account signed in on another device" |
+| MSG-22 | Info | Recurring reminder (push at 8:00) | "Hôm nay có khoản {tên} {số tiền} đ. Xác nhận ghi?" [Bỏ qua] [Ghi nhận] | "Today: {name} {amount} VND. Record it?" [Skip] [Record] |
+| MSG-23 | Info | Automatic recurring recorded (push at 8:00) | "Đã tự ghi {tên} {số tiền} đ" | "Automatically recorded {name} {amount} VND" |
+| MSG-24 | Info | Deleting a category that has transactions | "Danh mục có {n} giao dịch. Chuyển sang danh mục:" [chọn, mặc định "Khác"] | "This category has {n} transactions. Move them to:" [pick, default "Other"] |
+| MSG-25 | Info | Logged out because of login on another device | "Tài khoản đã đăng nhập trên thiết bị khác" | "Your account was logged in on another device" |
 
 ## 10. Exceptions
 
 | Situation | System handling | What the user sees |
 |---|---|---|
-| Network lost when tapping Save | Not saved; data kept on the form | MSG-07, tap Save again when online |
-| AI errors or takes over 3 seconds | Suggestion skipped | MSG-21, pick a category, save normally |
-| App closed while entering | No draft saved | Empty form on reopen |
-| Logged out while entering (login elsewhere) | Data being entered is lost | MSG-24 |
-| Save tapped twice (slow network) | Only 1 transaction (BR-07) | 1 transaction in the list |
-| Pending recurring occurrence never handled | Stays "Pending confirmation" (BR-13) | Still visible in the pending list |
-| No transactions yet | — | Empty screen suggesting tapping "+" |
-| Filter returns nothing | — | "No matching transactions", option to clear filters |
-| Limit of 50 categories / 20 recurring reached | Block creating more | Message (wording finalized in SRS) |
+| AI does not answer within 3 seconds or fails | Skip the suggestion | MSG-21, picks a category, saves normally |
+| Offline when tapping Save | Not saved; form data kept | MSG-05, taps Save again when online |
+| App closed during entry | No draft saved | Empty form on reopening |
+| Save tapped twice (slow network) | Only 1 transaction created (BR-07) | 1 transaction in the list |
+| Recurring due while the phone is off or offline | Automatic: still recorded on the right date. Confirm reminder: stays "Awaiting confirmation" (BR-14) | Late confirmation still records it on the due date |
+| Recurring on day 29–31, month lacks that day | Recorded on the last day of the month (BR-12) | Transaction on the month's last day |
+| Logged out during entry (login on another device) | Entered data is lost | MSG-25 |
+| Deleting a category used by a recurring template | Template moves to the replacement the user picks (BR-16) | MSG-24 |
+| Limit of 50 categories / 20 recurring / 200 transactions per day reached | Creation blocked (BR-17) | MSG-08 |
 
 ## 11. Assumptions, risks & success metrics
 
 **Assumptions:**
 - About 1,000 users; mobile app only; VND only.
-- Login / sign-up is handled by another feature (Q-01).
+- Login / sign-up handled by another module (Q-01).
 - Category suggestion uses an external AI service.
 
 | Risk | Likelihood | Business impact | Mitigation |
 |---|---|---|---|
-| Users find manual entry tedious and abandon the app after a few weeks | Frequent | No data for Analytics and Chatbot | Only 3 required fields, AI category suggestion, recurring transactions |
-| AI suggests wrongly too often, users lose trust | Occasional | Users ignore suggestions, poor categorization | Track the suggestion keep rate (BR-04); below threshold (Q-03) → revisit |
-| Personal financial data leaked | Rare | Loss of reputation, breach of personal data protection rules | Send the AI only what is needed, never receipt photos |
+| Users find entry tedious and leave after a few days | Frequent | No data for the other 3 modules | Entry ≤ 15 seconds; recurring auto-recording; "Add another" button for consecutive entry |
+| AI suggests wrongly too often, users lose trust | Occasional | Poor categorization, wrong reports | Track the suggestion keep-rate (BR-04); below 70% → review the AI |
+| Custom categories become messy | Occasional | Month-to-month comparison reports less accurate | Keep default categories fixed (BR-15); limit of 50 custom categories (BR-17) |
 
 **Success metrics:**
-- ≥ 60% of users still have transactions in week 4 after sign-up.
-- Adding 1 transaction takes ≤ 15 seconds.
-- ≥ 70% of transactions keep the AI-suggested category.
+- ≥ 60% of new users still record transactions in week 4.
+- Adding 1 transaction takes ≤ 15 seconds (from tapping "+" to saved).
+- ≥ 70% of AI suggestions are kept by the user.
 
 ## 12. Decision log
 
-| Code | Decision | Reason / rejected option |
+| Code | Decision | Rationale / rejected options |
 |---|---|---|
-| DEC-01 | Record both income and expenses | The original idea only mentioned "spending"; income is needed for Finance Analytics to compute balance and savings rate |
-| DEC-02 | Category mandatory before saving; dropped the "AI categorizes later" option | **Contradiction caught during the interview:** the BA approved a flow with an "Uncategorized" branch, then required "always categorize before saving" → decided per the later requirement, removing the "Uncategorized" state |
-| DEC-03 | AI suggests when the user opens an empty category field, even without a note | Rejected option: suggest only when a note exists. Amount, time and history are also used so a suggestion is still possible |
+| DEC-01 | Record both income and expenses | Income is needed for Finance Analytics to compute balance and savings rate |
+| DEC-02 | Category mandatory before saving | Rejected option: save first, AI categorizes later ("Uncategorized" state). Reports are only correct when every transaction has a category |
+| DEC-03 | AI suggests when the user opens an empty category field, even without a note; 1 suggestion, wait at most 3 seconds | Rejected option: suggest only when a note exists |
 | DEC-04 | Deleting a transaction is permanent, with confirmation | Rejected option: recycle bin restorable for N days. Confirmation follows Money Lover |
-| DEC-05 | Recurring offers Automatic / Confirm-reminder; days 29–31 move to month-end | Follows Wallet, but does not skip months lacking the day as Wallet does |
-| DEC-06 | Recurring edit: "Only this one / This and all future ones" | Follows Quicken; never editing recorded occurrences follows YNAB |
-| DEC-07 | Default categories cannot be deleted | Finance Analytics needs a stable category set to compare months |
-| DEC-08 | Online only, 1 device per account, data export belongs to Finance Analytics | Scope reduction: no multi-device sync or offline data handling needed |
+| DEC-05 | Recurring offers Automatic / Confirm reminder; days 29–31 move to month end | Follows Wallet, but without skipping short months as Wallet does |
+| DEC-06 | Edit recurring: "This occurrence only / This and future occurrences" | Follows Quicken; recorded occurrences never edited, as in YNAB |
+| DEC-07 | Default categories cannot be deleted, only renamed / re-iconed / hidden | Finance Analytics needs a stable category set to compare months |
+| DEC-08 | Online only, 1 device per account, data export belongs to Finance Analytics | Smaller scope: no multi-device sync or offline data handling |
+| DEC-09 | Default category set: 10 Expense, 5 Income (section 8) | Covers common personal spending; "Khác" (Other) for both types |
+| DEC-10 | Limit of 200 transactions/day per account | Blocks junk entry; a normal individual user never reaches it |
+| DEC-11 | Keep the message when the AI exceeds 3 seconds (MSG-21), the notification when recurring is auto-recorded (MSG-23), and the "Awaiting confirmation" list with [Skip] | **Contradiction caught during synthesis:** the round 5–6 drafts lacked these 3 points, unlike what had been agreed earlier → BA chose to keep them, so the user always knows what the system did |
 
 ## 13. Open questions
 
-- [ ] Q-01: Which feature owns login / sign-up / the 1-device rule? The current 4 features have no Login/Account feature.
-- [ ] Q-02: What exactly is the default category set (Income and Expense)?
-- [ ] Q-03: What AI suggestion keep-rate threshold counts as "good"?
-- [ ] Q-04: Is there a daily transaction limit to prevent spam?
+- [ ] Q-01: Which module owns login / sign-up / the one-device rule? None of the current 4 modules covers Login/Account.

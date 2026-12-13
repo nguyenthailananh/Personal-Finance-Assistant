@@ -18,7 +18,7 @@
 - Rule `bilingual-docs`: mọi tài liệu có bản Việt (`.md`) + Anh (`.en.md`).
 - Hook `doc-history.js`: tự ghi lịch sử song ngữ `docs/_shared/history.md` + `.en.md`.
 - `AI-WORKFLOW.md` + `.en.md`: case study cách dùng AI trong quy trình BA.
-- Discovery Note Expense Tracking (VI + EN): 16 quy tắc, 17 thông báo, 8 quyết định, 4 câu hỏi mở; tham khảo 6 app đối thủ.
+- Discovery Note Expense Tracking (VI + EN): 17 quy tắc, 18 thông báo, 11 quyết định, 1 câu hỏi mở; tham khảo 6 app đối thủ.
 - Script `_scripts/check-before-push.sh`: kiểm tra không lộ nội dung bản quyền / email trước khi push.
 - Giấy phép CC BY-NC 4.0: `LICENSE` (toàn văn chính thức) + tóm tắt `LICENSE.vi.md` / `LICENSE.en.md`.
 - Phạm vi sản phẩm + luồng tổng 4 module (`docs/_product/product-scope.md`); Q-05..06.

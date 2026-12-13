@@ -23,7 +23,7 @@ Discovery → SRS → User Story → Wireframe → FRD → Test case → CR → 
 
 | Document | Vietnamese | English |
 |---|---|---|
-| Discovery Note — Expense Tracking (16 rules, 17 messages, 8 decisions) | [expense-tracking-discovery.md](docs/expense-tracking/discovery/expense-tracking-discovery.md) | [.en.md](docs/expense-tracking/discovery/expense-tracking-discovery.en.md) |
+| Discovery Note — Expense Tracking (17 rules, 18 messages, 11 decisions) | [expense-tracking-discovery.md](docs/expense-tracking/discovery/expense-tracking-discovery.md) | [.en.md](docs/expense-tracking/discovery/expense-tracking-discovery.en.md) |
 | Project profile + benchmark of 6 competitor apps | [project-profile.md](docs/_shared/project-profile.md) | [.en.md](docs/_shared/project-profile.en.md) |
 | VI ↔ EN glossary | [glossary.md](docs/_shared/glossary.md) | [.en.md](docs/_shared/glossary.en.md) |
 | Per-document history (automatic) | [history.md](docs/_shared/history.md) | [.en.md](docs/_shared/history.en.md) |
