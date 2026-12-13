@@ -27,6 +27,7 @@
 - Skill `/product-scope` (hoàn thiện) + khung tài liệu; khung 7 skill `/feature-list`, `/diagrams`, `/srs`, `/wireframe`, `/user-story`, `/frd`, `/test-cases`; thư mục `diagrams/`.
 
 ### Changed
+- Viết lại README theo 2 phần: A. Dự án (mô tả, tính năng, tài liệu dự án) và B. Ứng dụng AI (quy trình + cách dùng từng skill, cấu trúc thư mục chi tiết, kiểm soát chất lượng, công cụ & giấy phép).
 - Quy trình 9 bước, mỗi bước một skill (Wireframe trước User Story); README thêm bảng chi tiết skill có link mô tả và nơi lưu đầu ra.
 - Quy trình thêm bước **Product Scope** sau Discovery, trước SRS; skill `/feature-discovery` gợi ý bước này.
 - Gộp nội dung `AI-WORKFLOW` (mục tiêu, cấu hình AI, kiểm soát chất lượng) vào `README`; xoá file `AI-WORKFLOW.md` + `.en.md`.

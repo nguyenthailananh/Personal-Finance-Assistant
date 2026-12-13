@@ -27,6 +27,7 @@
 - `/product-scope` skill (complete) + template; skeletons of 7 skills `/feature-list`, `/diagrams`, `/srs`, `/wireframe`, `/user-story`, `/frd`, `/test-cases`; `diagrams/` folders.
 
 ### Changed
+- README rewritten in 2 parts: A. Project (description, features, project documents) and B. Applying AI (workflow + how to use each skill, detailed folder structure, quality control, tools & license).
 - 9-step workflow, one skill per step (Wireframe before User Story); README adds a skill details table linking each spec and output location.
 - Workflow gains a **Product Scope** step after Discovery, before SRS; `/feature-discovery` suggests it.
 - Merged `AI-WORKFLOW` content (goals, AI setup, quality control) into `README`; removed `AI-WORKFLOW.md` + `.en.md`.
