@@ -24,8 +24,10 @@
 - Product scope + end-to-end flow of the 4 modules (`docs/_product/product-scope.md`); Q-05..06.
 - Rewrote `project-profile` (VI/EN): 9 sections, added Sổ Thu Chi MISA, monetization of 7 competitor apps with sources; Q-07.
 - Repo made **public**; git history reset (1 clean commit) so no BA-Kit content remains in history.
+- `/product-scope` skill (complete) + template; skeletons of 7 skills `/feature-list`, `/diagrams`, `/srs`, `/wireframe`, `/user-story`, `/frd`, `/test-cases`; `diagrams/` folders.
 
 ### Changed
+- 9-step workflow, one skill per step (Wireframe before User Story); README adds a skill details table linking each spec and output location.
 - Workflow gains a **Product Scope** step after Discovery, before SRS; `/feature-discovery` suggests it.
 - Merged `AI-WORKFLOW` content (goals, AI setup, quality control) into `README`; removed `AI-WORKFLOW.md` + `.en.md`.
 - SRS becomes one shared product document in `docs/_product/srs/` (per-feature `srs/` folders removed).

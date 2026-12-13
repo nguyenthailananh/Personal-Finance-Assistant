@@ -13,7 +13,7 @@ App mobile trợ lý tài chính cá nhân, 4 feature (slug = tên thư mục tr
 
 ## Workflow
 
-Discovery → Product Scope → SRS → User Story → Wireframe → FRD → Test case → CR → Lịch sử / Phiên bản.
+Discovery → Product Scope → Feature List → Diagrams → SRS → Wireframe → User Story → FRD → Test case → CR → Lịch sử / Phiên bản.
 Mỗi bước đọc output bước trước làm nguồn; mã `BR / MSG / Q / DEC` giữ nguyên xuyên suốt để truy vết.
 
 ## Nơi lưu
@@ -25,6 +25,8 @@ Mỗi bước đọc output bước trước làm nguồn; mã `BR / MSG / Q / D
 | Lịch sử tài liệu (hook ghi, không sửa tay) | `docs/_shared/history.md` |
 | Phạm vi sản phẩm, luồng tổng | `docs/_product/product-scope.md` |
 | Discovery Note | `docs/{feature}/discovery/{feature}-discovery.md` |
+| Feature list | `docs/_product/feature-list.md` |
+| Sơ đồ cấp sản phẩm / từng feature | `docs/_product/diagrams/`, `docs/{feature}/diagrams/` |
 | SRS (một bản chung cho cả 4 module) | `docs/_product/srs/` |
 | User story | `docs/{feature}/userstories/` |
 | Wireframe | `docs/{feature}/wireframes/` |
@@ -39,9 +41,19 @@ Frontmatter mọi tài liệu: `type`, `feature`, `status` (`draft → in-review
 
 ## Skill
 
-| Lệnh | Mục đích | File |
-|---|---|---|
-| `/feature-discovery` | Làm rõ feature mới → Discovery Note song ngữ | `.claude/skills/feature-discovery/` |
+| Lệnh | Bước | Đầu ra | Trạng thái |
+|---|---|---|---|
+| `/feature-discovery` | Discovery | `docs/{feature}/discovery/` | Hoàn thiện |
+| `/product-scope` | Product Scope | `docs/_product/product-scope.md` | Hoàn thiện |
+| `/feature-list` | Feature List | `docs/_product/feature-list.md` | Khung |
+| `/diagrams` | Diagrams | `docs/_product/diagrams/`, `docs/{feature}/diagrams/` | Khung |
+| `/srs` | SRS | `docs/_product/srs/` | Khung |
+| `/wireframe` | Wireframe | `docs/{feature}/wireframes/` | Khung |
+| `/user-story` | User Story | `docs/{feature}/userstories/` | Khung |
+| `/frd` | FRD | `docs/{feature}/frd/` | Khung |
+| `/test-cases` | Test case | `docs/{feature}/test/testcases/` | Khung |
+
+Skill ở trạng thái **Khung** chưa có nội dung lõi: khi được gọi, báo BA và không tự viết tài liệu. Mỗi skill đọc đầu ra của các bước trước (xem mục "Đầu vào" trong `SKILL.md`).
 
 ## Lịch sử & phiên bản
 

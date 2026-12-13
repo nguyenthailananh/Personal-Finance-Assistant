@@ -24,8 +24,10 @@
 - Phạm vi sản phẩm + luồng tổng 4 module (`docs/_product/product-scope.md`); Q-05..06.
 - Viết lại `project-profile` (VI/EN): 9 mục, thêm Sổ Thu Chi MISA, mô hình thu phí 7 app đối thủ có nguồn; Q-07.
 - Chuyển repo sang **public**; làm mới lịch sử git (1 commit sạch) để không còn nội dung BA-Kit trong lịch sử.
+- Skill `/product-scope` (hoàn thiện) + khung tài liệu; khung 7 skill `/feature-list`, `/diagrams`, `/srs`, `/wireframe`, `/user-story`, `/frd`, `/test-cases`; thư mục `diagrams/`.
 
 ### Changed
+- Quy trình 9 bước, mỗi bước một skill (Wireframe trước User Story); README thêm bảng chi tiết skill có link mô tả và nơi lưu đầu ra.
 - Quy trình thêm bước **Product Scope** sau Discovery, trước SRS; skill `/feature-discovery` gợi ý bước này.
 - Gộp nội dung `AI-WORKFLOW` (mục tiêu, cấu hình AI, kiểm soát chất lượng) vào `README`; xoá file `AI-WORKFLOW.md` + `.en.md`.
 - SRS chuyển thành một bản chung cho cả sản phẩm tại `docs/_product/srs/` (bỏ `srs/` trong từng feature).

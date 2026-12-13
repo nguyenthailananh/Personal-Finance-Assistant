@@ -16,8 +16,34 @@ Bộ tài liệu Business Analysis cho một app mobile **trợ lý tài chính 
 ## Quy trình BA
 
 ```
-Discovery → Product Scope → SRS → User Story → Wireframe → FRD → Test case → CR → Lịch sử / Phiên bản
+ /feature-discovery ──► /product-scope ──► /feature-list ──► /diagrams ──► /srs
+   (từng feature)         (cả sản phẩm)      (cả sản phẩm)    (sản phẩm +     (cả sản phẩm)
+                                                               từng feature)      │
+       ┌───────────────────────────────────────────────────────────────────────────┘
+       ▼
+ /wireframe ──► /user-story ──► /frd ──► /test-cases ──► CR ──► Lịch sử / Phiên bản
+ (từng feature)
 ```
+
+Mỗi bước là một skill; skill sau đọc đầu ra của các bước trước làm nguồn. Mã `BR / MSG / Q / DEC / F / FR / SCR / US / TC` giữ nguyên xuyên suốt để truy vết.
+
+### Chi tiết từng skill
+
+| # | Bước | Skill (mô tả) | Làm gì | Đầu vào | Đầu ra lưu tại | Trạng thái |
+|---|---|---|---|---|---|---|
+| 1 | Discovery | [/feature-discovery](.claude/skills/feature-discovery/SKILL.md) | Làm rõ một feature qua 6 vòng "đề xuất trước, hỏi sau" | Ý tưởng, project-profile, glossary | [{feature}/discovery/](docs/expense-tracking/discovery/) | Hoàn thiện |
+| 2 | Product Scope | [/product-scope](.claude/skills/product-scope/SKILL.md) | Tổng hợp các Discovery Note thành module, phạm vi, luồng tổng cấp sản phẩm | Discovery Note, project-profile | [_product/product-scope.md](docs/_product/product-scope.md) | Hoàn thiện |
+| 3 | Feature List | [/feature-list](.claude/skills/feature-list/SKILL.md) | Cây Module → Feature → Chức năng, kèm ưu tiên | Product Scope, MoSCoW trong Discovery | [_product/](docs/_product/) `feature-list.md` | Khung |
+| 4 | Diagrams | [/diagrams](.claude/skills/diagrams/SKILL.md) | Context, use case, business flow, BPMN, state (Mermaid) | Product Scope, Feature List, luồng Discovery | [_product/diagrams/](docs/_product/diagrams/), [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Khung |
+| 5 | SRS | [/srs](.claude/skills/srs/SKILL.md) | Đặc tả yêu cầu cho cả sản phẩm (IEEE 29148) | Product Scope, Feature List, Diagrams, Discovery, glossary | [_product/srs/](docs/_product/srs/) | Khung |
+| 6 | Wireframe | [/wireframe](.claude/skills/wireframe/SKILL.md) | Danh sách màn hình, chuyển màn hình, wireframe từng màn hình | SRS, luồng, sơ đồ feature | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Khung |
+| 7 | User Story | [/user-story](.claude/skills/user-story/SKILL.md) | User story + tiêu chí chấp nhận (Given/When/Then) | SRS, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Khung |
+| 8 | FRD | [/frd](.claude/skills/frd/SKILL.md) | Đặc tả chi tiết từng chức năng: trường, kiểm tra, thông báo, xử lý | User Story, Wireframe, SRS, BR, MSG | [{feature}/frd/](docs/expense-tracking/frd/) | Khung |
+| 9 | Test case | [/test-cases](.claude/skills/test-cases/SKILL.md) | Test case + ma trận truy vết FR → US → TC | FRD, tiêu chí chấp nhận, BR, MSG | [{feature}/test/testcases/](docs/expense-tracking/test/testcases/) | Khung |
+
+- Bấm tên skill để đọc mô tả đầy đủ (`SKILL.md`): các bước, quy tắc, khung tài liệu.
+- `{feature}` là thư mục của từng feature (`expense-tracking`, `ai-categorization`, `finance-analytics`, `ai-chatbot`); link trong bảng dẫn tới thư mục của Expense Tracking làm ví dụ.
+- **Khung**: đã định nghĩa đầu vào, đầu ra, mã định danh; nội dung lõi đang xây dựng.
 
 ## Tài liệu nổi bật
 
@@ -49,18 +75,18 @@ Discovery → Product Scope → SRS → User Story → Wireframe → FRD → Tes
              └───────────────────────────────────┬───────────────────────────────┘
                                                  │
    ┌────────────────────┐        ┌───────────────┴──────────────┐        ┌──────────────────┐
-   │ Rules              │        │ Skill /feature-discovery     │        │ Hook             │
-   │ working-agreement  │───────►│ 6 vòng "đề xuất trước,       │──ghi──►│ doc-history.js   │
-   │ bilingual-docs     │ áp lên │ hỏi sau" + khung tài liệu    │  file  │ → history.md/.en │
+   │ Rules              │        │ Skills: 9 bước quy trình     │        │ Hook             │
+   │ working-agreement  │───────►│ /feature-discovery → …       │──ghi──►│ doc-history.js   │
+   │ bilingual-docs     │ áp lên │ → /test-cases + khung t.liệu │  file  │ → history.md/.en │
    └────────────────────┘        └───────────────┬──────────────┘        └──────────────────┘
                                                  ▼
-                              docs/{feature}/discovery/*.md + *.en.md
+                              docs/**/*.md + *.en.md
 ```
 
 | Thành phần | File | Vai trò |
 |---|---|---|
 | Bối cảnh dự án cho AI | [CLAUDE.md](CLAUDE.md) | AI đọc mỗi phiên: sản phẩm, workflow, nơi lưu, quy ước |
-| Skill | [/feature-discovery](.claude/skills/feature-discovery/SKILL.md) + [khung Discovery Note](.claude/skills/feature-discovery/discovery-note.md) | Làm rõ feature mới theo 6 vòng "đề xuất trước, hỏi sau" |
+| Skill | [.claude/skills/](.claude/skills/) | 9 skill theo 9 bước quy trình — xem [Chi tiết từng skill](#chi-tiết-từng-skill) |
 | Quy tắc làm việc | [working-agreement.md](.claude/rules/working-agreement.md) | BA quyết – AI đề xuất, xin phép trước khi ghi, không bịa, bắt mâu thuẫn |
 | Quy tắc song ngữ | [bilingual-docs.md](.claude/rules/bilingual-docs.md) | Mọi tài liệu có bản Việt + Anh |
 | Hook | [doc-history.js](.claude/hooks/doc-history.js) | Tự ghi lịch sử mỗi lần AI tạo/sửa tài liệu |
@@ -80,15 +106,15 @@ Discovery → Product Scope → SRS → User Story → Wireframe → FRD → Tes
 ```
 ├── README / CLAUDE / CHANGELOG (.md + .en.md), LICENSE
 ├── .claude/
-│   ├── skills/feature-discovery/   ← skill + khung tài liệu
+│   ├── skills/                     ← 9 skill, mỗi skill 1 thư mục (SKILL.md + khung tài liệu)
 │   ├── rules/                      ← working-agreement, bilingual-docs
 │   ├── hooks/doc-history.js
 │   └── settings.json
 ├── _scripts/                       ← script kiểm tra trước khi push
 └── docs/
     ├── _shared/                    ← project-profile, glossary, history
-    ├── _product/                   ← product-scope, srs/ (SRS chung cả sản phẩm)
-    ├── {feature}/                  ← discovery/ userstories/ wireframes/ frd/ test/testcases/
+    ├── _product/                   ← product-scope, feature-list, diagrams/, srs/
+    ├── {feature}/                  ← discovery/ diagrams/ wireframes/ userstories/ frd/ test/testcases/
     ├── cr/                         ← Change Request
     └── meetings/
 ```

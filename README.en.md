@@ -16,8 +16,34 @@ Business Analysis documentation for a **personal finance assistant** mobile app,
 ## BA workflow
 
 ```
-Discovery → Product Scope → SRS → User Story → Wireframe → FRD → Test case → CR → History / Versions
+ /feature-discovery ──► /product-scope ──► /feature-list ──► /diagrams ──► /srs
+   (per feature)          (whole product)    (whole product)  (product +      (whole product)
+                                                               per feature)       │
+       ┌───────────────────────────────────────────────────────────────────────────┘
+       ▼
+ /wireframe ──► /user-story ──► /frd ──► /test-cases ──► CR ──► History / Versions
+ (per feature)
 ```
+
+Each step is a skill; each skill reads the outputs of earlier steps as its source. `BR / MSG / Q / DEC / F / FR / SCR / US / TC` codes stay unchanged throughout for traceability.
+
+### Skill details
+
+| # | Step | Skill (spec) | What it does | Inputs | Output saved in | Status |
+|---|---|---|---|---|---|---|
+| 1 | Discovery | [/feature-discovery](.claude/skills/feature-discovery/SKILL.md) | Clarify one feature in 6 "propose first, ask second" rounds | Idea, project-profile, glossary | [{feature}/discovery/](docs/expense-tracking/discovery/) | Complete |
+| 2 | Product Scope | [/product-scope](.claude/skills/product-scope/SKILL.md) | Consolidate Discovery Notes into product-level modules, scope, end-to-end flow | Discovery Notes, project-profile | [_product/product-scope.md](docs/_product/product-scope.en.md) | Complete |
+| 3 | Feature List | [/feature-list](.claude/skills/feature-list/SKILL.md) | Module → Feature → Function tree, with priority | Product Scope, MoSCoW in Discovery | [_product/](docs/_product/) `feature-list.md` | Skeleton |
+| 4 | Diagrams | [/diagrams](.claude/skills/diagrams/SKILL.md) | Context, use case, business flow, BPMN, state (Mermaid) | Product Scope, Feature List, Discovery flows | [_product/diagrams/](docs/_product/diagrams/), [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Skeleton |
+| 5 | SRS | [/srs](.claude/skills/srs/SKILL.md) | Requirements specification for the whole product (IEEE 29148) | Product Scope, Feature List, Diagrams, Discovery, glossary | [_product/srs/](docs/_product/srs/) | Skeleton |
+| 6 | Wireframe | [/wireframe](.claude/skills/wireframe/SKILL.md) | Screen list, screen flow, wireframe per screen | SRS, flows, feature diagrams | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Skeleton |
+| 7 | User Story | [/user-story](.claude/skills/user-story/SKILL.md) | User stories + acceptance criteria (Given/When/Then) | SRS, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Skeleton |
+| 8 | FRD | [/frd](.claude/skills/frd/SKILL.md) | Detailed spec per function: fields, validation, messages, processing | User Story, Wireframe, SRS, BR, MSG | [{feature}/frd/](docs/expense-tracking/frd/) | Skeleton |
+| 9 | Test case | [/test-cases](.claude/skills/test-cases/SKILL.md) | Test cases + FR → US → TC traceability matrix | FRD, acceptance criteria, BR, MSG | [{feature}/test/testcases/](docs/expense-tracking/test/testcases/) | Skeleton |
+
+- Click a skill name to read its full spec (`SKILL.md`): steps, rules, document template.
+- `{feature}` is each feature's folder (`expense-tracking`, `ai-categorization`, `finance-analytics`, `ai-chatbot`); links in the table point to the Expense Tracking folder as an example.
+- **Skeleton**: inputs, outputs and identifier codes defined; core content in progress.
 
 ## Key documents
 
@@ -49,18 +75,18 @@ Discovery → Product Scope → SRS → User Story → Wireframe → FRD → Tes
              └───────────────────────────────────┬────────────────────────────────┘
                                                  │
    ┌────────────────────┐        ┌───────────────┴──────────────┐        ┌──────────────────┐
-   │ Rules              │        │ Skill /feature-discovery     │        │ Hook             │
-   │ working-agreement  │───────►│ 6 "propose first, ask        │─writes►│ doc-history.js   │
-   │ bilingual-docs     │ govern │ second" rounds + template    │ files  │ → history.md/.en │
+   │ Rules              │        │ Skills: 9 workflow steps     │        │ Hook             │
+   │ working-agreement  │───────►│ /feature-discovery → …       │─writes►│ doc-history.js   │
+   │ bilingual-docs     │ govern │ → /test-cases + templates    │ files  │ → history.md/.en │
    └────────────────────┘        └───────────────┬──────────────┘        └──────────────────┘
                                                  ▼
-                              docs/{feature}/discovery/*.md + *.en.md
+                              docs/**/*.md + *.en.md
 ```
 
 | Component | File | Role |
 |---|---|---|
 | Project context for the AI | [CLAUDE.md](CLAUDE.md) | Read by the AI every session: product, workflow, locations, conventions |
-| Skill | [/feature-discovery](.claude/skills/feature-discovery/SKILL.md) + [Discovery Note template](.claude/skills/feature-discovery/discovery-note.md) | Clarifies a new feature in 6 "propose first, ask second" rounds |
+| Skills | [.claude/skills/](.claude/skills/) | 9 skills for the 9 workflow steps — see [Skill details](#skill-details) |
 | Working rules | [working-agreement.md](.claude/rules/working-agreement.md) | BA decides – AI proposes, ask before writing, no fabrication, catch contradictions |
 | Bilingual rule | [bilingual-docs.md](.claude/rules/bilingual-docs.md) | Every document in Vietnamese + English |
 | Hook | [doc-history.js](.claude/hooks/doc-history.js) | Auto-logs every AI create/edit of a document |
@@ -80,15 +106,15 @@ Discovery → Product Scope → SRS → User Story → Wireframe → FRD → Tes
 ```
 ├── README / CLAUDE / CHANGELOG (.md + .en.md), LICENSE
 ├── .claude/
-│   ├── skills/feature-discovery/   ← skill + document template
+│   ├── skills/                     ← 9 skills, one folder each (SKILL.md + document template)
 │   ├── rules/                      ← working-agreement, bilingual-docs
 │   ├── hooks/doc-history.js
 │   └── settings.json
 ├── _scripts/                       ← pre-push safety check script
 └── docs/
     ├── _shared/                    ← project-profile, glossary, history
-    ├── _product/                   ← product-scope, srs/ (shared product SRS)
-    ├── {feature}/                  ← discovery/ userstories/ wireframes/ frd/ test/testcases/
+    ├── _product/                   ← product-scope, feature-list, diagrams/, srs/
+    ├── {feature}/                  ← discovery/ diagrams/ wireframes/ userstories/ frd/ test/testcases/
     ├── cr/                         ← Change Requests
     └── meetings/
 ```
