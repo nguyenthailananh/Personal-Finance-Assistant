@@ -18,7 +18,7 @@ Biến một ý tưởng feature còn thô thành **Discovery Note** đủ rõ �
 ## Trước khi bắt đầu
 
 1. Đọc `CLAUDE.md`, `.claude/rules/working-agreement.md`, `.claude/rules/bilingual-docs.md`.
-2. Đọc `docs/_shared/project-profile.md` + `docs/_shared/glossary.md` — không hỏi lại điều đã có.
+2. Đọc `docs/_product/project-profile.md` + `docs/_shared/glossary.md` — không hỏi lại điều đã có.
 3. Xác định `{feature}`: khớp 1 thư mục có sẵn trong `docs/` → dùng; feature mới → đề xuất slug kebab-case, chờ BA xác nhận.
 4. Đã có Discovery Note cho feature này → đọc hết, chỉ làm tiếp phần còn trống (không làm lại từ đầu).
 

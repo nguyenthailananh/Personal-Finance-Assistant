@@ -29,7 +29,7 @@ Bộ tài liệu Business Analysis cho một app mobile **trợ lý tài chính 
 
 | Tài liệu | Nội dung | Bản Việt | Bản Anh |
 |---|---|---|---|
-| Project Profile | Tổng quan sản phẩm, người dùng mục tiêu, điểm khác biệt, ràng buộc chung, 7 app đối thủ, bảng theo dõi câu hỏi mở | [project-profile.md](docs/_shared/project-profile.md) | [.en.md](docs/_shared/project-profile.en.md) |
+| Project Profile | Tổng quan sản phẩm, người dùng mục tiêu, điểm khác biệt, ràng buộc chung, 7 app đối thủ, bảng theo dõi câu hỏi mở | [project-profile.md](docs/_product/project-profile.md) | [.en.md](docs/_product/project-profile.en.md) |
 | Product Scope | 4 module, phụ thuộc giữa các module, luồng tổng | [product-scope.md](docs/_product/product-scope.md) | [.en.md](docs/_product/product-scope.en.md) |
 | SRS | Đặc tả yêu cầu phần mềm cho cả sản phẩm | | |
 
@@ -111,11 +111,11 @@ Personal-Finance-Assistant/
 
 ```
 docs/
-├── _shared/                       ← dùng chung cả dự án
-│   ├── project-profile.md         ← bối cảnh, người dùng, đối thủ, bảng theo dõi câu hỏi
+├── _shared/                       ← dùng chung: thuật ngữ, lịch sử
 │   ├── glossary.md                ← thuật ngữ Việt ↔ Anh, mã định danh
 │   └── history.md                 ← lịch sử từng tài liệu (hook tự ghi)
 ├── _product/                      ← cấp sản phẩm
+│   ├── project-profile.md         ← bối cảnh, người dùng, đối thủ, bảng theo dõi câu hỏi
 │   ├── product-scope.md           ← module, luồng tổng
 │   ├── feature-list.md            ← (chưa có) cây chức năng
 │   ├── diagrams/                  ← context, use case
@@ -133,8 +133,8 @@ docs/
 
 | Thư mục | Chứa gì | Skill ghi vào |
 |---|---|---|
-| [_shared/](docs/_shared/) | Thông tin dùng chung, đọc trước khi chạy bất kỳ skill nào | `/feature-discovery`, `/product-scope` (cập nhật khi có thông tin mới) |
-| [_product/](docs/_product/) | Tài liệu cấp sản phẩm, bao trùm cả 4 module | `/product-scope`, `/feature-list`, `/diagrams`, `/srs` |
+| [_shared/](docs/_shared/) | Thuật ngữ dùng chung (đọc trước khi chạy skill) và lịch sử tài liệu | Glossary: cập nhật khi có thuật ngữ mới; history: hook tự ghi |
+| [_product/](docs/_product/) | Tài liệu cấp sản phẩm, bao trùm cả 4 module: project-profile, product-scope, feature-list, diagrams, SRS | `/feature-discovery`, `/product-scope` (cập nhật project-profile), `/feature-list`, `/diagrams`, `/srs` |
 | `{feature}/` (vd [expense-tracking/](docs/expense-tracking/)) | Tài liệu chi tiết của một feature, mỗi bước một thư mục con | `/feature-discovery`, `/diagrams`, `/wireframe`, `/user-story`, `/frd`, `/test-cases` |
 | [cr/](docs/cr/) | Yêu cầu thay đổi sau khi tài liệu đã chốt | Ghi tay theo quy trình trong [cr/README.md](docs/cr/README.md) |
 | [meetings/](docs/meetings/) | Biên bản họp | Ghi tay |

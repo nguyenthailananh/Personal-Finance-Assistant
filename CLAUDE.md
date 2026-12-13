@@ -20,7 +20,7 @@ Mỗi bước đọc output bước trước làm nguồn; mã `BR / MSG / Q / D
 
 | Loại | Path |
 |---|---|
-| Bối cảnh dự án, đối thủ | `docs/_shared/project-profile.md` |
+| Bối cảnh dự án, đối thủ | `docs/_product/project-profile.md` |
 | Thuật ngữ VI ↔ EN | `docs/_shared/glossary.md` |
 | Lịch sử tài liệu (hook ghi, không sửa tay) | `docs/_shared/history.md` |
 | Phạm vi sản phẩm, luồng tổng | `docs/_product/product-scope.md` |

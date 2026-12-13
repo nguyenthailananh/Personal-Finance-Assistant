@@ -4,7 +4,7 @@ feature: _product
 status: draft
 updated: 2026-12-13
 sources:
-  - docs/_shared/project-profile.md
+  - docs/_product/project-profile.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
 lang: en
 source: product-scope.md
@@ -71,7 +71,7 @@ Login / Account does not yet belong to any module (Q-01) — it is the app's com
 
 ## 5. Open questions
 
-Full list of project questions (open and closed): [project-profile.en.md](../_shared/project-profile.en.md), section 9.
+Full list of project questions (open and closed): [project-profile.en.md](project-profile.en.md), section 9.
 
 - [ ] Q-01: Which module owns login / sign-up / the one-device rule? (raised in the Expense Tracking Discovery Note)
 - [ ] Q-05: Does Finance Analytics include budgets per category / per month?

@@ -13,3 +13,4 @@
 | 2026-12-13 | Sửa | `docs/expense-tracking/discovery/expense-tracking-discovery.md` | @nguyenthailananh | Ghi lại Q-02..04 đã đóng (không xoá câu hỏi đã trả lời) |
 | 2026-12-13 | Sửa | `docs/_product/product-scope.md` | @nguyenthailananh | Dẫn sang bảng theo dõi câu hỏi ở project-profile |
 | 2026-12-13 | Tạo / ghi lại | `docs/_product/product-scope.md` | @nguyenthailananh | Chạy lại /product-scope (test skill): 4 module, luồng tổng, 4 giả định, Q-01/05/06 |
+| 2026-12-13 | Chuyển | `docs/_product/project-profile.md` | @nguyenthailananh | Chuyển từ docs/_shared/ sang docs/_product/ |

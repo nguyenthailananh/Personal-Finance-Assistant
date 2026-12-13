@@ -4,7 +4,7 @@ feature: _product
 status: draft
 updated: {YYYY-MM-DD}
 sources:
-  - docs/_shared/project-profile.md
+  - docs/_product/project-profile.md
   - docs/{feature}/discovery/{feature}-discovery.md
 ---
 
@@ -33,7 +33,7 @@ sources:
 
 ## 5. Câu hỏi mở
 
-Danh sách đầy đủ câu hỏi của dự án (cả mở và đã đóng): [project-profile.md](../_shared/project-profile.md), mục 9.
+Danh sách đầy đủ câu hỏi của dự án (cả mở và đã đóng): [project-profile.md](project-profile.md), mục 9.
 
 - [ ] Q-xx: …
 - [x] Q-xx: … → Đã chốt: {DEC-xx / BR-xx / mục}

@@ -53,7 +53,7 @@ source: project-profile.md
 | Finance Analytics | Income/expense reports by period and by category; data export |
 | AI Chatbot | Answer users' questions about their own finances |
 
-End-to-end flow between modules: [product-scope.en.md](../_product/product-scope.en.md).
+End-to-end flow between modules: [product-scope.en.md](product-scope.en.md).
 
 ## 6. General constraints
 
@@ -99,6 +99,6 @@ Tracker of every open question in the project (numbered continuously). Details l
 | Q-02 | What is the default category set? | Closed | [Expense Tracking Discovery](../expense-tracking/discovery/expense-tracking-discovery.en.md) | DEC-09 |
 | Q-03 | What AI suggestion keep-rate counts as good? | Closed | [Expense Tracking Discovery](../expense-tracking/discovery/expense-tracking-discovery.en.md) | ≥ 70% (success metric) |
 | Q-04 | Is there a daily transaction limit? | Closed | [Expense Tracking Discovery](../expense-tracking/discovery/expense-tracking-discovery.en.md) | DEC-10, BR-17 |
-| Q-05 | Does Finance Analytics include budgets per category / per month? | Open | [Product Scope](../_product/product-scope.en.md) | |
-| Q-06 | Can the AI Chatbot add transactions via chat, or is it Q&A only? | Open | [Product Scope](../_product/product-scope.en.md) | |
+| Q-05 | Does Finance Analytics include budgets per category / per month? | Open | [Product Scope](product-scope.en.md) | |
+| Q-06 | Can the AI Chatbot add transactions via chat, or is it Q&A only? | Open | [Product Scope](product-scope.en.md) | |
 | Q-07 | Which monetization model does the app use (fully free / free + Premium / subscription)? | Open | Project Profile | |

@@ -18,7 +18,7 @@ Tổng hợp các Discovery Note thành **Product Scope** — bức tranh cấp 
 | Nguồn | Dùng để |
 |---|---|
 | `docs/*/discovery/*-discovery.md` (mọi Discovery Note) | Phạm vi, luồng, quyết định, câu hỏi của từng feature |
-| `docs/_shared/project-profile.md` | Tổng quan sản phẩm, các module, ràng buộc chung, bảng theo dõi câu hỏi (mục 9) |
+| `docs/_product/project-profile.md` | Tổng quan sản phẩm, các module, ràng buộc chung, bảng theo dõi câu hỏi (mục 9) |
 | `docs/_shared/glossary.md` | Thuật ngữ |
 | `docs/_product/product-scope.md` (nếu đã có) | Chế độ cập nhật |
 
@@ -27,7 +27,7 @@ Tổng hợp các Discovery Note thành **Product Scope** — bức tranh cấp 
 - `docs/_product/product-scope.md` (VI — bản gốc)
 - `docs/_product/product-scope.en.md` (EN)
 - Khung: `product-scope-template.md` trong thư mục skill này.
-- Cập nhật kèm (nếu có câu hỏi mới / đóng câu hỏi): bảng theo dõi câu hỏi ở `docs/_shared/project-profile.md` mục 9 (cả 2 bản).
+- Cập nhật kèm (nếu có câu hỏi mới / đóng câu hỏi): bảng theo dõi câu hỏi ở `docs/_product/project-profile.md` mục 9 (cả 2 bản).
 
 ## Trước khi bắt đầu
 

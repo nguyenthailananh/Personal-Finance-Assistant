@@ -20,7 +20,7 @@ Each step reads the previous step's output as its source; `BR / MSG / Q / DEC` c
 
 | Type | Path |
 |---|---|
-| Project context, competitors | `docs/_shared/project-profile.md` |
+| Project context, competitors | `docs/_product/project-profile.md` |
 | VI ↔ EN glossary | `docs/_shared/glossary.md` |
 | Document history (written by hook, do not edit) | `docs/_shared/history.md` |
 | Product scope, end-to-end flow | `docs/_product/product-scope.md` |

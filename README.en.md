@@ -29,7 +29,7 @@ Business Analysis documentation for a **personal finance assistant** mobile app,
 
 | Document | Content | Vietnamese | English |
 |---|---|---|---|
-| Project Profile | Product overview, target users, differentiators, general constraints, 7 competitor apps, open-question tracker | [project-profile.md](docs/_shared/project-profile.md) | [.en.md](docs/_shared/project-profile.en.md) |
+| Project Profile | Product overview, target users, differentiators, general constraints, 7 competitor apps, open-question tracker | [project-profile.md](docs/_product/project-profile.md) | [.en.md](docs/_product/project-profile.en.md) |
 | Product Scope | 4 modules, dependencies between modules, end-to-end flow | [product-scope.md](docs/_product/product-scope.md) | [.en.md](docs/_product/product-scope.en.md) |
 | SRS | Software requirements specification for the whole product | | |
 
@@ -111,11 +111,11 @@ Personal-Finance-Assistant/
 
 ```
 docs/
-├── _shared/                       ← shared across the project
-│   ├── project-profile.md         ← context, users, competitors, open-question tracker
+├── _shared/                       ← shared: glossary, history
 │   ├── glossary.md                ← VI ↔ EN terms, identifier codes
 │   └── history.md                 ← per-document history (written by hook)
 ├── _product/                      ← product level
+│   ├── project-profile.md         ← context, users, competitors, open-question tracker
 │   ├── product-scope.md           ← modules, end-to-end flow
 │   ├── feature-list.md            ← (not yet) function tree
 │   ├── diagrams/                  ← context, use case
@@ -133,8 +133,8 @@ docs/
 
 | Folder | Contains | Written by skill |
 |---|---|---|
-| [_shared/](docs/_shared/) | Shared information, read before running any skill | `/feature-discovery`, `/product-scope` (updated when new information appears) |
-| [_product/](docs/_product/) | Product-level documents covering all 4 modules | `/product-scope`, `/feature-list`, `/diagrams`, `/srs` |
+| [_shared/](docs/_shared/) | Shared glossary (read before running a skill) and document history | Glossary: updated when new terms appear; history: written by hook |
+| [_product/](docs/_product/) | Product-level documents covering all 4 modules: project-profile, product-scope, feature-list, diagrams, SRS | `/feature-discovery`, `/product-scope` (update project-profile), `/feature-list`, `/diagrams`, `/srs` |
 | `{feature}/` (e.g. [expense-tracking/](docs/expense-tracking/)) | Detailed documents for one feature, one subfolder per step | `/feature-discovery`, `/diagrams`, `/wireframe`, `/user-story`, `/frd`, `/test-cases` |
 | [cr/](docs/cr/) | Change requests after documents are baselined | Written by hand following [cr/README.en.md](docs/cr/README.en.md) |
 | [meetings/](docs/meetings/) | Meeting notes | Written by hand |

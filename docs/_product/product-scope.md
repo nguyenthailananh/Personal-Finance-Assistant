@@ -4,7 +4,7 @@ feature: _product
 status: draft
 updated: 2026-12-13
 sources:
-  - docs/_shared/project-profile.md
+  - docs/_product/project-profile.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
 ---
 
@@ -68,7 +68,7 @@ Personal Finance Assistant là app mobile giúp người dùng cá nhân ghi l�
 
 ## 5. Câu hỏi mở
 
-Danh sách đầy đủ câu hỏi của dự án (cả mở và đã đóng): [project-profile.md](../_shared/project-profile.md), mục 9.
+Danh sách đầy đủ câu hỏi của dự án (cả mở và đã đóng): [project-profile.md](project-profile.md), mục 9.
 
 - [ ] Q-01: Đăng nhập / đăng ký / quy tắc 1 thiết bị thuộc module nào? (nêu trong Discovery Note Expense Tracking)
 - [ ] Q-05: Finance Analytics có chức năng đặt ngân sách theo danh mục / theo tháng không?

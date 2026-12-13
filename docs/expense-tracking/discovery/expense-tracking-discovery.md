@@ -4,7 +4,7 @@ feature: expense-tracking
 status: draft
 updated: 2026-12-13
 sources:
-  - docs/_shared/project-profile.md
+  - docs/_product/project-profile.md
   - docs/_shared/glossary.md
   - docs/_product/product-scope.md
 ---
