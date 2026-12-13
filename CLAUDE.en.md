@@ -8,6 +8,8 @@ BA documentation workspace (not code). The AI communicates in **Vietnamese**. Th
 
 ## Product
 
+Product slug `{product}` = `pfa` (used in product-level file names, e.g. `pfa-srs.md`).
+
 Personal finance assistant mobile app, 4 features (slug = folder name in `docs/`):
 `expense-tracking`, `ai-categorization`, `finance-analytics`, `ai-chatbot`.
 

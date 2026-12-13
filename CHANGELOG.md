@@ -27,8 +27,10 @@
 - Skill `/product-scope` (hoàn thiện) + khung tài liệu; khung 7 skill `/feature-list`, `/diagrams`, `/srs`, `/wireframe`, `/user-story`, `/frd`, `/test-cases`; thư mục `diagrams/`.
 - Skill `/feature-list` (hoàn thiện) + khung tài liệu; glossary thêm mã chức năng `F{m}.{nn}`.
 - Feature List (VI/EN): 24 chức năng F1.01–F4.03, ưu tiên, phụ thuộc, tiến độ tài liệu, hành trình người dùng.
+- Script `_scripts/sync-to-starter.sh`: đồng bộ skill, rule, hook sang repo mẫu `ba-ai-workspace-starter`.
 
 ### Changed
+- Skill dùng chung được cho dự án khác: bỏ tên module ghi cứng trong `/feature-list`; tên file SRS dùng slug sản phẩm `{product}-srs.md` (khai báo trong `CLAUDE.md`).
 - Chuyển `project-profile` từ `docs/_shared/` sang `docs/_product/` (tài liệu cấp sản phẩm); cập nhật mọi đường dẫn liên quan.
 - Viết lại README theo 2 phần: A. Dự án (mô tả, tính năng, tài liệu dự án) và B. Ứng dụng AI (quy trình + cách dùng từng skill, cấu trúc thư mục chi tiết, kiểm soát chất lượng, công cụ & giấy phép).
 - Quy trình 9 bước, mỗi bước một skill (Wireframe trước User Story); README thêm bảng chi tiết skill có link mô tả và nơi lưu đầu ra.

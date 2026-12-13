@@ -17,7 +17,7 @@ Viết user story kèm tiêu chí chấp nhận (Given/When/Then) cho một feat
 
 ## Đầu vào
 
-- `docs/_product/srs/pfa-srs.md` (FR)
+- `docs/_product/srs/{product}-srs.md` (FR)
 - `docs/{feature}/wireframes/` (SCR)
 
 ## Đầu ra

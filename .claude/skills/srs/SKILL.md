@@ -24,7 +24,7 @@ Viết Software Requirements Specification cho cả sản phẩm, theo khung IEE
 
 ## Đầu ra
 
-- `docs/_product/srs/pfa-srs.md` + `.en.md`
+- `docs/_product/srs/{product}-srs.md` + `.en.md`
 
 ## Mã định danh sinh ra
 

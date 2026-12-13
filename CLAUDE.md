@@ -8,6 +8,8 @@ Workspace tài liệu BA (không phải code). AI trao đổi bằng **tiếng V
 
 ## Sản phẩm
 
+Slug sản phẩm `{product}` = `pfa` (dùng trong tên file cấp sản phẩm, vd `pfa-srs.md`).
+
 App mobile trợ lý tài chính cá nhân, 4 feature (slug = tên thư mục trong `docs/`):
 `expense-tracking`, `ai-categorization`, `finance-analytics`, `ai-chatbot`.
 

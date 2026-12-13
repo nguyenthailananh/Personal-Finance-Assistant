@@ -19,7 +19,7 @@ argument-hint: "<feature>"
 
 - `docs/{feature}/userstories/`
 - `docs/{feature}/wireframes/`
-- `docs/_product/srs/pfa-srs.md`
+- `docs/_product/srs/{product}-srs.md`
 - BR, MSG trong Discovery Note
 
 ## Đầu ra

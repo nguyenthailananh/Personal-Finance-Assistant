@@ -27,8 +27,10 @@
 - `/product-scope` skill (complete) + template; skeletons of 7 skills `/feature-list`, `/diagrams`, `/srs`, `/wireframe`, `/user-story`, `/frd`, `/test-cases`; `diagrams/` folders.
 - `/feature-list` skill (complete) + template; glossary adds function code `F{m}.{nn}`.
 - Feature List (VI/EN): 24 functions F1.01–F4.03, priority, dependencies, documentation progress, user journey.
+- Script `_scripts/sync-to-starter.sh`: syncs skills, rules and hooks to the `ba-ai-workspace-starter` template repo.
 
 ### Changed
+- Skills made reusable for other projects: removed hard-coded module names in `/feature-list`; SRS file name uses the product slug `{product}-srs.md` (declared in `CLAUDE.md`).
 - Moved `project-profile` from `docs/_shared/` to `docs/_product/` (product-level document); all related paths updated.
 - README rewritten in 2 parts: A. Project (description, features, project documents) and B. Applying AI (workflow + how to use each skill, detailed folder structure, quality control, tools & license).
 - 9-step workflow, one skill per step (Wireframe before User Story); README adds a skill details table linking each spec and output location.

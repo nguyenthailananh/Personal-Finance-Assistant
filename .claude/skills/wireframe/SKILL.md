@@ -17,7 +17,7 @@ Thiết kế danh sách màn hình, sơ đồ chuyển màn hình và wireframe 
 
 ## Đầu vào
 
-- `docs/_product/srs/pfa-srs.md` (FR, MSG, trường dữ liệu)
+- `docs/_product/srs/{product}-srs.md` (FR, MSG, trường dữ liệu)
 - Luồng trong Discovery Note và `docs/{feature}/diagrams/`
 
 ## Đầu ra
