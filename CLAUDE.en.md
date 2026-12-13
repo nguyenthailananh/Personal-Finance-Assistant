@@ -1,0 +1,55 @@
+# Personal Finance Assistant — BA Workspace
+
+> [🇻🇳 Tiếng Việt](CLAUDE.md) · 🇬🇧 English — Claude Code only auto-loads `CLAUDE.md` (VI); this EN version is for human readers.
+
+BA documentation workspace (not code). The AI communicates in **Vietnamese**. The user is an IT BA — use business language, do not ask technical details.
+
+**Always follow:** `.claude/rules/working-agreement.md` (way of working) and `.claude/rules/bilingual-docs.md` (bilingual).
+
+## Product
+
+Personal finance assistant mobile app, 4 features (slug = folder name in `docs/`):
+`expense-tracking`, `ai-categorization`, `finance-analytics`, `ai-chatbot`.
+
+## Workflow
+
+Discovery → SRS → User Story → Wireframe → FRD → Test case → CR → History / Versions.
+Each step reads the previous step's output as its source; `BR / MSG / Q / DEC` codes stay unchanged throughout for traceability.
+
+## Locations
+
+| Type | Path |
+|---|---|
+| Project context, competitors | `docs/_shared/project-profile.md` |
+| VI ↔ EN glossary | `docs/_shared/glossary.md` |
+| Document history (written by hook, do not edit) | `docs/_shared/history.md` |
+| Product scope, end-to-end flow | `docs/_product/product-scope.md` |
+| Discovery Note | `docs/{feature}/discovery/{feature}-discovery.md` |
+| SRS (one shared document for all 4 modules) | `docs/_product/srs/` |
+| User story | `docs/{feature}/userstories/` |
+| Wireframe | `docs/{feature}/wireframes/` |
+| FRD | `docs/{feature}/frd/` |
+| Test case | `docs/{feature}/test/testcases/` |
+| Change Request | `docs/cr/CR-YYYYMMDD-NNN.md` |
+| Meeting notes | `docs/meetings/` |
+| Document set versions | `CHANGELOG.md` + git tag `docs-vX.Y.Z` |
+
+Naming: kebab-case ASCII; fixed-name feature files prefixed with `{feature}-`.
+Frontmatter of every document: `type`, `feature`, `status` (`draft → in-review → approved`), `updated`, `sources`.
+
+## Skills
+
+| Command | Purpose | File |
+|---|---|---|
+| `/feature-discovery` | Clarify a new feature → bilingual Discovery Note | `.claude/skills/feature-discovery/` |
+
+## History & versions
+
+- Hook `.claude/hooks/doc-history.js` appends 1 row to `docs/_shared/history.md` + `.en.md` after each AI create/edit of `docs/**/*.md` (skipping `*.en.md`). Notes via the `DOC_NOTE` / `DOC_NOTE_EN` variables.
+- Version milestones are recorded by hand in `CHANGELOG.md` + `.en.md`, with git tag `docs-vX.Y.Z`.
+
+## Git (PUBLIC repo)
+
+- This repo is **public** — every committed file is visible to anyone.
+- The user pushes/pulls with GitHub Desktop. The AI only commits locally, and runs `bash _scripts/check-before-push.sh` before reporting "ready to push".
+- **Never** commit: third-party copyrighted skill/rule/template content (e.g. AI4BA BA-Kit), email/personal information, `.env` files, tokens.

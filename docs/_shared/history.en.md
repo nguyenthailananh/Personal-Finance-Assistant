@@ -1,0 +1,11 @@
+# Document History
+
+> [🇻🇳 Tiếng Việt](history.md) · 🇬🇧 English
+
+> Written automatically by hook `.claude/hooks/doc-history.js` — newest last. Do not edit by hand.
+
+| Date | Action | File | Author | Note |
+|---|---|---|---|---|
+| 2026-12-13 | Create / rewrite | `docs/expense-tracking/brainstorms/transaction-recording.md` | @nguyenthailananh | First Expense Tracking brainstorm (6 Q&A rounds, 4 open questions) |
+| 2026-12-13 | Create / rewrite | `docs/expense-tracking/discovery/expense-tracking-discovery.md` | @nguyenthailananh | Rewritten in the new Discovery Note format: 16 BR, 17 MSG, 8 DEC, 4 Q |
+| 2026-12-13 | Create / rewrite | `docs/_product/product-scope.md` | @nguyenthailananh | Product scope, end-to-end flow of 4 modules |

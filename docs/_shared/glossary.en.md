@@ -1,0 +1,39 @@
+---
+type: glossary
+status: draft
+updated: 2026-12-13
+links: []
+lang: en
+source: glossary.md
+---
+
+# Glossary
+
+> Translation standard for English versions (`.claude/rules/bilingual-docs.md`). New terms → add to both versions.
+
+| Term (VI) | Term (EN) | Definition | Notes |
+|---|---|---|---|
+| Giao dịch | Transaction | A recorded income or expense entry | |
+| Khoản thu | Income | Money in: salary, bonus... | |
+| Khoản chi | Expense | Money out | |
+| Danh mục | Category | Group used to classify transactions (Food, Transport, Salary...) | |
+| Danh mục mặc định | Default category | Category pre-created by the system | |
+| Danh mục tự tạo | Custom category | Category created by the user | |
+| Ví / nguồn tiền | Wallet / Payment source | Cash, card, e-wallet | |
+| Giao dịch định kỳ | Recurring transaction | Transaction repeating on a schedule | |
+| Đề xuất danh mục (AI) | AI category suggestion | Category suggested by AI for a transaction | |
+| BA | Business Analyst | Business analysis specialist | |
+| SRS | Software Requirements Specification | Software requirements specification | |
+| FRD | Functional Requirements Document | Functional requirements document | |
+| CR | Change Request | Request to change a document after baseline | |
+
+## Identifier codes
+
+Codes stay unchanged across all documents (Discovery, SRS, User Story, Test case, CR) for traceability. Numbered continuously across the project.
+
+| Code | Meaning | Example |
+|---|---|---|
+| BR-xx | Business Rule | BR-02: Category is mandatory and must match the transaction type (Income/Expense) |
+| MSG-xx | Message shown in the app: 01–09 error, 10–19 success, 20–29 info | MSG-10: "Đã lưu giao dịch thành công" ("Transaction saved successfully") |
+| Q-xx | Open question — not yet known or decided; once answered it usually becomes a DEC or BR | Q-02: What exactly is the default category set? |
+| DEC-xx | Decision made, with rationale and rejected options | DEC-04: Deleting a transaction is permanent, with confirmation |

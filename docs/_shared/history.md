@@ -1,0 +1,11 @@
+# Lịch sử tài liệu
+
+> 🇻🇳 Tiếng Việt · [🇬🇧 English](history.en.md)
+
+> Tự động ghi bởi hook `.claude/hooks/doc-history.js` — mới nhất ở cuối. Không sửa tay.
+
+| Ngày | Thao tác | File | Người | Ghi chú |
+|---|---|---|---|---|
+| 2026-12-13 | Tạo / ghi lại | `docs/expense-tracking/brainstorms/transaction-recording.md` | @nguyenthailananh | Brainstorm Expense Tracking đầu tiên (6 vòng hỏi đáp, 4 câu hỏi mở) |
+| 2026-12-13 | Tạo / ghi lại | `docs/expense-tracking/discovery/expense-tracking-discovery.md` | @nguyenthailananh | Viết lại theo khung Discovery Note mới: 16 BR, 17 MSG, 8 DEC, 4 Q |
+| 2026-12-13 | Tạo / ghi lại | `docs/_product/product-scope.md` | @nguyenthailananh | Phạm vi sản phẩm, luồng tổng 4 module |
