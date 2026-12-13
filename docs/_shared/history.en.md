@@ -12,3 +12,4 @@
 | 2026-12-13 | Create / rewrite | `docs/expense-tracking/discovery/expense-tracking-discovery.md` | @nguyenthailananh | Re-ran /feature-discovery: 17 BR, 18 MSG, 11 DEC, 1 Q |
 | 2026-12-13 | Edit | `docs/expense-tracking/discovery/expense-tracking-discovery.md` | @nguyenthailananh | Restored Q-02..04 as resolved (answered questions are not deleted) |
 | 2026-12-13 | Edit | `docs/_product/product-scope.md` | @nguyenthailananh | Link to the question tracker in project-profile |
+| 2026-12-13 | Create / rewrite | `docs/_product/product-scope.md` | @nguyenthailananh | Re-ran /product-scope (skill test): 4 modules, end-to-end flow, 4 assumptions, Q-01/05/06 |
