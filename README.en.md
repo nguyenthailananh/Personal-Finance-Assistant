@@ -20,10 +20,10 @@ Business Analysis documentation for a **personal finance assistant** mobile app,
 
 | # | Module | Description | Documentation progress |
 |---|---|---|---|
-| F1 | Expense Tracking | Add, view, edit, delete income/expense transactions; recurring transactions; category management | Discovery ✅ |
-| F2 | AI Categorization | AI suggests a category while the user enters a transaction | — |
-| F3 | Finance Analytics | Income/expense reports by period and category; data export | — |
-| F4 | AI Chatbot | Finance Q&A in natural language | — |
+| F1 | Expense Tracking | Add, view, edit, delete income/expense transactions; recurring transactions; category management | Discovery ✅ · Feature List ✅ |
+| F2 | AI Categorization | AI suggests a category while the user enters a transaction | Feature List ✅ |
+| F3 | Finance Analytics | Income/expense reports by period and category; data export | Feature List ✅ |
+| F4 | AI Chatbot | Finance Q&A in natural language | Feature List ✅ |
 
 ## Project documents
 
@@ -31,6 +31,7 @@ Business Analysis documentation for a **personal finance assistant** mobile app,
 |---|---|---|---|
 | Project Profile | Product overview, target users, differentiators, general constraints, 7 competitor apps, open-question tracker | [project-profile.md](docs/_product/project-profile.md) | [.en.md](docs/_product/project-profile.en.md) |
 | Product Scope | 4 modules, dependencies between modules, end-to-end flow | [product-scope.md](docs/_product/product-scope.md) | [.en.md](docs/_product/product-scope.en.md) |
+| Feature List | 24 functions (codes F1.01…), MoSCoW priority, dependencies, documentation progress, user journey | [feature-list.md](docs/_product/feature-list.md) | [.en.md](docs/_product/feature-list.en.md) |
 | SRS | Software requirements specification for the whole product | | |
 
 Detailed per-feature documents (Discovery Note, Wireframe, User Story, FRD, Test case) live in each feature's folder — see [B.1](#1-ba-workflow--skills) and [B.2](#2-folder-structure).
@@ -57,7 +58,7 @@ Each step is a skill; each skill reads the outputs of earlier steps as its sourc
 |---|---|---|---|---|---|---|
 | 1 | [/feature-discovery](.claude/skills/feature-discovery/SKILL.md) | `/feature-discovery <feature or idea>` | Clarify one feature in 6 "propose first, ask second" rounds | Idea, project-profile, glossary | [{feature}/discovery/](docs/expense-tracking/discovery/) | Complete |
 | 2 | [/product-scope](.claude/skills/product-scope/SKILL.md) | `/product-scope` | Consolidate Discovery Notes into product-level modules, scope, end-to-end flow | Discovery Notes, project-profile | [_product/product-scope.md](docs/_product/product-scope.en.md) | Complete |
-| 3 | [/feature-list](.claude/skills/feature-list/SKILL.md) | `/feature-list` | Module → Group → Function tree (code F1.01), priority, dependencies, documentation progress, user journey | Product Scope, MoSCoW in Discovery | [_product/](docs/_product/) `feature-list.md` | Complete |
+| 3 | [/feature-list](.claude/skills/feature-list/SKILL.md) | `/feature-list` | Module → Group → Function tree (code F1.01), priority, dependencies, documentation progress, user journey | Product Scope, MoSCoW in Discovery | [_product/feature-list.md](docs/_product/feature-list.en.md) | Complete |
 | 4 | [/diagrams](.claude/skills/diagrams/SKILL.md) | `/diagrams [diagram type] [feature]` | Context, use case, business flow, BPMN, state (Mermaid) | Product Scope, Feature List, Discovery flows | [_product/diagrams/](docs/_product/diagrams/), [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Skeleton |
 | 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs` | Requirements specification for the whole product (IEEE 29148) | Product Scope, Feature List, Diagrams, Discovery, glossary | [_product/srs/](docs/_product/srs/) | Skeleton |
 | 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Screen list, screen flow, wireframe per screen | SRS, flows, feature diagrams | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Skeleton |
@@ -118,7 +119,7 @@ docs/
 ├── _product/                      ← product level
 │   ├── project-profile.md         ← context, users, competitors, open-question tracker
 │   ├── product-scope.md           ← modules, end-to-end flow
-│   ├── feature-list.md            ← (not yet) function tree
+│   ├── feature-list.md            ← function tree, F codes, documentation progress
 │   ├── diagrams/                  ← context, use case
 │   └── srs/                       ← shared product SRS
 ├── {feature}/                     ← expense-tracking, ai-categorization, finance-analytics, ai-chatbot

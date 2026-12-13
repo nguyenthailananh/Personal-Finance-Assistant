@@ -26,6 +26,7 @@
 - Chuyển repo sang **public**; làm mới lịch sử git (1 commit sạch) để không còn nội dung BA-Kit trong lịch sử.
 - Skill `/product-scope` (hoàn thiện) + khung tài liệu; khung 7 skill `/feature-list`, `/diagrams`, `/srs`, `/wireframe`, `/user-story`, `/frd`, `/test-cases`; thư mục `diagrams/`.
 - Skill `/feature-list` (hoàn thiện) + khung tài liệu; glossary thêm mã chức năng `F{m}.{nn}`.
+- Feature List (VI/EN): 24 chức năng F1.01–F4.03, ưu tiên, phụ thuộc, tiến độ tài liệu, hành trình người dùng.
 
 ### Changed
 - Chuyển `project-profile` từ `docs/_shared/` sang `docs/_product/` (tài liệu cấp sản phẩm); cập nhật mọi đường dẫn liên quan.

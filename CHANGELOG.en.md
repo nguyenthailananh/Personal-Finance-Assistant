@@ -26,6 +26,7 @@
 - Repo made **public**; git history reset (1 clean commit) so no BA-Kit content remains in history.
 - `/product-scope` skill (complete) + template; skeletons of 7 skills `/feature-list`, `/diagrams`, `/srs`, `/wireframe`, `/user-story`, `/frd`, `/test-cases`; `diagrams/` folders.
 - `/feature-list` skill (complete) + template; glossary adds function code `F{m}.{nn}`.
+- Feature List (VI/EN): 24 functions F1.01–F4.03, priority, dependencies, documentation progress, user journey.
 
 ### Changed
 - Moved `project-profile` from `docs/_shared/` to `docs/_product/` (product-level document); all related paths updated.

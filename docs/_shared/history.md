@@ -14,3 +14,4 @@
 | 2026-12-13 | Sửa | `docs/_product/product-scope.md` | @nguyenthailananh | Dẫn sang bảng theo dõi câu hỏi ở project-profile |
 | 2026-12-13 | Tạo / ghi lại | `docs/_product/product-scope.md` | @nguyenthailananh | Chạy lại /product-scope (test skill): 4 module, luồng tổng, 4 giả định, Q-01/05/06 |
 | 2026-12-13 | Chuyển | `docs/_product/project-profile.md` | @nguyenthailananh | Chuyển từ docs/_shared/ sang docs/_product/ |
+| 2026-12-13 | Tạo / ghi lại | `docs/_product/feature-list.md` | @nguyenthailananh | Tạo bằng /feature-list: 24 chức năng (8 Must, 9 Should, 3 Could, 4 Won't), hành trình 7 bước |

@@ -20,10 +20,10 @@ Bộ tài liệu Business Analysis cho một app mobile **trợ lý tài chính 
 
 | # | Module | Mô tả | Tiến độ tài liệu |
 |---|---|---|---|
-| F1 | Expense Tracking | Ghi, xem, sửa, xoá giao dịch thu/chi; giao dịch định kỳ; quản lý danh mục | Discovery ✅ |
-| F2 | AI Categorization | AI đề xuất danh mục khi người dùng nhập giao dịch | — |
-| F3 | Finance Analytics | Báo cáo thu/chi theo kỳ, theo danh mục; xuất dữ liệu | — |
-| F4 | AI Chatbot | Hỏi đáp tài chính bằng ngôn ngữ tự nhiên | — |
+| F1 | Expense Tracking | Ghi, xem, sửa, xoá giao dịch thu/chi; giao dịch định kỳ; quản lý danh mục | Discovery ✅ · Feature List ✅ |
+| F2 | AI Categorization | AI đề xuất danh mục khi người dùng nhập giao dịch | Feature List ✅ |
+| F3 | Finance Analytics | Báo cáo thu/chi theo kỳ, theo danh mục; xuất dữ liệu | Feature List ✅ |
+| F4 | AI Chatbot | Hỏi đáp tài chính bằng ngôn ngữ tự nhiên | Feature List ✅ |
 
 ## Tài liệu dự án
 
@@ -31,6 +31,7 @@ Bộ tài liệu Business Analysis cho một app mobile **trợ lý tài chính 
 |---|---|---|---|
 | Project Profile | Tổng quan sản phẩm, người dùng mục tiêu, điểm khác biệt, ràng buộc chung, 7 app đối thủ, bảng theo dõi câu hỏi mở | [project-profile.md](docs/_product/project-profile.md) | [.en.md](docs/_product/project-profile.en.md) |
 | Product Scope | 4 module, phụ thuộc giữa các module, luồng tổng | [product-scope.md](docs/_product/product-scope.md) | [.en.md](docs/_product/product-scope.en.md) |
+| Feature List | 24 chức năng (mã F1.01…), ưu tiên MoSCoW, phụ thuộc, tiến độ tài liệu, hành trình người dùng | [feature-list.md](docs/_product/feature-list.md) | [.en.md](docs/_product/feature-list.en.md) |
 | SRS | Đặc tả yêu cầu phần mềm cho cả sản phẩm | | |
 
 Tài liệu chi tiết của từng feature (Discovery Note, Wireframe, User Story, FRD, Test case) nằm trong thư mục của feature — xem [B.1](#1-quy-trình-ba--skill) và [B.2](#2-cấu-trúc-thư-mục).
@@ -57,7 +58,7 @@ Mỗi bước là một skill; skill sau đọc đầu ra của các bước tr�
 |---|---|---|---|---|---|---|
 | 1 | [/feature-discovery](.claude/skills/feature-discovery/SKILL.md) | `/feature-discovery <feature hoặc ý tưởng>` | Làm rõ một feature qua 6 vòng "đề xuất trước, hỏi sau" | Ý tưởng, project-profile, glossary | [{feature}/discovery/](docs/expense-tracking/discovery/) | Hoàn thiện |
 | 2 | [/product-scope](.claude/skills/product-scope/SKILL.md) | `/product-scope` | Tổng hợp các Discovery Note thành module, phạm vi, luồng tổng cấp sản phẩm | Discovery Note, project-profile | [_product/product-scope.md](docs/_product/product-scope.md) | Hoàn thiện |
-| 3 | [/feature-list](.claude/skills/feature-list/SKILL.md) | `/feature-list` | Cây Module → Nhóm → Chức năng (mã F1.01), ưu tiên, phụ thuộc, tiến độ tài liệu, hành trình người dùng | Product Scope, MoSCoW trong Discovery | [_product/](docs/_product/) `feature-list.md` | Hoàn thiện |
+| 3 | [/feature-list](.claude/skills/feature-list/SKILL.md) | `/feature-list` | Cây Module → Nhóm → Chức năng (mã F1.01), ưu tiên, phụ thuộc, tiến độ tài liệu, hành trình người dùng | Product Scope, MoSCoW trong Discovery | [_product/feature-list.md](docs/_product/feature-list.md) | Hoàn thiện |
 | 4 | [/diagrams](.claude/skills/diagrams/SKILL.md) | `/diagrams [loại sơ đồ] [feature]` | Context, use case, business flow, BPMN, state (Mermaid) | Product Scope, Feature List, luồng Discovery | [_product/diagrams/](docs/_product/diagrams/), [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Khung |
 | 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs` | Đặc tả yêu cầu cho cả sản phẩm (IEEE 29148) | Product Scope, Feature List, Diagrams, Discovery, glossary | [_product/srs/](docs/_product/srs/) | Khung |
 | 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Danh sách màn hình, chuyển màn hình, wireframe từng màn hình | SRS, luồng, sơ đồ feature | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Khung |
@@ -118,7 +119,7 @@ docs/
 ├── _product/                      ← cấp sản phẩm
 │   ├── project-profile.md         ← bối cảnh, người dùng, đối thủ, bảng theo dõi câu hỏi
 │   ├── product-scope.md           ← module, luồng tổng
-│   ├── feature-list.md            ← (chưa có) cây chức năng
+│   ├── feature-list.md            ← cây chức năng, mã F, tiến độ tài liệu
 │   ├── diagrams/                  ← context, use case
 │   └── srs/                       ← SRS chung cả sản phẩm
 ├── {feature}/                     ← expense-tracking, ai-categorization, finance-analytics, ai-chatbot
