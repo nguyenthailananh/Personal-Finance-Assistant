@@ -61,6 +61,8 @@ A mobile app that helps individual users record daily income and expenses, have 
 
 ## 5. Open questions
 
+Full list of project questions (Q-01 → Q-07, open and closed): [project-profile.en.md](../_shared/project-profile.en.md), section 9.
+
 - [ ] Q-01: Which module owns login / sign-up / the one-device rule? (raised in the Expense Tracking Discovery Note)
 - [ ] Q-05: Does Finance Analytics include budgets per category / per month?
 - [ ] Q-06: Can the AI Chatbot add transactions via chat, or is it Q&A only?

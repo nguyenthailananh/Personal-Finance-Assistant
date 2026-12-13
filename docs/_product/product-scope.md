@@ -59,6 +59,8 @@ App mobile giúp người dùng cá nhân ghi lại thu/chi hằng ngày, đư�
 
 ## 5. Câu hỏi mở
 
+Danh sách đầy đủ câu hỏi của dự án (Q-01 → Q-07, cả mở và đã đóng): [project-profile.md](../_shared/project-profile.md), mục 9.
+
 - [ ] Q-01: Đăng nhập / đăng ký / quy tắc 1 thiết bị thuộc module nào? (đã nêu trong Discovery Note của Expense Tracking)
 - [ ] Q-05: Finance Analytics có chức năng đặt ngân sách theo danh mục / theo tháng không?
 - [ ] Q-06: AI Chatbot có cho phép thêm giao dịch bằng cách chat không, hay chỉ hỏi đáp?

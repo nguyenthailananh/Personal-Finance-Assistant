@@ -91,7 +91,14 @@ Reference prices as of the research date (2026-12-13); they may vary by region a
 
 ## 9. Project-level open questions
 
-- [ ] Q-01: Which module owns login / sign-up / the one-device rule? (Expense Tracking Discovery)
-- [ ] Q-05: Does Finance Analytics include budgets per category / per month? (product-scope)
-- [ ] Q-06: Can the AI Chatbot add transactions via chat, or is it Q&A only? (product-scope)
-- [ ] Q-07: Which monetization model does the app use (fully free / free + Premium / subscription)?
+Tracker of every open question in the project (numbered continuously). Details live in the document named in the "Raised in" column.
+
+| Code | Question | Status | Raised in | Outcome |
+|---|---|---|---|---|
+| Q-01 | Which module owns login / sign-up / the one-device rule? | Open | [Expense Tracking Discovery](../expense-tracking/discovery/expense-tracking-discovery.en.md) | |
+| Q-02 | What is the default category set? | Closed | [Expense Tracking Discovery](../expense-tracking/discovery/expense-tracking-discovery.en.md) | DEC-09 |
+| Q-03 | What AI suggestion keep-rate counts as good? | Closed | [Expense Tracking Discovery](../expense-tracking/discovery/expense-tracking-discovery.en.md) | ≥ 70% (success metric) |
+| Q-04 | Is there a daily transaction limit? | Closed | [Expense Tracking Discovery](../expense-tracking/discovery/expense-tracking-discovery.en.md) | DEC-10, BR-17 |
+| Q-05 | Does Finance Analytics include budgets per category / per month? | Open | [Product Scope](../_product/product-scope.en.md) | |
+| Q-06 | Can the AI Chatbot add transactions via chat, or is it Q&A only? | Open | [Product Scope](../_product/product-scope.en.md) | |
+| Q-07 | Which monetization model does the app use (fully free / free + Premium / subscription)? | Open | Project Profile | |

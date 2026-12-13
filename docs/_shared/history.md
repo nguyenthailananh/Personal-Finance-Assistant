@@ -11,3 +11,4 @@
 | 2026-12-13 | Tạo / ghi lại | `docs/_product/product-scope.md` | @nguyenthailananh | Phạm vi sản phẩm, luồng tổng 4 module |
 | 2026-12-13 | Tạo / ghi lại | `docs/expense-tracking/discovery/expense-tracking-discovery.md` | @nguyenthailananh | Chạy lại /feature-discovery: 17 BR, 18 MSG, 11 DEC, 1 Q |
 | 2026-12-13 | Sửa | `docs/expense-tracking/discovery/expense-tracking-discovery.md` | @nguyenthailananh | Ghi lại Q-02..04 đã đóng (không xoá câu hỏi đã trả lời) |
+| 2026-12-13 | Sửa | `docs/_product/product-scope.md` | @nguyenthailananh | Dẫn sang bảng theo dõi câu hỏi ở project-profile |

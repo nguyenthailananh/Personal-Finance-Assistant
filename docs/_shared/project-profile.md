@@ -89,7 +89,14 @@ Giá tham khảo tại ngày tra cứu (2026-12-13), có thể khác theo khu v�
 
 ## 9. Câu hỏi mở cấp dự án
 
-- [ ] Q-01: Đăng nhập / đăng ký / quy tắc 1 thiết bị thuộc module nào? (Discovery Expense Tracking)
-- [ ] Q-05: Finance Analytics có chức năng đặt ngân sách theo danh mục / theo tháng không? (product-scope)
-- [ ] Q-06: AI Chatbot có cho phép thêm giao dịch bằng cách chat không, hay chỉ hỏi đáp? (product-scope)
-- [ ] Q-07: App thu phí theo mô hình nào (miễn phí hoàn toàn / miễn phí + Premium / thuê bao)?
+Bảng theo dõi mọi câu hỏi mở của dự án (mã đánh số liên tục). Chi tiết nằm ở tài liệu ghi trong cột "Nằm ở tài liệu".
+
+| Mã | Câu hỏi | Trạng thái | Nằm ở tài liệu | Kết quả |
+|---|---|---|---|---|
+| Q-01 | Đăng nhập / đăng ký / quy tắc 1 thiết bị thuộc module nào? | Mở | [Discovery Expense Tracking](../expense-tracking/discovery/expense-tracking-discovery.md) | |
+| Q-02 | Bộ danh mục mặc định gồm những gì? | Đã đóng | [Discovery Expense Tracking](../expense-tracking/discovery/expense-tracking-discovery.md) | DEC-09 |
+| Q-03 | Ngưỡng tỷ lệ giữ đề xuất AI là bao nhiêu? | Đã đóng | [Discovery Expense Tracking](../expense-tracking/discovery/expense-tracking-discovery.md) | ≥ 70% (chỉ số thành công) |
+| Q-04 | Có giới hạn số giao dịch mỗi ngày không? | Đã đóng | [Discovery Expense Tracking](../expense-tracking/discovery/expense-tracking-discovery.md) | DEC-10, BR-17 |
+| Q-05 | Finance Analytics có chức năng đặt ngân sách theo danh mục / theo tháng không? | Mở | [Product Scope](../_product/product-scope.md) | |
+| Q-06 | AI Chatbot có cho phép thêm giao dịch bằng cách chat không, hay chỉ hỏi đáp? | Mở | [Product Scope](../_product/product-scope.md) | |
+| Q-07 | App thu phí theo mô hình nào (miễn phí hoàn toàn / miễn phí + Premium / thuê bao)? | Mở | Project Profile | |
