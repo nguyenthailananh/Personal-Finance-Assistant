@@ -30,6 +30,7 @@
 - Script `_scripts/sync-to-starter.sh`: đồng bộ skill, rule, hook sang repo mẫu `ba-ai-workspace-starter`.
 
 ### Changed
+- README: thêm link sang repo mẫu `ba-ai-workspace-starter`.
 - Skill dùng chung được cho dự án khác: bỏ tên module ghi cứng trong `/feature-list`; tên file SRS dùng slug sản phẩm `{product}-srs.md` (khai báo trong `CLAUDE.md`).
 - Chuyển `project-profile` từ `docs/_shared/` sang `docs/_product/` (tài liệu cấp sản phẩm); cập nhật mọi đường dẫn liên quan.
 - Viết lại README theo 2 phần: A. Dự án (mô tả, tính năng, tài liệu dự án) và B. Ứng dụng AI (quy trình + cách dùng từng skill, cấu trúc thư mục chi tiết, kiểm soát chất lượng, công cụ & giấy phép).

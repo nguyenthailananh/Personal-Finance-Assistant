@@ -30,6 +30,7 @@
 - Script `_scripts/sync-to-starter.sh`: syncs skills, rules and hooks to the `ba-ai-workspace-starter` template repo.
 
 ### Changed
+- README: added a link to the `ba-ai-workspace-starter` template repo.
 - Skills made reusable for other projects: removed hard-coded module names in `/feature-list`; SRS file name uses the product slug `{product}-srs.md` (declared in `CLAUDE.md`).
 - Moved `project-profile` from `docs/_shared/` to `docs/_product/` (product-level document); all related paths updated.
 - README rewritten in 2 parts: A. Project (description, features, project documents) and B. Applying AI (workflow + how to use each skill, detailed folder structure, quality control, tools & license).

@@ -163,4 +163,6 @@ docs/
 
 **Tools:** Claude Code (VS Code extension) · Git + GitHub Desktop · Markdown · Mermaid (diagrams).
 
+**Reusable starter kit:** this repo's skills, rules and hooks are packaged as the template repo [ba-ai-workspace-starter](https://github.com/nguyenthailananh/ba-ai-workspace-starter) for use in other projects.
+
 **License:** [CC BY-NC 4.0](LICENSE.en.md) — © 2026 nguyenthailananh. Reuse and adaptation are allowed with **attribution** (nguyenthailananh) and for **non-commercial purposes only**.

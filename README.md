@@ -163,4 +163,6 @@ docs/
 
 **Công cụ:** Claude Code (VS Code extension) · Git + GitHub Desktop · Markdown · Mermaid (sơ đồ).
 
+**Bộ khung dùng lại:** skill, rule, hook của repo này được tách thành repo mẫu [ba-ai-workspace-starter](https://github.com/nguyenthailananh/ba-ai-workspace-starter) để dùng cho dự án khác.
+
 **Giấy phép:** [CC BY-NC 4.0](LICENSE.vi.md) — © 2026 nguyenthailananh. Được dùng lại và chỉnh sửa nếu **ghi tên tác giả** (nguyenthailananh) và **không dùng cho mục đích thương mại**.
