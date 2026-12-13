@@ -271,3 +271,6 @@ App UI strings are in Vietnamese; the English translation is given for reference
 ## 13. Open questions
 
 - [ ] Q-01: Which module owns login / sign-up / the one-device rule? None of the current 4 modules covers Login/Account.
+- [x] Q-02: What exactly is the default category set (Income and Expense)? → Resolved: DEC-09, section 8.
+- [x] Q-03: What AI suggestion keep-rate counts as "good"? → Resolved: ≥ 70%, section 11.
+- [x] Q-04: Is there a daily transaction limit to block junk entry? → Resolved: 200 transactions/day, DEC-10, BR-17.

@@ -61,4 +61,5 @@ Mỗi vòng là **1 tin nhắn**, tối đa 5 điểm cần BA quyết. Mở đ�
 ## Sau khi ghi
 
 - Hỏi BA có muốn giải quyết Q-xx ngay không. Trả lời được câu nào → cập nhật Q-xx thành đã chốt, sửa luôn các mục liên quan trong note (cả 2 bản) và ghi `DEC-xx`.
+- Câu hỏi đã trả lời **không xoá**: đánh dấu `[x]` và ghi "→ Đã chốt: {DEC-xx / BR-xx / mục}", để giữ mạch truy vết. Khi chạy lại skill trên note có sẵn, giữ nguyên mọi `Q-xx` cũ (mở hoặc đã đóng), không đánh lại số.
 - Không tự chạy bước tiếp theo của workflow.

@@ -267,3 +267,6 @@ Chưa xác minh được: app nào hiện đề xuất danh mục ngay khi user 
 ## 13. Câu hỏi mở
 
 - [ ] Q-01: Đăng nhập / đăng ký / quy tắc 1 thiết bị thuộc module nào? 4 module hiện tại chưa có Đăng nhập/Tài khoản.
+- [x] Q-02: Bộ danh mục mặc định gồm những gì (Thu và Chi)? → Đã chốt: DEC-09, mục 8.
+- [x] Q-03: Ngưỡng tỷ lệ giữ đề xuất AI để coi là "tốt" là bao nhiêu? → Đã chốt: ≥ 70%, mục 11.
+- [x] Q-04: Có giới hạn số giao dịch mỗi ngày để chống nhập rác không? → Đã chốt: 200 giao dịch/ngày, DEC-10, BR-17.
