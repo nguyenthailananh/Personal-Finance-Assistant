@@ -24,8 +24,11 @@ Discovery → SRS → User Story → Wireframe → FRD → Test case → CR → 
 | Tài liệu | Nội dung | Bản Việt | Bản Anh |
 |---|---|---|---|
 | Project Profile | Bối cảnh sản phẩm, người dùng mục tiêu, ràng buộc chung, 7 app đối thủ | [project-profile.md](docs/_shared/project-profile.md) | [.en.md](docs/_shared/project-profile.en.md) |
-| Product Scope | 4 module, luồng tổng giữa các module | [product-scope.md](docs/_product/product-scope.md) | [.en.md](docs/_product/product-scope.en.md) |
-| Discovery Note — Expense Tracking | 17 quy tắc, 18 thông báo, 11 quyết định | [expense-tracking-discovery.md](docs/expense-tracking/discovery/expense-tracking-discovery.md) | [.en.md](docs/expense-tracking/discovery/expense-tracking-discovery.en.md) |
+| SRS | Đặc tả yêu cầu phần mềm cho cả sản phẩm | | |
+| [Expense Tracking](docs/expense-tracking/) — User Story | | | |
+| [Expense Tracking](docs/expense-tracking/) — Wireframe | | | |
+| [Expense Tracking](docs/expense-tracking/) — FRD | | | |
+| [Expense Tracking](docs/expense-tracking/) — Test case | | | |
 | Glossary | Thuật ngữ Việt ↔ Anh, mã định danh BR / MSG / Q / DEC | [glossary.md](docs/_shared/glossary.md) | [.en.md](docs/_shared/glossary.en.md) |
 
 **Quản lý phiên bản:** [CHANGELOG](CHANGELOG.md) · [lịch sử từng tài liệu](docs/_shared/history.md) (tự động)
