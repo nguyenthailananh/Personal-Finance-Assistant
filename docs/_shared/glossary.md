@@ -31,6 +31,7 @@ Mã giữ nguyên qua mọi tài liệu (Discovery, SRS, User Story, Test case, 
 
 | Mã | Ý nghĩa | Ví dụ |
 |---|---|---|
+| F{m}.{nn} | Mã chức năng trong Feature List: số module + số thứ tự; đã cấp không đánh lại | F1.01: Thêm giao dịch |
 | BR-xx | Quy tắc nghiệp vụ (Business Rule) | BR-02: Danh mục bắt buộc và phải cùng loại với giao dịch (Thu/Chi) |
 | MSG-xx | Thông báo hiển thị trên app: 01–09 lỗi, 10–19 thành công, 20–29 thông tin | MSG-10: "Đã lưu giao dịch thành công" |
 | Q-xx | Câu hỏi mở — điều chưa biết, chưa chốt; trả lời xong thường thành DEC hoặc BR | Q-01: Đăng nhập thuộc module nào? |

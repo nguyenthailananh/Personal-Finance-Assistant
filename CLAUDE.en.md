@@ -45,7 +45,7 @@ Frontmatter of every document: `type`, `feature`, `status` (`draft → in-review
 |---|---|---|---|
 | `/feature-discovery` | Discovery | `docs/{feature}/discovery/` | Complete |
 | `/product-scope` | Product Scope | `docs/_product/product-scope.md` | Complete |
-| `/feature-list` | Feature List | `docs/_product/feature-list.md` | Skeleton |
+| `/feature-list` | Feature List | `docs/_product/feature-list.md` | Complete |
 | `/diagrams` | Diagrams | `docs/_product/diagrams/`, `docs/{feature}/diagrams/` | Skeleton |
 | `/srs` | SRS | `docs/_product/srs/` | Skeleton |
 | `/wireframe` | Wireframe | `docs/{feature}/wireframes/` | Skeleton |

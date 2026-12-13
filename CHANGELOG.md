@@ -25,6 +25,7 @@
 - Viết lại `project-profile` (VI/EN): 9 mục, thêm Sổ Thu Chi MISA, mô hình thu phí 7 app đối thủ có nguồn; Q-07.
 - Chuyển repo sang **public**; làm mới lịch sử git (1 commit sạch) để không còn nội dung BA-Kit trong lịch sử.
 - Skill `/product-scope` (hoàn thiện) + khung tài liệu; khung 7 skill `/feature-list`, `/diagrams`, `/srs`, `/wireframe`, `/user-story`, `/frd`, `/test-cases`; thư mục `diagrams/`.
+- Skill `/feature-list` (hoàn thiện) + khung tài liệu; glossary thêm mã chức năng `F{m}.{nn}`.
 
 ### Changed
 - Chuyển `project-profile` từ `docs/_shared/` sang `docs/_product/` (tài liệu cấp sản phẩm); cập nhật mọi đường dẫn liên quan.

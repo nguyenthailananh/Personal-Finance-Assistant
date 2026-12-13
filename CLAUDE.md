@@ -45,7 +45,7 @@ Frontmatter mọi tài liệu: `type`, `feature`, `status` (`draft → in-review
 |---|---|---|---|
 | `/feature-discovery` | Discovery | `docs/{feature}/discovery/` | Hoàn thiện |
 | `/product-scope` | Product Scope | `docs/_product/product-scope.md` | Hoàn thiện |
-| `/feature-list` | Feature List | `docs/_product/feature-list.md` | Khung |
+| `/feature-list` | Feature List | `docs/_product/feature-list.md` | Hoàn thiện |
 | `/diagrams` | Diagrams | `docs/_product/diagrams/`, `docs/{feature}/diagrams/` | Khung |
 | `/srs` | SRS | `docs/_product/srs/` | Khung |
 | `/wireframe` | Wireframe | `docs/{feature}/wireframes/` | Khung |

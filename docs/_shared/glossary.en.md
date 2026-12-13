@@ -33,6 +33,7 @@ Codes stay unchanged across all documents (Discovery, SRS, User Story, Test case
 
 | Code | Meaning | Example |
 |---|---|---|
+| F{m}.{nn} | Function code in the Feature List: module number + sequence; never renumbered once assigned | F1.01: Add a transaction |
 | BR-xx | Business Rule | BR-02: Category is mandatory and must match the transaction type (Income/Expense) |
 | MSG-xx | Message shown in the app: 01–09 error, 10–19 success, 20–29 info | MSG-10: "Đã lưu giao dịch thành công" ("Transaction saved successfully") |
 | Q-xx | Open question — not yet known or decided; once answered it usually becomes a DEC or BR | Q-01: Which module owns login? |
