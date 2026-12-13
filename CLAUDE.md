@@ -13,7 +13,7 @@ App mobile trợ lý tài chính cá nhân, 4 feature (slug = tên thư mục tr
 
 ## Workflow
 
-Discovery → SRS → User Story → Wireframe → FRD → Test case → CR → Lịch sử / Phiên bản.
+Discovery → Product Scope → SRS → User Story → Wireframe → FRD → Test case → CR → Lịch sử / Phiên bản.
 Mỗi bước đọc output bước trước làm nguồn; mã `BR / MSG / Q / DEC` giữ nguyên xuyên suốt để truy vết.
 
 ## Nơi lưu

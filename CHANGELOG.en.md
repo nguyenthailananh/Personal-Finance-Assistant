@@ -26,6 +26,7 @@
 - Repo made **public**; git history reset (1 clean commit) so no BA-Kit content remains in history.
 
 ### Changed
+- Workflow gains a **Product Scope** step after Discovery, before SRS; `/feature-discovery` suggests it.
 - Merged `AI-WORKFLOW` content (goals, AI setup, quality control) into `README`; removed `AI-WORKFLOW.md` + `.en.md`.
 - SRS becomes one shared product document in `docs/_product/srs/` (per-feature `srs/` folders removed).
 - Replaced all skills / rules / templates / hooks taken from AI4BA BA-Kit with my own design.

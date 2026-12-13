@@ -26,6 +26,7 @@
 - Chuyển repo sang **public**; làm mới lịch sử git (1 commit sạch) để không còn nội dung BA-Kit trong lịch sử.
 
 ### Changed
+- Quy trình thêm bước **Product Scope** sau Discovery, trước SRS; skill `/feature-discovery` gợi ý bước này.
 - Gộp nội dung `AI-WORKFLOW` (mục tiêu, cấu hình AI, kiểm soát chất lượng) vào `README`; xoá file `AI-WORKFLOW.md` + `.en.md`.
 - SRS chuyển thành một bản chung cho cả sản phẩm tại `docs/_product/srs/` (bỏ `srs/` trong từng feature).
 - Thay toàn bộ skill / rule / template / hook lấy từ AI4BA BA-Kit bằng thiết kế riêng.

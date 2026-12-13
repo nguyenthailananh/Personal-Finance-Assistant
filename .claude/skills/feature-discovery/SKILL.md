@@ -56,7 +56,7 @@ Mỗi vòng là **1 tin nhắn**, tối đa 5 điểm cần BA quyết. Mở đ�
    - Thiếu → liệt kê chỗ thiếu, hỏi BA "bổ sung hay ghi Q-xx?".
 2. **Xin duyệt** bằng lời văn ngắn: sẽ tạo 2 file nào, có những luồng/bảng/con số chính gì, còn mấy câu hỏi mở. Chờ BA trả lời `Y`.
 3. **Ghi file** VI + EN cùng lượt theo `discovery-note.md`. Nếu có thông tin cấp dự án mới (đối thủ, thuật ngữ) → đề xuất cập nhật `project-profile` / `glossary` (cả 2 bản).
-4. **Báo kết quả**: đường dẫn 2 file, số Q-xx còn mở, gợi ý bước tiếp (SRS).
+4. **Báo kết quả**: đường dẫn 2 file, số Q-xx còn mở, gợi ý bước tiếp: tạo hoặc cập nhật `docs/_product/product-scope.md` (module, luồng tổng) theo Discovery Note vừa ghi, rồi mới tới SRS.
 
 ## Sau khi ghi
 

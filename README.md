@@ -16,7 +16,7 @@ Bộ tài liệu Business Analysis cho một app mobile **trợ lý tài chính 
 ## Quy trình BA
 
 ```
-Discovery → SRS → User Story → Wireframe → FRD → Test case → CR → Lịch sử / Phiên bản
+Discovery → Product Scope → SRS → User Story → Wireframe → FRD → Test case → CR → Lịch sử / Phiên bản
 ```
 
 ## Tài liệu nổi bật

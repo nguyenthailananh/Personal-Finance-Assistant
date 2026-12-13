@@ -13,7 +13,7 @@ Personal finance assistant mobile app, 4 features (slug = folder name in `docs/`
 
 ## Workflow
 
-Discovery → SRS → User Story → Wireframe → FRD → Test case → CR → History / Versions.
+Discovery → Product Scope → SRS → User Story → Wireframe → FRD → Test case → CR → History / Versions.
 Each step reads the previous step's output as its source; `BR / MSG / Q / DEC` codes stay unchanged throughout for traceability.
 
 ## Locations

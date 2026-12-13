@@ -16,7 +16,7 @@ Business Analysis documentation for a **personal finance assistant** mobile app,
 ## BA workflow
 
 ```
-Discovery → SRS → User Story → Wireframe → FRD → Test case → CR → History / Versions
+Discovery → Product Scope → SRS → User Story → Wireframe → FRD → Test case → CR → History / Versions
 ```
 
 ## Key documents
