@@ -58,7 +58,7 @@ See [glossary.en.md](../../_shared/glossary.en.md). Terms specific to this docum
 
 ### 2.1 Product context
 
-The user enters transactions in the app (Expense Tracking). When the category field is empty, the app asks the AI service to suggest a category (AI Categorization). Transaction data feeds reports (Finance Analytics) and the chatbot (AI Chatbot). Recurring transactions are recorded automatically or reminded via the push notification service at 8:00. Overall flow: [product-scope.en.md](../product-scope.en.md) section 3. Context diagram: not yet — draw with `/diagram-context`.
+The user enters transactions in the app (Expense Tracking). When the category field is empty, the app asks the AI service to suggest a category (AI Categorization). Transaction data feeds reports (Finance Analytics) and the chatbot (AI Chatbot). Recurring transactions are recorded automatically or reminded via the push notification service at 8:00. Overall flow: [product-scope.en.md](../product-scope.en.md) section 3. Context and module flow diagrams: [pfa-context.en.md](../diagrams/pfa-context.en.md).
 
 ### 2.2 Actors
 

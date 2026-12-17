@@ -19,3 +19,5 @@
 | 2026-12-17 | Sửa | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
 | 2026-12-17 | Tạo / ghi lại | `docs/expense-tracking/diagrams/expense-tracking-userflow.md` | @nguyenthailananh |  |
 | 2026-12-17 | Sửa | `docs/_product/project-profile.md` | @nguyenthailananh |  |
+| 2026-12-17 | Tạo / ghi lại | `docs/_product/diagrams/pfa-context.md` | @nguyenthailananh |  |
+| 2026-12-17 | Sửa | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |

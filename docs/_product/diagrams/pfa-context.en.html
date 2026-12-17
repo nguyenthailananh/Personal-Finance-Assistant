@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Finance Assistant — Context</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}
+header{background:#fff;border-bottom:1px solid #d0d7de;padding:16px 32px}
+h1{font-size:22px;margin:0 0 6px}.meta{font-size:13px;color:#57606a}.meta span+span:before{content:" · "}
+main{padding:16px 32px 48px;max-width:1400px}
+section{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:16px 20px;margin:16px 0}
+h2{font-size:17px;margin:0 0 12px}
+.diagram{overflow:auto;text-align:center}.diagram img,.diagram svg{max-width:100%;height:auto}
+.mermaid-src{white-space:pre;font-family:monospace;color:#999;text-align:left}
+.error{color:#cf222e;background:#ffebe9;border:1px solid #ff8182;border-radius:6px;padding:10px;text-align:left;white-space:pre-wrap;font-family:monospace}
+.hint{font-size:12px;color:#57606a}
+details{margin-top:12px;font-size:13px}pre{background:#f6f8fa;padding:12px;overflow:auto;border-radius:6px}
+footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
+</style>
+</head>
+<body>
+<header><h1>Personal Finance Assistant — Context</h1><div class="meta"><span>Source: <a href="pfa-context.en.md">pfa-context.en.md</a></span><span>Status: draft</span><span>Updated: 2026-12-17</span><span><a href="pfa-context.html">Tiếng Việt</a></span></div></header>
+<main>
+<section>
+<h2>1. Context</h2>
+<div class="diagram mermaid-src" data-i="0">flowchart LR
+    U[&quot;User&quot;]
+    P[&quot;Personal Finance Assistant&lt;br/&gt;mobile app, online only&quot;]
+    AI[&quot;AI service&quot;]
+    PUSH[&quot;Push notification service&quot;]
+
+    U --&gt;|&quot;Log in&lt;br/&gt;1 device (Q-01)&quot;| P
+    U --&gt;|&quot;Add, edit, delete&lt;br/&gt;transactions&quot;| P
+    U --&gt;|&quot;Ask the chatbot&quot;| P
+    P --&gt;|&quot;Category suggestion, reports&lt;br/&gt;answers, exported file&quot;| U
+    P --&gt;|&quot;Transaction details&lt;br/&gt;(Q-10)&quot;| AI
+    AI --&gt;|&quot;1 suggested category&lt;br/&gt;within 3 seconds&quot;| P
+    P --&gt;|&quot;Question and data&lt;br/&gt;needed to answer [assumption]&quot;| AI
+    AI --&gt;|&quot;Answer&quot;| P
+    P --&gt;|&quot;Recurring reminder / notice&lt;br/&gt;at 8:00&quot;| PUSH
+    PUSH --&gt;|&quot;MSG-22, MSG-23&quot;| U</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>flowchart LR
+    U[&quot;User&quot;]
+    P[&quot;Personal Finance Assistant&lt;br/&gt;mobile app, online only&quot;]
+    AI[&quot;AI service&quot;]
+    PUSH[&quot;Push notification service&quot;]
+
+    U --&gt;|&quot;Log in&lt;br/&gt;1 device (Q-01)&quot;| P
+    U --&gt;|&quot;Add, edit, delete&lt;br/&gt;transactions&quot;| P
+    U --&gt;|&quot;Ask the chatbot&quot;| P
+    P --&gt;|&quot;Category suggestion, reports&lt;br/&gt;answers, exported file&quot;| U
+    P --&gt;|&quot;Transaction details&lt;br/&gt;(Q-10)&quot;| AI
+    AI --&gt;|&quot;1 suggested category&lt;br/&gt;within 3 seconds&quot;| P
+    P --&gt;|&quot;Question and data&lt;br/&gt;needed to answer [assumption]&quot;| AI
+    AI --&gt;|&quot;Answer&quot;| P
+    P --&gt;|&quot;Recurring reminder / notice&lt;br/&gt;at 8:00&quot;| PUSH
+    PUSH --&gt;|&quot;MSG-22, MSG-23&quot;| U</code></pre></details>
+</section>
+<section>
+<h2>2. Module flow</h2>
+<div class="diagram mermaid-src" data-i="1">flowchart LR
+    DN[&quot;Login / Account&lt;br/&gt;(Q-01)&quot;]
+    M1[&quot;F1 Expense Tracking&quot;]
+    M2[&quot;F2 AI Categorization&quot;]
+    M3[&quot;F3 Finance Analytics&lt;br/&gt;Budget? (Q-05)&quot;]
+    M4[&quot;F4 AI Chatbot&quot;]
+
+    DN --&gt;|&quot;User logged in&quot;| M1
+    M1 --&gt;|&quot;Transaction when the&lt;br/&gt;category field is empty&quot;| M2
+    M2 --&gt;|&quot;1 suggestion within 3 seconds&lt;br/&gt;skipped on timeout&quot;| M1
+    M1 --&gt;|&quot;Transactions and category source&lt;br/&gt;for learning [assumption]&quot;| M2
+    M1 --&gt;|&quot;Transactions and categories&quot;| M3
+    M3 --&gt;|&quot;Report results&quot;| M4
+    M1 --&gt;|&quot;Transactions&quot;| M4
+    M4 -.-&gt;|&quot;Add transactions via chat?&lt;br/&gt;(Q-06)&quot;| M1</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>flowchart LR
+    DN[&quot;Login / Account&lt;br/&gt;(Q-01)&quot;]
+    M1[&quot;F1 Expense Tracking&quot;]
+    M2[&quot;F2 AI Categorization&quot;]
+    M3[&quot;F3 Finance Analytics&lt;br/&gt;Budget? (Q-05)&quot;]
+    M4[&quot;F4 AI Chatbot&quot;]
+
+    DN --&gt;|&quot;User logged in&quot;| M1
+    M1 --&gt;|&quot;Transaction when the&lt;br/&gt;category field is empty&quot;| M2
+    M2 --&gt;|&quot;1 suggestion within 3 seconds&lt;br/&gt;skipped on timeout&quot;| M1
+    M1 --&gt;|&quot;Transactions and category source&lt;br/&gt;for learning [assumption]&quot;| M2
+    M1 --&gt;|&quot;Transactions and categories&quot;| M3
+    M3 --&gt;|&quot;Report results&quot;| M4
+    M1 --&gt;|&quot;Transactions&quot;| M4
+    M4 -.-&gt;|&quot;Add transactions via chat?&lt;br/&gt;(Q-06)&quot;| M1</code></pre></details>
+</section>
+</main>
+<footer>Generated from the .md file — do not edit by hand. Regenerate: node _scripts/render-diagrams.js</footer>
+<script type="module">
+const els = document.querySelectorAll(".mermaid-src");
+if (els.length) {
+  let mermaid;
+  try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")).default; }
+  catch (e) { els.forEach(el => { el.className = "error"; el.textContent = "Could not load the Mermaid library — an Internet connection is needed."; }); }
+  if (mermaid) {
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true } });
+    for (const el of els) {
+      const src = el.textContent;
+      try { const r = await mermaid.render("d" + el.dataset.i, src); el.className = "diagram"; el.innerHTML = r.svg; }
+      catch (e) { el.className = "error"; el.textContent = "Diagram syntax error" + ":\n" + (e && e.message ? e.message : e); }
+    }
+  }
+}
+</script>
+</body>
+</html>

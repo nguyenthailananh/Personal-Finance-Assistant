@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Finance Assistant — Context</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}
+header{background:#fff;border-bottom:1px solid #d0d7de;padding:16px 32px}
+h1{font-size:22px;margin:0 0 6px}.meta{font-size:13px;color:#57606a}.meta span+span:before{content:" · "}
+main{padding:16px 32px 48px;max-width:1400px}
+section{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:16px 20px;margin:16px 0}
+h2{font-size:17px;margin:0 0 12px}
+.diagram{overflow:auto;text-align:center}.diagram img,.diagram svg{max-width:100%;height:auto}
+.mermaid-src{white-space:pre;font-family:monospace;color:#999;text-align:left}
+.error{color:#cf222e;background:#ffebe9;border:1px solid #ff8182;border-radius:6px;padding:10px;text-align:left;white-space:pre-wrap;font-family:monospace}
+.hint{font-size:12px;color:#57606a}
+details{margin-top:12px;font-size:13px}pre{background:#f6f8fa;padding:12px;overflow:auto;border-radius:6px}
+footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
+</style>
+</head>
+<body>
+<header><h1>Personal Finance Assistant — Context</h1><div class="meta"><span>Nguồn: <a href="pfa-context.md">pfa-context.md</a></span><span>Trạng thái: draft</span><span>Cập nhật: 2026-12-17</span><span><a href="pfa-context.en.html">English</a></span></div></header>
+<main>
+<section>
+<h2>1. Context</h2>
+<div class="diagram mermaid-src" data-i="0">flowchart LR
+    U[&quot;Người dùng&quot;]
+    P[&quot;Personal Finance Assistant&lt;br/&gt;app mobile, chỉ online&quot;]
+    AI[&quot;Dịch vụ AI&quot;]
+    PUSH[&quot;Dịch vụ thông báo đẩy&quot;]
+
+    U --&gt;|&quot;Đăng nhập&lt;br/&gt;1 thiết bị (Q-01)&quot;| P
+    U --&gt;|&quot;Nhập, sửa, xoá&lt;br/&gt;giao dịch&quot;| P
+    U --&gt;|&quot;Hỏi chatbot bằng lời&quot;| P
+    P --&gt;|&quot;Đề xuất danh mục, báo cáo&lt;br/&gt;câu trả lời, file xuất&quot;| U
+    P --&gt;|&quot;Thông tin giao dịch&lt;br/&gt;(Q-10)&quot;| AI
+    AI --&gt;|&quot;1 danh mục đề xuất&lt;br/&gt;trong 3 giây&quot;| P
+    P --&gt;|&quot;Câu hỏi và dữ liệu&lt;br/&gt;cần để trả lời [giả định]&quot;| AI
+    AI --&gt;|&quot;Câu trả lời&quot;| P
+    P --&gt;|&quot;Nhắc / báo định kỳ&lt;br/&gt;lúc 8:00&quot;| PUSH
+    PUSH --&gt;|&quot;MSG-22, MSG-23&quot;| U</div>
+<details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart LR
+    U[&quot;Người dùng&quot;]
+    P[&quot;Personal Finance Assistant&lt;br/&gt;app mobile, chỉ online&quot;]
+    AI[&quot;Dịch vụ AI&quot;]
+    PUSH[&quot;Dịch vụ thông báo đẩy&quot;]
+
+    U --&gt;|&quot;Đăng nhập&lt;br/&gt;1 thiết bị (Q-01)&quot;| P
+    U --&gt;|&quot;Nhập, sửa, xoá&lt;br/&gt;giao dịch&quot;| P
+    U --&gt;|&quot;Hỏi chatbot bằng lời&quot;| P
+    P --&gt;|&quot;Đề xuất danh mục, báo cáo&lt;br/&gt;câu trả lời, file xuất&quot;| U
+    P --&gt;|&quot;Thông tin giao dịch&lt;br/&gt;(Q-10)&quot;| AI
+    AI --&gt;|&quot;1 danh mục đề xuất&lt;br/&gt;trong 3 giây&quot;| P
+    P --&gt;|&quot;Câu hỏi và dữ liệu&lt;br/&gt;cần để trả lời [giả định]&quot;| AI
+    AI --&gt;|&quot;Câu trả lời&quot;| P
+    P --&gt;|&quot;Nhắc / báo định kỳ&lt;br/&gt;lúc 8:00&quot;| PUSH
+    PUSH --&gt;|&quot;MSG-22, MSG-23&quot;| U</code></pre></details>
+</section>
+<section>
+<h2>2. Luồng module</h2>
+<div class="diagram mermaid-src" data-i="1">flowchart LR
+    DN[&quot;Đăng nhập / Tài khoản&lt;br/&gt;(Q-01)&quot;]
+    M1[&quot;F1 Expense Tracking&quot;]
+    M2[&quot;F2 AI Categorization&quot;]
+    M3[&quot;F3 Finance Analytics&lt;br/&gt;Ngân sách? (Q-05)&quot;]
+    M4[&quot;F4 AI Chatbot&quot;]
+
+    DN --&gt;|&quot;Người dùng đã đăng nhập&quot;| M1
+    M1 --&gt;|&quot;Giao dịch khi ô&lt;br/&gt;danh mục trống&quot;| M2
+    M2 --&gt;|&quot;1 đề xuất trong 3 giây&lt;br/&gt;quá giờ thì bỏ qua&quot;| M1
+    M1 --&gt;|&quot;Giao dịch và nguồn danh mục&lt;br/&gt;để học [giả định]&quot;| M2
+    M1 --&gt;|&quot;Giao dịch và danh mục&quot;| M3
+    M3 --&gt;|&quot;Kết quả báo cáo&quot;| M4
+    M1 --&gt;|&quot;Giao dịch&quot;| M4
+    M4 -.-&gt;|&quot;Thêm giao dịch qua chat?&lt;br/&gt;(Q-06)&quot;| M1</div>
+<details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart LR
+    DN[&quot;Đăng nhập / Tài khoản&lt;br/&gt;(Q-01)&quot;]
+    M1[&quot;F1 Expense Tracking&quot;]
+    M2[&quot;F2 AI Categorization&quot;]
+    M3[&quot;F3 Finance Analytics&lt;br/&gt;Ngân sách? (Q-05)&quot;]
+    M4[&quot;F4 AI Chatbot&quot;]
+
+    DN --&gt;|&quot;Người dùng đã đăng nhập&quot;| M1
+    M1 --&gt;|&quot;Giao dịch khi ô&lt;br/&gt;danh mục trống&quot;| M2
+    M2 --&gt;|&quot;1 đề xuất trong 3 giây&lt;br/&gt;quá giờ thì bỏ qua&quot;| M1
+    M1 --&gt;|&quot;Giao dịch và nguồn danh mục&lt;br/&gt;để học [giả định]&quot;| M2
+    M1 --&gt;|&quot;Giao dịch và danh mục&quot;| M3
+    M3 --&gt;|&quot;Kết quả báo cáo&quot;| M4
+    M1 --&gt;|&quot;Giao dịch&quot;| M4
+    M4 -.-&gt;|&quot;Thêm giao dịch qua chat?&lt;br/&gt;(Q-06)&quot;| M1</code></pre></details>
+</section>
+</main>
+<footer>Tự sinh từ file .md — không sửa tay. Sinh lại: node _scripts/render-diagrams.js</footer>
+<script type="module">
+const els = document.querySelectorAll(".mermaid-src");
+if (els.length) {
+  let mermaid;
+  try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")).default; }
+  catch (e) { els.forEach(el => { el.className = "error"; el.textContent = "Không tải được thư viện Mermaid — cần kết nối Internet."; }); }
+  if (mermaid) {
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true } });
+    for (const el of els) {
+      const src = el.textContent;
+      try { const r = await mermaid.render("d" + el.dataset.i, src); el.className = "diagram"; el.innerHTML = r.svg; }
+      catch (e) { el.className = "error"; el.textContent = "Sơ đồ bị lỗi cú pháp" + ":\n" + (e && e.message ? e.message : e); }
+    }
+  }
+}
+</script>
+</body>
+</html>

@@ -56,7 +56,7 @@ Xem [glossary.md](../../_shared/glossary.md). Thuật ngữ riêng của tài li
 
 ### 2.1 Bối cảnh sản phẩm
 
-Người dùng nhập giao dịch trên app (Expense Tracking). Khi ô danh mục trống, app hỏi dịch vụ AI để đề xuất danh mục (AI Categorization). Dữ liệu giao dịch là nguồn cho báo cáo (Finance Analytics) và chatbot (AI Chatbot). Giao dịch định kỳ được hệ thống tự ghi hoặc nhắc qua dịch vụ thông báo đẩy lúc 8:00. Luồng tổng: [product-scope.md](../product-scope.md) mục 3. Sơ đồ bối cảnh: chưa có — vẽ bằng `/diagram-context`.
+Người dùng nhập giao dịch trên app (Expense Tracking). Khi ô danh mục trống, app hỏi dịch vụ AI để đề xuất danh mục (AI Categorization). Dữ liệu giao dịch là nguồn cho báo cáo (Finance Analytics) và chatbot (AI Chatbot). Giao dịch định kỳ được hệ thống tự ghi hoặc nhắc qua dịch vụ thông báo đẩy lúc 8:00. Luồng tổng: [product-scope.md](../product-scope.md) mục 3. Sơ đồ bối cảnh và luồng module: [pfa-context.md](../diagrams/pfa-context.md).
 
 ### 2.2 Tác nhân
 
