@@ -1,7 +1,7 @@
 ---
 type: glossary
 status: draft
-updated: 2026-12-13
+updated: 2026-12-17
 links: []
 lang: en
 source: glossary.md
@@ -38,3 +38,5 @@ Codes stay unchanged across all documents (Discovery, SRS, User Story, Test case
 | MSG-xx | Message shown in the app: 01–09 error, 10–19 success, 20–29 info | MSG-10: "Đã lưu giao dịch thành công" ("Transaction saved successfully") |
 | Q-xx | Open question — not yet known or decided; once answered it usually becomes a DEC or BR | Q-01: Which module owns login? |
 | DEC-xx | Decision made, with rationale and rejected options | DEC-04: Deleting a transaction is permanent, with confirmation |
+| FR-xx | Functional requirement (SRS); numbered continuously product-wide, each FR points to 1 F function | FR-05: Save a valid transaction and show MSG-10 |
+| NFR-xx | Non-functional requirement (SRS), measurable / testable; numbered continuously | NFR-01: Finish adding 1 transaction in ≤ 15 seconds |

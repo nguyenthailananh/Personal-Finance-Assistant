@@ -2,7 +2,7 @@
 type: project-profile
 feature: _shared
 status: draft
-updated: 2026-12-13
+updated: 2026-12-17
 sources:
   - docs/_product/product-scope.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
@@ -100,3 +100,12 @@ Bảng theo dõi mọi câu hỏi mở của dự án (mã đánh số liên t�
 | Q-05 | Finance Analytics có chức năng đặt ngân sách theo danh mục / theo tháng không? | Mở | [Product Scope](product-scope.md) | |
 | Q-06 | AI Chatbot có cho phép thêm giao dịch bằng cách chat không, hay chỉ hỏi đáp? | Mở | [Product Scope](product-scope.md) | |
 | Q-07 | App thu phí theo mô hình nào (miễn phí hoàn toàn / miễn phí + Premium / thuê bao)? | Mở | Project Profile | |
+| Q-08 | Con số hiệu năng (danh sách / lọc / tìm ≤ 2 giây, báo kết quả lưu ≤ 2 giây, xử lý định kỳ trong 8:00–8:15) có đồng ý không? | Mở | [SRS](srs/pfa-srs.md) | |
+| Q-09 | App cần dùng được 24/7 không; bảo trì phải báo trước bao lâu? | Mở | [SRS](srs/pfa-srs.md) | |
+| Q-10 | Thông tin nào được gửi cho dịch vụ AI (đề xuất: loại, số tiền, ghi chú; không gửi ảnh và thông tin cá nhân)? | Mở | [SRS](srs/pfa-srs.md) | |
+| Q-11 | Giữ dữ liệu bao lâu, xoá tài khoản thì xoá dữ liệu trong bao lâu; quy định bảo vệ dữ liệu cá nhân nào của Việt Nam áp dụng? | Mở | [SRS](srs/pfa-srs.md) | |
+| Q-12 | App chạy trên nền tảng nào (iOS / Android) và từ phiên bản hệ điều hành nào? | Mở | [SRS](srs/pfa-srs.md) | |
+| Q-13 | Giao dịch do định kỳ ghi có tính vào giới hạn 200 giao dịch / ngày (BR-17) không? | Mở | [SRS](srs/pfa-srs.md) | |
+| Q-14 | Mẫu định kỳ dùng danh mục mặc định đã bị ẩn — đến hạn có vẫn ghi với danh mục đó không? | Mở | [SRS](srs/pfa-srs.md) | |
+| Q-15 | Lọc không có kết quả thì hiện thông báo gì — dùng chung MSG-27 không? | Mở | [SRS](srs/pfa-srs.md) | |
+| Q-16 | Thế nào là "khoản chi lặp lại" để gợi ý tạo giao dịch định kỳ? | Mở | [SRS](srs/pfa-srs.md) | |

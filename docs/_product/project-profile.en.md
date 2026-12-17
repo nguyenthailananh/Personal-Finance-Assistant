@@ -2,7 +2,7 @@
 type: project-profile
 feature: _shared
 status: draft
-updated: 2026-12-13
+updated: 2026-12-17
 sources:
   - docs/_product/product-scope.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
@@ -102,3 +102,12 @@ Tracker of every open question in the project (numbered continuously). Details l
 | Q-05 | Does Finance Analytics include budgets per category / per month? | Open | [Product Scope](product-scope.en.md) | |
 | Q-06 | Can the AI Chatbot add transactions via chat, or is it Q&A only? | Open | [Product Scope](product-scope.en.md) | |
 | Q-07 | Which monetization model does the app use (fully free / free + Premium / subscription)? | Open | Project Profile | |
+| Q-08 | Performance figures (list / filter / search ≤ 2 seconds, save result ≤ 2 seconds, recurring processed within 8:00–8:15) — agreed? | Open | [SRS](srs/pfa-srs.en.md) | |
+| Q-09 | Must the app be usable 24/7; how much notice for maintenance? | Open | [SRS](srs/pfa-srs.en.md) | |
+| Q-10 | What information is sent to the AI service (proposed: type, amount, note; no photos and no personal information)? | Open | [SRS](srs/pfa-srs.en.md) | |
+| Q-11 | How long is data kept, how soon is data removed after account deletion; which Vietnamese personal data protection rules apply? | Open | [SRS](srs/pfa-srs.en.md) | |
+| Q-12 | Which platforms (iOS / Android) and from which OS versions? | Open | [SRS](srs/pfa-srs.en.md) | |
+| Q-13 | Do transactions recorded by recurring count toward the 200 transactions / day limit (BR-17)? | Open | [SRS](srs/pfa-srs.en.md) | |
+| Q-14 | For a recurring template using a hidden default category — is it still recorded with that category when due? | Open | [SRS](srs/pfa-srs.en.md) | |
+| Q-15 | Which message when a filter returns nothing — reuse MSG-27? | Open | [SRS](srs/pfa-srs.en.md) | |
+| Q-16 | What counts as a "repeated expense" for suggesting a recurring transaction? | Open | [SRS](srs/pfa-srs.en.md) | |

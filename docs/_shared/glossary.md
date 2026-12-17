@@ -1,7 +1,7 @@
 ---
 type: glossary
 status: draft
-updated: 2026-12-13
+updated: 2026-12-17
 links: []
 ---
 
@@ -36,3 +36,5 @@ Mã giữ nguyên qua mọi tài liệu (Discovery, SRS, User Story, Test case, 
 | MSG-xx | Thông báo hiển thị trên app: 01–09 lỗi, 10–19 thành công, 20–29 thông tin | MSG-10: "Đã lưu giao dịch thành công" |
 | Q-xx | Câu hỏi mở — điều chưa biết, chưa chốt; trả lời xong thường thành DEC hoặc BR | Q-01: Đăng nhập thuộc module nào? |
 | DEC-xx | Quyết định đã chốt, kèm lý do và phương án đã bỏ | DEC-04: Xoá giao dịch là xoá hẳn, có hỏi xác nhận |
+| FR-xx | Yêu cầu chức năng (SRS); đánh số liên tục toàn sản phẩm, mỗi FR trỏ 1 chức năng F | FR-05: Lưu giao dịch hợp lệ và hiện MSG-10 |
+| NFR-xx | Yêu cầu phi chức năng (SRS), đo / kiểm được; đánh số liên tục | NFR-01: Thêm xong 1 giao dịch trong ≤ 15 giây |
