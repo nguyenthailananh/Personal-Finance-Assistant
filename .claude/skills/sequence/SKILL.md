@@ -1,6 +1,6 @@
 ---
 name: sequence
-description: Vẽ sơ đồ sequence (Mermaid) cho trao đổi theo thời gian giữa Người dùng, App và dịch vụ ngoài (Dịch vụ AI…) — gồm chờ, hết giờ, trả lời lỗi. Ghi vào `docs/{feature}/diagrams/{feature}-flows.md` + HTML. Dùng `/sequence <feature> [tên luồng]`; `/diagrams` gọi theo chuỗi.
+description: Vẽ sơ đồ sequence (Mermaid) cho trao đổi theo thời gian giữa Người dùng, App và dịch vụ ngoài (Dịch vụ AI…) — gồm chờ, hết giờ, trả lời lỗi. Ghi vào `docs/{feature}/diagrams/{feature}-flows.md` + HTML. Dùng `/sequence <feature> [tên luồng]`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
 user-invocable: true
 argument-hint: "<feature> [tên luồng]"
 ---

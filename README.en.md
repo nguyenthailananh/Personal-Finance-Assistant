@@ -43,7 +43,7 @@ Detailed per-feature documents (Discovery Note, Wireframe, User Story, FRD, Test
 ## 1. BA workflow & skills
 
 ```
- /feature-discovery ──► /product-scope ──► /feature-list ──► /diagrams ──► /srs
+ /feature-discovery ──► /product-scope ──► /feature-list ──► [diagram] ──► /srs
    (per feature)          (whole product)    (whole product)  (product +      (whole product)
                                                                per feature)       │
        ┌───────────────────────────────────────────────────────────────────────────┘
@@ -52,6 +52,8 @@ Detailed per-feature documents (Discovery Note, Wireframe, User Story, FRD, Test
  (per feature)
 ```
 
+`[diagram]` = run the diagram skills that are needed (4a–4h in the table below), chosen via [diagram-selection.md](.claude/rules/diagram-selection.md).
+
 Each step is a skill; each skill reads the outputs of earlier steps as its source. `BR / MSG / Q / DEC / F / FR / SCR / US / TC` codes stay unchanged throughout for traceability.
 
 | # | Skill (spec) | Usage | What it does | Inputs | Output saved in | Status |
@@ -59,15 +61,14 @@ Each step is a skill; each skill reads the outputs of earlier steps as its sourc
 | 1 | [/feature-discovery](.claude/skills/feature-discovery/SKILL.md) | `/feature-discovery <feature or idea>` | Clarify one feature in 6 "propose first, ask second" rounds | Idea, project-profile, glossary | [{feature}/discovery/](docs/expense-tracking/discovery/) | Complete |
 | 2 | [/product-scope](.claude/skills/product-scope/SKILL.md) | `/product-scope` | Consolidate Discovery Notes into product-level modules, scope, end-to-end flow | Discovery Notes, project-profile | [_product/product-scope.md](docs/_product/product-scope.en.md) | Complete |
 | 3 | [/feature-list](.claude/skills/feature-list/SKILL.md) | `/feature-list` | Module → Group → Function tree (code F1.01), priority, dependencies, documentation progress, user journey | Product Scope, MoSCoW in Discovery | [_product/feature-list.md](docs/_product/feature-list.en.md) | Complete |
-| 4 | [/diagrams](.claude/skills/diagrams/SKILL.md) | `/diagrams [_product \| feature]` | Picks the set of diagrams needed, then runs skills 4a–4h as a chain: one approval, write, script check, view as HTML | Product Scope, Feature List, Discovery flows | [_product/diagrams/](docs/_product/diagrams/), [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
-| 4a | [/context-diagram](.claude/skills/context-diagram/SKILL.md) | `/context-diagram` | Product context + flow between modules (Mermaid) | Same as /diagrams | [_product/diagrams/](docs/_product/diagrams/) | Complete |
-| 4b | [/usecase-diagram](.claude/skills/usecase-diagram/SKILL.md) | `/usecase-diagram` | Who can do what, include / extend (PlantUML) | Same as /diagrams | [_product/diagrams/](docs/_product/diagrams/) | Complete |
-| 4c | [/activity](.claude/skills/activity/SKILL.md) | `/activity <feature>` | 1–2-role flow with branches (Mermaid) | Same as /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
-| 4d | [/activity-swimlane](.claude/skills/activity-swimlane/SKILL.md) | `/activity-swimlane <feature>` | ≥ 3-role flow, one column per role (PlantUML) | Same as /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
-| 4e | [/sequence](.claude/skills/sequence/SKILL.md) | `/sequence <feature>` | Time-ordered exchange with external services (Mermaid) | Same as /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
-| 4f | [/state](.claude/skills/state/SKILL.md) | `/state <feature>` | State lifecycle of an object (Mermaid) | Same as /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
-| 4g | [/erd](.claude/skills/erd/SKILL.md) | `/erd <feature>` | Stored information groups and relations (Mermaid) | Same as /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
-| 4h | [/user-flow](.claude/skills/user-flow/SKILL.md) | `/user-flow <feature>` | Screens, transitions, flow split for wireframes (Mermaid) | Same as /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
+| 4a | [/context-diagram](.claude/skills/context-diagram/SKILL.md) | `/context-diagram` | Product context + flow between modules (Mermaid) | Product Scope, Feature List, Discovery flows | [_product/diagrams/](docs/_product/diagrams/) | Complete |
+| 4b | [/usecase-diagram](.claude/skills/usecase-diagram/SKILL.md) | `/usecase-diagram` | Who can do what, include / extend (PlantUML) | Product Scope, Feature List, Discovery flows | [_product/diagrams/](docs/_product/diagrams/) | Complete |
+| 4c | [/activity](.claude/skills/activity/SKILL.md) | `/activity <feature>` | 1–2-role flow with branches (Mermaid) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
+| 4d | [/activity-swimlane](.claude/skills/activity-swimlane/SKILL.md) | `/activity-swimlane <feature>` | ≥ 3-role flow, one column per role (PlantUML) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
+| 4e | [/sequence](.claude/skills/sequence/SKILL.md) | `/sequence <feature>` | Time-ordered exchange with external services (Mermaid) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
+| 4f | [/state](.claude/skills/state/SKILL.md) | `/state <feature>` | State lifecycle of an object (Mermaid) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
+| 4g | [/erd](.claude/skills/erd/SKILL.md) | `/erd <feature>` | Stored information groups and relations (Mermaid) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
+| 4h | [/user-flow](.claude/skills/user-flow/SKILL.md) | `/user-flow <feature>` | Screens, transitions, flow split for wireframes (Mermaid) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
 | 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs` | Requirements specification for the whole product (IEEE 29148) | Product Scope, Feature List, Diagrams, Discovery, glossary | [_product/srs/](docs/_product/srs/) | Skeleton |
 | 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Wireframe per screen, following the flows split in the user flow | User flow, SRS | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Skeleton |
 | 7 | [/user-story](.claude/skills/user-story/SKILL.md) | `/user-story <feature>` | User stories + acceptance criteria (Given/When/Then) | SRS, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Skeleton |
@@ -107,7 +108,6 @@ Personal-Finance-Assistant/
     ├── feature-discovery/         ← SKILL.md + discovery-note.md (document template)
     ├── product-scope/             ← SKILL.md + product-scope-template.md
     ├── feature-list/              ← SKILL.md + feature-list-template.md
-    ├── diagrams/                  ← SKILL.md (runs the diagram skills as a chain)
     ├── context-diagram/ usecase-diagram/ activity/ activity-swimlane/
     │   sequence/ state/ erd/ user-flow/   ← SKILL.md (one skill per diagram type)
     └── srs/ wireframe/ user-story/ frd/ test-cases/   ← SKILL.md (skeleton)
@@ -150,8 +150,8 @@ docs/
 | Folder | Contains | Written by skill |
 |---|---|---|
 | [_shared/](docs/_shared/) | Shared glossary (read before running a skill) and document history | Glossary: updated when new terms appear; history: written by hook |
-| [_product/](docs/_product/) | Product-level documents covering all 4 modules: project-profile, product-scope, feature-list, diagrams, SRS | `/feature-discovery`, `/product-scope` (update project-profile), `/feature-list`, `/diagrams`, `/srs` |
-| `{feature}/` (e.g. [expense-tracking/](docs/expense-tracking/)) | Detailed documents for one feature, one subfolder per step | `/feature-discovery`, `/diagrams`, `/wireframe`, `/user-story`, `/frd`, `/test-cases` |
+| [_product/](docs/_product/) | Product-level documents covering all 4 modules: project-profile, product-scope, feature-list, diagrams, SRS | `/feature-discovery`, `/product-scope` (update project-profile), `/feature-list`, `/context-diagram`, `/usecase-diagram`, `/srs` |
+| `{feature}/` (e.g. [expense-tracking/](docs/expense-tracking/)) | Detailed documents for one feature, one subfolder per step | `/feature-discovery`, diagram skills (4c–4h), `/wireframe`, `/user-story`, `/frd`, `/test-cases` |
 | [cr/](docs/cr/) | Change requests after documents are baselined | Written by hand following [cr/README.en.md](docs/cr/README.en.md) |
 | [meetings/](docs/meetings/) | Meeting notes | Written by hand |
 

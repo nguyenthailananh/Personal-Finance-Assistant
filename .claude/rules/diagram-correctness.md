@@ -1,6 +1,6 @@
 # Diagram Correctness — vẽ đúng, không chỉ vẽ ra hình
 
-Rule chung cho **mọi skill sơ đồ**: `/context-diagram`, `/usecase-diagram`, `/activity`, `/activity-swimlane`, `/sequence`, `/state`, `/erd`, `/user-flow`, và skill chạy chuỗi `/diagrams`. Mỗi `SKILL.md` của các skill đó trỏ về file này; quy tắc riêng của từng loại nằm trong `SKILL.md` của loại đó.
+Rule chung cho **mọi skill sơ đồ**: `/context-diagram`, `/usecase-diagram`, `/activity`, `/activity-swimlane`, `/sequence`, `/state`, `/erd`, `/user-flow`. Mỗi `SKILL.md` của các skill đó trỏ về file này; quy tắc riêng của từng loại nằm trong `SKILL.md` của loại đó.
 
 ## 1. Cấu trúc file sơ đồ
 
@@ -63,10 +63,10 @@ Nội dung chung:
 
 ## 3. Hai cách chạy
 
-| | Gọi lẻ (`/activity …`) | Chạy chuỗi (`/diagrams` gọi) |
+| | Gọi lẻ (`/activity …`) | Chạy chuỗi (skill khác gọi, vd tầng sơ đồ của `/srs`) |
 |---|---|---|
 | Hỏi làm rõ | Có — tối đa 5 câu / vòng, bằng từ nghiệp vụ, chưa rõ thì ghi `Q-xx` | Không hỏi lại điều đã có trong tài liệu nguồn; thiếu thì ghi `Q-xx` |
-| Xin duyệt trước khi ghi | Mô tả các mục sẽ thêm / sửa → chờ `Y` | `/diagrams` gộp mọi file của cả chuỗi vào **1 bảng** → chờ `Y` một lần |
+| Xin duyệt trước khi ghi | Mô tả các mục sẽ thêm / sửa → chờ `Y` | Skill gọi gộp mọi file của cả chuỗi vào **1 bảng** → chờ `Y` một lần |
 | Sau khi ghi | Kiểm tra (mục 4) → BA xem HTML → sửa, tối đa 3 lần; quá 3 lần ghi `Q-xx` | Kiểm tra (mục 4) → BA xem HTML; muốn sửa sơ đồ nào thì gọi lẻ skill đó |
 | Tài liệu nguồn đổi sau này | Không tự vẽ lại — BA gọi lẻ skill để cập nhật | |
 

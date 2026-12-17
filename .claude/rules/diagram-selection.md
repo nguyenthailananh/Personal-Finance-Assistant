@@ -1,6 +1,19 @@
+---
+paths:
+  - ".claude/skills/context-diagram/**"
+  - ".claude/skills/usecase-diagram/**"
+  - ".claude/skills/activity/**"
+  - ".claude/skills/activity-swimlane/**"
+  - ".claude/skills/sequence/**"
+  - ".claude/skills/state/**"
+  - ".claude/skills/erd/**"
+  - ".claude/skills/user-flow/**"
+  - "docs/**/diagrams/*.md"
+---
+
 # Diagram Selection — chọn loại sơ đồ và skill vẽ
 
-Áp dụng khi chạy `/diagrams`, `/srs`, `/wireframe`, `/frd`, hoặc khi BA hỏi "vẽ sơ đồ cho X". Mỗi loại sơ đồ có **một skill riêng**; file này chỉ giúp chọn đúng skill. Cách viết và cách kiểm tra: `diagram-correctness.md`.
+Áp dụng ở bước Diagrams của workflow, khi chạy `/srs`, `/wireframe`, `/frd`, hoặc khi BA hỏi "vẽ sơ đồ cho X". Mỗi loại sơ đồ có **một skill riêng**; file này chỉ giúp chọn đúng skill. Cách viết và cách kiểm tra: `diagram-correctness.md`.
 
 Nguyên tắc: **sơ đồ để người đọc hiểu nhanh hơn chữ**. Không vẽ cho đủ bộ.
 
@@ -37,7 +50,7 @@ Không dùng trong dự án này: **BPMN** (không có quy trình duyệt nhiề
 | Giai đoạn | Cách vẽ | Lý do |
 |---|---|---|
 | `/feature-discovery`, `/product-scope`, `/feature-list` | **ASCII** trong tài liệu, BA sửa tối đa 3 lần ngay trong chat | Luồng còn đổi nhiều; ASCII sửa nhanh, đọc được ngay trong chat |
-| `/diagrams` (và tầng sơ đồ của `/srs` khi skill này hoàn thiện) | Gọi **chuỗi** skill sơ đồ: ghi bản đầu → kiểm tra bằng script → BA xem HTML | Nội dung đã chốt ở các bước trước, chỉ cần chuyển thành sơ đồ chuẩn |
+| Bước Diagrams | BA gọi lẻ từng skill theo bộ sơ đồ ở mục 5; khi `/srs` hoàn thiện, tầng sơ đồ của `/srs` gọi **chuỗi**: ghi bản đầu → kiểm tra bằng script → BA xem HTML | Nội dung đã chốt ở các bước trước, chỉ cần chuyển thành sơ đồ chuẩn |
 | `/wireframe` | Cần `{feature}-userflow.md` từ `/user-flow` trước | Biết flow gồm màn nào mới vẽ wireframe đúng phạm vi |
 | `/frd` | Gọi lẻ `/activity`, `/sequence`, `/state` khi một chức năng cần hình riêng | |
 | Sửa một sơ đồ đã có | Gọi **lẻ** skill của loại đó | Sửa tài liệu nguồn không tự vẽ lại sơ đồ |

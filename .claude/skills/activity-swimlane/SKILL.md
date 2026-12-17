@@ -1,6 +1,6 @@
 ---
 name: activity-swimlane
-description: Vẽ sơ đồ activity swimlane (PlantUML) cho quy trình từ 3 vai trò trở lên hoặc chuyển qua lại nhiều giữa các vai trò (Người dùng / App / Dịch vụ AI / Lịch tự động). Ghi vào `docs/{feature}/diagrams/{feature}-flows.md` + HTML. Dùng `/activity-swimlane <feature> [tên luồng]`; `/diagrams` gọi theo chuỗi.
+description: Vẽ sơ đồ activity swimlane (PlantUML) cho quy trình từ 3 vai trò trở lên hoặc chuyển qua lại nhiều giữa các vai trò (Người dùng / App / Dịch vụ AI / Lịch tự động). Ghi vào `docs/{feature}/diagrams/{feature}-flows.md` + HTML. Dùng `/activity-swimlane <feature> [tên luồng]`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
 user-invocable: true
 argument-hint: "<feature> [tên luồng]"
 ---

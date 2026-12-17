@@ -1,6 +1,6 @@
 ---
 name: state
-description: Vẽ sơ đồ trạng thái (Mermaid stateDiagram-v2) cho đối tượng có từ 3 trạng thái trở lên (vd giao dịch định kỳ) — mọi lần chuyển có điều kiện, và các lần chuyển bị cấm. Ghi vào `docs/{feature}/diagrams/{feature}-states.md` + HTML. Dùng `/state <feature> [đối tượng]`; `/diagrams` gọi theo chuỗi.
+description: Vẽ sơ đồ trạng thái (Mermaid stateDiagram-v2) cho đối tượng có từ 3 trạng thái trở lên (vd giao dịch định kỳ) — mọi lần chuyển có điều kiện, và các lần chuyển bị cấm. Ghi vào `docs/{feature}/diagrams/{feature}-states.md` + HTML. Dùng `/state <feature> [đối tượng]`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
 user-invocable: true
 argument-hint: "<feature> [đối tượng]"
 ---

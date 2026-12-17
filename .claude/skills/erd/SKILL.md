@@ -1,6 +1,6 @@
 ---
 name: erd
-description: Vẽ data model nghiệp vụ (Mermaid erDiagram) — các nhóm thông tin được lưu, thông tin chính của mỗi nhóm và quan hệ 1 – nhiều. Ghi vào `docs/{feature}/diagrams/{feature}-erd.md` + HTML. Dùng `/erd <feature>`; `/diagrams` gọi theo chuỗi.
+description: Vẽ data model nghiệp vụ (Mermaid erDiagram) — các nhóm thông tin được lưu, thông tin chính của mỗi nhóm và quan hệ 1 – nhiều. Ghi vào `docs/{feature}/diagrams/{feature}-erd.md` + HTML. Dùng `/erd <feature>`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
 user-invocable: true
 argument-hint: "<feature>"
 ---

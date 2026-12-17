@@ -1,6 +1,6 @@
 ---
 name: activity
-description: Vẽ sơ đồ activity (Mermaid flowchart) cho quy trình nghiệp vụ 1–2 vai trò có rẽ nhánh / lặp — phủ đủ nhánh chính, nhánh lỗi, nhánh ngoại lệ. Ghi vào `docs/{feature}/diagrams/{feature}-flows.md` + HTML. Dùng `/activity <feature> [tên luồng]`; `/diagrams` gọi theo chuỗi.
+description: Vẽ sơ đồ activity (Mermaid flowchart) cho quy trình nghiệp vụ 1–2 vai trò có rẽ nhánh / lặp — phủ đủ nhánh chính, nhánh lỗi, nhánh ngoại lệ. Ghi vào `docs/{feature}/diagrams/{feature}-flows.md` + HTML. Dùng `/activity <feature> [tên luồng]`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
 user-invocable: true
 argument-hint: "<feature> [tên luồng]"
 ---
@@ -45,7 +45,7 @@ Biến luồng nghiệp vụ dạng bước đánh số thành sơ đồ có r�
 
 1. Đọc nguồn. Chưa có Discovery Note → dừng, gợi ý `/feature-discovery`.
 2. Liệt kê luồng sẽ vẽ (mỗi luồng 1 dòng: tên, điểm bắt đầu / kết thúc, số nhánh) và luồng **không** vẽ kèm lý do. Gọi lẻ: hỏi điểm chưa rõ (tối đa 5 câu / vòng).
-3. Xin duyệt (gọi lẻ) hoặc để `/diagrams` gộp duyệt (chạy chuỗi) — `diagram-correctness.md` mục 3.
+3. Xin duyệt (gọi lẻ) hoặc để skill gọi gộp duyệt (chạy chuỗi) — `diagram-correctness.md` mục 3.
 4. Ghi VI + EN → kiểm tra (mục 4 của rule) → báo 4 mức + đường dẫn HTML.
 5. Gọi lẻ: BA xem HTML, sửa tối đa 3 lần.
 

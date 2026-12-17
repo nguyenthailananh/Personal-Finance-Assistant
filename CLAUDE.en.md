@@ -48,15 +48,14 @@ Frontmatter of every document: `type`, `feature`, `status` (`draft → in-review
 | `/feature-discovery` | Discovery | `docs/{feature}/discovery/` | Complete |
 | `/product-scope` | Product Scope | `docs/_product/product-scope.md` | Complete |
 | `/feature-list` | Feature List | `docs/_product/feature-list.md` | Complete |
-| `/diagrams` | Diagrams (runs the diagram skills as a chain) | `docs/_product/diagrams/`, `docs/{feature}/diagrams/` | Complete |
-| `/context-diagram` | Diagrams (standalone or in the chain) | `docs/_product/diagrams/{product}-context.md` | Complete |
-| `/usecase-diagram` | Diagrams (standalone or in the chain) | `docs/_product/diagrams/{product}-usecase.md` | Complete |
-| `/activity` | Diagrams (standalone or in the chain) | `docs/{feature}/diagrams/{feature}-flows.md` | Complete |
-| `/activity-swimlane` | Diagrams (standalone or in the chain) | `docs/{feature}/diagrams/{feature}-flows.md` | Complete |
-| `/sequence` | Diagrams (standalone or in the chain) | `docs/{feature}/diagrams/{feature}-flows.md` | Complete |
-| `/state` | Diagrams (standalone or in the chain) | `docs/{feature}/diagrams/{feature}-states.md` | Complete |
-| `/erd` | Diagrams (standalone or in the chain) | `docs/{feature}/diagrams/{feature}-erd.md` | Complete |
-| `/user-flow` | Diagrams (standalone or in the chain) | `docs/{feature}/diagrams/{feature}-userflow.md` | Complete |
+| `/context-diagram` | Diagrams | `docs/_product/diagrams/{product}-context.md` | Complete |
+| `/usecase-diagram` | Diagrams | `docs/_product/diagrams/{product}-usecase.md` | Complete |
+| `/activity` | Diagrams | `docs/{feature}/diagrams/{feature}-flows.md` | Complete |
+| `/activity-swimlane` | Diagrams | `docs/{feature}/diagrams/{feature}-flows.md` | Complete |
+| `/sequence` | Diagrams | `docs/{feature}/diagrams/{feature}-flows.md` | Complete |
+| `/state` | Diagrams | `docs/{feature}/diagrams/{feature}-states.md` | Complete |
+| `/erd` | Diagrams | `docs/{feature}/diagrams/{feature}-erd.md` | Complete |
+| `/user-flow` | Diagrams | `docs/{feature}/diagrams/{feature}-userflow.md` | Complete |
 | `/srs` | SRS | `docs/_product/srs/` | Skeleton |
 | `/wireframe` | Wireframe | `docs/{feature}/wireframes/` | Skeleton |
 | `/user-story` | User Story | `docs/{feature}/userstories/` | Skeleton |

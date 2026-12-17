@@ -1,6 +1,6 @@
 ---
 name: usecase-diagram
-description: Vẽ sơ đồ use case (PlantUML) — ai làm được việc gì với sản phẩm, gom theo module, quan hệ include / extend đúng chuẩn UML. Ghi vào `docs/_product/diagrams/{product}-usecase.md` + HTML. Dùng `/usecase-diagram`; `/diagrams` gọi theo chuỗi.
+description: Vẽ sơ đồ use case (PlantUML) — ai làm được việc gì với sản phẩm, gom theo module, quan hệ include / extend đúng chuẩn UML. Ghi vào `docs/_product/diagrams/{product}-usecase.md` + HTML. Dùng `/usecase-diagram`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
 user-invocable: true
 argument-hint: "[module, tuỳ chọn]"
 ---
