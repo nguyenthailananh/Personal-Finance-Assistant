@@ -21,6 +21,3 @@ node_modules/
 
 # Bản export sinh tự động (sinh lại được)
 docs/exports/
-
-# Nháp sơ đồ để BA xem trước (skill /diagrams)
-_preview/

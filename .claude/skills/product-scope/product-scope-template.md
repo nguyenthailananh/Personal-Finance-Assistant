@@ -22,11 +22,9 @@ sources:
 
 ## 3. Luồng tổng
 
-> Xem dạng hình: [product-scope.html](product-scope.html)
-
-```mermaid
-{sơ đồ module-flow vẽ theo /diagrams (chế độ nhúng): điểm vào → các module,
- mũi tên ghi dữ liệu / hành động; chỗ chưa có căn cứ ghi [giả định] hoặc (Q-xx)}
+```
+{hình ASCII: điểm vào → các module, mũi tên ghi dữ liệu / hành động;
+ chỗ chưa có căn cứ ghi [giả định] hoặc (Q-xx)}
 ```
 
 ## 4. Giả định

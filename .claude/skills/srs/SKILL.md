@@ -32,7 +32,7 @@ Viết Software Requirements Specification cho cả sản phẩm, theo khung IEE
 
 ## Sơ đồ
 
-Mọi sơ đồ trong tài liệu của skill này vẽ theo `/diagrams` (chế độ nhúng): context, use case, data model nghiệp vụ; trỏ tới sơ đồ đã có ở `docs/**/diagrams/` thay vì vẽ lại.
+Khi hoàn thiện skill này, thêm tầng **Sơ đồ** chạy chuỗi giống `/diagrams` (menu phạm vi → duyệt 1 lần → gọi `/activity`, `/activity-swimlane`, `/sequence`, `/state`, `/erd` → kiểm tra bằng script). Sơ đồ đã có ở `docs/**/diagrams/` thì trỏ tới, không vẽ lại. Use case trong SRS viết bằng chữ, không chứa sequence / state (`.claude/rules/diagram-selection.md` mục 4).
 
 ## Các bước
 

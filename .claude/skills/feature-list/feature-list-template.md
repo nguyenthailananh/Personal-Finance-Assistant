@@ -20,16 +20,16 @@ sources:
 
 ## 2. Cây chức năng
 
-> Xem dạng hình: [feature-list.html](feature-list.html)
-
-```mermaid
-mindmap
-  root["{Tên sản phẩm}"]
-    m1["F1 {Module}"]
-      g1["{Nhóm}"]
-        f101["F1.01 {Chức năng}"]
-        f102["F1.02 {Chức năng}"]
-    m2["F2 {Module} [giả định]"]
+```
+{Tên sản phẩm}
+├── F1 {Module}
+│   ├── {Nhóm}
+│   │   ├── F1.01 {Chức năng}
+│   │   └── F1.02 {Chức năng}
+│   └── {Nhóm}
+│       └── F1.03 {Chức năng}
+└── F2 {Module}  [giả định]
+    └── …
 ```
 
 ## 3. Bảng chức năng

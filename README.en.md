@@ -59,9 +59,17 @@ Each step is a skill; each skill reads the outputs of earlier steps as its sourc
 | 1 | [/feature-discovery](.claude/skills/feature-discovery/SKILL.md) | `/feature-discovery <feature or idea>` | Clarify one feature in 6 "propose first, ask second" rounds | Idea, project-profile, glossary | [{feature}/discovery/](docs/expense-tracking/discovery/) | Complete |
 | 2 | [/product-scope](.claude/skills/product-scope/SKILL.md) | `/product-scope` | Consolidate Discovery Notes into product-level modules, scope, end-to-end flow | Discovery Notes, project-profile | [_product/product-scope.md](docs/_product/product-scope.en.md) | Complete |
 | 3 | [/feature-list](.claude/skills/feature-list/SKILL.md) | `/feature-list` | Module → Group → Function tree (code F1.01), priority, dependencies, documentation progress, user journey | Product Scope, MoSCoW in Discovery | [_product/feature-list.md](docs/_product/feature-list.en.md) | Complete |
-| 4 | [/diagrams](.claude/skills/diagrams/SKILL.md) | `/diagrams [diagram type] [feature]` | Picks the right diagram type (context, use case, activity, swimlane, sequence, state, screen flow…), draws it in Mermaid / PlantUML, checks it, views it as HTML. Every other skill calls it whenever a diagram is needed | Product Scope, Feature List, Discovery flows | [_product/diagrams/](docs/_product/diagrams/), [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
+| 4 | [/diagrams](.claude/skills/diagrams/SKILL.md) | `/diagrams [_product \| feature]` | Picks the set of diagrams needed, then runs skills 4a–4h as a chain: one approval, write, script check, view as HTML | Product Scope, Feature List, Discovery flows | [_product/diagrams/](docs/_product/diagrams/), [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
+| 4a | [/context-diagram](.claude/skills/context-diagram/SKILL.md) | `/context-diagram` | Product context + flow between modules (Mermaid) | Same as /diagrams | [_product/diagrams/](docs/_product/diagrams/) | Complete |
+| 4b | [/usecase-diagram](.claude/skills/usecase-diagram/SKILL.md) | `/usecase-diagram` | Who can do what, include / extend (PlantUML) | Same as /diagrams | [_product/diagrams/](docs/_product/diagrams/) | Complete |
+| 4c | [/activity](.claude/skills/activity/SKILL.md) | `/activity <feature>` | 1–2-role flow with branches (Mermaid) | Same as /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
+| 4d | [/activity-swimlane](.claude/skills/activity-swimlane/SKILL.md) | `/activity-swimlane <feature>` | ≥ 3-role flow, one column per role (PlantUML) | Same as /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
+| 4e | [/sequence](.claude/skills/sequence/SKILL.md) | `/sequence <feature>` | Time-ordered exchange with external services (Mermaid) | Same as /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
+| 4f | [/state](.claude/skills/state/SKILL.md) | `/state <feature>` | State lifecycle of an object (Mermaid) | Same as /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
+| 4g | [/erd](.claude/skills/erd/SKILL.md) | `/erd <feature>` | Stored information groups and relations (Mermaid) | Same as /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
+| 4h | [/user-flow](.claude/skills/user-flow/SKILL.md) | `/user-flow <feature>` | Screens, transitions, flow split for wireframes (Mermaid) | Same as /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
 | 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs` | Requirements specification for the whole product (IEEE 29148) | Product Scope, Feature List, Diagrams, Discovery, glossary | [_product/srs/](docs/_product/srs/) | Skeleton |
-| 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Screen list, screen flow, wireframe per screen | SRS, flows, feature diagrams | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Skeleton |
+| 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Wireframe per screen, following the flows split in the user flow | User flow, SRS | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Skeleton |
 | 7 | [/user-story](.claude/skills/user-story/SKILL.md) | `/user-story <feature>` | User stories + acceptance criteria (Given/When/Then) | SRS, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Skeleton |
 | 8 | [/frd](.claude/skills/frd/SKILL.md) | `/frd <feature>` | Detailed spec per function: fields, validation, messages, processing | User Story, Wireframe, SRS, BR, MSG | [{feature}/frd/](docs/expense-tracking/frd/) | Skeleton |
 | 9 | [/test-cases](.claude/skills/test-cases/SKILL.md) | `/test-cases <feature>` | Test cases + FR → US → TC traceability matrix | FRD, acceptance criteria, BR, MSG | [{feature}/test/testcases/](docs/expense-tracking/test/testcases/) | Skeleton |
@@ -90,14 +98,18 @@ Personal-Finance-Assistant/
 ├── settings.json                  ← AI permissions + hook registration
 ├── rules/
 │   ├── working-agreement.md       ← how the AI works with the BA
-│   └── bilingual-docs.md          ← bilingual rule
+│   ├── bilingual-docs.md          ← bilingual rule
+│   ├── diagram-selection.md       ← which diagram → which skill
+│   └── diagram-correctness.md     ← how to write + check diagrams
 ├── hooks/
 │   └── doc-history.js             ← auto-logs document history
 └── skills/                        ← one folder per skill
     ├── feature-discovery/         ← SKILL.md + discovery-note.md (document template)
     ├── product-scope/             ← SKILL.md + product-scope-template.md
     ├── feature-list/              ← SKILL.md + feature-list-template.md
-    ├── diagrams/                  ← SKILL.md + diagram-selection.md (diagram picker) + diagram-template.md
+    ├── diagrams/                  ← SKILL.md (runs the diagram skills as a chain)
+    ├── context-diagram/ usecase-diagram/ activity/ activity-swimlane/
+    │   sequence/ state/ erd/ user-flow/   ← SKILL.md (one skill per diagram type)
     └── srs/ wireframe/ user-story/ frd/ test-cases/   ← SKILL.md (skeleton)
 ```
 
@@ -107,6 +119,7 @@ Personal-Finance-Assistant/
 | [settings.json](.claude/settings.json) | The AI may only edit freely inside `docs/`; registers the history hook |
 | [working-agreement.md](.claude/rules/working-agreement.md) | BA decides – AI proposes; ask before writing; no fabrication; catch contradictions; identifier code table |
 | [bilingual-docs.md](.claude/rules/bilingual-docs.md) | Every document in Vietnamese + English, same structure |
+| [diagram-selection.md](.claude/rules/diagram-selection.md) · [diagram-correctness.md](.claude/rules/diagram-correctness.md) | Which diagram type and skill; how to write Mermaid / PlantUML without errors, 4-level checks |
 | [doc-history.js](.claude/hooks/doc-history.js) | Each AI create/edit of a document in `docs/` → automatically logs 1 row in the history (both languages) |
 | [skills/](.claude/skills/) | `SKILL.md` = the steps the AI follows; template file = shape of the output document |
 
@@ -121,11 +134,11 @@ docs/
 │   ├── project-profile.md         ← context, users, competitors, open-question tracker
 │   ├── product-scope.md           ← modules, end-to-end flow
 │   ├── feature-list.md            ← function tree, F codes, documentation progress
-│   ├── diagrams/                  ← context, use case, module flow (.md + .html)
+│   ├── diagrams/                  ← context + module flow, use case (.md + .html)
 │   └── srs/                       ← shared product SRS
 ├── {feature}/                     ← expense-tracking, ai-categorization, finance-analytics, ai-chatbot
 │   ├── discovery/                 ← {feature}-discovery.md
-│   ├── diagrams/                  ← activity, swimlane, sequence, state (.md + .html)
+│   ├── diagrams/                  ← flows, states, erd, userflow (.md + .html)
 │   ├── wireframes/
 │   ├── userstories/
 │   ├── frd/

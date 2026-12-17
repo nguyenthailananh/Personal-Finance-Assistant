@@ -59,9 +59,17 @@ Mỗi bước là một skill; skill sau đọc đầu ra của các bước tr�
 | 1 | [/feature-discovery](.claude/skills/feature-discovery/SKILL.md) | `/feature-discovery <feature hoặc ý tưởng>` | Làm rõ một feature qua 6 vòng "đề xuất trước, hỏi sau" | Ý tưởng, project-profile, glossary | [{feature}/discovery/](docs/expense-tracking/discovery/) | Hoàn thiện |
 | 2 | [/product-scope](.claude/skills/product-scope/SKILL.md) | `/product-scope` | Tổng hợp các Discovery Note thành module, phạm vi, luồng tổng cấp sản phẩm | Discovery Note, project-profile | [_product/product-scope.md](docs/_product/product-scope.md) | Hoàn thiện |
 | 3 | [/feature-list](.claude/skills/feature-list/SKILL.md) | `/feature-list` | Cây Module → Nhóm → Chức năng (mã F1.01), ưu tiên, phụ thuộc, tiến độ tài liệu, hành trình người dùng | Product Scope, MoSCoW trong Discovery | [_product/feature-list.md](docs/_product/feature-list.md) | Hoàn thiện |
-| 4 | [/diagrams](.claude/skills/diagrams/SKILL.md) | `/diagrams [loại sơ đồ] [feature]` | Tự chọn loại sơ đồ (context, use case, activity, swimlane, sequence, state, screen flow…), vẽ bằng Mermaid / PlantUML, kiểm tra lỗi, xem bằng HTML. Mọi skill khác gọi skill này khi cần vẽ hình | Product Scope, Feature List, luồng Discovery | [_product/diagrams/](docs/_product/diagrams/), [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
+| 4 | [/diagrams](.claude/skills/diagrams/SKILL.md) | `/diagrams [_product \| feature]` | Chọn bộ sơ đồ cần vẽ rồi chạy chuỗi các skill 4a–4h: duyệt 1 lần, ghi, kiểm tra bằng script, xem bằng HTML | Product Scope, Feature List, luồng Discovery | [_product/diagrams/](docs/_product/diagrams/), [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
+| 4a | [/context-diagram](.claude/skills/context-diagram/SKILL.md) | `/context-diagram` | Bối cảnh sản phẩm + luồng giữa các module (Mermaid) | Như /diagrams | [_product/diagrams/](docs/_product/diagrams/) | Hoàn thiện |
+| 4b | [/usecase-diagram](.claude/skills/usecase-diagram/SKILL.md) | `/usecase-diagram` | Ai làm được việc gì, include / extend (PlantUML) | Như /diagrams | [_product/diagrams/](docs/_product/diagrams/) | Hoàn thiện |
+| 4c | [/activity](.claude/skills/activity/SKILL.md) | `/activity <feature>` | Luồng 1–2 vai trò có rẽ nhánh (Mermaid) | Như /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
+| 4d | [/activity-swimlane](.claude/skills/activity-swimlane/SKILL.md) | `/activity-swimlane <feature>` | Luồng ≥ 3 vai trò, mỗi vai trò 1 cột (PlantUML) | Như /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
+| 4e | [/sequence](.claude/skills/sequence/SKILL.md) | `/sequence <feature>` | Trao đổi theo thời gian với dịch vụ ngoài (Mermaid) | Như /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
+| 4f | [/state](.claude/skills/state/SKILL.md) | `/state <feature>` | Vòng đời trạng thái của một đối tượng (Mermaid) | Như /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
+| 4g | [/erd](.claude/skills/erd/SKILL.md) | `/erd <feature>` | Nhóm thông tin được lưu và quan hệ (Mermaid) | Như /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
+| 4h | [/user-flow](.claude/skills/user-flow/SKILL.md) | `/user-flow <feature>` | Màn hình, chuyển màn, chia flow cho wireframe (Mermaid) | Như /diagrams | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
 | 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs` | Đặc tả yêu cầu cho cả sản phẩm (IEEE 29148) | Product Scope, Feature List, Diagrams, Discovery, glossary | [_product/srs/](docs/_product/srs/) | Khung |
-| 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Danh sách màn hình, chuyển màn hình, wireframe từng màn hình | SRS, luồng, sơ đồ feature | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Khung |
+| 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Wireframe từng màn hình, theo các flow đã chia ở user flow | User flow, SRS | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Khung |
 | 7 | [/user-story](.claude/skills/user-story/SKILL.md) | `/user-story <feature>` | User story + tiêu chí chấp nhận (Given/When/Then) | SRS, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Khung |
 | 8 | [/frd](.claude/skills/frd/SKILL.md) | `/frd <feature>` | Đặc tả chi tiết từng chức năng: trường, kiểm tra, thông báo, xử lý | User Story, Wireframe, SRS, BR, MSG | [{feature}/frd/](docs/expense-tracking/frd/) | Khung |
 | 9 | [/test-cases](.claude/skills/test-cases/SKILL.md) | `/test-cases <feature>` | Test case + ma trận truy vết FR → US → TC | FRD, tiêu chí chấp nhận, BR, MSG | [{feature}/test/testcases/](docs/expense-tracking/test/testcases/) | Khung |
@@ -90,14 +98,18 @@ Personal-Finance-Assistant/
 ├── settings.json                  ← quyền của AI + khai báo hook
 ├── rules/
 │   ├── working-agreement.md       ← cách AI làm việc với BA
-│   └── bilingual-docs.md          ← quy tắc song ngữ
+│   ├── bilingual-docs.md          ← quy tắc song ngữ
+│   ├── diagram-selection.md       ← chọn loại sơ đồ → skill nào
+│   └── diagram-correctness.md     ← cách viết + kiểm tra sơ đồ
 ├── hooks/
 │   └── doc-history.js             ← tự ghi lịch sử tài liệu
 └── skills/                        ← mỗi skill 1 thư mục
     ├── feature-discovery/         ← SKILL.md + discovery-note.md (khung tài liệu)
     ├── product-scope/             ← SKILL.md + product-scope-template.md
     ├── feature-list/              ← SKILL.md + feature-list-template.md
-    ├── diagrams/                  ← SKILL.md + diagram-selection.md (bảng chọn sơ đồ) + diagram-template.md
+    ├── diagrams/                  ← SKILL.md (chạy chuỗi các skill sơ đồ)
+    ├── context-diagram/ usecase-diagram/ activity/ activity-swimlane/
+    │   sequence/ state/ erd/ user-flow/   ← SKILL.md (mỗi loại sơ đồ 1 skill)
     └── srs/ wireframe/ user-story/ frd/ test-cases/   ← SKILL.md (khung)
 ```
 
@@ -107,6 +119,7 @@ Personal-Finance-Assistant/
 | [settings.json](.claude/settings.json) | AI chỉ được tự sửa trong `docs/`; gắn hook ghi lịch sử |
 | [working-agreement.md](.claude/rules/working-agreement.md) | BA quyết – AI đề xuất; xin phép trước khi ghi; không bịa; bắt mâu thuẫn; bảng mã định danh |
 | [bilingual-docs.md](.claude/rules/bilingual-docs.md) | Mọi tài liệu có bản Việt + Anh, cùng cấu trúc |
+| [diagram-selection.md](.claude/rules/diagram-selection.md) · [diagram-correctness.md](.claude/rules/diagram-correctness.md) | Chọn loại sơ đồ và skill vẽ; cách viết Mermaid / PlantUML khỏi lỗi, kiểm tra tách 4 mức |
 | [doc-history.js](.claude/hooks/doc-history.js) | Mỗi lần AI tạo/sửa tài liệu trong `docs/` → tự ghi 1 dòng vào lịch sử (2 bản) |
 | [skills/](.claude/skills/) | `SKILL.md` = các bước AI làm; file khung = hình dạng tài liệu đầu ra |
 
@@ -121,11 +134,11 @@ docs/
 │   ├── project-profile.md         ← bối cảnh, người dùng, đối thủ, bảng theo dõi câu hỏi
 │   ├── product-scope.md           ← module, luồng tổng
 │   ├── feature-list.md            ← cây chức năng, mã F, tiến độ tài liệu
-│   ├── diagrams/                  ← context, use case, luồng module (.md + .html)
+│   ├── diagrams/                  ← context + luồng module, use case (.md + .html)
 │   └── srs/                       ← SRS chung cả sản phẩm
 ├── {feature}/                     ← expense-tracking, ai-categorization, finance-analytics, ai-chatbot
 │   ├── discovery/                 ← {feature}-discovery.md
-│   ├── diagrams/                  ← activity, swimlane, sequence, state (.md + .html)
+│   ├── diagrams/                  ← flows, states, erd, userflow (.md + .html)
 │   ├── wireframes/
 │   ├── userstories/
 │   ├── frd/

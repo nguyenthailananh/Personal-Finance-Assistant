@@ -1,6 +1,6 @@
 ---
 name: wireframe
-description: "[KHUNG — chưa hoàn thiện] Thiết kế danh sách màn hình, sơ đồ chuyển màn hình và wireframe từng màn hình cho một feature. Dùng `/wireframe <feature>`."
+description: "[KHUNG — chưa hoàn thiện] Vẽ wireframe từng màn hình cho một feature, theo danh sách màn hình và các flow đã chốt ở `/user-flow`. Dùng `/wireframe <feature>`."
 user-invocable: true
 argument-hint: "<feature>"
 ---
@@ -9,7 +9,7 @@ argument-hint: "<feature>"
 
 > **Trạng thái: KHUNG — chưa có nội dung lõi.** Khi được gọi: báo BA rằng skill chưa hoàn thiện, không tự viết tài liệu.
 
-Thiết kế danh sách màn hình, sơ đồ chuyển màn hình và wireframe từng màn hình cho một feature.
+Vẽ wireframe từng màn hình cho một feature, theo danh sách màn hình và các flow đã chốt ở `/user-flow`.
 
 ## Vị trí trong quy trình
 
@@ -18,6 +18,7 @@ Thiết kế danh sách màn hình, sơ đồ chuyển màn hình và wireframe 
 ## Đầu vào
 
 - `docs/_product/srs/{product}-srs.md` (FR, MSG, trường dữ liệu)
+- `docs/{feature}/diagrams/{feature}-userflow.md` (màn hình, flow, chuyển màn — bắt buộc)
 - Luồng trong Discovery Note và `docs/{feature}/diagrams/`
 
 ## Đầu ra
@@ -30,7 +31,7 @@ Thiết kế danh sách màn hình, sơ đồ chuyển màn hình và wireframe 
 
 ## Sơ đồ
 
-Mọi sơ đồ trong tài liệu của skill này vẽ theo `/diagrams` (chế độ nhúng): sơ đồ chuyển màn hình (loại `screen-flow`); bản thân wireframe từng màn hình không thuộc phạm vi `/diagrams`.
+Cần `docs/{feature}/diagrams/{feature}-userflow.md` từ `/user-flow` trước — chưa có thì dừng, gợi ý chạy `/user-flow {feature}`. Wireframe tạo đúng 1 file cho mỗi flow trong user flow và dùng lại mã `SCR-xx` đã cấp ở đó.
 
 ## Các bước
 

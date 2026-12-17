@@ -48,14 +48,22 @@ Frontmatter mọi tài liệu: `type`, `feature`, `status` (`draft → in-review
 | `/feature-discovery` | Discovery | `docs/{feature}/discovery/` | Hoàn thiện |
 | `/product-scope` | Product Scope | `docs/_product/product-scope.md` | Hoàn thiện |
 | `/feature-list` | Feature List | `docs/_product/feature-list.md` | Hoàn thiện |
-| `/diagrams` | Diagrams | `docs/_product/diagrams/`, `docs/{feature}/diagrams/` | Hoàn thiện |
+| `/diagrams` | Diagrams (chạy chuỗi các skill sơ đồ) | `docs/_product/diagrams/`, `docs/{feature}/diagrams/` | Hoàn thiện |
+| `/context-diagram` | Diagrams (gọi lẻ hoặc trong chuỗi) | `docs/_product/diagrams/{product}-context.md` | Hoàn thiện |
+| `/usecase-diagram` | Diagrams (gọi lẻ hoặc trong chuỗi) | `docs/_product/diagrams/{product}-usecase.md` | Hoàn thiện |
+| `/activity` | Diagrams (gọi lẻ hoặc trong chuỗi) | `docs/{feature}/diagrams/{feature}-flows.md` | Hoàn thiện |
+| `/activity-swimlane` | Diagrams (gọi lẻ hoặc trong chuỗi) | `docs/{feature}/diagrams/{feature}-flows.md` | Hoàn thiện |
+| `/sequence` | Diagrams (gọi lẻ hoặc trong chuỗi) | `docs/{feature}/diagrams/{feature}-flows.md` | Hoàn thiện |
+| `/state` | Diagrams (gọi lẻ hoặc trong chuỗi) | `docs/{feature}/diagrams/{feature}-states.md` | Hoàn thiện |
+| `/erd` | Diagrams (gọi lẻ hoặc trong chuỗi) | `docs/{feature}/diagrams/{feature}-erd.md` | Hoàn thiện |
+| `/user-flow` | Diagrams (gọi lẻ hoặc trong chuỗi) | `docs/{feature}/diagrams/{feature}-userflow.md` | Hoàn thiện |
 | `/srs` | SRS | `docs/_product/srs/` | Khung |
 | `/wireframe` | Wireframe | `docs/{feature}/wireframes/` | Khung |
 | `/user-story` | User Story | `docs/{feature}/userstories/` | Khung |
 | `/frd` | FRD | `docs/{feature}/frd/` | Khung |
 | `/test-cases` | Test case | `docs/{feature}/test/testcases/` | Khung |
 
-**Sơ đồ:** mọi hình trong tài liệu (ở bất kỳ skill nào) vẽ theo `/diagrams` — Mermaid / PlantUML, xem bằng HTML sinh từ `node _scripts/render-diagrams.js <file.md>`.
+**Sơ đồ:** Discovery, Product Scope, Feature List vẽ ASCII. Từ bước Diagrams, mỗi loại sơ đồ có skill riêng (bảng trên) — chọn theo `.claude/rules/diagram-selection.md`, viết / kiểm tra theo `.claude/rules/diagram-correctness.md`; Mermaid / PlantUML, xem bằng HTML sinh từ `node _scripts/render-diagrams.js <file.md>`.
 
 Skill ở trạng thái **Khung** chưa có nội dung lõi: khi được gọi, báo BA và không tự viết tài liệu. Mỗi skill đọc đầu ra của các bước trước (xem mục "Đầu vào" trong `SKILL.md`).
 

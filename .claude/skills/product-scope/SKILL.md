@@ -44,7 +44,7 @@ Mỗi vòng là **1 tin nhắn**, mở đầu bằng **"Đã chốt: … · Cầ
 | Vòng | Chủ đề | AI chuẩn bị sẵn |
 |---|---|---|
 | 1 | **Tóm tắt & các module** | Tóm tắt sản phẩm 2–3 câu; bảng module: mục đích, phụ thuộc vào module nào, căn cứ (Discovery Note / mã / `[giả định]`) |
-| 2 | **Luồng tổng** | Vẽ nháp luồng giữa các module theo `/diagrams` (chế độ nhúng, loại `module-flow`, xem nháp bằng HTML): điểm vào, module nào gọi / đọc dữ liệu của module nào. Chỗ chưa có căn cứ đánh dấu `[giả định]` hoặc `(Q-xx)`. BA sửa, tối đa 3 lần vẽ lại |
+| 2 | **Luồng tổng** | Vẽ nháp luồng giữa các module bằng ASCII: điểm vào, module nào gọi / đọc dữ liệu của module nào. Chỗ chưa có căn cứ đánh dấu `[giả định]` hoặc `(Q-xx)`. BA sửa, tối đa 3 lần vẽ lại |
 | 3 | **Giả định & câu hỏi mở** | Liệt kê giả định cấp sản phẩm; câu hỏi mở mới (đánh số tiếp theo bảng theo dõi) và câu hỏi đã đóng |
 
 ## Quy tắc riêng
@@ -59,11 +59,11 @@ Mỗi vòng là **1 tin nhắn**, mở đầu bằng **"Đã chốt: … · Cầ
 
 1. **Tự kiểm** trước khi xin ghi:
    - Mọi module trong `project-profile` đều có trong bảng module.
-   - Luồng tổng có sơ đồ vẽ theo `/diagrams`, mỗi mũi tên giữa module có ghi dữ liệu / hành động; script kiểm tra không còn lỗi.
+   - Luồng tổng có hình ASCII, mỗi mũi tên giữa module có ghi dữ liệu / hành động.
    - Mọi chỗ chưa có căn cứ có nhãn `[giả định]` hoặc mã `Q-xx`.
    - Mã `Q-xx` không trùng, không nhảy số so với bảng theo dõi.
 2. **Xin duyệt** bằng lời văn ngắn: tạo / sửa 2 file nào, thay đổi chính, câu hỏi mới / đã đóng. Chế độ cập nhật → cho xem phần thay đổi của bản VI. Chờ BA trả lời `Y`.
-3. **Ghi file** VI + EN cùng lượt theo `product-scope-template.md`, rồi chạy `node _scripts/render-diagrams.js` cho cả 2 file; cập nhật bảng theo dõi câu hỏi ở `project-profile` (cả 2 bản) nếu có thay đổi.
+3. **Ghi file** VI + EN cùng lượt theo `product-scope-template.md`; cập nhật bảng theo dõi câu hỏi ở `project-profile` (cả 2 bản) nếu có thay đổi.
 4. **Báo kết quả**: đường dẫn file, số câu hỏi còn mở, gợi ý bước tiếp (`/feature-list`).
 
 ## Sau khi ghi

@@ -45,11 +45,8 @@ sources: []
 1. {User …}
 2. {Hệ thống …}
 
-> Xem dạng hình: [{feature}-discovery.html]({feature}-discovery.html)
-
-```mermaid
-{sơ đồ vẽ theo /diagrams (chế độ nhúng) — loại chọn theo .claude/skills/diagrams/diagram-selection.md;
- luồng thẳng ≤ 5 bước không rẽ nhánh thì bỏ khối này}
+```
+{hình ASCII}
 ```
 
 ## 6. Quy tắc nghiệp vụ

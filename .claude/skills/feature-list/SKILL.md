@@ -51,7 +51,7 @@ Mỗi vòng là **1 tin nhắn**, mở đầu bằng **"Đã chốt: … · Cầ
 
 | Vòng | Chủ đề | AI chuẩn bị sẵn |
 |---|---|---|
-| 1 | **Cây chức năng** | Mỗi module chia nhóm, liệt kê chức năng kèm mã và mô tả 1 dòng; vẽ cây chức năng theo `/diagrams` (chế độ nhúng, loại `mindmap`, xem nháp bằng HTML). Module có Discovery Note → lấy từ mục MoSCoW và luồng; module chưa có → chức năng chính, nhãn `[giả định]` |
+| 1 | **Cây chức năng** | Mỗi module chia nhóm, liệt kê chức năng kèm mã và mô tả 1 dòng; vẽ cây ASCII. Module có Discovery Note → lấy từ mục MoSCoW và luồng; module chưa có → chức năng chính, nhãn `[giả định]` |
 | 2 | **Ưu tiên & phụ thuộc** | Bảng: mức MoSCoW, chức năng phụ thuộc (mã), căn cứ (mục / BR / DEC / `[giả định]`). Ưu tiên lệch với Discovery Note → nêu ra để BA chốt |
 | 3 | **Hành trình & câu hỏi** | 5–8 bước hành trình người dùng chính, mỗi bước gắn mã chức năng; chức năng không nằm trong bước nào → nêu ra; giả định; câu hỏi mở |
 
@@ -74,7 +74,7 @@ Mỗi vòng là **1 tin nhắn**, mở đầu bằng **"Đã chốt: … · Cầ
    - Mọi chức năng có mức ưu tiên và căn cứ; chỗ chưa có căn cứ có nhãn `[giả định]`.
    - Mọi chức năng Must / Should xuất hiện trong ít nhất 1 bước hành trình người dùng.
 2. **Xin duyệt** bằng lời văn ngắn: tạo / sửa 2 file nào, số chức năng theo từng mức ưu tiên, câu hỏi mới / đã đóng. Chế độ cập nhật → cho xem phần thay đổi của bản VI. Chờ BA trả lời `Y`.
-3. **Ghi file** VI + EN cùng lượt theo `feature-list-template.md`, rồi chạy `node _scripts/render-diagrams.js` cho cả 2 file; cập nhật bảng theo dõi câu hỏi ở `project-profile` (cả 2 bản) nếu có thay đổi.
+3. **Ghi file** VI + EN cùng lượt theo `feature-list-template.md`; cập nhật bảng theo dõi câu hỏi ở `project-profile` (cả 2 bản) nếu có thay đổi.
 4. **Báo kết quả**: đường dẫn file, số chức năng theo ưu tiên, số câu hỏi còn mở, gợi ý bước tiếp (`/diagrams`).
 
 ## Sau khi ghi
