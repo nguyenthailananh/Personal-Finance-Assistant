@@ -30,15 +30,9 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     AI[&quot;Dịch vụ AI&quot;]
     PUSH[&quot;Dịch vụ thông báo đẩy&quot;]
 
-    U --&gt;|&quot;Đăng nhập&lt;br/&gt;1 thiết bị (Q-01)&quot;| P
-    U --&gt;|&quot;Nhập, sửa, xoá&lt;br/&gt;giao dịch&quot;| P
-    U --&gt;|&quot;Hỏi chatbot bằng lời&quot;| P
-    P --&gt;|&quot;Đề xuất danh mục, báo cáo&lt;br/&gt;câu trả lời, file xuất&quot;| U
-    P --&gt;|&quot;Thông tin giao dịch&lt;br/&gt;(Q-10)&quot;| AI
-    AI --&gt;|&quot;1 danh mục đề xuất&lt;br/&gt;trong 3 giây&quot;| P
-    P --&gt;|&quot;Câu hỏi và dữ liệu&lt;br/&gt;cần để trả lời [giả định]&quot;| AI
-    AI --&gt;|&quot;Câu trả lời&quot;| P
-    P --&gt;|&quot;Nhắc / báo định kỳ&lt;br/&gt;lúc 8:00&quot;| PUSH
+    U &lt;--&gt;|&quot;Đăng nhập, giao dịch, hỏi&lt;br/&gt;Báo cáo, đề xuất, trả lời&quot;| P
+    P &lt;--&gt;|&quot;Giao dịch, câu hỏi (Q-10)&lt;br/&gt;Đề xuất, câu trả lời&quot;| AI
+    P --&gt;|&quot;Nhắc định kỳ 8:00&quot;| PUSH
     PUSH --&gt;|&quot;MSG-22, MSG-23&quot;| U</div>
 <details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart LR
     U[&quot;Người dùng&quot;]
@@ -46,15 +40,9 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     AI[&quot;Dịch vụ AI&quot;]
     PUSH[&quot;Dịch vụ thông báo đẩy&quot;]
 
-    U --&gt;|&quot;Đăng nhập&lt;br/&gt;1 thiết bị (Q-01)&quot;| P
-    U --&gt;|&quot;Nhập, sửa, xoá&lt;br/&gt;giao dịch&quot;| P
-    U --&gt;|&quot;Hỏi chatbot bằng lời&quot;| P
-    P --&gt;|&quot;Đề xuất danh mục, báo cáo&lt;br/&gt;câu trả lời, file xuất&quot;| U
-    P --&gt;|&quot;Thông tin giao dịch&lt;br/&gt;(Q-10)&quot;| AI
-    AI --&gt;|&quot;1 danh mục đề xuất&lt;br/&gt;trong 3 giây&quot;| P
-    P --&gt;|&quot;Câu hỏi và dữ liệu&lt;br/&gt;cần để trả lời [giả định]&quot;| AI
-    AI --&gt;|&quot;Câu trả lời&quot;| P
-    P --&gt;|&quot;Nhắc / báo định kỳ&lt;br/&gt;lúc 8:00&quot;| PUSH
+    U &lt;--&gt;|&quot;Đăng nhập, giao dịch, hỏi&lt;br/&gt;Báo cáo, đề xuất, trả lời&quot;| P
+    P &lt;--&gt;|&quot;Giao dịch, câu hỏi (Q-10)&lt;br/&gt;Đề xuất, câu trả lời&quot;| AI
+    P --&gt;|&quot;Nhắc định kỳ 8:00&quot;| PUSH
     PUSH --&gt;|&quot;MSG-22, MSG-23&quot;| U</code></pre></details>
 </section>
 <section>
@@ -62,33 +50,27 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 <div class="diagram mermaid-src" data-i="1">flowchart LR
     DN[&quot;Đăng nhập / Tài khoản&lt;br/&gt;(Q-01)&quot;]
     M1[&quot;F1 Expense Tracking&quot;]
-    M2[&quot;F2 AI Categorization&quot;]
+    M2[&quot;F2 AI Categorization&lt;br/&gt;Học từ lựa chọn [giả định]&quot;]
     M3[&quot;F3 Finance Analytics&lt;br/&gt;Ngân sách? (Q-05)&quot;]
-    M4[&quot;F4 AI Chatbot&quot;]
+    M4[&quot;F4 AI Chatbot&lt;br/&gt;Thêm qua chat? (Q-06)&quot;]
 
-    DN --&gt;|&quot;Người dùng đã đăng nhập&quot;| M1
-    M1 --&gt;|&quot;Giao dịch khi ô&lt;br/&gt;danh mục trống&quot;| M2
-    M2 --&gt;|&quot;1 đề xuất trong 3 giây&lt;br/&gt;quá giờ thì bỏ qua&quot;| M1
-    M1 --&gt;|&quot;Giao dịch và nguồn danh mục&lt;br/&gt;để học [giả định]&quot;| M2
-    M1 --&gt;|&quot;Giao dịch và danh mục&quot;| M3
-    M3 --&gt;|&quot;Kết quả báo cáo&quot;| M4
+    DN --&gt;|&quot;Đã đăng nhập&quot;| M1
+    M1 &lt;--&gt;|&quot;Giao dịch, nguồn danh mục&lt;br/&gt;1 đề xuất trong 3 giây&quot;| M2
+    M1 --&gt;|&quot;Giao dịch, danh mục&quot;| M3
     M1 --&gt;|&quot;Giao dịch&quot;| M4
-    M4 -.-&gt;|&quot;Thêm giao dịch qua chat?&lt;br/&gt;(Q-06)&quot;| M1</div>
+    M3 --&gt;|&quot;Kết quả báo cáo&quot;| M4</div>
 <details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart LR
     DN[&quot;Đăng nhập / Tài khoản&lt;br/&gt;(Q-01)&quot;]
     M1[&quot;F1 Expense Tracking&quot;]
-    M2[&quot;F2 AI Categorization&quot;]
+    M2[&quot;F2 AI Categorization&lt;br/&gt;Học từ lựa chọn [giả định]&quot;]
     M3[&quot;F3 Finance Analytics&lt;br/&gt;Ngân sách? (Q-05)&quot;]
-    M4[&quot;F4 AI Chatbot&quot;]
+    M4[&quot;F4 AI Chatbot&lt;br/&gt;Thêm qua chat? (Q-06)&quot;]
 
-    DN --&gt;|&quot;Người dùng đã đăng nhập&quot;| M1
-    M1 --&gt;|&quot;Giao dịch khi ô&lt;br/&gt;danh mục trống&quot;| M2
-    M2 --&gt;|&quot;1 đề xuất trong 3 giây&lt;br/&gt;quá giờ thì bỏ qua&quot;| M1
-    M1 --&gt;|&quot;Giao dịch và nguồn danh mục&lt;br/&gt;để học [giả định]&quot;| M2
-    M1 --&gt;|&quot;Giao dịch và danh mục&quot;| M3
-    M3 --&gt;|&quot;Kết quả báo cáo&quot;| M4
+    DN --&gt;|&quot;Đã đăng nhập&quot;| M1
+    M1 &lt;--&gt;|&quot;Giao dịch, nguồn danh mục&lt;br/&gt;1 đề xuất trong 3 giây&quot;| M2
+    M1 --&gt;|&quot;Giao dịch, danh mục&quot;| M3
     M1 --&gt;|&quot;Giao dịch&quot;| M4
-    M4 -.-&gt;|&quot;Thêm giao dịch qua chat?&lt;br/&gt;(Q-06)&quot;| M1</code></pre></details>
+    M3 --&gt;|&quot;Kết quả báo cáo&quot;| M4</code></pre></details>
 </section>
 </main>
 <footer>Tự sinh từ file .md — không sửa tay. Sinh lại: node _scripts/render-diagrams.js</footer>
@@ -99,7 +81,7 @@ if (els.length) {
   try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")).default; }
   catch (e) { els.forEach(el => { el.className = "error"; el.textContent = "Không tải được thư viện Mermaid — cần kết nối Internet."; }); }
   if (mermaid) {
-    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true } });
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true, nodeSpacing: 60, rankSpacing: 110, padding: 12 } });
     for (const el of els) {
       const src = el.textContent;
       try { const r = await mermaid.render("d" + el.dataset.i, src); el.className = "diagram"; el.innerHTML = r.svg; }

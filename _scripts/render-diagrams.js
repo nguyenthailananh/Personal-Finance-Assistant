@@ -194,6 +194,7 @@ function lintFlowchart(lines, base, out) {
     if (!SAFE_LABEL.test(plain)) issue(out, 'error', 'label', ln, what + ' có ký tự đặc biệt nhưng chưa đặt trong ngoặc kép: ' + t, fix);
   }
 
+  out.edges = edges;
   if (!edges.length) return;
   Object.keys(nodes).forEach(function (id) {
     const outE = edges.filter(function (e) { return e.from === id; });
@@ -275,7 +276,7 @@ function lintMindmap(lines, base, out) {
   });
 }
 
-function lintMermaid(b) {
+function lintMermaid(b, docType) {
   const out = [];
   const lines = b.code.split('\n');
   lintCommonMermaid(lines, b.line, out);
@@ -285,7 +286,35 @@ function lintMermaid(b) {
   else if (b.kind === 'sequenceDiagram') lintSequence(lines, b.line, out);
   else if (b.kind === 'erDiagram') lintEr(lines, b.line, out);
   else if (b.kind === 'mindmap') lintMindmap(lines, b.line, out);
+  if (docType === 'diagram-context' && b.kind === 'flowchart') lintContextLayout(lines, b.line, out);
+  delete out.edges;
   return out;
+}
+
+// Sơ đồ context: giữ hình thoáng, không chồng chữ (diagram-context/SKILL.md)
+const CTX_MAX_EDGES = 8;
+const CTX_MAX_LINE = 28;
+function lintContextLayout(lines, base, out) {
+  const edges = out.edges || [];
+  const pairs = {};
+  edges.forEach(function (e) {
+    const k = [e.from, e.to].sort().join(' ↔ ');
+    (pairs[k] = pairs[k] || []).push(e);
+  });
+  Object.keys(pairs).forEach(function (k) {
+    if (pairs[k].length > 1) issue(out, 'warn', 'struct', pairs[k][1].line, 'Có ' + pairs[k].length + ' mũi tên giữa ' + k + ' — nhãn sẽ chồng lên nhau', 'gộp thành 1 mũi tên (2 chiều dùng <-->), nhãn tóm tắt, chi tiết để bảng');
+  });
+  if (edges.length > CTX_MAX_EDGES) issue(out, 'warn', 'struct', base, 'Sơ đồ có ' + edges.length + ' mũi tên (tối đa ' + CTX_MAX_EDGES + ') — dễ rối', 'gộp mũi tên cùng cặp nút hoặc tách thành 2 mục');
+  lines.forEach(function (raw, k) {
+    const re = /\|"([^"]*)"\|/g;
+    let m;
+    while ((m = re.exec(raw)) !== null) {
+      const parts = m[1].split(/<br\s*\/?>/);
+      if (parts.length > 2 || parts.some(function (p) { return p.trim().length > CTX_MAX_LINE; })) {
+        issue(out, 'warn', 'struct', base + k, 'Nhãn mũi tên dài: "' + m[1] + '"', 'tối đa 2 dòng, mỗi dòng ≤ ' + CTX_MAX_LINE + ' ký tự; chi tiết để bảng');
+      }
+    }
+  });
 }
 
 function lintPlantuml(b) {
@@ -417,7 +446,7 @@ function buildHtml(file, doc, isEn) {
     '  try { mermaid = (await import("' + MERMAID_CDN + '")).default; }\n' +
     '  catch (e) { els.forEach(el => { el.className = "error"; el.textContent = ' + JSON.stringify(t.offline) + '; }); }\n' +
     '  if (mermaid) {\n' +
-    '    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true } });\n' +
+    '    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true, nodeSpacing: 60, rankSpacing: 110, padding: 12 } });\n' +
     '    for (const el of els) {\n' +
     '      const src = el.textContent;\n' +
     '      try { const r = await mermaid.render("d" + el.dataset.i, src); el.className = "diagram"; el.innerHTML = r.svg; }\n' +
@@ -452,7 +481,7 @@ function main() {
     if (!doc.blocks.length) { console.log('📄 ' + rel + ' — không có khối mermaid/plantuml, bỏ qua.'); return; }
     console.log('📄 ' + rel + ' — ' + doc.blocks.length + ' sơ đồ');
     doc.blocks.forEach(function (b, i) {
-      const iss = b.lang === 'mermaid' ? lintMermaid(b) : lintPlantuml(b);
+      const iss = b.lang === 'mermaid' ? lintMermaid(b, doc.fm.type) : lintPlantuml(b);
       const by = function (lv) { return iss.filter(function (x) { return x.level === lv; }); };
       const sum = function (arr) {
         const e = arr.filter(function (x) { return x.sev === 'error'; }).length;

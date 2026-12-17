@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Finance Assistant — Use case</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}
+header{background:#fff;border-bottom:1px solid #d0d7de;padding:16px 32px}
+h1{font-size:22px;margin:0 0 6px}.meta{font-size:13px;color:#57606a}.meta span+span:before{content:" · "}
+main{padding:16px 32px 48px;max-width:1400px}
+section{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:16px 20px;margin:16px 0}
+h2{font-size:17px;margin:0 0 12px}
+.diagram{overflow:auto;text-align:center}.diagram img,.diagram svg{max-width:100%;height:auto}
+.mermaid-src{white-space:pre;font-family:monospace;color:#999;text-align:left}
+.error{color:#cf222e;background:#ffebe9;border:1px solid #ff8182;border-radius:6px;padding:10px;text-align:left;white-space:pre-wrap;font-family:monospace}
+.hint{font-size:12px;color:#57606a}
+details{margin-top:12px;font-size:13px}pre{background:#f6f8fa;padding:12px;overflow:auto;border-radius:6px}
+footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
+</style>
+</head>
+<body>
+<header><h1>Personal Finance Assistant — Use case</h1><div class="meta"><span>Nguồn: <a href="pfa-usecase.md">pfa-usecase.md</a></span><span>Trạng thái: draft</span><span>Cập nhật: 2026-12-17</span><span><a href="pfa-usecase.en.html">English</a></span></div></header>
+<main>
+<section>
+<h2>1. Use case toàn sản phẩm</h2>
+<div class="diagram"><img alt="1. Use case toàn sản phẩm" src="https://www.plantuml.com/plantuml/svg/VLPRJzH057xlhpZX2HB0te3560B12oR6G1OIZFWmT6ixeJl5xQm13Gyy6ME8y6YC3winNeaQJOZR-5J2_vX_ufbsotIPmilkQS_vlZdtwNp2IOTtsv4H-Oyvy1WwD0Wvj6Z7zpYDcP5iKRPDEgGDsyJR8e7VvBkH3r9DM13vXa4y7dTWv7vmzbEaxoYqihyi606Im5gfMnBf2-2XI8zOiC568v6-yaBW8lq5fqSYVSE2iHpGVD0i8JSBcwSY_GWBTtFjmjqQvGRZOVQ71R2PzMB9rl-ocrilhpMN3EFSJnXPzZj9p4W4joaZpFDX8Kaeni_u23mt02gcjosujRFjiyI7rGw6JML0qWQWc_WUINARITE2rJ3xseQ0aXXQkLD5u8kcPLgwlGthVXjQX8MGP3sCe1Pewq07xedqm8DhmBFlbvpdw30NcY8z9lNshcu_1UjnrgitdzBDf-7qC3l6OBQopsqG_GyeXfBWzEYinnHqMeVEm2Asmm4haj76GdhAVaQtRy1ALnu0KVQlWYbwY8j-BrRmXWwVXTMkI7-3XuU-H725eItw9rxUXgzO9TnPZSGoOLKUX4L8BcQrnCCMdd9EOfawYGNhM7bWeUWVCwJQ5EbhUD8b48d-9tO9ZrN7SoUaY9T4FxmX7EQexq7ZkcbM69ewXGrtHFg10cOqp-0moUZAX3KzfXXaL-vT61CRPn8M2VU3k4EV4Ramz3cnvPoS7efq7tQmXXzvJSrjRLfiEIrBUTDZZRzXUj9V9A_V0TjWdaW_4M13AmSU1XHRf8pYaUAkSzrHQm1tmYwdNgAxxaZNvSZcoyMJFppquw7gE9hhJZde5r1ws8uswuwSzVL1caJw0oAAkxEh08uES6Ls-oSSyv6zPuFDWkKpfyOKpgt9WPkNBoHyC-PwyAuC7Ylmcif5krzjzt4i10LEiw_ddhbQ6jn11KlyUJR6iGyWbALxMruK4bzKQSymrc1YeboXIhOhibkHfofoeoBFAXddKCcAqp6hibsHdOgipd8hzj9TlAqKQnFzpljOliARgh2lFjZgGThBf-AEAaA5oScvmVg3wt3Z1cLUr6tvStC5mBnQZoy7UcntNM_h_FuEzrchX3UkLayhjLMZTfJQrjMuQ4erXZ6adiS__Fhu3m00"></div><p class="hint">Ảnh PlantUML lấy từ plantuml.com — cần Internet. Nếu ảnh có chữ &quot;Syntax Error&quot; là mã sai. · <a href="https://www.plantuml.com/plantuml/uml/VLPRJzH057xlhpZX2HB0te3560B12oR6G1OIZFWmT6ixeJl5xQm13Gyy6ME8y6YC3winNeaQJOZR-5J2_vX_ufbsotIPmilkQS_vlZdtwNp2IOTtsv4H-Oyvy1WwD0Wvj6Z7zpYDcP5iKRPDEgGDsyJR8e7VvBkH3r9DM13vXa4y7dTWv7vmzbEaxoYqihyi606Im5gfMnBf2-2XI8zOiC568v6-yaBW8lq5fqSYVSE2iHpGVD0i8JSBcwSY_GWBTtFjmjqQvGRZOVQ71R2PzMB9rl-ocrilhpMN3EFSJnXPzZj9p4W4joaZpFDX8Kaeni_u23mt02gcjosujRFjiyI7rGw6JML0qWQWc_WUINARITE2rJ3xseQ0aXXQkLD5u8kcPLgwlGthVXjQX8MGP3sCe1Pewq07xedqm8DhmBFlbvpdw30NcY8z9lNshcu_1UjnrgitdzBDf-7qC3l6OBQopsqG_GyeXfBWzEYinnHqMeVEm2Asmm4haj76GdhAVaQtRy1ALnu0KVQlWYbwY8j-BrRmXWwVXTMkI7-3XuU-H725eItw9rxUXgzO9TnPZSGoOLKUX4L8BcQrnCCMdd9EOfawYGNhM7bWeUWVCwJQ5EbhUD8b48d-9tO9ZrN7SoUaY9T4FxmX7EQexq7ZkcbM69ewXGrtHFg10cOqp-0moUZAX3KzfXXaL-vT61CRPn8M2VU3k4EV4Ramz3cnvPoS7efq7tQmXXzvJSrjRLfiEIrBUTDZZRzXUj9V9A_V0TjWdaW_4M13AmSU1XHRf8pYaUAkSzrHQm1tmYwdNgAxxaZNvSZcoyMJFppquw7gE9hhJZde5r1ws8uswuwSzVL1caJw0oAAkxEh08uES6Ls-oSSyv6zPuFDWkKpfyOKpgt9WPkNBoHyC-PwyAuC7Ylmcif5krzjzt4i10LEiw_ddhbQ6jn11KlyUJR6iGyWbALxMruK4bzKQSymrc1YeboXIhOhibkHfofoeoBFAXddKCcAqp6hibsHdOgipd8hzj9TlAqKQnFzpljOliARgh2lFjZgGThBf-AEAaA5oScvmVg3wt3Z1cLUr6tvStC5mBnQZoy7UcntNM_h_FuEzrchX3UkLayhjLMZTfJQrjMuQ4erXZ6adiS__Fhu3m00" target="_blank" rel="noopener">Mở / sửa trên plantuml.com</a></p>
+<details><summary>Mã nguồn sơ đồ (plantuml)</summary><pre><code>@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor &quot;Người dùng&quot; as U
+actor &quot;Hệ thống\n(lịch tự động)&quot; as SYS
+actor &quot;Dịch vụ AI&quot; as AI
+actor &quot;Dịch vụ\nthông báo đẩy&quot; as PUSH
+
+rectangle &quot;Personal Finance Assistant&quot; {
+  rectangle &quot;F1 Expense Tracking&quot; {
+    usecase &quot;F1.01 Thêm giao dịch&quot; as UC0101
+    usecase &quot;F1.02 Xem danh sách giao dịch&quot; as UC0102
+    usecase &quot;F1.03 Lọc / tìm giao dịch&quot; as UC0103
+    usecase &quot;F1.04 Sửa giao dịch&quot; as UC0104
+    usecase &quot;F1.05 Xoá giao dịch&quot; as UC0105
+    usecase &quot;F1.06 Đính kèm ảnh hoá đơn&quot; as UC0106
+    usecase &quot;F1.07 Chọn danh mục&quot; as UC0107
+    usecase &quot;F1.08 Quản lý danh mục tự tạo&quot; as UC0108
+    usecase &quot;F1.09 Tuỳ chỉnh danh mục mặc định&quot; as UC0109
+    usecase &quot;F1.10 Tạo / sửa giao dịch định kỳ&quot; as UC0110
+    usecase &quot;F1.11 Xác nhận / bỏ qua lần định kỳ&quot; as UC0111
+    usecase &quot;F1.11 Ghi / nhắc định kỳ lúc 8:00&quot; as UC0111S
+    usecase &quot;F1.12 Gợi ý tạo định kỳ (Q-16)&quot; as UC0112
+  }
+  rectangle &quot;F2 AI Categorization&quot; {
+    usecase &quot;F2.01 Đề xuất danh mục&quot; as UC0201
+    usecase &quot;F2.02 Học từ lựa chọn\ncủa người dùng [giả định]&quot; as UC0202
+  }
+  rectangle &quot;F3 Finance Analytics&quot; {
+    usecase &quot;F3.01 Xem báo cáo theo kỳ&quot; as UC0301
+    usecase &quot;F3.02 Xem báo cáo theo danh mục&quot; as UC0302
+    usecase &quot;F3.03 Xuất dữ liệu&quot; as UC0303
+    usecase &quot;F3.04 Đặt ngân sách (Q-05)&quot; as UC0304
+  }
+  rectangle &quot;F4 AI Chatbot&quot; {
+    usecase &quot;F4.01 Hỏi về giao dịch, chi tiêu&quot; as UC0401
+    usecase &quot;F4.02 Hỏi về báo cáo, xu hướng&quot; as UC0402
+  }
+}
+
+U -- UC0101
+U -- UC0102
+U -- UC0104
+U -- UC0105
+U -- UC0108
+U -- UC0109
+U -- UC0110
+U -- UC0111
+U -- UC0301
+U -- UC0302
+U -- UC0303
+U -- UC0304
+U -- UC0401
+U -- UC0402
+SYS -- UC0111S
+
+UC0201 -- AI
+UC0401 -- AI
+UC0402 -- AI
+UC0111S -- PUSH
+
+UC0101 ..&gt; UC0107 : &lt;&lt;include&gt;&gt;
+UC0110 ..&gt; UC0107 : &lt;&lt;include&gt;&gt;
+UC0107 ..&gt; UC0202 : &lt;&lt;include&gt;&gt;
+UC0201 ..&gt; UC0107 : &lt;&lt;extend&gt;&gt;
+UC0108 ..&gt; UC0107 : &lt;&lt;extend&gt;&gt;
+UC0106 ..&gt; UC0101 : &lt;&lt;extend&gt;&gt;
+UC0103 ..&gt; UC0102 : &lt;&lt;extend&gt;&gt;
+UC0112 ..&gt; UC0110 : &lt;&lt;extend&gt;&gt;
+@enduml</code></pre></details>
+</section>
+</main>
+<footer>Tự sinh từ file .md — không sửa tay. Sinh lại: node _scripts/render-diagrams.js</footer>
+<script type="module">
+const els = document.querySelectorAll(".mermaid-src");
+if (els.length) {
+  let mermaid;
+  try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")).default; }
+  catch (e) { els.forEach(el => { el.className = "error"; el.textContent = "Không tải được thư viện Mermaid — cần kết nối Internet."; }); }
+  if (mermaid) {
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true } });
+    for (const el of els) {
+      const src = el.textContent;
+      try { const r = await mermaid.render("d" + el.dataset.i, src); el.className = "diagram"; el.innerHTML = r.svg; }
+      catch (e) { el.className = "error"; el.textContent = "Sơ đồ bị lỗi cú pháp" + ":\n" + (e && e.message ? e.message : e); }
+    }
+  }
+}
+</script>
+</body>
+</html>

@@ -30,15 +30,9 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     AI[&quot;AI service&quot;]
     PUSH[&quot;Push notification service&quot;]
 
-    U --&gt;|&quot;Log in&lt;br/&gt;1 device (Q-01)&quot;| P
-    U --&gt;|&quot;Add, edit, delete&lt;br/&gt;transactions&quot;| P
-    U --&gt;|&quot;Ask the chatbot&quot;| P
-    P --&gt;|&quot;Category suggestion, reports&lt;br/&gt;answers, exported file&quot;| U
-    P --&gt;|&quot;Transaction details&lt;br/&gt;(Q-10)&quot;| AI
-    AI --&gt;|&quot;1 suggested category&lt;br/&gt;within 3 seconds&quot;| P
-    P --&gt;|&quot;Question and data&lt;br/&gt;needed to answer [assumption]&quot;| AI
-    AI --&gt;|&quot;Answer&quot;| P
-    P --&gt;|&quot;Recurring reminder / notice&lt;br/&gt;at 8:00&quot;| PUSH
+    U &lt;--&gt;|&quot;Login, transactions, ask&lt;br/&gt;Reports, suggestion, answer&quot;| P
+    P &lt;--&gt;|&quot;Transaction, question (Q-10)&lt;br/&gt;Suggestion, answer&quot;| AI
+    P --&gt;|&quot;Recurring reminder 8:00&quot;| PUSH
     PUSH --&gt;|&quot;MSG-22, MSG-23&quot;| U</div>
 <details><summary>Diagram source (mermaid)</summary><pre><code>flowchart LR
     U[&quot;User&quot;]
@@ -46,15 +40,9 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     AI[&quot;AI service&quot;]
     PUSH[&quot;Push notification service&quot;]
 
-    U --&gt;|&quot;Log in&lt;br/&gt;1 device (Q-01)&quot;| P
-    U --&gt;|&quot;Add, edit, delete&lt;br/&gt;transactions&quot;| P
-    U --&gt;|&quot;Ask the chatbot&quot;| P
-    P --&gt;|&quot;Category suggestion, reports&lt;br/&gt;answers, exported file&quot;| U
-    P --&gt;|&quot;Transaction details&lt;br/&gt;(Q-10)&quot;| AI
-    AI --&gt;|&quot;1 suggested category&lt;br/&gt;within 3 seconds&quot;| P
-    P --&gt;|&quot;Question and data&lt;br/&gt;needed to answer [assumption]&quot;| AI
-    AI --&gt;|&quot;Answer&quot;| P
-    P --&gt;|&quot;Recurring reminder / notice&lt;br/&gt;at 8:00&quot;| PUSH
+    U &lt;--&gt;|&quot;Login, transactions, ask&lt;br/&gt;Reports, suggestion, answer&quot;| P
+    P &lt;--&gt;|&quot;Transaction, question (Q-10)&lt;br/&gt;Suggestion, answer&quot;| AI
+    P --&gt;|&quot;Recurring reminder 8:00&quot;| PUSH
     PUSH --&gt;|&quot;MSG-22, MSG-23&quot;| U</code></pre></details>
 </section>
 <section>
@@ -62,33 +50,27 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 <div class="diagram mermaid-src" data-i="1">flowchart LR
     DN[&quot;Login / Account&lt;br/&gt;(Q-01)&quot;]
     M1[&quot;F1 Expense Tracking&quot;]
-    M2[&quot;F2 AI Categorization&quot;]
+    M2[&quot;F2 AI Categorization&lt;br/&gt;Learns from choices [assumption]&quot;]
     M3[&quot;F3 Finance Analytics&lt;br/&gt;Budget? (Q-05)&quot;]
-    M4[&quot;F4 AI Chatbot&quot;]
+    M4[&quot;F4 AI Chatbot&lt;br/&gt;Add via chat? (Q-06)&quot;]
 
-    DN --&gt;|&quot;User logged in&quot;| M1
-    M1 --&gt;|&quot;Transaction when the&lt;br/&gt;category field is empty&quot;| M2
-    M2 --&gt;|&quot;1 suggestion within 3 seconds&lt;br/&gt;skipped on timeout&quot;| M1
-    M1 --&gt;|&quot;Transactions and category source&lt;br/&gt;for learning [assumption]&quot;| M2
-    M1 --&gt;|&quot;Transactions and categories&quot;| M3
-    M3 --&gt;|&quot;Report results&quot;| M4
+    DN --&gt;|&quot;Logged in&quot;| M1
+    M1 &lt;--&gt;|&quot;Transaction, category source&lt;br/&gt;1 suggestion within 3 s&quot;| M2
+    M1 --&gt;|&quot;Transactions, categories&quot;| M3
     M1 --&gt;|&quot;Transactions&quot;| M4
-    M4 -.-&gt;|&quot;Add transactions via chat?&lt;br/&gt;(Q-06)&quot;| M1</div>
+    M3 --&gt;|&quot;Report results&quot;| M4</div>
 <details><summary>Diagram source (mermaid)</summary><pre><code>flowchart LR
     DN[&quot;Login / Account&lt;br/&gt;(Q-01)&quot;]
     M1[&quot;F1 Expense Tracking&quot;]
-    M2[&quot;F2 AI Categorization&quot;]
+    M2[&quot;F2 AI Categorization&lt;br/&gt;Learns from choices [assumption]&quot;]
     M3[&quot;F3 Finance Analytics&lt;br/&gt;Budget? (Q-05)&quot;]
-    M4[&quot;F4 AI Chatbot&quot;]
+    M4[&quot;F4 AI Chatbot&lt;br/&gt;Add via chat? (Q-06)&quot;]
 
-    DN --&gt;|&quot;User logged in&quot;| M1
-    M1 --&gt;|&quot;Transaction when the&lt;br/&gt;category field is empty&quot;| M2
-    M2 --&gt;|&quot;1 suggestion within 3 seconds&lt;br/&gt;skipped on timeout&quot;| M1
-    M1 --&gt;|&quot;Transactions and category source&lt;br/&gt;for learning [assumption]&quot;| M2
-    M1 --&gt;|&quot;Transactions and categories&quot;| M3
-    M3 --&gt;|&quot;Report results&quot;| M4
+    DN --&gt;|&quot;Logged in&quot;| M1
+    M1 &lt;--&gt;|&quot;Transaction, category source&lt;br/&gt;1 suggestion within 3 s&quot;| M2
+    M1 --&gt;|&quot;Transactions, categories&quot;| M3
     M1 --&gt;|&quot;Transactions&quot;| M4
-    M4 -.-&gt;|&quot;Add transactions via chat?&lt;br/&gt;(Q-06)&quot;| M1</code></pre></details>
+    M3 --&gt;|&quot;Report results&quot;| M4</code></pre></details>
 </section>
 </main>
 <footer>Generated from the .md file — do not edit by hand. Regenerate: node _scripts/render-diagrams.js</footer>
@@ -99,7 +81,7 @@ if (els.length) {
   try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")).default; }
   catch (e) { els.forEach(el => { el.className = "error"; el.textContent = "Could not load the Mermaid library — an Internet connection is needed."; }); }
   if (mermaid) {
-    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true } });
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true, nodeSpacing: 60, rankSpacing: 110, padding: 12 } });
     for (const el of els) {
       const src = el.textContent;
       try { const r = await mermaid.render("d" + el.dataset.i, src); el.className = "diagram"; el.innerHTML = r.svg; }

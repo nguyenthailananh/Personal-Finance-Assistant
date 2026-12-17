@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Finance Assistant — Use case</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}
+header{background:#fff;border-bottom:1px solid #d0d7de;padding:16px 32px}
+h1{font-size:22px;margin:0 0 6px}.meta{font-size:13px;color:#57606a}.meta span+span:before{content:" · "}
+main{padding:16px 32px 48px;max-width:1400px}
+section{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:16px 20px;margin:16px 0}
+h2{font-size:17px;margin:0 0 12px}
+.diagram{overflow:auto;text-align:center}.diagram img,.diagram svg{max-width:100%;height:auto}
+.mermaid-src{white-space:pre;font-family:monospace;color:#999;text-align:left}
+.error{color:#cf222e;background:#ffebe9;border:1px solid #ff8182;border-radius:6px;padding:10px;text-align:left;white-space:pre-wrap;font-family:monospace}
+.hint{font-size:12px;color:#57606a}
+details{margin-top:12px;font-size:13px}pre{background:#f6f8fa;padding:12px;overflow:auto;border-radius:6px}
+footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
+</style>
+</head>
+<body>
+<header><h1>Personal Finance Assistant — Use case</h1><div class="meta"><span>Source: <a href="pfa-usecase.en.md">pfa-usecase.en.md</a></span><span>Status: draft</span><span>Updated: 2026-12-17</span><span><a href="pfa-usecase.html">Tiếng Việt</a></span></div></header>
+<main>
+<section>
+<h2>1. Product-wide use case</h2>
+<div class="diagram"><img alt="1. Product-wide use case" src="https://www.plantuml.com/plantuml/svg/VLRVJzim47xFNt7Y2QJ1yejI449K7MYJDeajwwHfxC5DhedLr8viPwDC_Eyx9oqETU6fbzptdUyxtrrwhGrJfbtLGOqB0qQ2ucLbeE0ASyEb2FIIYuOfjeA6vKjMOcRMDO9rCr7M60GiDrB1mKoZEW2cORPzawsrmTMzEDHvXKLRephg0DdFR0kPV0AY_U4vTfx9fwtZhjKL26duWkVC9d8lXi2xMVOn29wJ83mgBGMhuPOB9dA4YTQSn0bp0Fy2W07qDeARXmOf7dnNf8cBiiS0j1fpfZlCIHZ1f2Y0WL5CQDPLezSt3QCmyl4n_E3u5qo5GmhKb8RZnJulePnhWmhUKosOogiXNJjgubDJk2cuUIt7r2USmWUiqU1hb5EVCeA9COooOhQ8o1i3JIMDTAIHJpg3QIMbjkVGzM4frThXptpy6BumGSq5UQkDN6r970Vwnpxj7AOTdZyY5BXWRMtsKiyzQXJ2L251gUhOrv3KjKfHD-mjJHJwCIAOIh7WQcMlRicR5q5aRYqKcuxjOaJxOdp3NAg2GYXSSL4CGZ03uuim7F0pFq0CMLkMg5-L08TVZwFHaOjYU_1fPoPYcZsORahto7hfkqCHsw5mf-tUREnDHModuZCrjO25ecibZxeNUILfZZNyObgtgyQUzTl5s9TTuiQQPdnjUAxzx1ARNJU22Xkf3CpNqA3YijW6Jxm4a-UnTPnTMOatj8aTMjeXbb0mmnmoyP4fP6YhDM-BaWowZF3qo37IFNBJxZ8gPkRI-3hJRZNf9R2vRCsBPV4ED2ssejje_G6f9pcraXszrqrCGxrQQCVhx-4f26PmVBnTUiwE1tOwi4y7zdXWdpkRHidPBcOI3kruO2S3svsL3l0sNVgikAWPvTrrf7r5dvKUFto8tOF5swV-gz9BXPEJgyswWWkulEGYhzi2hwvwGlYsdrvk_DJGlZ_su-E3eVflwUEttIFdZlQu4-UEVJTjZAsRPBnmNzCF_Hdu3m00"></div><p class="hint">PlantUML image comes from plantuml.com — needs Internet. &quot;Syntax Error&quot; in the image means the source is wrong. · <a href="https://www.plantuml.com/plantuml/uml/VLRVJzim47xFNt7Y2QJ1yejI449K7MYJDeajwwHfxC5DhedLr8viPwDC_Eyx9oqETU6fbzptdUyxtrrwhGrJfbtLGOqB0qQ2ucLbeE0ASyEb2FIIYuOfjeA6vKjMOcRMDO9rCr7M60GiDrB1mKoZEW2cORPzawsrmTMzEDHvXKLRephg0DdFR0kPV0AY_U4vTfx9fwtZhjKL26duWkVC9d8lXi2xMVOn29wJ83mgBGMhuPOB9dA4YTQSn0bp0Fy2W07qDeARXmOf7dnNf8cBiiS0j1fpfZlCIHZ1f2Y0WL5CQDPLezSt3QCmyl4n_E3u5qo5GmhKb8RZnJulePnhWmhUKosOogiXNJjgubDJk2cuUIt7r2USmWUiqU1hb5EVCeA9COooOhQ8o1i3JIMDTAIHJpg3QIMbjkVGzM4frThXptpy6BumGSq5UQkDN6r970Vwnpxj7AOTdZyY5BXWRMtsKiyzQXJ2L251gUhOrv3KjKfHD-mjJHJwCIAOIh7WQcMlRicR5q5aRYqKcuxjOaJxOdp3NAg2GYXSSL4CGZ03uuim7F0pFq0CMLkMg5-L08TVZwFHaOjYU_1fPoPYcZsORahto7hfkqCHsw5mf-tUREnDHModuZCrjO25ecibZxeNUILfZZNyObgtgyQUzTl5s9TTuiQQPdnjUAxzx1ARNJU22Xkf3CpNqA3YijW6Jxm4a-UnTPnTMOatj8aTMjeXbb0mmnmoyP4fP6YhDM-BaWowZF3qo37IFNBJxZ8gPkRI-3hJRZNf9R2vRCsBPV4ED2ssejje_G6f9pcraXszrqrCGxrQQCVhx-4f26PmVBnTUiwE1tOwi4y7zdXWdpkRHidPBcOI3kruO2S3svsL3l0sNVgikAWPvTrrf7r5dvKUFto8tOF5swV-gz9BXPEJgyswWWkulEGYhzi2hwvwGlYsdrvk_DJGlZ_su-E3eVflwUEttIFdZlQu4-UEVJTjZAsRPBnmNzCF_Hdu3m00" target="_blank" rel="noopener">Open / edit on plantuml.com</a></p>
+<details><summary>Diagram source (plantuml)</summary><pre><code>@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor &quot;User&quot; as U
+actor &quot;System\n(scheduler)&quot; as SYS
+actor &quot;AI service&quot; as AI
+actor &quot;Push notification\nservice&quot; as PUSH
+
+rectangle &quot;Personal Finance Assistant&quot; {
+  rectangle &quot;F1 Expense Tracking&quot; {
+    usecase &quot;F1.01 Add a transaction&quot; as UC0101
+    usecase &quot;F1.02 View the transaction list&quot; as UC0102
+    usecase &quot;F1.03 Filter / search transactions&quot; as UC0103
+    usecase &quot;F1.04 Edit a transaction&quot; as UC0104
+    usecase &quot;F1.05 Delete a transaction&quot; as UC0105
+    usecase &quot;F1.06 Attach a receipt photo&quot; as UC0106
+    usecase &quot;F1.07 Choose a category&quot; as UC0107
+    usecase &quot;F1.08 Manage custom categories&quot; as UC0108
+    usecase &quot;F1.09 Customize default categories&quot; as UC0109
+    usecase &quot;F1.10 Create / edit a recurring transaction&quot; as UC0110
+    usecase &quot;F1.11 Confirm / skip a recurring occurrence&quot; as UC0111
+    usecase &quot;F1.11 Record / remind recurring at 8:00&quot; as UC0111S
+    usecase &quot;F1.12 Suggest a recurring transaction (Q-16)&quot; as UC0112
+  }
+  rectangle &quot;F2 AI Categorization&quot; {
+    usecase &quot;F2.01 Suggest a category&quot; as UC0201
+    usecase &quot;F2.02 Learn from user\nchoices [assumption]&quot; as UC0202
+  }
+  rectangle &quot;F3 Finance Analytics&quot; {
+    usecase &quot;F3.01 View report by period&quot; as UC0301
+    usecase &quot;F3.02 View report by category&quot; as UC0302
+    usecase &quot;F3.03 Export data&quot; as UC0303
+    usecase &quot;F3.04 Set a budget (Q-05)&quot; as UC0304
+  }
+  rectangle &quot;F4 AI Chatbot&quot; {
+    usecase &quot;F4.01 Ask about transactions, spending&quot; as UC0401
+    usecase &quot;F4.02 Ask about reports, trends&quot; as UC0402
+  }
+}
+
+U -- UC0101
+U -- UC0102
+U -- UC0104
+U -- UC0105
+U -- UC0108
+U -- UC0109
+U -- UC0110
+U -- UC0111
+U -- UC0301
+U -- UC0302
+U -- UC0303
+U -- UC0304
+U -- UC0401
+U -- UC0402
+SYS -- UC0111S
+
+UC0201 -- AI
+UC0401 -- AI
+UC0402 -- AI
+UC0111S -- PUSH
+
+UC0101 ..&gt; UC0107 : &lt;&lt;include&gt;&gt;
+UC0110 ..&gt; UC0107 : &lt;&lt;include&gt;&gt;
+UC0107 ..&gt; UC0202 : &lt;&lt;include&gt;&gt;
+UC0201 ..&gt; UC0107 : &lt;&lt;extend&gt;&gt;
+UC0108 ..&gt; UC0107 : &lt;&lt;extend&gt;&gt;
+UC0106 ..&gt; UC0101 : &lt;&lt;extend&gt;&gt;
+UC0103 ..&gt; UC0102 : &lt;&lt;extend&gt;&gt;
+UC0112 ..&gt; UC0110 : &lt;&lt;extend&gt;&gt;
+@enduml</code></pre></details>
+</section>
+</main>
+<footer>Generated from the .md file — do not edit by hand. Regenerate: node _scripts/render-diagrams.js</footer>
+<script type="module">
+const els = document.querySelectorAll(".mermaid-src");
+if (els.length) {
+  let mermaid;
+  try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")).default; }
+  catch (e) { els.forEach(el => { el.className = "error"; el.textContent = "Could not load the Mermaid library — an Internet connection is needed."; }); }
+  if (mermaid) {
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true } });
+    for (const el of els) {
+      const src = el.textContent;
+      try { const r = await mermaid.render("d" + el.dataset.i, src); el.className = "diagram"; el.innerHTML = r.svg; }
+      catch (e) { el.className = "error"; el.textContent = "Diagram syntax error" + ":\n" + (e && e.message ? e.message : e); }
+    }
+  }
+}
+</script>
+</body>
+</html>
