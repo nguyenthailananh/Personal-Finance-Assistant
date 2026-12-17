@@ -23,3 +23,7 @@
 | 2026-12-17 | Edit | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
 | 2026-12-17 | Create / rewrite | `docs/_product/diagrams/pfa-usecase.md` | @nguyenthailananh |  |
 | 2026-12-17 | Create / rewrite | `docs/_product/diagrams/pfa-context.md` | @nguyenthailananh |  |
+| 2026-12-17 | Create / rewrite | `docs/expense-tracking/diagrams/expense-tracking-flows.md` | @nguyenthailananh |  |
+| 2026-12-17 | Edit | `docs/expense-tracking/discovery/expense-tracking-discovery.md` | @nguyenthailananh |  |
+| 2026-12-17 | Edit | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
+| 2026-12-17 | Edit | `docs/expense-tracking/diagrams/expense-tracking-flows.md` | @nguyenthailananh |  |

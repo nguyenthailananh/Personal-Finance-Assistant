@@ -106,7 +106,7 @@ Không có vai trò quản trị trong phạm vi hiện tại.
 | FR-05 | Khi người dùng bấm "Lưu" với dữ liệu hợp lệ và có mạng, hệ thống phải lưu giao dịch kèm nguồn danh mục và hiện MSG-10 cùng 2 nút [Về danh sách] [Thêm khoản khác]. | F1.01 | Must | Kiểm thử | BR-04, Discovery 5.1 |
 | FR-06 | Nếu mất mạng khi người dùng bấm "Lưu", thì hệ thống phải không lưu, giữ nguyên dữ liệu trên form và báo MSG-05. | F1.01 | Must | Kiểm thử | BR-06 |
 | FR-07 | Khi người dùng bấm "Lưu" nhiều lần liên tiếp, hệ thống phải chỉ tạo 1 giao dịch. | F1.01 | Must | Kiểm thử | BR-07 |
-| FR-08 | Nếu tài khoản đã có 200 giao dịch trong ngày, thì hệ thống phải chặn thêm giao dịch và báo MSG-08. | F1.01 | Must | Kiểm thử | BR-17, DEC-10 |
+| FR-08 | Nếu khi bấm Lưu, tài khoản đã tạo 200 giao dịch trong ngày (đếm theo ngày tạo), thì hệ thống phải không lưu và báo MSG-08. | F1.01 | Must | Kiểm thử | BR-17, DEC-10, DEC-12 |
 | FR-09 | Khi người dùng mở tab Giao dịch, hệ thống phải hiện giao dịch mới nhất lên đầu, nhóm theo ngày, kèm tổng thu và tổng chi của tháng đang xem. | F1.02 | Must | Kiểm thử | Discovery 5.2 |
 | FR-10 | Hệ thống phải cho lọc giao dịch theo tháng, theo loại Thu / Chi và theo danh mục. Thông báo khi lọc không có kết quả: chờ Q-15. | F1.03 | Should | Kiểm thử | Discovery 5.2 |
 | FR-11 | Khi người dùng tìm theo ghi chú, hệ thống phải trả về giao dịch có ghi chú khớp một phần, không phân biệt hoa thường và có dấu / không dấu; không có kết quả thì hiện MSG-27. | F1.03 | Should | Kiểm thử | Discovery 5.2; BA chốt khi viết SRS |
@@ -187,7 +187,9 @@ BR-03 áp dụng ở mục 3.2.
 
 #### Sơ đồ liên quan
 
-- Chưa có. Gợi ý: `/diagram-activity expense-tracking` (thêm giao dịch — Discovery 5.1), `/diagram-state expense-tracking` (lần định kỳ), `/diagram-erd expense-tracking`.
+- Màn hình: [expense-tracking-userflow.md](../../expense-tracking/diagrams/expense-tracking-userflow.md).
+- Sơ đồ dữ liệu: chưa có — gợi ý `/diagram-erd expense-tracking`.
+- Luồng chi tiết, trạng thái của từng chức năng: thuộc FRD, không đưa vào SRS.
 
 ### 3.2 F2 AI Categorization — Tổng quan (F2.01 chi tiết)
 
@@ -197,7 +199,7 @@ BR-03 áp dụng ở mục 3.2.
 | FR-34 | Nếu dịch vụ AI không trả lời trong 3 giây hoặc báo lỗi, thì hệ thống phải bỏ qua đề xuất, hiện danh sách danh mục kèm MSG-21 và vẫn cho lưu bình thường. | F2.01 | Must | Kiểm thử | BR-03, DEC-11 |
 | FR-35 | Hệ thống phải dùng nguồn danh mục của từng giao dịch (giữ đề xuất / tự chọn / tạo mới) để cải thiện đề xuất cho người dùng đó. `[chi tiết hoá sau]` | F2.02 | Should | Phân tích | BR-04; Feature List (**giả định**) |
 
-Quy tắc: BR-03 (đề xuất khi ô danh mục trống; 1 đề xuất; chờ tối đa 3 giây) → FR-33, FR-34 · BR-04 → FR-35. Lỗi: dòng 9 ở mục 3.1. Sơ đồ liên quan: chưa có — gợi ý `/diagram-sequence expense-tracking` (lần gọi dịch vụ AI).
+Quy tắc: BR-03 (đề xuất khi ô danh mục trống; 1 đề xuất; chờ tối đa 3 giây) → FR-33, FR-34 · BR-04 → FR-35. Lỗi: dòng 9 ở mục 3.1. Sơ đồ lần gọi dịch vụ AI: thuộc FRD, không đưa vào SRS.
 
 ### 3.3 F3 Finance Analytics — Tổng quan `[chi tiết hoá sau]`
 

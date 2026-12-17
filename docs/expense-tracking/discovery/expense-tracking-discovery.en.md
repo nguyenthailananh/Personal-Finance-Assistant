@@ -267,6 +267,7 @@ App UI strings are in Vietnamese; the English translation is given for reference
 | DEC-09 | Default category set: 10 Expense, 5 Income (section 8) | Covers common personal spending; "Khác" (Other) for both types |
 | DEC-10 | Limit of 200 transactions/day per account | Blocks junk entry; a normal individual user never reaches it |
 | DEC-11 | Keep the message when the AI exceeds 3 seconds (MSG-21), the notification when recurring is auto-recorded (MSG-23), and the "Awaiting confirmation" list with [Skip] | **Contradiction caught during synthesis:** the round 5–6 drafts lacked these 3 points, unlike what had been agreed earlier → BA chose to keep them, so the user always knows what the system did |
+| DEC-12 | The 200 transactions/day limit (DEC-10) is checked on tapping Save and counted by the transaction's creation date | Blocks junk entry at the moment of saving, matches the user flow. Rejected option: checking on tapping "+" |
 
 ## 13. Open questions
 

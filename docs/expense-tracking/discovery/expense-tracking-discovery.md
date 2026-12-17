@@ -263,6 +263,7 @@ Chưa xác minh được: app nào hiện đề xuất danh mục ngay khi user 
 | DEC-09 | Bộ danh mục mặc định: 10 Chi, 5 Thu (mục 8) | Đủ bao phủ chi tiêu cá nhân phổ biến; có "Khác" cho cả 2 loại |
 | DEC-10 | Giới hạn 200 giao dịch/ngày mỗi tài khoản | Chặn nhập rác; người dùng cá nhân bình thường không chạm tới |
 | DEC-11 | Giữ thông báo khi AI quá 3 giây (MSG-21), thông báo khi định kỳ tự ghi (MSG-23), danh sách "Chờ xác nhận" có [Bỏ qua] | **Mâu thuẫn phát hiện khi tổng hợp:** bản nháp vòng 5–6 không có 3 điểm này, khác với cách đã chốt trước đó → BA chốt giữ, để user luôn biết hệ thống đã làm gì |
+| DEC-12 | Giới hạn 200 giao dịch/ngày (DEC-10) kiểm khi bấm Lưu, đếm theo ngày tạo giao dịch | Chặn nhập rác đúng lúc ghi, khớp user flow. Phương án đã bỏ: kiểm khi bấm "+" |
 
 ## 13. Câu hỏi mở
 

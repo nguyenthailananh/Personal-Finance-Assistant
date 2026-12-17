@@ -43,16 +43,18 @@ Tài liệu chi tiết của từng feature (Discovery Note, Wireframe, User Sto
 ## 1. Quy trình BA & skill
 
 ```
- /feature-discovery ──► /product-scope ──► /feature-list ──► [sơ đồ]  ──► /srs
-   (từng feature)         (cả sản phẩm)      (cả sản phẩm)    (sản phẩm +     (cả sản phẩm)
-                                                               từng feature)      │
-       ┌───────────────────────────────────────────────────────────────────────────┘
+ /feature-discovery ──► /product-scope ──► /feature-list ──► [sơ đồ tổng] ──► /srs
+   (từng feature)         (cả sản phẩm)      (cả sản phẩm)    (cả sản phẩm)    │
+       ┌───────────────────────────────────────────────────────────────────────┘
        ▼
- /wireframe ──► /user-story ──► /frd ──► /test-cases ──► CR ──► Lịch sử / Phiên bản
- (từng feature)
+ /diagram-userflow ──► /wireframe ──► /user-story ──► /frd + [sơ đồ luồng] ──► /test-cases
+ (từng feature)                                        (từng chức năng)         │
+       ┌────────────────────────────────────────────────────────────────────────┘
+       ▼
+ CR ──► Lịch sử / Phiên bản
 ```
 
-`[sơ đồ]` = gọi các skill sơ đồ cần thiết (4a–4h trong bảng dưới), chọn theo [diagram-selection.md](.claude/rules/diagram-selection.md).
+`[sơ đồ tổng]` = 4a context, 4b use case, 4g ERD — sơ đồ cấp sản phẩm mà SRS cần (IEEE 29148), gọi lẻ hoặc qua tầng 2 của `/srs`. `4h` user flow vẽ sau SRS, trước wireframe. `[sơ đồ luồng]` = 4c–4f, vẽ cho từng chức năng khi viết FRD. Chọn theo [diagram-selection.md](.claude/rules/diagram-selection.md).
 
 Mỗi bước là một skill; skill sau đọc đầu ra của các bước trước làm nguồn. Mã `BR / MSG / Q / DEC / F / FR / SCR / US / TC` giữ nguyên xuyên suốt để truy vết.
 
@@ -69,10 +71,10 @@ Mỗi bước là một skill; skill sau đọc đầu ra của các bước tr�
 | 4f | [/diagram-state](.claude/skills/diagram-state/SKILL.md) | `/diagram-state <feature>` | Vòng đời trạng thái của một đối tượng (Mermaid) | Product Scope, Feature List, luồng Discovery | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
 | 4g | [/diagram-erd](.claude/skills/diagram-erd/SKILL.md) | `/diagram-erd <feature>` | Nhóm thông tin được lưu và quan hệ (Mermaid) | Product Scope, Feature List, luồng Discovery | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
 | 4h | [/diagram-userflow](.claude/skills/diagram-userflow/SKILL.md) | `/diagram-userflow <feature>` | Màn hình, chuyển màn, chia flow cho wireframe (Mermaid) | Product Scope, Feature List, luồng Discovery | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
-| 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs [module]` | Đặc tả yêu cầu chung cho cả sản phẩm (IEEE 29148): FR theo mẫu "Khi / Nếu", NFR đo được, lỗi & ngoại lệ, truy vết. Chọn 1 lần chạy tới tầng nào (spec · + sơ đồ · + user flow) và module nào viết chi tiết | Product Scope, Feature List, Discovery, sơ đồ, glossary | [_product/srs/](docs/_product/srs/) | Hoàn thiện |
+| 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs [module]` | Đặc tả yêu cầu chung cho cả sản phẩm (IEEE 29148): FR theo mẫu "Khi / Nếu", NFR đo được, lỗi & ngoại lệ, truy vết. Chọn 1 lần chạy tới tầng nào (spec · + sơ đồ tổng · + user flow) và module nào viết chi tiết | Product Scope, Feature List, Discovery, sơ đồ, glossary | [_product/srs/](docs/_product/srs/) | Hoàn thiện |
 | 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Wireframe từng màn hình, theo các flow đã chia ở user flow | User flow, SRS | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Khung |
 | 7 | [/user-story](.claude/skills/user-story/SKILL.md) | `/user-story <feature>` | User story + tiêu chí chấp nhận (Given/When/Then) | SRS, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Khung |
-| 8 | [/frd](.claude/skills/frd/SKILL.md) | `/frd <feature>` | Đặc tả chi tiết từng chức năng: trường, kiểm tra, thông báo, xử lý | User Story, Wireframe, SRS, BR, MSG | [{feature}/frd/](docs/expense-tracking/frd/) | Khung |
+| 8 | [/frd](.claude/skills/frd/SKILL.md) | `/frd <feature>` | Đặc tả chi tiết từng chức năng: trường, kiểm tra, thông báo, xử lý; sơ đồ luồng / trạng thái / sequence (4c–4f) | User Story, Wireframe, SRS, BR, MSG | [{feature}/frd/](docs/expense-tracking/frd/) | Khung |
 | 9 | [/test-cases](.claude/skills/test-cases/SKILL.md) | `/test-cases <feature>` | Test case + ma trận truy vết FR → US → TC | FRD, tiêu chí chấp nhận, BR, MSG | [{feature}/test/testcases/](docs/expense-tracking/test/testcases/) | Khung |
 
 - Gõ lệnh trong Claude Code (VS Code). AI đưa bản nháp từng vòng, BA trả lời "đồng ý" hoặc sửa; AI xin duyệt trước khi ghi file, mỗi tài liệu ghi 2 bản Việt + Anh.

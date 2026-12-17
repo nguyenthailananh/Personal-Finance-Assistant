@@ -108,7 +108,7 @@ No administrator role in the current scope.
 | FR-05 | When the user taps "Save" with valid data while online, the system shall save the transaction with its category source and show MSG-10 with 2 buttons [Về danh sách] [Thêm khoản khác]. | F1.01 | Must | Test | BR-04, Discovery 5.1 |
 | FR-06 | If the connection is lost when the user taps "Save", then the system shall not save, keep the data on the form and show MSG-05. | F1.01 | Must | Test | BR-06 |
 | FR-07 | When the user taps "Save" several times in a row, the system shall create only 1 transaction. | F1.01 | Must | Test | BR-07 |
-| FR-08 | If the account already has 200 transactions that day, then the system shall block adding more and show MSG-08. | F1.01 | Must | Test | BR-17, DEC-10 |
+| FR-08 | If, on tapping Save, the account has already created 200 transactions that day (counted by creation date), then the system shall not save and shall show MSG-08. | F1.01 | Must | Test | BR-17, DEC-10, DEC-12 |
 | FR-09 | When the user opens the Transactions tab, the system shall show the newest transactions first, grouped by day, with total income and total expense for the month being viewed. | F1.02 | Must | Test | Discovery 5.2 |
 | FR-10 | The system shall allow filtering transactions by month, by Income / Expense type and by category. Message when a filter returns nothing: pending Q-15. | F1.03 | Should | Test | Discovery 5.2 |
 | FR-11 | When the user searches by note, the system shall return transactions whose note partially matches, case-insensitive and accent-insensitive; if nothing is found, show MSG-27. | F1.03 | Should | Test | Discovery 5.2; decided by BA while writing the SRS |
@@ -189,7 +189,9 @@ BR-03 applies in section 3.2.
 
 #### Related diagrams
 
-- None yet. Suggested: `/diagram-activity expense-tracking` (add transaction — Discovery 5.1), `/diagram-state expense-tracking` (recurring occurrence), `/diagram-erd expense-tracking`.
+- Screens: [expense-tracking-userflow.en.md](../../expense-tracking/diagrams/expense-tracking-userflow.en.md).
+- Data diagram: none yet — suggested `/diagram-erd expense-tracking`.
+- Detailed flows and states of each function: belong to the FRD, not the SRS.
 
 ### 3.2 F2 AI Categorization — Overview (F2.01 detailed)
 
@@ -199,7 +201,7 @@ BR-03 applies in section 3.2.
 | FR-34 | If the AI service does not respond within 3 seconds or returns an error, then the system shall skip the suggestion, show the category list with MSG-21 and still allow saving normally. | F2.01 | Must | Test | BR-03, DEC-11 |
 | FR-35 | The system shall use each transaction's category source (kept suggestion / picked manually / newly created) to improve suggestions for that user. `[detail later]` | F2.02 | Should | Analysis | BR-04; Feature List (**assumption**) |
 
-Rules: BR-03 (suggest when the category field is empty; 1 suggestion; wait at most 3 seconds) → FR-33, FR-34 · BR-04 → FR-35. Errors: row 9 in section 3.1. Related diagrams: none yet — suggested `/diagram-sequence expense-tracking` (the call to the AI service).
+Rules: BR-03 (suggest when the category field is empty; 1 suggestion; wait at most 3 seconds) → FR-33, FR-34 · BR-04 → FR-35. Errors: row 9 in section 3.1. Diagram of the call to the AI service: belongs to the FRD, not the SRS.
 
 ### 3.3 F3 Finance Analytics — Overview `[detail later]`
 

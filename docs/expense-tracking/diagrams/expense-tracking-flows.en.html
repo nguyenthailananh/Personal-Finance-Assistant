@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Tracking — Flows</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}
+header{background:#fff;border-bottom:1px solid #d0d7de;padding:16px 32px}
+h1{font-size:22px;margin:0 0 6px}.meta{font-size:13px;color:#57606a}.meta span+span:before{content:" · "}
+main{padding:16px 32px 48px;max-width:1400px}
+section{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:16px 20px;margin:16px 0}
+h2{font-size:17px;margin:0 0 12px}
+.diagram{overflow:auto;text-align:center}.diagram img,.diagram svg{max-width:100%;height:auto}
+.mermaid-src{white-space:pre;font-family:monospace;color:#999;text-align:left}
+.error{color:#cf222e;background:#ffebe9;border:1px solid #ff8182;border-radius:6px;padding:10px;text-align:left;white-space:pre-wrap;font-family:monospace}
+.hint{font-size:12px;color:#57606a}
+details{margin-top:12px;font-size:13px}pre{background:#f6f8fa;padding:12px;overflow:auto;border-radius:6px}
+footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
+</style>
+</head>
+<body>
+<header><h1>Expense Tracking — Flows</h1><div class="meta"><span>Source: <a href="expense-tracking-flows.en.md">expense-tracking-flows.en.md</a></span><span>Status: draft</span><span>Updated: 2026-12-17</span><span><a href="expense-tracking-flows.html">Tiếng Việt</a></span></div></header>
+<main>
+<section>
+<h2>1. Add transaction</h2>
+<div class="diagram mermaid-src" data-i="0">flowchart TD
+    S([&quot;Tap + (F1.01)&quot;])
+    A[&quot;Open form: type Expense,&lt;br/&gt;date today&quot;]
+    B[&quot;Enter type, amount, date&lt;br/&gt;note, photo&quot;]
+    C1{&quot;Data valid?&quot;}
+    E1[&quot;Show field error&lt;br/&gt;MSG-01, 02, 04, 06&quot;]
+    D[&quot;Choose category&lt;br/&gt;(section 1.1)&quot;]
+    L[&quot;Tap Save&quot;]
+    C2{&quot;Category chosen?&quot;}
+    E2[&quot;Show MSG-03&quot;]
+    C3{&quot;Online?&quot;}
+    E3[&quot;MSG-05, keep form&quot;]
+    C4{&quot;Already 200&lt;br/&gt;transactions today?&quot;}
+    E4([&quot;MSG-08, not saved&quot;])
+    SV[&quot;Save transaction and&lt;br/&gt;category source (BR-04)&quot;]
+    M10{&quot;MSG-10: what next?&quot;}
+    E([&quot;Back to list&quot;])
+
+    S --&gt; A
+    A --&gt; B
+    B --&gt; C1
+    C1 --&gt;|&quot;No&quot;| E1
+    E1 --&gt; B
+    C1 --&gt;|&quot;Yes&quot;| D
+    D --&gt; L
+    L --&gt; C2
+    C2 --&gt;|&quot;No&quot;| E2
+    E2 --&gt; D
+    C2 --&gt;|&quot;Yes&quot;| C3
+    C3 --&gt;|&quot;No&quot;| E3
+    E3 --&gt; L
+    C3 --&gt;|&quot;Yes&quot;| C4
+    C4 --&gt;|&quot;Yes&quot;| E4
+    C4 --&gt;|&quot;No&quot;| SV
+    SV --&gt; M10
+    M10 --&gt;|&quot;Back to list&quot;| E
+    M10 --&gt;|&quot;Add another&quot;| A</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    S([&quot;Tap + (F1.01)&quot;])
+    A[&quot;Open form: type Expense,&lt;br/&gt;date today&quot;]
+    B[&quot;Enter type, amount, date&lt;br/&gt;note, photo&quot;]
+    C1{&quot;Data valid?&quot;}
+    E1[&quot;Show field error&lt;br/&gt;MSG-01, 02, 04, 06&quot;]
+    D[&quot;Choose category&lt;br/&gt;(section 1.1)&quot;]
+    L[&quot;Tap Save&quot;]
+    C2{&quot;Category chosen?&quot;}
+    E2[&quot;Show MSG-03&quot;]
+    C3{&quot;Online?&quot;}
+    E3[&quot;MSG-05, keep form&quot;]
+    C4{&quot;Already 200&lt;br/&gt;transactions today?&quot;}
+    E4([&quot;MSG-08, not saved&quot;])
+    SV[&quot;Save transaction and&lt;br/&gt;category source (BR-04)&quot;]
+    M10{&quot;MSG-10: what next?&quot;}
+    E([&quot;Back to list&quot;])
+
+    S --&gt; A
+    A --&gt; B
+    B --&gt; C1
+    C1 --&gt;|&quot;No&quot;| E1
+    E1 --&gt; B
+    C1 --&gt;|&quot;Yes&quot;| D
+    D --&gt; L
+    L --&gt; C2
+    C2 --&gt;|&quot;No&quot;| E2
+    E2 --&gt; D
+    C2 --&gt;|&quot;Yes&quot;| C3
+    C3 --&gt;|&quot;No&quot;| E3
+    E3 --&gt; L
+    C3 --&gt;|&quot;Yes&quot;| C4
+    C4 --&gt;|&quot;Yes&quot;| E4
+    C4 --&gt;|&quot;No&quot;| SV
+    SV --&gt; M10
+    M10 --&gt;|&quot;Back to list&quot;| E
+    M10 --&gt;|&quot;Add another&quot;| A</code></pre></details>
+</section>
+<section>
+<h2>1.1 Choose category</h2>
+<div class="diagram mermaid-src" data-i="1">flowchart TD
+    S([&quot;Open category field&quot;])
+    C1{&quot;Field empty?&quot;}
+    AI[&quot;Send transaction details&lt;br/&gt;to AI service&quot;]
+    C2{&quot;Reply within 3 seconds?&quot;}
+    SG[&quot;Show 1 suggestion&lt;br/&gt;at top of list&quot;]
+    NS[&quot;Show list only&lt;br/&gt;with MSG-21&quot;]
+    LS[&quot;Show categories&lt;br/&gt;of same type&quot;]
+    C3{&quot;User chooses&quot;}
+    N[&quot;Enter new category name&quot;]
+    C4{&quot;Name valid and&lt;br/&gt;under 50?&quot;}
+    E4[&quot;MSG-07 or MSG-08&quot;]
+    E([&quot;Category chosen&lt;br/&gt;source stored (BR-04)&quot;])
+
+    S --&gt; C1
+    C1 --&gt;|&quot;Yes&quot;| AI
+    C1 --&gt;|&quot;No&quot;| LS
+    AI --&gt; C2
+    C2 --&gt;|&quot;Yes&quot;| SG
+    C2 --&gt;|&quot;No&quot;| NS
+    SG --&gt; C3
+    NS --&gt; C3
+    LS --&gt; C3
+    C3 --&gt;|&quot;Keep AI suggestion&quot;| E
+    C3 --&gt;|&quot;Pick existing&quot;| E
+    C3 --&gt;|&quot;Create new&quot;| N
+    N --&gt; C4
+    C4 --&gt;|&quot;No&quot;| E4
+    E4 --&gt; N
+    C4 --&gt;|&quot;Yes&quot;| E</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    S([&quot;Open category field&quot;])
+    C1{&quot;Field empty?&quot;}
+    AI[&quot;Send transaction details&lt;br/&gt;to AI service&quot;]
+    C2{&quot;Reply within 3 seconds?&quot;}
+    SG[&quot;Show 1 suggestion&lt;br/&gt;at top of list&quot;]
+    NS[&quot;Show list only&lt;br/&gt;with MSG-21&quot;]
+    LS[&quot;Show categories&lt;br/&gt;of same type&quot;]
+    C3{&quot;User chooses&quot;}
+    N[&quot;Enter new category name&quot;]
+    C4{&quot;Name valid and&lt;br/&gt;under 50?&quot;}
+    E4[&quot;MSG-07 or MSG-08&quot;]
+    E([&quot;Category chosen&lt;br/&gt;source stored (BR-04)&quot;])
+
+    S --&gt; C1
+    C1 --&gt;|&quot;Yes&quot;| AI
+    C1 --&gt;|&quot;No&quot;| LS
+    AI --&gt; C2
+    C2 --&gt;|&quot;Yes&quot;| SG
+    C2 --&gt;|&quot;No&quot;| NS
+    SG --&gt; C3
+    NS --&gt; C3
+    LS --&gt; C3
+    C3 --&gt;|&quot;Keep AI suggestion&quot;| E
+    C3 --&gt;|&quot;Pick existing&quot;| E
+    C3 --&gt;|&quot;Create new&quot;| N
+    N --&gt; C4
+    C4 --&gt;|&quot;No&quot;| E4
+    E4 --&gt; N
+    C4 --&gt;|&quot;Yes&quot;| E</code></pre></details>
+</section>
+<section>
+<h2>2.1 Edit transaction</h2>
+<div class="diagram mermaid-src" data-i="2">flowchart TD
+    S([&quot;Tap a transaction (F1.04)&quot;])
+    ED[&quot;Edit details, re-choose&lt;br/&gt;category if needed&quot;]
+    C1{&quot;Data valid?&quot;}
+    E1[&quot;Show field error&lt;br/&gt;MSG-01 to 04, 06&quot;]
+    C2{&quot;Online?&quot;}
+    E2[&quot;MSG-05, keep form&quot;]
+    SV[&quot;Update only this&lt;br/&gt;transaction (BR-19)&quot;]
+    E([&quot;MSG-11 Updated&quot;])
+
+    S --&gt; ED
+    ED --&gt; C1
+    C1 --&gt;|&quot;No&quot;| E1
+    E1 --&gt; ED
+    C1 --&gt;|&quot;Yes&quot;| C2
+    C2 --&gt;|&quot;No&quot;| E2
+    E2 --&gt; ED
+    C2 --&gt;|&quot;Yes&quot;| SV
+    SV --&gt; E</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    S([&quot;Tap a transaction (F1.04)&quot;])
+    ED[&quot;Edit details, re-choose&lt;br/&gt;category if needed&quot;]
+    C1{&quot;Data valid?&quot;}
+    E1[&quot;Show field error&lt;br/&gt;MSG-01 to 04, 06&quot;]
+    C2{&quot;Online?&quot;}
+    E2[&quot;MSG-05, keep form&quot;]
+    SV[&quot;Update only this&lt;br/&gt;transaction (BR-19)&quot;]
+    E([&quot;MSG-11 Updated&quot;])
+
+    S --&gt; ED
+    ED --&gt; C1
+    C1 --&gt;|&quot;No&quot;| E1
+    E1 --&gt; ED
+    C1 --&gt;|&quot;Yes&quot;| C2
+    C2 --&gt;|&quot;No&quot;| E2
+    E2 --&gt; ED
+    C2 --&gt;|&quot;Yes&quot;| SV
+    SV --&gt; E</code></pre></details>
+</section>
+<section>
+<h2>2.2 Delete transaction</h2>
+<div class="diagram mermaid-src" data-i="3">flowchart TD
+    S([&quot;Tap Delete in edit form (F1.05)&quot;])
+    C1{&quot;MSG-20: Delete&lt;br/&gt;this transaction?&quot;}
+    BK([&quot;Back to edit form&quot;])
+    C2{&quot;Online?&quot;}
+    E2[&quot;MSG-05, not deleted&quot;]
+    DL[&quot;Permanently delete only&lt;br/&gt;this one (BR-09, BR-19)&quot;]
+    E([&quot;MSG-12 Deleted&quot;])
+
+    S --&gt; C1
+    C1 --&gt;|&quot;Cancel&quot;| BK
+    C1 --&gt;|&quot;Delete&quot;| C2
+    C2 --&gt;|&quot;No&quot;| E2
+    E2 --&gt; BK
+    C2 --&gt;|&quot;Yes&quot;| DL
+    DL --&gt; E</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    S([&quot;Tap Delete in edit form (F1.05)&quot;])
+    C1{&quot;MSG-20: Delete&lt;br/&gt;this transaction?&quot;}
+    BK([&quot;Back to edit form&quot;])
+    C2{&quot;Online?&quot;}
+    E2[&quot;MSG-05, not deleted&quot;]
+    DL[&quot;Permanently delete only&lt;br/&gt;this one (BR-09, BR-19)&quot;]
+    E([&quot;MSG-12 Deleted&quot;])
+
+    S --&gt; C1
+    C1 --&gt;|&quot;Cancel&quot;| BK
+    C1 --&gt;|&quot;Delete&quot;| C2
+    C2 --&gt;|&quot;No&quot;| E2
+    E2 --&gt; BK
+    C2 --&gt;|&quot;Yes&quot;| DL
+    DL --&gt; E</code></pre></details>
+</section>
+<section>
+<h2>3.1 Create, edit category</h2>
+<div class="diagram mermaid-src" data-i="4">flowchart TD
+    S([&quot;Tap create or&lt;br/&gt;tap a category&quot;])
+    N[&quot;Enter / edit name, icon&lt;br/&gt;type (create only)&quot;]
+    C1{&quot;Name 2–30 characters,&lt;br/&gt;not a duplicate?&quot;}
+    E1[&quot;Show MSG-07&quot;]
+    C2{&quot;Creating and already&lt;br/&gt;50 custom categories?&quot;}
+    E2([&quot;MSG-08, not created&quot;])
+    E([&quot;Category saved&quot;])
+
+    S --&gt; N
+    N --&gt; C1
+    C1 --&gt;|&quot;No&quot;| E1
+    E1 --&gt; N
+    C1 --&gt;|&quot;Yes&quot;| C2
+    C2 --&gt;|&quot;Yes&quot;| E2
+    C2 --&gt;|&quot;No&quot;| E</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    S([&quot;Tap create or&lt;br/&gt;tap a category&quot;])
+    N[&quot;Enter / edit name, icon&lt;br/&gt;type (create only)&quot;]
+    C1{&quot;Name 2–30 characters,&lt;br/&gt;not a duplicate?&quot;}
+    E1[&quot;Show MSG-07&quot;]
+    C2{&quot;Creating and already&lt;br/&gt;50 custom categories?&quot;}
+    E2([&quot;MSG-08, not created&quot;])
+    E([&quot;Category saved&quot;])
+
+    S --&gt; N
+    N --&gt; C1
+    C1 --&gt;|&quot;No&quot;| E1
+    E1 --&gt; N
+    C1 --&gt;|&quot;Yes&quot;| C2
+    C2 --&gt;|&quot;Yes&quot;| E2
+    C2 --&gt;|&quot;No&quot;| E</code></pre></details>
+</section>
+<section>
+<h2>3.2 Delete a custom category</h2>
+<div class="diagram mermaid-src" data-i="5">flowchart TD
+    S([&quot;Tap delete custom category&quot;])
+    C1{&quot;Used by transactions or&lt;br/&gt;recurring templates?&quot;}
+    M24{&quot;MSG-24: choose a&lt;br/&gt;replacement category&quot;}
+    MV[&quot;Move transactions and&lt;br/&gt;templates to chosen one&quot;]
+    C2{&quot;Confirm delete?&lt;br/&gt;[assumption] (Q-17)&quot;}
+    BK([&quot;Not deleted&quot;])
+    E([&quot;Category deleted&quot;])
+
+    S --&gt; C1
+    C1 --&gt;|&quot;Yes&quot;| M24
+    M24 --&gt;|&quot;Confirm&quot;| MV
+    M24 --&gt;|&quot;Cancel [assumption]&quot;| BK
+    MV --&gt; E
+    C1 --&gt;|&quot;No&quot;| C2
+    C2 --&gt;|&quot;Delete&quot;| E
+    C2 --&gt;|&quot;Cancel&quot;| BK</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    S([&quot;Tap delete custom category&quot;])
+    C1{&quot;Used by transactions or&lt;br/&gt;recurring templates?&quot;}
+    M24{&quot;MSG-24: choose a&lt;br/&gt;replacement category&quot;}
+    MV[&quot;Move transactions and&lt;br/&gt;templates to chosen one&quot;]
+    C2{&quot;Confirm delete?&lt;br/&gt;[assumption] (Q-17)&quot;}
+    BK([&quot;Not deleted&quot;])
+    E([&quot;Category deleted&quot;])
+
+    S --&gt; C1
+    C1 --&gt;|&quot;Yes&quot;| M24
+    M24 --&gt;|&quot;Confirm&quot;| MV
+    M24 --&gt;|&quot;Cancel [assumption]&quot;| BK
+    MV --&gt; E
+    C1 --&gt;|&quot;No&quot;| C2
+    C2 --&gt;|&quot;Delete&quot;| E
+    C2 --&gt;|&quot;Cancel&quot;| BK</code></pre></details>
+</section>
+</main>
+<footer>Generated from the .md file — do not edit by hand. Regenerate: node _scripts/render-diagrams.js</footer>
+<script type="module">
+const els = document.querySelectorAll(".mermaid-src");
+if (els.length) {
+  let mermaid;
+  try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")).default; }
+  catch (e) { els.forEach(el => { el.className = "error"; el.textContent = "Could not load the Mermaid library — an Internet connection is needed."; }); }
+  if (mermaid) {
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true, nodeSpacing: 60, rankSpacing: 110, padding: 12 } });
+    for (const el of els) {
+      const src = el.textContent;
+      try { const r = await mermaid.render("d" + el.dataset.i, src); el.className = "diagram"; el.innerHTML = r.svg; }
+      catch (e) { el.className = "error"; el.textContent = "Diagram syntax error" + ":\n" + (e && e.message ? e.message : e); }
+    }
+  }
+}
+</script>
+</body>
+</html>

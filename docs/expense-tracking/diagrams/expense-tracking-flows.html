@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Tracking — Flows</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}
+header{background:#fff;border-bottom:1px solid #d0d7de;padding:16px 32px}
+h1{font-size:22px;margin:0 0 6px}.meta{font-size:13px;color:#57606a}.meta span+span:before{content:" · "}
+main{padding:16px 32px 48px;max-width:1400px}
+section{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:16px 20px;margin:16px 0}
+h2{font-size:17px;margin:0 0 12px}
+.diagram{overflow:auto;text-align:center}.diagram img,.diagram svg{max-width:100%;height:auto}
+.mermaid-src{white-space:pre;font-family:monospace;color:#999;text-align:left}
+.error{color:#cf222e;background:#ffebe9;border:1px solid #ff8182;border-radius:6px;padding:10px;text-align:left;white-space:pre-wrap;font-family:monospace}
+.hint{font-size:12px;color:#57606a}
+details{margin-top:12px;font-size:13px}pre{background:#f6f8fa;padding:12px;overflow:auto;border-radius:6px}
+footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
+</style>
+</head>
+<body>
+<header><h1>Expense Tracking — Flows</h1><div class="meta"><span>Nguồn: <a href="expense-tracking-flows.md">expense-tracking-flows.md</a></span><span>Trạng thái: draft</span><span>Cập nhật: 2026-12-17</span><span><a href="expense-tracking-flows.en.html">English</a></span></div></header>
+<main>
+<section>
+<h2>1. Thêm giao dịch</h2>
+<div class="diagram mermaid-src" data-i="0">flowchart TD
+    S([&quot;Bấm + (F1.01)&quot;])
+    A[&quot;Mở form: loại Chi,&lt;br/&gt;ngày hôm nay&quot;]
+    B[&quot;Nhập loại, số tiền, ngày&lt;br/&gt;ghi chú, ảnh&quot;]
+    C1{&quot;Dữ liệu hợp lệ?&quot;}
+    E1[&quot;Báo lỗi tại ô&lt;br/&gt;MSG-01, 02, 04, 06&quot;]
+    D[&quot;Chọn danh mục&lt;br/&gt;(mục 1.1)&quot;]
+    L[&quot;Bấm Lưu&quot;]
+    C2{&quot;Đã chọn danh mục?&quot;}
+    E2[&quot;Báo MSG-03&quot;]
+    C3{&quot;Có mạng?&quot;}
+    E3[&quot;MSG-05, giữ form&quot;]
+    C4{&quot;Đã tạo đủ 200&lt;br/&gt;giao dịch hôm nay?&quot;}
+    E4([&quot;MSG-08, không lưu&quot;])
+    SV[&quot;Lưu giao dịch và&lt;br/&gt;nguồn danh mục (BR-04)&quot;]
+    M10{&quot;MSG-10: làm gì tiếp?&quot;}
+    E([&quot;Về danh sách&quot;])
+
+    S --&gt; A
+    A --&gt; B
+    B --&gt; C1
+    C1 --&gt;|&quot;Không&quot;| E1
+    E1 --&gt; B
+    C1 --&gt;|&quot;Có&quot;| D
+    D --&gt; L
+    L --&gt; C2
+    C2 --&gt;|&quot;Không&quot;| E2
+    E2 --&gt; D
+    C2 --&gt;|&quot;Có&quot;| C3
+    C3 --&gt;|&quot;Không&quot;| E3
+    E3 --&gt; L
+    C3 --&gt;|&quot;Có&quot;| C4
+    C4 --&gt;|&quot;Có&quot;| E4
+    C4 --&gt;|&quot;Không&quot;| SV
+    SV --&gt; M10
+    M10 --&gt;|&quot;Về danh sách&quot;| E
+    M10 --&gt;|&quot;Thêm khoản khác&quot;| A</div>
+<details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
+    S([&quot;Bấm + (F1.01)&quot;])
+    A[&quot;Mở form: loại Chi,&lt;br/&gt;ngày hôm nay&quot;]
+    B[&quot;Nhập loại, số tiền, ngày&lt;br/&gt;ghi chú, ảnh&quot;]
+    C1{&quot;Dữ liệu hợp lệ?&quot;}
+    E1[&quot;Báo lỗi tại ô&lt;br/&gt;MSG-01, 02, 04, 06&quot;]
+    D[&quot;Chọn danh mục&lt;br/&gt;(mục 1.1)&quot;]
+    L[&quot;Bấm Lưu&quot;]
+    C2{&quot;Đã chọn danh mục?&quot;}
+    E2[&quot;Báo MSG-03&quot;]
+    C3{&quot;Có mạng?&quot;}
+    E3[&quot;MSG-05, giữ form&quot;]
+    C4{&quot;Đã tạo đủ 200&lt;br/&gt;giao dịch hôm nay?&quot;}
+    E4([&quot;MSG-08, không lưu&quot;])
+    SV[&quot;Lưu giao dịch và&lt;br/&gt;nguồn danh mục (BR-04)&quot;]
+    M10{&quot;MSG-10: làm gì tiếp?&quot;}
+    E([&quot;Về danh sách&quot;])
+
+    S --&gt; A
+    A --&gt; B
+    B --&gt; C1
+    C1 --&gt;|&quot;Không&quot;| E1
+    E1 --&gt; B
+    C1 --&gt;|&quot;Có&quot;| D
+    D --&gt; L
+    L --&gt; C2
+    C2 --&gt;|&quot;Không&quot;| E2
+    E2 --&gt; D
+    C2 --&gt;|&quot;Có&quot;| C3
+    C3 --&gt;|&quot;Không&quot;| E3
+    E3 --&gt; L
+    C3 --&gt;|&quot;Có&quot;| C4
+    C4 --&gt;|&quot;Có&quot;| E4
+    C4 --&gt;|&quot;Không&quot;| SV
+    SV --&gt; M10
+    M10 --&gt;|&quot;Về danh sách&quot;| E
+    M10 --&gt;|&quot;Thêm khoản khác&quot;| A</code></pre></details>
+</section>
+<section>
+<h2>1.1 Chọn danh mục</h2>
+<div class="diagram mermaid-src" data-i="1">flowchart TD
+    S([&quot;Mở ô danh mục&quot;])
+    C1{&quot;Ô đang trống?&quot;}
+    AI[&quot;Gửi thông tin giao dịch&lt;br/&gt;cho dịch vụ AI&quot;]
+    C2{&quot;Trả lời trong 3 giây?&quot;}
+    SG[&quot;Hiện 1 đề xuất&lt;br/&gt;ở đầu danh sách&quot;]
+    NS[&quot;Chỉ hiện danh sách&lt;br/&gt;kèm MSG-21&quot;]
+    LS[&quot;Hiện danh mục&lt;br/&gt;cùng loại&quot;]
+    C3{&quot;Người dùng chọn&quot;}
+    N[&quot;Nhập tên danh mục mới&quot;]
+    C4{&quot;Tên hợp lệ và&lt;br/&gt;chưa đủ 50?&quot;}
+    E4[&quot;MSG-07 hoặc MSG-08&quot;]
+    E([&quot;Đã chọn danh mục&lt;br/&gt;ghi nguồn (BR-04)&quot;])
+
+    S --&gt; C1
+    C1 --&gt;|&quot;Có&quot;| AI
+    C1 --&gt;|&quot;Không&quot;| LS
+    AI --&gt; C2
+    C2 --&gt;|&quot;Có&quot;| SG
+    C2 --&gt;|&quot;Không&quot;| NS
+    SG --&gt; C3
+    NS --&gt; C3
+    LS --&gt; C3
+    C3 --&gt;|&quot;Giữ đề xuất AI&quot;| E
+    C3 --&gt;|&quot;Chọn có sẵn&quot;| E
+    C3 --&gt;|&quot;Tạo mới&quot;| N
+    N --&gt; C4
+    C4 --&gt;|&quot;Không&quot;| E4
+    E4 --&gt; N
+    C4 --&gt;|&quot;Có&quot;| E</div>
+<details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
+    S([&quot;Mở ô danh mục&quot;])
+    C1{&quot;Ô đang trống?&quot;}
+    AI[&quot;Gửi thông tin giao dịch&lt;br/&gt;cho dịch vụ AI&quot;]
+    C2{&quot;Trả lời trong 3 giây?&quot;}
+    SG[&quot;Hiện 1 đề xuất&lt;br/&gt;ở đầu danh sách&quot;]
+    NS[&quot;Chỉ hiện danh sách&lt;br/&gt;kèm MSG-21&quot;]
+    LS[&quot;Hiện danh mục&lt;br/&gt;cùng loại&quot;]
+    C3{&quot;Người dùng chọn&quot;}
+    N[&quot;Nhập tên danh mục mới&quot;]
+    C4{&quot;Tên hợp lệ và&lt;br/&gt;chưa đủ 50?&quot;}
+    E4[&quot;MSG-07 hoặc MSG-08&quot;]
+    E([&quot;Đã chọn danh mục&lt;br/&gt;ghi nguồn (BR-04)&quot;])
+
+    S --&gt; C1
+    C1 --&gt;|&quot;Có&quot;| AI
+    C1 --&gt;|&quot;Không&quot;| LS
+    AI --&gt; C2
+    C2 --&gt;|&quot;Có&quot;| SG
+    C2 --&gt;|&quot;Không&quot;| NS
+    SG --&gt; C3
+    NS --&gt; C3
+    LS --&gt; C3
+    C3 --&gt;|&quot;Giữ đề xuất AI&quot;| E
+    C3 --&gt;|&quot;Chọn có sẵn&quot;| E
+    C3 --&gt;|&quot;Tạo mới&quot;| N
+    N --&gt; C4
+    C4 --&gt;|&quot;Không&quot;| E4
+    E4 --&gt; N
+    C4 --&gt;|&quot;Có&quot;| E</code></pre></details>
+</section>
+<section>
+<h2>2.1 Sửa giao dịch</h2>
+<div class="diagram mermaid-src" data-i="2">flowchart TD
+    S([&quot;Bấm vào giao dịch (F1.04)&quot;])
+    ED[&quot;Sửa thông tin, chọn lại&lt;br/&gt;danh mục nếu cần&quot;]
+    C1{&quot;Dữ liệu hợp lệ?&quot;}
+    E1[&quot;Báo lỗi tại ô&lt;br/&gt;MSG-01 đến 04, 06&quot;]
+    C2{&quot;Có mạng?&quot;}
+    E2[&quot;MSG-05, giữ form&quot;]
+    SV[&quot;Cập nhật chỉ giao dịch&lt;br/&gt;này (BR-19)&quot;]
+    E([&quot;MSG-11 Đã cập nhật&quot;])
+
+    S --&gt; ED
+    ED --&gt; C1
+    C1 --&gt;|&quot;Không&quot;| E1
+    E1 --&gt; ED
+    C1 --&gt;|&quot;Có&quot;| C2
+    C2 --&gt;|&quot;Không&quot;| E2
+    E2 --&gt; ED
+    C2 --&gt;|&quot;Có&quot;| SV
+    SV --&gt; E</div>
+<details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
+    S([&quot;Bấm vào giao dịch (F1.04)&quot;])
+    ED[&quot;Sửa thông tin, chọn lại&lt;br/&gt;danh mục nếu cần&quot;]
+    C1{&quot;Dữ liệu hợp lệ?&quot;}
+    E1[&quot;Báo lỗi tại ô&lt;br/&gt;MSG-01 đến 04, 06&quot;]
+    C2{&quot;Có mạng?&quot;}
+    E2[&quot;MSG-05, giữ form&quot;]
+    SV[&quot;Cập nhật chỉ giao dịch&lt;br/&gt;này (BR-19)&quot;]
+    E([&quot;MSG-11 Đã cập nhật&quot;])
+
+    S --&gt; ED
+    ED --&gt; C1
+    C1 --&gt;|&quot;Không&quot;| E1
+    E1 --&gt; ED
+    C1 --&gt;|&quot;Có&quot;| C2
+    C2 --&gt;|&quot;Không&quot;| E2
+    E2 --&gt; ED
+    C2 --&gt;|&quot;Có&quot;| SV
+    SV --&gt; E</code></pre></details>
+</section>
+<section>
+<h2>2.2 Xoá giao dịch</h2>
+<div class="diagram mermaid-src" data-i="3">flowchart TD
+    S([&quot;Bấm Xoá trong form sửa (F1.05)&quot;])
+    C1{&quot;MSG-20: Xoá&lt;br/&gt;giao dịch này?&quot;}
+    BK([&quot;Quay lại form sửa&quot;])
+    C2{&quot;Có mạng?&quot;}
+    E2[&quot;MSG-05, không xoá&quot;]
+    DL[&quot;Xoá hẳn chỉ giao dịch&lt;br/&gt;này (BR-09, BR-19)&quot;]
+    E([&quot;MSG-12 Đã xoá&quot;])
+
+    S --&gt; C1
+    C1 --&gt;|&quot;Huỷ&quot;| BK
+    C1 --&gt;|&quot;Xoá&quot;| C2
+    C2 --&gt;|&quot;Không&quot;| E2
+    E2 --&gt; BK
+    C2 --&gt;|&quot;Có&quot;| DL
+    DL --&gt; E</div>
+<details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
+    S([&quot;Bấm Xoá trong form sửa (F1.05)&quot;])
+    C1{&quot;MSG-20: Xoá&lt;br/&gt;giao dịch này?&quot;}
+    BK([&quot;Quay lại form sửa&quot;])
+    C2{&quot;Có mạng?&quot;}
+    E2[&quot;MSG-05, không xoá&quot;]
+    DL[&quot;Xoá hẳn chỉ giao dịch&lt;br/&gt;này (BR-09, BR-19)&quot;]
+    E([&quot;MSG-12 Đã xoá&quot;])
+
+    S --&gt; C1
+    C1 --&gt;|&quot;Huỷ&quot;| BK
+    C1 --&gt;|&quot;Xoá&quot;| C2
+    C2 --&gt;|&quot;Không&quot;| E2
+    E2 --&gt; BK
+    C2 --&gt;|&quot;Có&quot;| DL
+    DL --&gt; E</code></pre></details>
+</section>
+<section>
+<h2>3.1 Tạo, sửa danh mục</h2>
+<div class="diagram mermaid-src" data-i="4">flowchart TD
+    S([&quot;Bấm tạo mới hoặc&lt;br/&gt;bấm vào danh mục&quot;])
+    N[&quot;Nhập / sửa tên, biểu tượng&lt;br/&gt;loại (chỉ khi tạo mới)&quot;]
+    C1{&quot;Tên 2–30 ký tự,&lt;br/&gt;chưa trùng?&quot;}
+    E1[&quot;Báo MSG-07&quot;]
+    C2{&quot;Tạo mới và đã có&lt;br/&gt;50 danh mục tự tạo?&quot;}
+    E2([&quot;MSG-08, không tạo&quot;])
+    E([&quot;Đã lưu danh mục&quot;])
+
+    S --&gt; N
+    N --&gt; C1
+    C1 --&gt;|&quot;Không&quot;| E1
+    E1 --&gt; N
+    C1 --&gt;|&quot;Có&quot;| C2
+    C2 --&gt;|&quot;Có&quot;| E2
+    C2 --&gt;|&quot;Không&quot;| E</div>
+<details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
+    S([&quot;Bấm tạo mới hoặc&lt;br/&gt;bấm vào danh mục&quot;])
+    N[&quot;Nhập / sửa tên, biểu tượng&lt;br/&gt;loại (chỉ khi tạo mới)&quot;]
+    C1{&quot;Tên 2–30 ký tự,&lt;br/&gt;chưa trùng?&quot;}
+    E1[&quot;Báo MSG-07&quot;]
+    C2{&quot;Tạo mới và đã có&lt;br/&gt;50 danh mục tự tạo?&quot;}
+    E2([&quot;MSG-08, không tạo&quot;])
+    E([&quot;Đã lưu danh mục&quot;])
+
+    S --&gt; N
+    N --&gt; C1
+    C1 --&gt;|&quot;Không&quot;| E1
+    E1 --&gt; N
+    C1 --&gt;|&quot;Có&quot;| C2
+    C2 --&gt;|&quot;Có&quot;| E2
+    C2 --&gt;|&quot;Không&quot;| E</code></pre></details>
+</section>
+<section>
+<h2>3.2 Xoá danh mục tự tạo</h2>
+<div class="diagram mermaid-src" data-i="5">flowchart TD
+    S([&quot;Bấm xoá danh mục tự tạo&quot;])
+    C1{&quot;Đang có giao dịch hoặc&lt;br/&gt;mẫu định kỳ?&quot;}
+    M24{&quot;MSG-24: chọn danh mục&lt;br/&gt;thay thế&quot;}
+    MV[&quot;Chuyển giao dịch và mẫu&lt;br/&gt;sang danh mục đã chọn&quot;]
+    C2{&quot;Xác nhận xoá?&lt;br/&gt;[giả định] (Q-17)&quot;}
+    BK([&quot;Không xoá&quot;])
+    E([&quot;Đã xoá danh mục&quot;])
+
+    S --&gt; C1
+    C1 --&gt;|&quot;Có&quot;| M24
+    M24 --&gt;|&quot;Xác nhận&quot;| MV
+    M24 --&gt;|&quot;Huỷ [giả định]&quot;| BK
+    MV --&gt; E
+    C1 --&gt;|&quot;Không&quot;| C2
+    C2 --&gt;|&quot;Xoá&quot;| E
+    C2 --&gt;|&quot;Huỷ&quot;| BK</div>
+<details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
+    S([&quot;Bấm xoá danh mục tự tạo&quot;])
+    C1{&quot;Đang có giao dịch hoặc&lt;br/&gt;mẫu định kỳ?&quot;}
+    M24{&quot;MSG-24: chọn danh mục&lt;br/&gt;thay thế&quot;}
+    MV[&quot;Chuyển giao dịch và mẫu&lt;br/&gt;sang danh mục đã chọn&quot;]
+    C2{&quot;Xác nhận xoá?&lt;br/&gt;[giả định] (Q-17)&quot;}
+    BK([&quot;Không xoá&quot;])
+    E([&quot;Đã xoá danh mục&quot;])
+
+    S --&gt; C1
+    C1 --&gt;|&quot;Có&quot;| M24
+    M24 --&gt;|&quot;Xác nhận&quot;| MV
+    M24 --&gt;|&quot;Huỷ [giả định]&quot;| BK
+    MV --&gt; E
+    C1 --&gt;|&quot;Không&quot;| C2
+    C2 --&gt;|&quot;Xoá&quot;| E
+    C2 --&gt;|&quot;Huỷ&quot;| BK</code></pre></details>
+</section>
+</main>
+<footer>Tự sinh từ file .md — không sửa tay. Sinh lại: node _scripts/render-diagrams.js</footer>
+<script type="module">
+const els = document.querySelectorAll(".mermaid-src");
+if (els.length) {
+  let mermaid;
+  try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")).default; }
+  catch (e) { els.forEach(el => { el.className = "error"; el.textContent = "Không tải được thư viện Mermaid — cần kết nối Internet."; }); }
+  if (mermaid) {
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true, nodeSpacing: 60, rankSpacing: 110, padding: 12 } });
+    for (const el of els) {
+      const src = el.textContent;
+      try { const r = await mermaid.render("d" + el.dataset.i, src); el.className = "diagram"; el.innerHTML = r.svg; }
+      catch (e) { el.className = "error"; el.textContent = "Sơ đồ bị lỗi cú pháp" + ":\n" + (e && e.message ? e.message : e); }
+    }
+  }
+}
+</script>
+</body>
+</html>

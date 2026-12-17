@@ -43,16 +43,18 @@ Detailed per-feature documents (Discovery Note, Wireframe, User Story, FRD, Test
 ## 1. BA workflow & skills
 
 ```
- /feature-discovery ──► /product-scope ──► /feature-list ──► [diagram] ──► /srs
-   (per feature)          (whole product)    (whole product)  (product +      (whole product)
-                                                               per feature)       │
-       ┌───────────────────────────────────────────────────────────────────────────┘
+ /feature-discovery ──► /product-scope ──► /feature-list ──► [overview diagrams] ──► /srs
+   (per feature)          (whole product)    (whole product)  (whole product)         │
+       ┌──────────────────────────────────────────────────────────────────────────────┘
        ▼
- /wireframe ──► /user-story ──► /frd ──► /test-cases ──► CR ──► History / Versions
- (per feature)
+ /diagram-userflow ──► /wireframe ──► /user-story ──► /frd + [flow diagrams] ──► /test-cases
+ (per feature)                                         (per function)             │
+       ┌──────────────────────────────────────────────────────────────────────────┘
+       ▼
+ CR ──► History / Versions
 ```
 
-`[diagram]` = run the diagram skills that are needed (4a–4h in the table below), chosen via [diagram-selection.md](.claude/rules/diagram-selection.md).
+`[overview diagrams]` = 4a context, 4b use case, 4g ERD — the product-level diagrams the SRS needs (IEEE 29148), run on their own or via tier 2 of `/srs`. `4h` user flow is drawn after the SRS, before wireframes. `[flow diagrams]` = 4c–4f, drawn per function while writing the FRD. Chosen via [diagram-selection.md](.claude/rules/diagram-selection.md).
 
 Each step is a skill; each skill reads the outputs of earlier steps as its source. `BR / MSG / Q / DEC / F / FR / SCR / US / TC` codes stay unchanged throughout for traceability.
 
@@ -69,10 +71,10 @@ Each step is a skill; each skill reads the outputs of earlier steps as its sourc
 | 4f | [/diagram-state](.claude/skills/diagram-state/SKILL.md) | `/diagram-state <feature>` | State lifecycle of an object (Mermaid) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
 | 4g | [/diagram-erd](.claude/skills/diagram-erd/SKILL.md) | `/diagram-erd <feature>` | Stored information groups and relations (Mermaid) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
 | 4h | [/diagram-userflow](.claude/skills/diagram-userflow/SKILL.md) | `/diagram-userflow <feature>` | Screens, transitions, flow split for wireframes (Mermaid) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
-| 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs [module]` | One requirements specification for the whole product (IEEE 29148): FRs in "When / If" form, measurable NFRs, errors & exceptions, traceability. Choose once how far to run (spec · + diagrams · + user flow) and which modules are detailed | Product Scope, Feature List, Discovery, diagrams, glossary | [_product/srs/](docs/_product/srs/) | Complete |
+| 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs [module]` | One requirements specification for the whole product (IEEE 29148): FRs in "When / If" form, measurable NFRs, errors & exceptions, traceability. Choose once how far to run (spec · + overview diagrams · + user flow) and which modules are detailed | Product Scope, Feature List, Discovery, diagrams, glossary | [_product/srs/](docs/_product/srs/) | Complete |
 | 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Wireframe per screen, following the flows split in the user flow | User flow, SRS | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Skeleton |
 | 7 | [/user-story](.claude/skills/user-story/SKILL.md) | `/user-story <feature>` | User stories + acceptance criteria (Given/When/Then) | SRS, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Skeleton |
-| 8 | [/frd](.claude/skills/frd/SKILL.md) | `/frd <feature>` | Detailed spec per function: fields, validation, messages, processing | User Story, Wireframe, SRS, BR, MSG | [{feature}/frd/](docs/expense-tracking/frd/) | Skeleton |
+| 8 | [/frd](.claude/skills/frd/SKILL.md) | `/frd <feature>` | Detailed spec per function: fields, validation, messages, processing; flow / state / sequence diagrams (4c–4f) | User Story, Wireframe, SRS, BR, MSG | [{feature}/frd/](docs/expense-tracking/frd/) | Skeleton |
 | 9 | [/test-cases](.claude/skills/test-cases/SKILL.md) | `/test-cases <feature>` | Test cases + FR → US → TC traceability matrix | FRD, acceptance criteria, BR, MSG | [{feature}/test/testcases/](docs/expense-tracking/test/testcases/) | Skeleton |
 
 - Type the command in Claude Code (VS Code). The AI drafts each round, the BA replies "agree" or corrects it; the AI asks for approval before writing files, and every document is written in Vietnamese + English.
