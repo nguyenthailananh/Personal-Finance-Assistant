@@ -1,11 +1,11 @@
 ---
-name: context-diagram
-description: Vẽ sơ đồ bối cảnh cấp sản phẩm (Mermaid flowchart) — sản phẩm, người dùng, dịch vụ ngoài và các module nối nhau thế nào, mỗi mũi tên ghi dữ liệu / hành động. Ghi vào `docs/_product/diagrams/{product}-context.md` + HTML. Dùng `/context-diagram`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
+name: diagram-context
+description: Vẽ sơ đồ bối cảnh cấp sản phẩm (Mermaid flowchart) — sản phẩm, người dùng, dịch vụ ngoài và các module nối nhau thế nào, mỗi mũi tên ghi dữ liệu / hành động. Ghi vào `docs/_product/diagrams/{product}-context.md` + HTML. Dùng `/diagram-context`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
 user-invocable: true
 argument-hint: "[ghi chú, tuỳ chọn]"
 ---
 
-# /context-diagram — Context & luồng module (Mermaid)
+# /diagram-context — Context & luồng module (Mermaid)
 
 Bức tranh một trang về sản phẩm, gồm 2 mục:
 1. **Context** — sản phẩm là một khối; xung quanh là người dùng và dịch vụ ngoài; mũi tên ghi trao đổi gì.
@@ -38,7 +38,7 @@ Thiếu `product-scope.md` → dừng, gợi ý `/product-scope`.
 
 ## Các bước
 
-Như `/activity` (đọc nguồn → liệt kê nút + mũi tên → duyệt → ghi → kiểm tra → BA xem HTML, sửa tối đa 3 lần khi gọi lẻ).
+Như `/diagram-activity` (đọc nguồn → liệt kê nút + mũi tên → duyệt → ghi → kiểm tra → BA xem HTML, sửa tối đa 3 lần khi gọi lẻ).
 
 ## Tự kiểm nghiệp vụ (mức 4)
 

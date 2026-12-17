@@ -1,11 +1,11 @@
 ---
-name: sequence
-description: Vẽ sơ đồ sequence (Mermaid) cho trao đổi theo thời gian giữa Người dùng, App và dịch vụ ngoài (Dịch vụ AI…) — gồm chờ, hết giờ, trả lời lỗi. Ghi vào `docs/{feature}/diagrams/{feature}-flows.md` + HTML. Dùng `/sequence <feature> [tên luồng]`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
+name: diagram-sequence
+description: Vẽ sơ đồ sequence (Mermaid) cho trao đổi theo thời gian giữa Người dùng, App và dịch vụ ngoài (Dịch vụ AI…) — gồm chờ, hết giờ, trả lời lỗi. Ghi vào `docs/{feature}/diagrams/{feature}-flows.md` + HTML. Dùng `/diagram-sequence <feature> [tên luồng]`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
 user-invocable: true
 argument-hint: "<feature> [tên luồng]"
 ---
 
-# /sequence — Sequence (Mermaid)
+# /diagram-sequence — Sequence (Mermaid)
 
 Cho thấy **ai gửi gì cho ai, theo thứ tự nào, chờ bao lâu, lỗi thì sao**. Hợp nhất với các feature gọi dịch vụ AI (ai-categorization, ai-chatbot).
 
@@ -15,8 +15,8 @@ Cho thấy **ai gửi gì cho ai, theo thứ tự nào, chờ bao lâu, lỗi th
 
 | Dùng | Không dùng → thay bằng |
 |---|---|
-| ≥ 2 bên trao đổi, có gọi dịch vụ ngoài, có thời gian chờ / hết giờ / trả lời lỗi | Chỉ 1 vai trò, không gọi ngoài → `/activity` |
-| | Cần cho thấy vòng đời trạng thái của một đối tượng → `/state` |
+| ≥ 2 bên trao đổi, có gọi dịch vụ ngoài, có thời gian chờ / hết giờ / trả lời lỗi | Chỉ 1 vai trò, không gọi ngoài → `/diagram-activity` |
+| | Cần cho thấy vòng đời trạng thái của một đối tượng → `/diagram-state` |
 
 ## Đầu vào
 
@@ -40,7 +40,7 @@ Luồng, giới hạn thời gian, thông báo, ngoại lệ (dịch vụ lỗi 
 
 ## Các bước
 
-Như `/activity` (đọc nguồn → liệt kê tình huống → duyệt → ghi → kiểm tra → BA xem HTML, sửa tối đa 3 lần khi gọi lẻ).
+Như `/diagram-activity` (đọc nguồn → liệt kê tình huống → duyệt → ghi → kiểm tra → BA xem HTML, sửa tối đa 3 lần khi gọi lẻ).
 
 ## Tự kiểm nghiệp vụ (mức 4)
 

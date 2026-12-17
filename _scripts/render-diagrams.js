@@ -336,7 +336,7 @@ function lintPlantuml(b) {
     if (laneCount > 0) {
       const firstStep = nonEmpty.findIndex(function (x) { return x.t === 'start' || x.t[0] === ':'; });
       if (firstStep >= 0 && firstStep < firstLaneAt) issue(out, 'warn', 'struct', nonEmpty[firstStep].ln, 'Bước đầu tiên nằm ngoài lane', 'đặt |Vai trò| trước start');
-      if (laneCount < 3) issue(out, 'warn', 'struct', b.line, 'Swimlane chỉ có ' + laneCount + ' vai trò', 'cân nhắc /activity (Mermaid) — diagram-selection.md mục 2');
+      if (laneCount < 3) issue(out, 'warn', 'struct', b.line, 'Swimlane chỉ có ' + laneCount + ' vai trò', 'cân nhắc /diagram-activity (Mermaid) — diagram-selection.md mục 2');
     }
   }
   return out;

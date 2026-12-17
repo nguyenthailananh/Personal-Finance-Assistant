@@ -48,14 +48,14 @@ Frontmatter mọi tài liệu: `type`, `feature`, `status` (`draft → in-review
 | `/feature-discovery` | Discovery | `docs/{feature}/discovery/` | Hoàn thiện |
 | `/product-scope` | Product Scope | `docs/_product/product-scope.md` | Hoàn thiện |
 | `/feature-list` | Feature List | `docs/_product/feature-list.md` | Hoàn thiện |
-| `/context-diagram` | Diagrams | `docs/_product/diagrams/{product}-context.md` | Hoàn thiện |
-| `/usecase-diagram` | Diagrams | `docs/_product/diagrams/{product}-usecase.md` | Hoàn thiện |
-| `/activity` | Diagrams | `docs/{feature}/diagrams/{feature}-flows.md` | Hoàn thiện |
-| `/activity-swimlane` | Diagrams | `docs/{feature}/diagrams/{feature}-flows.md` | Hoàn thiện |
-| `/sequence` | Diagrams | `docs/{feature}/diagrams/{feature}-flows.md` | Hoàn thiện |
-| `/state` | Diagrams | `docs/{feature}/diagrams/{feature}-states.md` | Hoàn thiện |
-| `/erd` | Diagrams | `docs/{feature}/diagrams/{feature}-erd.md` | Hoàn thiện |
-| `/user-flow` | Diagrams | `docs/{feature}/diagrams/{feature}-userflow.md` | Hoàn thiện |
+| `/diagram-context` | Diagrams | `docs/_product/diagrams/{product}-context.md` | Hoàn thiện |
+| `/diagram-usecase` | Diagrams | `docs/_product/diagrams/{product}-usecase.md` | Hoàn thiện |
+| `/diagram-activity` | Diagrams | `docs/{feature}/diagrams/{feature}-flows.md` | Hoàn thiện |
+| `/diagram-swimlane` | Diagrams | `docs/{feature}/diagrams/{feature}-flows.md` | Hoàn thiện |
+| `/diagram-sequence` | Diagrams | `docs/{feature}/diagrams/{feature}-flows.md` | Hoàn thiện |
+| `/diagram-state` | Diagrams | `docs/{feature}/diagrams/{feature}-states.md` | Hoàn thiện |
+| `/diagram-erd` | Diagrams | `docs/{feature}/diagrams/{feature}-erd.md` | Hoàn thiện |
+| `/diagram-userflow` | Diagrams | `docs/{feature}/diagrams/{feature}-userflow.md` | Hoàn thiện |
 | `/srs` | SRS | `docs/_product/srs/` | Khung |
 | `/wireframe` | Wireframe | `docs/{feature}/wireframes/` | Khung |
 | `/user-story` | User Story | `docs/{feature}/userstories/` | Khung |

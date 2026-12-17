@@ -1,11 +1,11 @@
 ---
-name: activity
-description: Vẽ sơ đồ activity (Mermaid flowchart) cho quy trình nghiệp vụ 1–2 vai trò có rẽ nhánh / lặp — phủ đủ nhánh chính, nhánh lỗi, nhánh ngoại lệ. Ghi vào `docs/{feature}/diagrams/{feature}-flows.md` + HTML. Dùng `/activity <feature> [tên luồng]`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
+name: diagram-activity
+description: Vẽ sơ đồ activity (Mermaid flowchart) cho quy trình nghiệp vụ 1–2 vai trò có rẽ nhánh / lặp — phủ đủ nhánh chính, nhánh lỗi, nhánh ngoại lệ. Ghi vào `docs/{feature}/diagrams/{feature}-flows.md` + HTML. Dùng `/diagram-activity <feature> [tên luồng]`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
 user-invocable: true
 argument-hint: "<feature> [tên luồng]"
 ---
 
-# /activity — Activity (Mermaid)
+# /diagram-activity — Activity (Mermaid)
 
 Biến luồng nghiệp vụ dạng bước đánh số thành sơ đồ có rẽ nhánh rõ ràng. GitHub hiển thị thẳng trong file `.md`.
 
@@ -15,8 +15,8 @@ Biến luồng nghiệp vụ dạng bước đánh số thành sơ đồ có r�
 
 | Dùng | Không dùng → thay bằng |
 |---|---|
-| 1–2 vai trò (Người dùng ↔ App), có ≥ 1 điểm rẽ nhánh hoặc vòng lặp | ≥ 3 vai trò hoặc chuyển qua lại nhiều → `/activity-swimlane` |
-| | Quan trọng là thứ tự theo thời gian với dịch vụ ngoài → `/sequence` |
+| 1–2 vai trò (Người dùng ↔ App), có ≥ 1 điểm rẽ nhánh hoặc vòng lặp | ≥ 3 vai trò hoặc chuyển qua lại nhiều → `/diagram-swimlane` |
+| | Quan trọng là thứ tự theo thời gian với dịch vụ ngoài → `/diagram-sequence` |
 | | Luồng thẳng ≤ 5 bước → giữ danh sách bước, không vẽ |
 
 ## Đầu vào
@@ -27,7 +27,7 @@ Biến luồng nghiệp vụ dạng bước đánh số thành sơ đồ có r�
 
 ## Đầu ra
 
-`docs/{feature}/diagrams/{feature}-flows.md` + `.en.md` + `.html` + `.en.html` — mỗi luồng 1 mục, theo cấu trúc ở `diagram-correctness.md` mục 1. File này dùng chung với `/activity-swimlane` và `/sequence`.
+`docs/{feature}/diagrams/{feature}-flows.md` + `.en.md` + `.html` + `.en.html` — mỗi luồng 1 mục, theo cấu trúc ở `diagram-correctness.md` mục 1. File này dùng chung với `/diagram-swimlane` và `/diagram-sequence`.
 
 ## Quy tắc riêng — ĐÚNG / SAI
 

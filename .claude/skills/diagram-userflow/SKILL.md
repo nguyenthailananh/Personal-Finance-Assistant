@@ -1,11 +1,11 @@
 ---
-name: user-flow
-description: Phân tích một feature thành user flow (Mermaid) — các màn hình, chuyển màn phủ nhánh chính / lỗi / ngoại lệ, chia sẵn thành các flow cho wireframe. Ghi vào `docs/{feature}/diagrams/{feature}-userflow.md` + HTML. Chạy trước `/wireframe`. Dùng `/user-flow <feature>`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
+name: diagram-userflow
+description: Phân tích một feature thành user flow (Mermaid) — các màn hình, chuyển màn phủ nhánh chính / lỗi / ngoại lệ, chia sẵn thành các flow cho wireframe. Ghi vào `docs/{feature}/diagrams/{feature}-userflow.md` + HTML. Chạy trước `/wireframe`. Dùng `/diagram-userflow <feature>`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
 user-invocable: true
 argument-hint: "<feature>"
 ---
 
-# /user-flow — User flow (Mermaid)
+# /diagram-userflow — User flow (Mermaid)
 
 Nguồn chia flow **duy nhất** cho `/wireframe`: feature có những màn hình nào, màn nào dẫn sang màn nào, và gom thành những flow nào. Chưa có user flow thì chưa vẽ wireframe.
 

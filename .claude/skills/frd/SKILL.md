@@ -32,7 +32,7 @@ argument-hint: "<feature>"
 
 ## Sơ đồ
 
-Chức năng cần hình riêng → gọi lẻ `/activity`, `/activity-swimlane`, `/sequence` hoặc `/state` (chọn theo `.claude/rules/diagram-selection.md`); trong FRD chỉ trỏ tới mục sơ đồ, không chép lại. Ngoại lệ: activity được nhúng thẳng khi chức năng có ≥ 3 điểm rẽ nhánh.
+Chức năng cần hình riêng → gọi lẻ `/diagram-activity`, `/diagram-swimlane`, `/diagram-sequence` hoặc `/diagram-state` (chọn theo `.claude/rules/diagram-selection.md`); trong FRD chỉ trỏ tới mục sơ đồ, không chép lại. Ngoại lệ: activity được nhúng thẳng khi chức năng có ≥ 3 điểm rẽ nhánh.
 
 ## Các bước
 

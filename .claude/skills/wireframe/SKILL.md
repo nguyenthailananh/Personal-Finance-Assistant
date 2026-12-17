@@ -1,6 +1,6 @@
 ---
 name: wireframe
-description: "[KHUNG — chưa hoàn thiện] Vẽ wireframe từng màn hình cho một feature, theo danh sách màn hình và các flow đã chốt ở `/user-flow`. Dùng `/wireframe <feature>`."
+description: "[KHUNG — chưa hoàn thiện] Vẽ wireframe từng màn hình cho một feature, theo danh sách màn hình và các flow đã chốt ở `/diagram-userflow`. Dùng `/wireframe <feature>`."
 user-invocable: true
 argument-hint: "<feature>"
 ---
@@ -9,7 +9,7 @@ argument-hint: "<feature>"
 
 > **Trạng thái: KHUNG — chưa có nội dung lõi.** Khi được gọi: báo BA rằng skill chưa hoàn thiện, không tự viết tài liệu.
 
-Vẽ wireframe từng màn hình cho một feature, theo danh sách màn hình và các flow đã chốt ở `/user-flow`.
+Vẽ wireframe từng màn hình cho một feature, theo danh sách màn hình và các flow đã chốt ở `/diagram-userflow`.
 
 ## Vị trí trong quy trình
 
@@ -31,7 +31,7 @@ Vẽ wireframe từng màn hình cho một feature, theo danh sách màn hình v
 
 ## Sơ đồ
 
-Cần `docs/{feature}/diagrams/{feature}-userflow.md` từ `/user-flow` trước — chưa có thì dừng, gợi ý chạy `/user-flow {feature}`. Wireframe tạo đúng 1 file cho mỗi flow trong user flow và dùng lại mã `SCR-xx` đã cấp ở đó.
+Cần `docs/{feature}/diagrams/{feature}-userflow.md` từ `/diagram-userflow` trước — chưa có thì dừng, gợi ý chạy `/diagram-userflow {feature}`. Wireframe tạo đúng 1 file cho mỗi flow trong user flow và dùng lại mã `SCR-xx` đã cấp ở đó.
 
 ## Các bước
 

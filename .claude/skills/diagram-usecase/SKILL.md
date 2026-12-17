@@ -1,11 +1,11 @@
 ---
-name: usecase-diagram
-description: Vẽ sơ đồ use case (PlantUML) — ai làm được việc gì với sản phẩm, gom theo module, quan hệ include / extend đúng chuẩn UML. Ghi vào `docs/_product/diagrams/{product}-usecase.md` + HTML. Dùng `/usecase-diagram`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
+name: diagram-usecase
+description: Vẽ sơ đồ use case (PlantUML) — ai làm được việc gì với sản phẩm, gom theo module, quan hệ include / extend đúng chuẩn UML. Ghi vào `docs/_product/diagrams/{product}-usecase.md` + HTML. Dùng `/diagram-usecase`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
 user-invocable: true
 argument-hint: "[module, tuỳ chọn]"
 ---
 
-# /usecase-diagram — Use case (PlantUML)
+# /diagram-usecase — Use case (PlantUML)
 
 Một hình cho thấy **phạm vi theo vai trò**: mỗi vai trò làm được những việc gì, việc nào luôn kéo theo việc nào. Chỉ là sơ đồ — mô tả chi tiết từng use case (bằng chữ) thuộc SRS / FRD.
 
@@ -16,7 +16,7 @@ Một hình cho thấy **phạm vi theo vai trò**: mỗi vai trò làm được
 | Dùng | Không dùng → thay bằng |
 |---|---|
 | Nhìn tổng phạm vi sản phẩm hoặc một module có ≥ 3 việc | 1 vai trò + 1–2 việc → 1 câu mô tả |
-| | Chi tiết các bước của 1 việc → `/activity` / `/sequence` |
+| | Chi tiết các bước của 1 việc → `/diagram-activity` / `/diagram-sequence` |
 
 ## Đầu vào
 
@@ -43,7 +43,7 @@ Cách viết đúng ngược với thói quen vẽ mũi tên ở các sơ đồ 
 
 ## Các bước
 
-Như `/activity` (đọc nguồn → liệt kê vai trò + việc + quan hệ → duyệt → ghi → kiểm tra → BA xem HTML, sửa tối đa 3 lần khi gọi lẻ).
+Như `/diagram-activity` (đọc nguồn → liệt kê vai trò + việc + quan hệ → duyệt → ghi → kiểm tra → BA xem HTML, sửa tối đa 3 lần khi gọi lẻ).
 
 ## Tự kiểm nghiệp vụ (mức 4)
 

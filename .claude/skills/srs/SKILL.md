@@ -32,7 +32,7 @@ Diagrams (các skill sơ đồ) → **`/srs`** → `/wireframe`
 
 ## Sơ đồ
 
-Khi hoàn thiện skill này, thêm tầng **Sơ đồ** chạy chuỗi (hỏi phạm vi 1 lần → đề xuất bộ sơ đồ theo `.claude/rules/diagram-selection.md` → duyệt 1 lần → gọi `/activity`, `/activity-swimlane`, `/sequence`, `/state`, `/erd` → kiểm tra bằng script). Sơ đồ đã có ở `docs/**/diagrams/` thì trỏ tới, không vẽ lại. Use case trong SRS viết bằng chữ, không chứa sequence / state (`.claude/rules/diagram-selection.md` mục 4).
+Khi hoàn thiện skill này, thêm tầng **Sơ đồ** chạy chuỗi (hỏi phạm vi 1 lần → đề xuất bộ sơ đồ theo `.claude/rules/diagram-selection.md` → duyệt 1 lần → gọi `/diagram-activity`, `/diagram-swimlane`, `/diagram-sequence`, `/diagram-state`, `/diagram-erd` → kiểm tra bằng script). Sơ đồ đã có ở `docs/**/diagrams/` thì trỏ tới, không vẽ lại. Use case trong SRS viết bằng chữ, không chứa sequence / state (`.claude/rules/diagram-selection.md` mục 4).
 
 ## Các bước
 

@@ -1,11 +1,11 @@
 ---
-name: erd
-description: Vẽ data model nghiệp vụ (Mermaid erDiagram) — các nhóm thông tin được lưu, thông tin chính của mỗi nhóm và quan hệ 1 – nhiều. Ghi vào `docs/{feature}/diagrams/{feature}-erd.md` + HTML. Dùng `/erd <feature>`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
+name: diagram-erd
+description: Vẽ data model nghiệp vụ (Mermaid erDiagram) — các nhóm thông tin được lưu, thông tin chính của mỗi nhóm và quan hệ 1 – nhiều. Ghi vào `docs/{feature}/diagrams/{feature}-erd.md` + HTML. Dùng `/diagram-erd <feature>`; skill khác (vd `/srs`) có thể gọi theo chuỗi.
 user-invocable: true
 argument-hint: "<feature>"
 ---
 
-# /erd — Data model nghiệp vụ (Mermaid)
+# /diagram-erd — Data model nghiệp vụ (Mermaid)
 
 Cho thấy **hệ thống lưu những thông tin gì và chúng liên quan nhau thế nào**, ở mức nghiệp vụ. Không thiết kế cơ sở dữ liệu (kiểu dữ liệu, khoá, chỉ mục là việc của thiết kế kỹ thuật).
 
@@ -16,7 +16,7 @@ Cho thấy **hệ thống lưu những thông tin gì và chúng liên quan nhau
 | Dùng | Không dùng → thay bằng |
 |---|---|
 | ≥ 2 nhóm thông tin có quan hệ (vd Giao dịch – Danh mục – Giao dịch định kỳ) | Chỉ 1 nhóm → bảng trường dữ liệu |
-| | Quan tâm hành vi → `/state` / `/sequence` |
+| | Quan tâm hành vi → `/diagram-state` / `/diagram-sequence` |
 
 ## Đầu vào
 
@@ -37,7 +37,7 @@ Mục "dữ liệu lưu", quy tắc, giới hạn trong Discovery Note; `glossar
 
 ## Các bước
 
-Như `/activity` (đọc nguồn → liệt kê nhóm thông tin + quan hệ → duyệt → ghi → kiểm tra → BA xem HTML, sửa tối đa 3 lần khi gọi lẻ).
+Như `/diagram-activity` (đọc nguồn → liệt kê nhóm thông tin + quan hệ → duyệt → ghi → kiểm tra → BA xem HTML, sửa tối đa 3 lần khi gọi lẻ).
 
 ## Tự kiểm nghiệp vụ (mức 4)
 
