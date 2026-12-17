@@ -188,7 +188,7 @@ BR-03 áp dụng ở mục 3.2.
 #### Sơ đồ liên quan
 
 - Màn hình: [expense-tracking-userflow.md](../../expense-tracking/diagrams/expense-tracking-userflow.md).
-- Sơ đồ dữ liệu: chưa có — gợi ý `/diagram-erd expense-tracking`.
+- Sơ đồ dữ liệu: dùng ERD chung của sản phẩm (mục 5).
 - Luồng chi tiết, trạng thái của từng chức năng: thuộc FRD, không đưa vào SRS.
 
 ### 3.2 F2 AI Categorization — Tổng quan (F2.01 chi tiết)
@@ -245,7 +245,7 @@ Không có FR cho F4.03 (mức Won't, chờ Q-06).
 | Mẫu giao dịch định kỳ | Thông tin giao dịch mẫu, chu kỳ, chế độ, ngày bắt đầu | BR-10, BR-12, BR-13, BR-18 | F1 |
 | Lần định kỳ | Ngày đến hạn, trạng thái (Chưa đến hạn / Chờ xác nhận / Đã ghi / Bỏ qua) | BR-11, BR-14 | F1 |
 
-F2, F3, F4 đọc các nhóm thông tin trên (**giả định**). Sơ đồ dữ liệu: chưa có — gợi ý `/diagram-erd expense-tracking`.
+F2, F3, F4 đọc các nhóm thông tin trên (**giả định**). Sơ đồ dữ liệu (cả sản phẩm): chưa có — gợi ý `/diagram-erd`, ghi vào `../diagrams/pfa-erd.md`.
 
 ## 6. Dịch vụ bên ngoài
 

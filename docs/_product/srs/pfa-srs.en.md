@@ -190,7 +190,7 @@ BR-03 applies in section 3.2.
 #### Related diagrams
 
 - Screens: [expense-tracking-userflow.en.md](../../expense-tracking/diagrams/expense-tracking-userflow.en.md).
-- Data diagram: none yet — suggested `/diagram-erd expense-tracking`.
+- Data diagram: uses the product's shared ERD (section 5).
 - Detailed flows and states of each function: belong to the FRD, not the SRS.
 
 ### 3.2 F2 AI Categorization — Overview (F2.01 detailed)
@@ -247,7 +247,7 @@ No FR for F4.03 (Won't, pending Q-06).
 | Recurring template | Template transaction details, cycle, mode, start date | BR-10, BR-12, BR-13, BR-18 | F1 |
 | Recurring occurrence | Due date, state (Not yet due / Awaiting confirmation / Recorded / Skipped) | BR-11, BR-14 | F1 |
 
-F2, F3, F4 read the groups above (**assumption**). Data diagram: none yet — suggested `/diagram-erd expense-tracking`.
+F2, F3, F4 read the groups above (**assumption**). Data diagram (whole product): none yet — suggested `/diagram-erd`, written to `../diagrams/pfa-erd.en.md`.
 
 ## 6. External services
 

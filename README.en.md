@@ -69,7 +69,7 @@ Each step is a skill; each skill reads the outputs of earlier steps as its sourc
 | 4d | [/diagram-swimlane](.claude/skills/diagram-swimlane/SKILL.md) | `/diagram-swimlane <feature>` | ≥ 3-role flow, one column per role (PlantUML) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
 | 4e | [/diagram-sequence](.claude/skills/diagram-sequence/SKILL.md) | `/diagram-sequence <feature>` | Time-ordered exchange with external services (Mermaid) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
 | 4f | [/diagram-state](.claude/skills/diagram-state/SKILL.md) | `/diagram-state <feature>` | State lifecycle of an object (Mermaid) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
-| 4g | [/diagram-erd](.claude/skills/diagram-erd/SKILL.md) | `/diagram-erd <feature>` | Stored information groups and relations (Mermaid) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
+| 4g | [/diagram-erd](.claude/skills/diagram-erd/SKILL.md) | `/diagram-erd` | Information groups stored by the whole product and their relations (Mermaid) — 1 shared ERD | SRS Data requirements section, all Discovery Notes, Product Scope | [_product/diagrams/](docs/_product/diagrams/) | Complete |
 | 4h | [/diagram-userflow](.claude/skills/diagram-userflow/SKILL.md) | `/diagram-userflow <feature>` | Screens, transitions, flow split for wireframes (Mermaid) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
 | 4i | [/diagram-bpmn](.claude/skills/diagram-bpmn/SKILL.md) | `/diagram-bpmn` | Product-level business process across roles, BPMN 2.0, downloadable .bpmn file | Product Scope, project-profile, Discovery flows | [_product/diagrams/](docs/_product/diagrams/) | Complete |
 | 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs [module]` | One requirements specification for the whole product (IEEE 29148): FRs in "When / If" form, measurable NFRs, errors & exceptions, traceability. Choose once how far to run (spec · + overview diagrams · + user flow) and which modules are detailed | Product Scope, Feature List, Discovery, diagrams, glossary | [_product/srs/](docs/_product/srs/) | Complete |
@@ -142,7 +142,7 @@ docs/
 │   └── srs/                       ← shared product SRS
 ├── {feature}/                     ← expense-tracking, ai-categorization, finance-analytics, ai-chatbot
 │   ├── discovery/                 ← {feature}-discovery.md
-│   ├── diagrams/                  ← flows, states, erd, userflow (.md + .html)
+│   ├── diagrams/                  ← flows, states, userflow (.md + .html)
 │   ├── wireframes/
 │   ├── userstories/
 │   ├── frd/
@@ -154,7 +154,7 @@ docs/
 | Folder | Contains | Written by skill |
 |---|---|---|
 | [_shared/](docs/_shared/) | Shared glossary (read before running a skill) and document history | Glossary: updated when new terms appear; history: written by hook |
-| [_product/](docs/_product/) | Product-level documents covering all 4 modules: project-profile, product-scope, feature-list, diagrams, SRS | `/feature-discovery`, `/product-scope` (update project-profile), `/feature-list`, `/diagram-context`, `/diagram-usecase`, `/diagram-bpmn`, `/srs` |
+| [_product/](docs/_product/) | Product-level documents covering all 4 modules: project-profile, product-scope, feature-list, diagrams, SRS | `/feature-discovery`, `/product-scope` (update project-profile), `/feature-list`, `/diagram-context`, `/diagram-usecase`, `/diagram-bpmn`, `/diagram-erd`, `/srs` |
 | `{feature}/` (e.g. [expense-tracking/](docs/expense-tracking/)) | Detailed documents for one feature, one subfolder per step | `/feature-discovery`, diagram skills (4c–4h), `/wireframe`, `/user-story`, `/frd`, `/test-cases` |
 | [cr/](docs/cr/) | Change requests after documents are baselined | Written by hand following [cr/README.en.md](docs/cr/README.en.md) |
 | [meetings/](docs/meetings/) | Meeting notes | Written by hand |

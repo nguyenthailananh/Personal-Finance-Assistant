@@ -69,7 +69,7 @@ Mỗi bước là một skill; skill sau đọc đầu ra của các bước tr�
 | 4d | [/diagram-swimlane](.claude/skills/diagram-swimlane/SKILL.md) | `/diagram-swimlane <feature>` | Luồng ≥ 3 vai trò, mỗi vai trò 1 cột (PlantUML) | Product Scope, Feature List, luồng Discovery | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
 | 4e | [/diagram-sequence](.claude/skills/diagram-sequence/SKILL.md) | `/diagram-sequence <feature>` | Trao đổi theo thời gian với dịch vụ ngoài (Mermaid) | Product Scope, Feature List, luồng Discovery | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
 | 4f | [/diagram-state](.claude/skills/diagram-state/SKILL.md) | `/diagram-state <feature>` | Vòng đời trạng thái của một đối tượng (Mermaid) | Product Scope, Feature List, luồng Discovery | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
-| 4g | [/diagram-erd](.claude/skills/diagram-erd/SKILL.md) | `/diagram-erd <feature>` | Nhóm thông tin được lưu và quan hệ (Mermaid) | Product Scope, Feature List, luồng Discovery | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
+| 4g | [/diagram-erd](.claude/skills/diagram-erd/SKILL.md) | `/diagram-erd` | Nhóm thông tin cả sản phẩm lưu và quan hệ (Mermaid) — 1 ERD chung | SRS mục Yêu cầu dữ liệu, mọi Discovery Note, Product Scope | [_product/diagrams/](docs/_product/diagrams/) | Hoàn thiện |
 | 4h | [/diagram-userflow](.claude/skills/diagram-userflow/SKILL.md) | `/diagram-userflow <feature>` | Màn hình, chuyển màn, chia flow cho wireframe (Mermaid) | Product Scope, Feature List, luồng Discovery | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
 | 4i | [/diagram-bpmn](.claude/skills/diagram-bpmn/SKILL.md) | `/diagram-bpmn` | Quy trình nghiệp vụ tổng qua các vai trò, chuẩn BPMN 2.0, tải được file .bpmn | Product Scope, project-profile, luồng Discovery | [_product/diagrams/](docs/_product/diagrams/) | Hoàn thiện |
 | 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs [module]` | Đặc tả yêu cầu chung cho cả sản phẩm (IEEE 29148): FR theo mẫu "Khi / Nếu", NFR đo được, lỗi & ngoại lệ, truy vết. Chọn 1 lần chạy tới tầng nào (spec · + sơ đồ tổng · + user flow) và module nào viết chi tiết | Product Scope, Feature List, Discovery, sơ đồ, glossary | [_product/srs/](docs/_product/srs/) | Hoàn thiện |
@@ -142,7 +142,7 @@ docs/
 │   └── srs/                       ← SRS chung cả sản phẩm
 ├── {feature}/                     ← expense-tracking, ai-categorization, finance-analytics, ai-chatbot
 │   ├── discovery/                 ← {feature}-discovery.md
-│   ├── diagrams/                  ← flows, states, erd, userflow (.md + .html)
+│   ├── diagrams/                  ← flows, states, userflow (.md + .html)
 │   ├── wireframes/
 │   ├── userstories/
 │   ├── frd/
@@ -154,7 +154,7 @@ docs/
 | Thư mục | Chứa gì | Skill ghi vào |
 |---|---|---|
 | [_shared/](docs/_shared/) | Thuật ngữ dùng chung (đọc trước khi chạy skill) và lịch sử tài liệu | Glossary: cập nhật khi có thuật ngữ mới; history: hook tự ghi |
-| [_product/](docs/_product/) | Tài liệu cấp sản phẩm, bao trùm cả 4 module: project-profile, product-scope, feature-list, diagrams, SRS | `/feature-discovery`, `/product-scope` (cập nhật project-profile), `/feature-list`, `/diagram-context`, `/diagram-usecase`, `/diagram-bpmn`, `/srs` |
+| [_product/](docs/_product/) | Tài liệu cấp sản phẩm, bao trùm cả 4 module: project-profile, product-scope, feature-list, diagrams, SRS | `/feature-discovery`, `/product-scope` (cập nhật project-profile), `/feature-list`, `/diagram-context`, `/diagram-usecase`, `/diagram-bpmn`, `/diagram-erd`, `/srs` |
 | `{feature}/` (vd [expense-tracking/](docs/expense-tracking/)) | Tài liệu chi tiết của một feature, mỗi bước một thư mục con | `/feature-discovery`, các skill sơ đồ (4c–4h), `/wireframe`, `/user-story`, `/frd`, `/test-cases` |
 | [cr/](docs/cr/) | Yêu cầu thay đổi sau khi tài liệu đã chốt | Ghi tay theo quy trình trong [cr/README.md](docs/cr/README.md) |
 | [meetings/](docs/meetings/) | Biên bản họp | Ghi tay |
