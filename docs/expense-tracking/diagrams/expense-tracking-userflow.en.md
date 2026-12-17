@@ -101,6 +101,149 @@ flowchart TD
 
 How to read: `SCR-xx` rectangles are screens; hexagons are message / confirmation boxes shown over a screen; rounded boxes are entry points from outside (push notifications, tabs) or exits to other features. An arrow back to the same screen = stay on the screen, show a message or refresh its content.
 
+The overall diagram above has all 53 arrows and is hard to read. The small diagrams below split it by the 6 flows in section 3 — each is the scope of one `/wireframe` part. Arrows keep their labels and row numbers in the transition table (section 4); a shared arrow may appear in several flows. Rows 51–53 (exits to other features) appear only in the overall diagram.
+
+### 1.1 Flow 1 — Add a transaction
+
+- **Transition table rows (section 4):** 1, 6–10, 12–17
+
+```mermaid
+flowchart TD
+    S01["SCR-01 Transaction list"]
+    S02["SCR-02 Add / edit transaction"]
+    S03["SCR-03 Choose category"]
+    S04["SCR-04 Create / edit category"]
+    D10{{"MSG-10 Saved"}}
+
+    S01 -->|"Tap +"| S02
+    S02 -->|"Open category field"| S03
+    S03 -->|"AI over 3 seconds<br/>MSG-21"| S03
+    S03 -->|"Pick, opened from<br/>transaction form"| S02
+    S03 -->|"+ Create new category"| S04
+    S04 -->|"Save, opened from<br/>transaction form"| S02
+    S04 -->|"Invalid name MSG-07<br/>50 reached MSG-08"| S04
+    S02 -->|"Invalid data<br/>MSG-01 to 04, 06"| S02
+    S02 -->|"Offline MSG-05<br/>200 reached MSG-08"| S02
+    S02 -->|"Save when adding"| D10
+    D10 -->|"Back to list"| S01
+    D10 -->|"Add another"| S02
+```
+
+### 1.2 Flow 2 — View, filter, search
+
+- **Transition table rows (section 4):** 3–5
+
+```mermaid
+flowchart TD
+    S01["SCR-01 Transaction list"]
+    S05["SCR-05 Filter"]
+
+    S01 -->|"Tap filter"| S05
+    S05 -->|"Apply or close"| S01
+    S01 -->|"No results<br/>MSG-27 (Q-15)"| S01
+```
+
+### 1.3 Flow 3 — Edit, delete a transaction
+
+- **Transition table rows (section 4):** 2, 6–8, 13, 14, 18–22
+
+```mermaid
+flowchart TD
+    S01["SCR-01 Transaction list"]
+    S02["SCR-02 Add / edit transaction"]
+    S03["SCR-03 Choose category"]
+    D20{{"MSG-20 Delete transaction?"}}
+
+    S01 -->|"Tap a transaction"| S02
+    S02 -->|"Open category field"| S03
+    S03 -->|"AI over 3 seconds<br/>MSG-21"| S03
+    S03 -->|"Pick, opened from<br/>transaction form"| S02
+    S02 -->|"Invalid data<br/>MSG-01 to 04, 06"| S02
+    S02 -->|"Offline MSG-05<br/>200 reached MSG-08"| S02
+    S02 -->|"Save when editing<br/>MSG-11"| S01
+    S02 -->|"Tap Delete"| D20
+    D20 -->|"Delete, MSG-12"| S01
+    D20 -->|"Cancel"| S02
+    D20 -->|"Offline MSG-05"| S02
+```
+
+### 1.4 Flow 4 — Manage categories
+
+- **Transition table rows (section 4):** 11, 12, 23, 24, 26–31
+
+```mermaid
+flowchart TD
+    S01["SCR-01 Transaction list"]
+    KHAC(["More tab"])
+    S06["SCR-06 Manage categories"]
+    S04["SCR-04 Create / edit category"]
+    D24{{"MSG-24 Move category"}}
+
+    S01 -->|"More tab"| KHAC
+    KHAC -->|"Categories"| S06
+    S06 -->|"Create or edit"| S04
+    S06 -->|"Hide / show default"| S06
+    S06 -->|"Delete category in use"| D24
+    D24 -->|"Pick category, confirm"| S06
+    D24 -->|"Cancel [assumption]"| S06
+    S06 -->|"Delete unused category<br/>(Q-17)"| S06
+    S04 -->|"Save, opened from management"| S06
+    S04 -->|"Invalid name MSG-07<br/>50 reached MSG-08"| S04
+```
+
+### 1.5 Flow 5 — Recurring transactions
+
+- **Transition table rows (section 4):** 9, 12, 23, 25, 32–46
+
+```mermaid
+flowchart TD
+    S01["SCR-01 Transaction list"]
+    KHAC(["More tab"])
+    S07["SCR-07 Recurring list"]
+    S08["SCR-08 Create / edit recurring"]
+    S03["SCR-03 Choose category"]
+    S04["SCR-04 Create / edit category"]
+    D13{{"This only or<br/>following too? (BR-13)"}}
+    D26{{"MSG-26 Delete recurring?"}}
+
+    S01 -->|"More tab"| KHAC
+    KHAC -->|"Recurring transactions"| S07
+    S07 -->|"Create new"| S08
+    S07 -->|"20 templates reached<br/>MSG-08"| S07
+    S07 -->|"Tap a template"| S08
+    S08 -->|"Open category field"| S03
+    S03 -->|"Pick, opened from<br/>recurring form"| S08
+    S03 -->|"+ Create new category"| S04
+    S04 -->|"Save, opened from<br/>recurring form"| S08
+    S04 -->|"Invalid name MSG-07<br/>50 reached MSG-08"| S04
+    S08 -->|"Invalid data<br/>or offline"| S08
+    S08 -->|"Save when creating<br/>MSG-13"| S07
+    S08 -->|"Save when editing"| D13
+    D13 -->|"This only"| S07
+    D13 -->|"This and following"| S07
+    S08 -->|"Delete template"| D26
+    D26 -->|"Delete"| S07
+    D26 -->|"Cancel"| S08
+    S01 -->|"Tap suggestion bar<br/>[assumption] (Q-16)"| S08
+```
+
+### 1.6 Flow 6 — Handle a due recurring occurrence
+
+- **Transition table rows (section 4):** 47–50
+
+```mermaid
+flowchart TD
+    S01["SCR-01 Transaction list"]
+    S09["SCR-09 Awaiting confirmation"]
+    P22(["Push notification MSG-22"])
+    P23(["Push notification MSG-23"])
+
+    S01 -->|"Tap pending bar"| S09
+    P22 -->|"Tap notification"| S09
+    S09 -->|"Record or Skip"| S09
+    P23 -->|"Tap notification"| S01
+```
+
 ## 2. Screen list
 
 | Code | Screen | Purpose | Function |

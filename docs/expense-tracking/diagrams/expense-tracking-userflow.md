@@ -99,6 +99,149 @@ flowchart TD
 
 Cách đọc: khung chữ nhật `SCR-xx` là màn hình; khung lục giác là hộp thông báo / hộp xác nhận hiện đè lên màn hình; khung bo tròn là điểm vào từ ngoài (thông báo đẩy, tab) hoặc điểm đi ra feature khác. Mũi tên quay về chính màn hình đó = ở lại màn hình, hiện thông báo hoặc cập nhật nội dung.
 
+Hình tổng ở trên có đủ 53 mũi tên nên khó đọc. Các hình nhỏ dưới đây tách theo 6 flow ở mục 3 — mỗi hình là phạm vi một phần của `/wireframe`. Mũi tên giữ nguyên nhãn và số dòng ở bảng chuyển màn (mục 4); một mũi tên dùng chung có thể xuất hiện ở nhiều flow. Dòng 51–53 (đi ra feature khác) chỉ có ở hình tổng.
+
+### 1.1 Flow 1 — Thêm giao dịch
+
+- **Dòng bảng chuyển màn (mục 4):** 1, 6–10, 12–17
+
+```mermaid
+flowchart TD
+    S01["SCR-01 Danh sách giao dịch"]
+    S02["SCR-02 Thêm / sửa giao dịch"]
+    S03["SCR-03 Chọn danh mục"]
+    S04["SCR-04 Tạo / sửa danh mục"]
+    D10{{"MSG-10 Đã lưu"}}
+
+    S01 -->|"Bấm +"| S02
+    S02 -->|"Mở ô danh mục"| S03
+    S03 -->|"AI quá 3 giây<br/>MSG-21"| S03
+    S03 -->|"Chọn, mở từ form<br/>giao dịch"| S02
+    S03 -->|"+ Tạo danh mục mới"| S04
+    S04 -->|"Lưu, mở từ form<br/>giao dịch"| S02
+    S04 -->|"Tên sai MSG-07<br/>đủ 50 MSG-08"| S04
+    S02 -->|"Dữ liệu sai<br/>MSG-01 đến 04, 06"| S02
+    S02 -->|"Mất mạng MSG-05<br/>đủ 200 MSG-08"| S02
+    S02 -->|"Lưu khi thêm"| D10
+    D10 -->|"Về danh sách"| S01
+    D10 -->|"Thêm khoản khác"| S02
+```
+
+### 1.2 Flow 2 — Xem, lọc, tìm
+
+- **Dòng bảng chuyển màn (mục 4):** 3–5
+
+```mermaid
+flowchart TD
+    S01["SCR-01 Danh sách giao dịch"]
+    S05["SCR-05 Bộ lọc"]
+
+    S01 -->|"Bấm lọc"| S05
+    S05 -->|"Áp dụng hoặc đóng"| S01
+    S01 -->|"Không có kết quả<br/>MSG-27 (Q-15)"| S01
+```
+
+### 1.3 Flow 3 — Sửa, xoá giao dịch
+
+- **Dòng bảng chuyển màn (mục 4):** 2, 6–8, 13, 14, 18–22
+
+```mermaid
+flowchart TD
+    S01["SCR-01 Danh sách giao dịch"]
+    S02["SCR-02 Thêm / sửa giao dịch"]
+    S03["SCR-03 Chọn danh mục"]
+    D20{{"MSG-20 Xoá giao dịch?"}}
+
+    S01 -->|"Bấm vào giao dịch"| S02
+    S02 -->|"Mở ô danh mục"| S03
+    S03 -->|"AI quá 3 giây<br/>MSG-21"| S03
+    S03 -->|"Chọn, mở từ form<br/>giao dịch"| S02
+    S02 -->|"Dữ liệu sai<br/>MSG-01 đến 04, 06"| S02
+    S02 -->|"Mất mạng MSG-05<br/>đủ 200 MSG-08"| S02
+    S02 -->|"Lưu khi sửa<br/>MSG-11"| S01
+    S02 -->|"Bấm Xoá"| D20
+    D20 -->|"Xoá, MSG-12"| S01
+    D20 -->|"Huỷ"| S02
+    D20 -->|"Mất mạng MSG-05"| S02
+```
+
+### 1.4 Flow 4 — Quản lý danh mục
+
+- **Dòng bảng chuyển màn (mục 4):** 11, 12, 23, 24, 26–31
+
+```mermaid
+flowchart TD
+    S01["SCR-01 Danh sách giao dịch"]
+    KHAC(["Tab Khác"])
+    S06["SCR-06 Quản lý danh mục"]
+    S04["SCR-04 Tạo / sửa danh mục"]
+    D24{{"MSG-24 Chuyển danh mục"}}
+
+    S01 -->|"Tab Khác"| KHAC
+    KHAC -->|"Danh mục"| S06
+    S06 -->|"Tạo hoặc sửa"| S04
+    S06 -->|"Ẩn / hiện mặc định"| S06
+    S06 -->|"Xoá danh mục đang dùng"| D24
+    D24 -->|"Chọn danh mục, xác nhận"| S06
+    D24 -->|"Huỷ [giả định]"| S06
+    S06 -->|"Xoá danh mục chưa dùng<br/>(Q-17)"| S06
+    S04 -->|"Lưu, mở từ quản lý"| S06
+    S04 -->|"Tên sai MSG-07<br/>đủ 50 MSG-08"| S04
+```
+
+### 1.5 Flow 5 — Giao dịch định kỳ
+
+- **Dòng bảng chuyển màn (mục 4):** 9, 12, 23, 25, 32–46
+
+```mermaid
+flowchart TD
+    S01["SCR-01 Danh sách giao dịch"]
+    KHAC(["Tab Khác"])
+    S07["SCR-07 Danh sách định kỳ"]
+    S08["SCR-08 Tạo / sửa định kỳ"]
+    S03["SCR-03 Chọn danh mục"]
+    S04["SCR-04 Tạo / sửa danh mục"]
+    D13{{"Chỉ lần này hay<br/>các lần sau? (BR-13)"}}
+    D26{{"MSG-26 Xoá định kỳ?"}}
+
+    S01 -->|"Tab Khác"| KHAC
+    KHAC -->|"Giao dịch định kỳ"| S07
+    S07 -->|"Tạo mới"| S08
+    S07 -->|"Đủ 20 mẫu<br/>MSG-08"| S07
+    S07 -->|"Bấm vào mẫu"| S08
+    S08 -->|"Mở ô danh mục"| S03
+    S03 -->|"Chọn, mở từ form<br/>định kỳ"| S08
+    S03 -->|"+ Tạo danh mục mới"| S04
+    S04 -->|"Lưu, mở từ form<br/>định kỳ"| S08
+    S04 -->|"Tên sai MSG-07<br/>đủ 50 MSG-08"| S04
+    S08 -->|"Dữ liệu sai<br/>hoặc mất mạng"| S08
+    S08 -->|"Lưu khi tạo<br/>MSG-13"| S07
+    S08 -->|"Lưu khi sửa"| D13
+    D13 -->|"Chỉ lần này"| S07
+    D13 -->|"Lần này và các lần sau"| S07
+    S08 -->|"Xoá mẫu"| D26
+    D26 -->|"Xoá"| S07
+    D26 -->|"Huỷ"| S08
+    S01 -->|"Bấm dải gợi ý<br/>[giả định] (Q-16)"| S08
+```
+
+### 1.6 Flow 6 — Xử lý lần định kỳ đến hạn
+
+- **Dòng bảng chuyển màn (mục 4):** 47–50
+
+```mermaid
+flowchart TD
+    S01["SCR-01 Danh sách giao dịch"]
+    S09["SCR-09 Chờ xác nhận"]
+    P22(["Thông báo đẩy MSG-22"])
+    P23(["Thông báo đẩy MSG-23"])
+
+    S01 -->|"Bấm dải khoản chờ"| S09
+    P22 -->|"Bấm thông báo"| S09
+    S09 -->|"Ghi nhận hoặc Bỏ qua"| S09
+    P23 -->|"Bấm thông báo"| S01
+```
+
 ## 2. Danh sách màn hình
 
 | Mã | Màn hình | Mục đích | Chức năng |
