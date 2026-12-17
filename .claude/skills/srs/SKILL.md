@@ -159,7 +159,3 @@ Dùng mẫu câu ở chỗ mô tả **hành vi** và **lỗi** (dịch thẳng t
 - Sửa SRS sau này → chạy lại `/srs` (tự vào chế độ cập nhật). Sơ đồ / user flow **không** tự vẽ lại — gọi lẻ skill `diagram-*`.
 - Thay đổi sau khi SRS đã `approved` → qua Change Request (`docs/cr/`).
 - Không tự chạy bước tiếp theo của workflow.
-
-## Ghi nguồn
-
-Cách chạy theo tầng chọn 1 lần ở đầu, đọc nguồn dựng nháp rồi chỉ hỏi chỗ thiếu, mẫu câu "Khi / Nếu" cho yêu cầu, nhãn làm rõ ngay tại dòng rồi gom thành câu hỏi mở, tự kiểm cách viết (đủ / rõ / nhất quán + đặt mình vào chỗ thất bại) và rà soát theo nhiều vai có tham khảo skill `/srs` của bộ AI4BA BA-Kit (bản thương mại). Khung tài liệu theo IEEE 29148. Nội dung skill và khung viết mới, không sao chép từ bộ kit.

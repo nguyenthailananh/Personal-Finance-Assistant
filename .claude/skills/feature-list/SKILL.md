@@ -81,7 +81,3 @@ Mỗi vòng là **1 tin nhắn**, mở đầu bằng **"Đã chốt: … · Cầ
 
 - Hỏi BA có muốn giải quyết câu hỏi mở ngay không.
 - Không tự chạy bước tiếp theo của workflow.
-
-## Ghi nguồn
-
-Ý tưởng cột ưu tiên / phụ thuộc / mức độ chi tiết hoá và gắn hành trình người dùng với tính năng có tham khảo mục "Feature Map" trong skill `/prd` của bộ AI4BA BA-Kit (bản thương mại). Nội dung skill này viết mới, không sao chép từ bộ kit.

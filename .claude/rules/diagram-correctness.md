@@ -95,7 +95,3 @@ Quy tắc nào trong bảng ĐÚNG/SAI của các skill **có** trong script th�
 - Mermaid vẽ trong trình duyệt (cần Internet để tải thư viện).
 - PlantUML lấy ảnh từ server plantuml.com — nội dung sơ đồ được gửi ra ngoài; chấp nhận được vì repo public.
 - Lỗi chỉ thấy ở chỗ hiển thị (vd `<br/>` hiện thành chữ) mà script báo sạch → lỗi nằm ở chỗ hiển thị, **không** sửa file sơ đồ cho "né lỗi".
-
-## Ghi nguồn
-
-Ý tưởng tách mỗi loại sơ đồ thành một skill, chạy chuỗi rồi kiểm bằng script, báo kiểm tra tách 4 mức và bảng ĐÚNG/SAI cạnh nhau có tham khảo rule `diagram-selection` / `diagram-correctness` của bộ AI4BA BA-Kit (bản thương mại). Nội dung viết mới, không sao chép từ bộ kit.
