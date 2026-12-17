@@ -17,3 +17,5 @@
 | 2026-12-13 | Tạo / ghi lại | `docs/_product/feature-list.md` | @nguyenthailananh | Tạo bằng /feature-list: 24 chức năng (8 Must, 9 Should, 3 Could, 4 Won't), hành trình 7 bước |
 | 2026-12-17 | Tạo / ghi lại | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
 | 2026-12-17 | Sửa | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
+| 2026-12-17 | Tạo / ghi lại | `docs/expense-tracking/diagrams/expense-tracking-userflow.md` | @nguyenthailananh |  |
+| 2026-12-17 | Sửa | `docs/_product/project-profile.md` | @nguyenthailananh |  |

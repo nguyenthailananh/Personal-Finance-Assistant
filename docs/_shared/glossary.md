@@ -38,3 +38,4 @@ Mã giữ nguyên qua mọi tài liệu (Discovery, SRS, User Story, Test case, 
 | DEC-xx | Quyết định đã chốt, kèm lý do và phương án đã bỏ | DEC-04: Xoá giao dịch là xoá hẳn, có hỏi xác nhận |
 | FR-xx | Yêu cầu chức năng (SRS); đánh số liên tục toàn sản phẩm, mỗi FR trỏ 1 chức năng F | FR-05: Lưu giao dịch hợp lệ và hiện MSG-10 |
 | NFR-xx | Yêu cầu phi chức năng (SRS), đo / kiểm được; đánh số liên tục | NFR-01: Thêm xong 1 giao dịch trong ≤ 15 giây |
+| SCR-xx | Mã màn hình (Screen), cấp ở user flow (`/diagram-userflow`), đánh số theo feature; wireframe, FRD, test case dùng lại | SCR-02: Thêm / sửa giao dịch |

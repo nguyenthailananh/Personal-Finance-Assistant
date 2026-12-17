@@ -111,3 +111,4 @@ Tracker of every open question in the project (numbered continuously). Details l
 | Q-14 | For a recurring template using a hidden default category — is it still recorded with that category when due? | Open | [SRS](srs/pfa-srs.en.md) | |
 | Q-15 | Which message when a filter returns nothing — reuse MSG-27? | Open | [SRS](srs/pfa-srs.en.md) | |
 | Q-16 | What counts as a "repeated expense" for suggesting a recurring transaction? | Open | [SRS](srs/pfa-srs.en.md) | |
+| Q-17 | Does deleting a custom category with no transactions / recurring templates ask for confirmation? (proposed: yes, like MSG-20) | Open | [Expense Tracking user flow](../expense-tracking/diagrams/expense-tracking-userflow.en.md) | |

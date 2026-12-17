@@ -17,3 +17,5 @@
 | 2026-12-13 | Create / rewrite | `docs/_product/feature-list.md` | @nguyenthailananh | Created with /feature-list: 24 functions (8 Must, 9 Should, 3 Could, 4 Won't), 7-step journey |
 | 2026-12-17 | Create / rewrite | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
 | 2026-12-17 | Edit | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
+| 2026-12-17 | Create / rewrite | `docs/expense-tracking/diagrams/expense-tracking-userflow.md` | @nguyenthailananh |  |
+| 2026-12-17 | Edit | `docs/_product/project-profile.md` | @nguyenthailananh |  |

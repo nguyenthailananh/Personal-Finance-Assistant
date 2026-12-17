@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Tracking — User flow</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}
+header{background:#fff;border-bottom:1px solid #d0d7de;padding:16px 32px}
+h1{font-size:22px;margin:0 0 6px}.meta{font-size:13px;color:#57606a}.meta span+span:before{content:" · "}
+main{padding:16px 32px 48px;max-width:1400px}
+section{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:16px 20px;margin:16px 0}
+h2{font-size:17px;margin:0 0 12px}
+.diagram{overflow:auto;text-align:center}.diagram img,.diagram svg{max-width:100%;height:auto}
+.mermaid-src{white-space:pre;font-family:monospace;color:#999;text-align:left}
+.error{color:#cf222e;background:#ffebe9;border:1px solid #ff8182;border-radius:6px;padding:10px;text-align:left;white-space:pre-wrap;font-family:monospace}
+.hint{font-size:12px;color:#57606a}
+details{margin-top:12px;font-size:13px}pre{background:#f6f8fa;padding:12px;overflow:auto;border-radius:6px}
+footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
+</style>
+</head>
+<body>
+<header><h1>Expense Tracking — User flow</h1><div class="meta"><span>Nguồn: <a href="expense-tracking-userflow.md">expense-tracking-userflow.md</a></span><span>Trạng thái: draft</span><span>Cập nhật: 2026-12-17</span><span><a href="expense-tracking-userflow.en.html">English</a></span></div></header>
+<main>
+<section>
+<h2>1. User flow tổng</h2>
+<div class="diagram mermaid-src" data-i="0">flowchart TD
+    S01[&quot;SCR-01 Danh sách giao dịch&quot;]
+    S02[&quot;SCR-02 Thêm / sửa giao dịch&quot;]
+    S03[&quot;SCR-03 Chọn danh mục&quot;]
+    S04[&quot;SCR-04 Tạo / sửa danh mục&quot;]
+    S05[&quot;SCR-05 Bộ lọc&quot;]
+    S06[&quot;SCR-06 Quản lý danh mục&quot;]
+    S07[&quot;SCR-07 Danh sách định kỳ&quot;]
+    S08[&quot;SCR-08 Tạo / sửa định kỳ&quot;]
+    S09[&quot;SCR-09 Chờ xác nhận&quot;]
+    KHAC([&quot;Tab Khác&quot;])
+    P22([&quot;Thông báo đẩy MSG-22&quot;])
+    P23([&quot;Thông báo đẩy MSG-23&quot;])
+    OBC([&quot;Báo cáo&lt;br/&gt;Finance Analytics&quot;])
+    OAI([&quot;Trợ lý AI&lt;br/&gt;AI Chatbot&quot;])
+    OLG([&quot;Đăng nhập&lt;br/&gt;ngoài feature (Q-01)&quot;])
+    D10{{&quot;MSG-10 Đã lưu&quot;}}
+    D20{{&quot;MSG-20 Xoá giao dịch?&quot;}}
+    D24{{&quot;MSG-24 Chuyển danh mục&quot;}}
+    D13{{&quot;Chỉ lần này hay&lt;br/&gt;các lần sau? (BR-13)&quot;}}
+    D26{{&quot;MSG-26 Xoá định kỳ?&quot;}}
+
+    S01 --&gt;|&quot;Bấm +&quot;| S02
+    S01 --&gt;|&quot;Bấm vào giao dịch&quot;| S02
+    S01 --&gt;|&quot;Bấm lọc&quot;| S05
+    S05 --&gt;|&quot;Áp dụng hoặc đóng&quot;| S01
+    S01 --&gt;|&quot;Không có kết quả&lt;br/&gt;MSG-27 (Q-15)&quot;| S01
+    S02 --&gt;|&quot;Mở ô danh mục&quot;| S03
+    S03 --&gt;|&quot;AI quá 3 giây&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;Chọn, mở từ form&lt;br/&gt;giao dịch&quot;| S02
+    S03 --&gt;|&quot;+ Tạo danh mục mới&quot;| S04
+    S04 --&gt;|&quot;Lưu, mở từ form&lt;br/&gt;giao dịch&quot;| S02
+    S04 --&gt;|&quot;Lưu, mở từ quản lý&quot;| S06
+    S04 --&gt;|&quot;Tên sai MSG-07&lt;br/&gt;đủ 50 MSG-08&quot;| S04
+    S02 --&gt;|&quot;Dữ liệu sai&lt;br/&gt;MSG-01 đến 04, 06&quot;| S02
+    S02 --&gt;|&quot;Mất mạng MSG-05&lt;br/&gt;đủ 200 MSG-08&quot;| S02
+    S02 --&gt;|&quot;Lưu khi thêm&quot;| D10
+    D10 --&gt;|&quot;Về danh sách&quot;| S01
+    D10 --&gt;|&quot;Thêm khoản khác&quot;| S02
+    S02 --&gt;|&quot;Lưu khi sửa&lt;br/&gt;MSG-11&quot;| S01
+    S02 --&gt;|&quot;Bấm Xoá&quot;| D20
+    D20 --&gt;|&quot;Xoá, MSG-12&quot;| S01
+    D20 --&gt;|&quot;Huỷ&quot;| S02
+    D20 --&gt;|&quot;Mất mạng MSG-05&quot;| S02
+    S01 --&gt;|&quot;Tab Khác&quot;| KHAC
+    KHAC --&gt;|&quot;Danh mục&quot;| S06
+    KHAC --&gt;|&quot;Giao dịch định kỳ&quot;| S07
+    S06 --&gt;|&quot;Tạo hoặc sửa&quot;| S04
+    S06 --&gt;|&quot;Ẩn / hiện mặc định&quot;| S06
+    S06 --&gt;|&quot;Xoá danh mục đang dùng&quot;| D24
+    D24 --&gt;|&quot;Chọn danh mục, xác nhận&quot;| S06
+    D24 --&gt;|&quot;Huỷ [giả định]&quot;| S06
+    S06 --&gt;|&quot;Xoá danh mục chưa dùng&lt;br/&gt;(Q-17)&quot;| S06
+    S07 --&gt;|&quot;Tạo mới&quot;| S08
+    S07 --&gt;|&quot;Đủ 20 mẫu&lt;br/&gt;MSG-08&quot;| S07
+    S07 --&gt;|&quot;Bấm vào mẫu&quot;| S08
+    S08 --&gt;|&quot;Mở ô danh mục&quot;| S03
+    S03 --&gt;|&quot;Chọn, mở từ form&lt;br/&gt;định kỳ&quot;| S08
+    S04 --&gt;|&quot;Lưu, mở từ form&lt;br/&gt;định kỳ&quot;| S08
+    S08 --&gt;|&quot;Dữ liệu sai&lt;br/&gt;hoặc mất mạng&quot;| S08
+    S08 --&gt;|&quot;Lưu khi tạo&lt;br/&gt;MSG-13&quot;| S07
+    S08 --&gt;|&quot;Lưu khi sửa&quot;| D13
+    D13 --&gt;|&quot;Chỉ lần này&quot;| S07
+    D13 --&gt;|&quot;Lần này và các lần sau&quot;| S07
+    S08 --&gt;|&quot;Xoá mẫu&quot;| D26
+    D26 --&gt;|&quot;Xoá&quot;| S07
+    D26 --&gt;|&quot;Huỷ&quot;| S08
+    S01 --&gt;|&quot;Bấm dải gợi ý&lt;br/&gt;[giả định] (Q-16)&quot;| S08
+    S01 --&gt;|&quot;Bấm dải khoản chờ&quot;| S09
+    P22 --&gt;|&quot;Bấm thông báo&quot;| S09
+    S09 --&gt;|&quot;Ghi nhận hoặc Bỏ qua&quot;| S09
+    P23 --&gt;|&quot;Bấm thông báo&quot;| S01
+    S01 --&gt;|&quot;Tab Báo cáo&quot;| OBC
+    S01 --&gt;|&quot;Tab Trợ lý AI&quot;| OAI
+    S01 --&gt;|&quot;Đăng nhập máy khác&lt;br/&gt;MSG-25&quot;| OLG</div>
+<details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
+    S01[&quot;SCR-01 Danh sách giao dịch&quot;]
+    S02[&quot;SCR-02 Thêm / sửa giao dịch&quot;]
+    S03[&quot;SCR-03 Chọn danh mục&quot;]
+    S04[&quot;SCR-04 Tạo / sửa danh mục&quot;]
+    S05[&quot;SCR-05 Bộ lọc&quot;]
+    S06[&quot;SCR-06 Quản lý danh mục&quot;]
+    S07[&quot;SCR-07 Danh sách định kỳ&quot;]
+    S08[&quot;SCR-08 Tạo / sửa định kỳ&quot;]
+    S09[&quot;SCR-09 Chờ xác nhận&quot;]
+    KHAC([&quot;Tab Khác&quot;])
+    P22([&quot;Thông báo đẩy MSG-22&quot;])
+    P23([&quot;Thông báo đẩy MSG-23&quot;])
+    OBC([&quot;Báo cáo&lt;br/&gt;Finance Analytics&quot;])
+    OAI([&quot;Trợ lý AI&lt;br/&gt;AI Chatbot&quot;])
+    OLG([&quot;Đăng nhập&lt;br/&gt;ngoài feature (Q-01)&quot;])
+    D10{{&quot;MSG-10 Đã lưu&quot;}}
+    D20{{&quot;MSG-20 Xoá giao dịch?&quot;}}
+    D24{{&quot;MSG-24 Chuyển danh mục&quot;}}
+    D13{{&quot;Chỉ lần này hay&lt;br/&gt;các lần sau? (BR-13)&quot;}}
+    D26{{&quot;MSG-26 Xoá định kỳ?&quot;}}
+
+    S01 --&gt;|&quot;Bấm +&quot;| S02
+    S01 --&gt;|&quot;Bấm vào giao dịch&quot;| S02
+    S01 --&gt;|&quot;Bấm lọc&quot;| S05
+    S05 --&gt;|&quot;Áp dụng hoặc đóng&quot;| S01
+    S01 --&gt;|&quot;Không có kết quả&lt;br/&gt;MSG-27 (Q-15)&quot;| S01
+    S02 --&gt;|&quot;Mở ô danh mục&quot;| S03
+    S03 --&gt;|&quot;AI quá 3 giây&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;Chọn, mở từ form&lt;br/&gt;giao dịch&quot;| S02
+    S03 --&gt;|&quot;+ Tạo danh mục mới&quot;| S04
+    S04 --&gt;|&quot;Lưu, mở từ form&lt;br/&gt;giao dịch&quot;| S02
+    S04 --&gt;|&quot;Lưu, mở từ quản lý&quot;| S06
+    S04 --&gt;|&quot;Tên sai MSG-07&lt;br/&gt;đủ 50 MSG-08&quot;| S04
+    S02 --&gt;|&quot;Dữ liệu sai&lt;br/&gt;MSG-01 đến 04, 06&quot;| S02
+    S02 --&gt;|&quot;Mất mạng MSG-05&lt;br/&gt;đủ 200 MSG-08&quot;| S02
+    S02 --&gt;|&quot;Lưu khi thêm&quot;| D10
+    D10 --&gt;|&quot;Về danh sách&quot;| S01
+    D10 --&gt;|&quot;Thêm khoản khác&quot;| S02
+    S02 --&gt;|&quot;Lưu khi sửa&lt;br/&gt;MSG-11&quot;| S01
+    S02 --&gt;|&quot;Bấm Xoá&quot;| D20
+    D20 --&gt;|&quot;Xoá, MSG-12&quot;| S01
+    D20 --&gt;|&quot;Huỷ&quot;| S02
+    D20 --&gt;|&quot;Mất mạng MSG-05&quot;| S02
+    S01 --&gt;|&quot;Tab Khác&quot;| KHAC
+    KHAC --&gt;|&quot;Danh mục&quot;| S06
+    KHAC --&gt;|&quot;Giao dịch định kỳ&quot;| S07
+    S06 --&gt;|&quot;Tạo hoặc sửa&quot;| S04
+    S06 --&gt;|&quot;Ẩn / hiện mặc định&quot;| S06
+    S06 --&gt;|&quot;Xoá danh mục đang dùng&quot;| D24
+    D24 --&gt;|&quot;Chọn danh mục, xác nhận&quot;| S06
+    D24 --&gt;|&quot;Huỷ [giả định]&quot;| S06
+    S06 --&gt;|&quot;Xoá danh mục chưa dùng&lt;br/&gt;(Q-17)&quot;| S06
+    S07 --&gt;|&quot;Tạo mới&quot;| S08
+    S07 --&gt;|&quot;Đủ 20 mẫu&lt;br/&gt;MSG-08&quot;| S07
+    S07 --&gt;|&quot;Bấm vào mẫu&quot;| S08
+    S08 --&gt;|&quot;Mở ô danh mục&quot;| S03
+    S03 --&gt;|&quot;Chọn, mở từ form&lt;br/&gt;định kỳ&quot;| S08
+    S04 --&gt;|&quot;Lưu, mở từ form&lt;br/&gt;định kỳ&quot;| S08
+    S08 --&gt;|&quot;Dữ liệu sai&lt;br/&gt;hoặc mất mạng&quot;| S08
+    S08 --&gt;|&quot;Lưu khi tạo&lt;br/&gt;MSG-13&quot;| S07
+    S08 --&gt;|&quot;Lưu khi sửa&quot;| D13
+    D13 --&gt;|&quot;Chỉ lần này&quot;| S07
+    D13 --&gt;|&quot;Lần này và các lần sau&quot;| S07
+    S08 --&gt;|&quot;Xoá mẫu&quot;| D26
+    D26 --&gt;|&quot;Xoá&quot;| S07
+    D26 --&gt;|&quot;Huỷ&quot;| S08
+    S01 --&gt;|&quot;Bấm dải gợi ý&lt;br/&gt;[giả định] (Q-16)&quot;| S08
+    S01 --&gt;|&quot;Bấm dải khoản chờ&quot;| S09
+    P22 --&gt;|&quot;Bấm thông báo&quot;| S09
+    S09 --&gt;|&quot;Ghi nhận hoặc Bỏ qua&quot;| S09
+    P23 --&gt;|&quot;Bấm thông báo&quot;| S01
+    S01 --&gt;|&quot;Tab Báo cáo&quot;| OBC
+    S01 --&gt;|&quot;Tab Trợ lý AI&quot;| OAI
+    S01 --&gt;|&quot;Đăng nhập máy khác&lt;br/&gt;MSG-25&quot;| OLG</code></pre></details>
+</section>
+</main>
+<footer>Tự sinh từ file .md — không sửa tay. Sinh lại: node _scripts/render-diagrams.js</footer>
+<script type="module">
+const els = document.querySelectorAll(".mermaid-src");
+if (els.length) {
+  let mermaid;
+  try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")).default; }
+  catch (e) { els.forEach(el => { el.className = "error"; el.textContent = "Không tải được thư viện Mermaid — cần kết nối Internet."; }); }
+  if (mermaid) {
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true } });
+    for (const el of els) {
+      const src = el.textContent;
+      try { const r = await mermaid.render("d" + el.dataset.i, src); el.className = "diagram"; el.innerHTML = r.svg; }
+      catch (e) { el.className = "error"; el.textContent = "Sơ đồ bị lỗi cú pháp" + ":\n" + (e && e.message ? e.message : e); }
+    }
+  }
+}
+</script>
+</body>
+</html>

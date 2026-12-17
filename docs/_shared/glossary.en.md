@@ -40,3 +40,4 @@ Codes stay unchanged across all documents (Discovery, SRS, User Story, Test case
 | DEC-xx | Decision made, with rationale and rejected options | DEC-04: Deleting a transaction is permanent, with confirmation |
 | FR-xx | Functional requirement (SRS); numbered continuously product-wide, each FR points to 1 F function | FR-05: Save a valid transaction and show MSG-10 |
 | NFR-xx | Non-functional requirement (SRS), measurable / testable; numbered continuously | NFR-01: Finish adding 1 transaction in ≤ 15 seconds |
+| SCR-xx | Screen code, assigned in the user flow (`/diagram-userflow`), numbered per feature; reused by wireframe, FRD, test cases | SCR-02: Add / edit transaction |
