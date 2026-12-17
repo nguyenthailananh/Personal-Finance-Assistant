@@ -30,6 +30,10 @@ argument-hint: "<feature>"
 
 — (dùng lại FR, US, SCR, BR, MSG)
 
+## Sơ đồ
+
+Mọi sơ đồ trong tài liệu của skill này vẽ theo `/diagrams` (chế độ nhúng): luồng xử lý chi tiết của từng chức năng (activity / sequence / state).
+
 ## Các bước
 
 <!-- TODO: BA viết -->

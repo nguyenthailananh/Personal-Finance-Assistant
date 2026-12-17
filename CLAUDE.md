@@ -48,12 +48,14 @@ Frontmatter mọi tài liệu: `type`, `feature`, `status` (`draft → in-review
 | `/feature-discovery` | Discovery | `docs/{feature}/discovery/` | Hoàn thiện |
 | `/product-scope` | Product Scope | `docs/_product/product-scope.md` | Hoàn thiện |
 | `/feature-list` | Feature List | `docs/_product/feature-list.md` | Hoàn thiện |
-| `/diagrams` | Diagrams | `docs/_product/diagrams/`, `docs/{feature}/diagrams/` | Khung |
+| `/diagrams` | Diagrams | `docs/_product/diagrams/`, `docs/{feature}/diagrams/` | Hoàn thiện |
 | `/srs` | SRS | `docs/_product/srs/` | Khung |
 | `/wireframe` | Wireframe | `docs/{feature}/wireframes/` | Khung |
 | `/user-story` | User Story | `docs/{feature}/userstories/` | Khung |
 | `/frd` | FRD | `docs/{feature}/frd/` | Khung |
 | `/test-cases` | Test case | `docs/{feature}/test/testcases/` | Khung |
+
+**Sơ đồ:** mọi hình trong tài liệu (ở bất kỳ skill nào) vẽ theo `/diagrams` — Mermaid / PlantUML, xem bằng HTML sinh từ `node _scripts/render-diagrams.js <file.md>`.
 
 Skill ở trạng thái **Khung** chưa có nội dung lõi: khi được gọi, báo BA và không tự viết tài liệu. Mỗi skill đọc đầu ra của các bước trước (xem mục "Đầu vào" trong `SKILL.md`).
 

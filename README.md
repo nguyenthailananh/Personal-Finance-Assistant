@@ -59,7 +59,7 @@ Mỗi bước là một skill; skill sau đọc đầu ra của các bước tr�
 | 1 | [/feature-discovery](.claude/skills/feature-discovery/SKILL.md) | `/feature-discovery <feature hoặc ý tưởng>` | Làm rõ một feature qua 6 vòng "đề xuất trước, hỏi sau" | Ý tưởng, project-profile, glossary | [{feature}/discovery/](docs/expense-tracking/discovery/) | Hoàn thiện |
 | 2 | [/product-scope](.claude/skills/product-scope/SKILL.md) | `/product-scope` | Tổng hợp các Discovery Note thành module, phạm vi, luồng tổng cấp sản phẩm | Discovery Note, project-profile | [_product/product-scope.md](docs/_product/product-scope.md) | Hoàn thiện |
 | 3 | [/feature-list](.claude/skills/feature-list/SKILL.md) | `/feature-list` | Cây Module → Nhóm → Chức năng (mã F1.01), ưu tiên, phụ thuộc, tiến độ tài liệu, hành trình người dùng | Product Scope, MoSCoW trong Discovery | [_product/feature-list.md](docs/_product/feature-list.md) | Hoàn thiện |
-| 4 | [/diagrams](.claude/skills/diagrams/SKILL.md) | `/diagrams [loại sơ đồ] [feature]` | Context, use case, business flow, BPMN, state (Mermaid) | Product Scope, Feature List, luồng Discovery | [_product/diagrams/](docs/_product/diagrams/), [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Khung |
+| 4 | [/diagrams](.claude/skills/diagrams/SKILL.md) | `/diagrams [loại sơ đồ] [feature]` | Tự chọn loại sơ đồ (context, use case, activity, swimlane, sequence, state, screen flow…), vẽ bằng Mermaid / PlantUML, kiểm tra lỗi, xem bằng HTML. Mọi skill khác gọi skill này khi cần vẽ hình | Product Scope, Feature List, luồng Discovery | [_product/diagrams/](docs/_product/diagrams/), [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
 | 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs` | Đặc tả yêu cầu cho cả sản phẩm (IEEE 29148) | Product Scope, Feature List, Diagrams, Discovery, glossary | [_product/srs/](docs/_product/srs/) | Khung |
 | 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Danh sách màn hình, chuyển màn hình, wireframe từng màn hình | SRS, luồng, sơ đồ feature | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Khung |
 | 7 | [/user-story](.claude/skills/user-story/SKILL.md) | `/user-story <feature>` | User story + tiêu chí chấp nhận (Given/When/Then) | SRS, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Khung |
@@ -97,7 +97,8 @@ Personal-Finance-Assistant/
     ├── feature-discovery/         ← SKILL.md + discovery-note.md (khung tài liệu)
     ├── product-scope/             ← SKILL.md + product-scope-template.md
     ├── feature-list/              ← SKILL.md + feature-list-template.md
-    └── diagrams/ srs/ wireframe/ user-story/ frd/ test-cases/   ← SKILL.md (khung)
+    ├── diagrams/                  ← SKILL.md + diagram-selection.md (bảng chọn sơ đồ) + diagram-template.md
+    └── srs/ wireframe/ user-story/ frd/ test-cases/   ← SKILL.md (khung)
 ```
 
 | File / thư mục | Vai trò |
@@ -120,11 +121,11 @@ docs/
 │   ├── project-profile.md         ← bối cảnh, người dùng, đối thủ, bảng theo dõi câu hỏi
 │   ├── product-scope.md           ← module, luồng tổng
 │   ├── feature-list.md            ← cây chức năng, mã F, tiến độ tài liệu
-│   ├── diagrams/                  ← context, use case
+│   ├── diagrams/                  ← context, use case, luồng module (.md + .html)
 │   └── srs/                       ← SRS chung cả sản phẩm
 ├── {feature}/                     ← expense-tracking, ai-categorization, finance-analytics, ai-chatbot
 │   ├── discovery/                 ← {feature}-discovery.md
-│   ├── diagrams/                  ← business flow, BPMN, state
+│   ├── diagrams/                  ← activity, swimlane, sequence, state (.md + .html)
 │   ├── wireframes/
 │   ├── userstories/
 │   ├── frd/
@@ -148,6 +149,7 @@ docs/
 | [CHANGELOG.md](CHANGELOG.md) | Các mốc phiên bản của bộ tài liệu (ghi tay, kèm git tag `docs-vX.Y.Z`) |
 | [LICENSE](LICENSE) · [tóm tắt](LICENSE.vi.md) | Giấy phép CC BY-NC 4.0 |
 | [check-before-push.sh](_scripts/check-before-push.sh) | Quét trước khi push: không lộ nội dung bản quyền bên thứ ba hay email cá nhân |
+| [render-diagrams.js](_scripts/render-diagrams.js) | Kiểm tra sơ đồ Mermaid / PlantUML trong file `.md` và sinh file `.html` để xem bằng trình duyệt: `node _scripts/render-diagrams.js <file.md \| thư mục>` |
 
 ## 3. Kiểm soát chất lượng output của AI
 
@@ -161,7 +163,7 @@ docs/
 
 ## 4. Công cụ & giấy phép
 
-**Công cụ:** Claude Code (VS Code extension) · Git + GitHub Desktop · Markdown · Mermaid (sơ đồ).
+**Công cụ:** Claude Code (VS Code extension) · Git + GitHub Desktop · Markdown · Mermaid + PlantUML (sơ đồ, xem bằng HTML).
 
 **Bộ khung dùng lại:** skill, rule, hook của repo này được tách thành repo mẫu [ba-ai-workspace-starter](https://github.com/nguyenthailananh/ba-ai-workspace-starter) để dùng cho dự án khác.
 

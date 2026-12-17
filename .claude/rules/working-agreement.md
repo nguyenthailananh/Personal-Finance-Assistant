@@ -10,6 +10,7 @@
 - **Tạo file mới:** mô tả ngắn sẽ tạo file gì, chứa gì → chờ BA đồng ý.
 - **Sửa file có sẵn:** cho xem phần thay đổi → chờ BA đồng ý.
 - **Hình vẽ (luồng, wireframe):** vẽ → BA sửa → vẽ lại, tối đa 3 lần; quá 3 lần thì ghi chỗ còn vướng thành câu hỏi mở.
+- **Mọi sơ đồ** (luồng, trạng thái, use case, cây, chuyển màn hình…) vẽ theo skill `/diagrams`: chọn loại theo `.claude/skills/diagrams/diagram-selection.md`, viết Mermaid / PlantUML, xem nháp bằng HTML, kiểm tra bằng `_scripts/render-diagrams.js`. Không vẽ ASCII trong tài liệu.
 
 ## 3. Không bịa
 - Thông tin BA chưa cung cấp và AI không đề xuất được có căn cứ → ghi **câu hỏi mở** (`Q-xx`).

@@ -59,7 +59,7 @@ Each step is a skill; each skill reads the outputs of earlier steps as its sourc
 | 1 | [/feature-discovery](.claude/skills/feature-discovery/SKILL.md) | `/feature-discovery <feature or idea>` | Clarify one feature in 6 "propose first, ask second" rounds | Idea, project-profile, glossary | [{feature}/discovery/](docs/expense-tracking/discovery/) | Complete |
 | 2 | [/product-scope](.claude/skills/product-scope/SKILL.md) | `/product-scope` | Consolidate Discovery Notes into product-level modules, scope, end-to-end flow | Discovery Notes, project-profile | [_product/product-scope.md](docs/_product/product-scope.en.md) | Complete |
 | 3 | [/feature-list](.claude/skills/feature-list/SKILL.md) | `/feature-list` | Module → Group → Function tree (code F1.01), priority, dependencies, documentation progress, user journey | Product Scope, MoSCoW in Discovery | [_product/feature-list.md](docs/_product/feature-list.en.md) | Complete |
-| 4 | [/diagrams](.claude/skills/diagrams/SKILL.md) | `/diagrams [diagram type] [feature]` | Context, use case, business flow, BPMN, state (Mermaid) | Product Scope, Feature List, Discovery flows | [_product/diagrams/](docs/_product/diagrams/), [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Skeleton |
+| 4 | [/diagrams](.claude/skills/diagrams/SKILL.md) | `/diagrams [diagram type] [feature]` | Picks the right diagram type (context, use case, activity, swimlane, sequence, state, screen flow…), draws it in Mermaid / PlantUML, checks it, views it as HTML. Every other skill calls it whenever a diagram is needed | Product Scope, Feature List, Discovery flows | [_product/diagrams/](docs/_product/diagrams/), [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
 | 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs` | Requirements specification for the whole product (IEEE 29148) | Product Scope, Feature List, Diagrams, Discovery, glossary | [_product/srs/](docs/_product/srs/) | Skeleton |
 | 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Screen list, screen flow, wireframe per screen | SRS, flows, feature diagrams | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Skeleton |
 | 7 | [/user-story](.claude/skills/user-story/SKILL.md) | `/user-story <feature>` | User stories + acceptance criteria (Given/When/Then) | SRS, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Skeleton |
@@ -97,7 +97,8 @@ Personal-Finance-Assistant/
     ├── feature-discovery/         ← SKILL.md + discovery-note.md (document template)
     ├── product-scope/             ← SKILL.md + product-scope-template.md
     ├── feature-list/              ← SKILL.md + feature-list-template.md
-    └── diagrams/ srs/ wireframe/ user-story/ frd/ test-cases/   ← SKILL.md (skeleton)
+    ├── diagrams/                  ← SKILL.md + diagram-selection.md (diagram picker) + diagram-template.md
+    └── srs/ wireframe/ user-story/ frd/ test-cases/   ← SKILL.md (skeleton)
 ```
 
 | File / folder | Role |
@@ -120,11 +121,11 @@ docs/
 │   ├── project-profile.md         ← context, users, competitors, open-question tracker
 │   ├── product-scope.md           ← modules, end-to-end flow
 │   ├── feature-list.md            ← function tree, F codes, documentation progress
-│   ├── diagrams/                  ← context, use case
+│   ├── diagrams/                  ← context, use case, module flow (.md + .html)
 │   └── srs/                       ← shared product SRS
 ├── {feature}/                     ← expense-tracking, ai-categorization, finance-analytics, ai-chatbot
 │   ├── discovery/                 ← {feature}-discovery.md
-│   ├── diagrams/                  ← business flow, BPMN, state
+│   ├── diagrams/                  ← activity, swimlane, sequence, state (.md + .html)
 │   ├── wireframes/
 │   ├── userstories/
 │   ├── frd/
@@ -148,6 +149,7 @@ docs/
 | [CHANGELOG.en.md](CHANGELOG.en.md) | Version milestones of the document set (by hand, with git tag `docs-vX.Y.Z`) |
 | [LICENSE](LICENSE) · [summary](LICENSE.en.md) | CC BY-NC 4.0 license |
 | [check-before-push.sh](_scripts/check-before-push.sh) | Pre-push scan: no third-party copyrighted content or personal email leaks |
+| [render-diagrams.js](_scripts/render-diagrams.js) | Checks Mermaid / PlantUML diagrams in a `.md` file and generates an `.html` file to view in a browser: `node _scripts/render-diagrams.js <file.md \| folder>` |
 
 ## 3. Controlling AI output quality
 
@@ -161,7 +163,7 @@ docs/
 
 ## 4. Tools & license
 
-**Tools:** Claude Code (VS Code extension) · Git + GitHub Desktop · Markdown · Mermaid (diagrams).
+**Tools:** Claude Code (VS Code extension) · Git + GitHub Desktop · Markdown · Mermaid + PlantUML (diagrams, viewed as HTML).
 
 **Reusable starter kit:** this repo's skills, rules and hooks are packaged as the template repo [ba-ai-workspace-starter](https://github.com/nguyenthailananh/ba-ai-workspace-starter) for use in other projects.
 

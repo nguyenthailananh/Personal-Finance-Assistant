@@ -28,6 +28,10 @@ Thiết kế danh sách màn hình, sơ đồ chuyển màn hình và wireframe 
 
 `SCR-xx` (màn hình)
 
+## Sơ đồ
+
+Mọi sơ đồ trong tài liệu của skill này vẽ theo `/diagrams` (chế độ nhúng): sơ đồ chuyển màn hình (loại `screen-flow`); bản thân wireframe từng màn hình không thuộc phạm vi `/diagrams`.
+
 ## Các bước
 
 <!-- TODO: BA viết -->
