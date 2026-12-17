@@ -56,7 +56,69 @@ Xem [glossary.md](../../_shared/glossary.md). Thuật ngữ riêng của tài li
 
 ### 2.1 Bối cảnh sản phẩm
 
-Người dùng nhập giao dịch trên app (Expense Tracking). Khi ô danh mục trống, app hỏi dịch vụ AI để đề xuất danh mục (AI Categorization). Dữ liệu giao dịch là nguồn cho báo cáo (Finance Analytics) và chatbot (AI Chatbot). Giao dịch định kỳ được hệ thống tự ghi hoặc nhắc qua dịch vụ thông báo đẩy lúc 8:00. Luồng tổng: [product-scope.md](../product-scope.md) mục 3. Sơ đồ bối cảnh và luồng module: [pfa-context.md](../diagrams/pfa-context.md). Quy trình nghiệp vụ tổng (BPMN): [pfa-process.md](../diagrams/pfa-process.md).
+Người dùng nhập giao dịch trên app (Expense Tracking). Khi ô danh mục trống, app hỏi dịch vụ AI để đề xuất danh mục (AI Categorization). Dữ liệu giao dịch là nguồn cho báo cáo (Finance Analytics) và chatbot (AI Chatbot). Giao dịch định kỳ được hệ thống tự ghi hoặc nhắc qua dịch vụ thông báo đẩy lúc 8:00. Luồng tổng: [product-scope.md](../product-scope.md) mục 3.
+
+Các sơ đồ dưới đây là bản tóm tắt ASCII. Bản đầy đủ nằm trong file sơ đồ gốc, mở bằng HTML.
+
+**Bối cảnh và luồng module** (nguồn: [pfa-context.md](../diagrams/pfa-context.md))
+
+```
+                         ┌──────────────┐
+            ┌───────────▶│  Người dùng  │◀───────────────┐
+            │            └──────┬───────┘                │ MSG-22, MSG-23
+  Báo cáo, đề xuất,             │ Đăng nhập,             │
+  trả lời                       │ giao dịch, hỏi  ┌──────┴─────────────┐
+            │            ┌──────▼───────┐  Nhắc  │ Dịch vụ            │
+            └────────────┤     PFA      ├───────▶│ thông báo đẩy      │
+                         └──────┬───────┘  8:00  └────────────────────┘
+          Giao dịch,            │  ▲  Đề xuất,
+          câu hỏi (Q-10)        ▼  │  câu trả lời
+                         ┌─────────┴────┐
+                         │  Dịch vụ AI  │
+                         └──────────────┘
+
+Luồng module:
+  Đăng nhập (Q-01) ──Đã đăng nhập──▶ F1 Expense Tracking ◀──▶ F2 AI Categorization
+                                       │        │   giao dịch ↔ 1 đề xuất trong 3 giây
+                        Giao dịch,     │        │ Giao dịch
+                        danh mục       ▼        ▼
+                         F3 Finance Analytics ──Kết quả báo cáo──▶ F4 AI Chatbot
+```
+
+> Xem chi tiết: [pfa-context.html](../diagrams/pfa-context.html)
+
+**Quy trình nghiệp vụ tổng** (nguồn: [pfa-process.md](../diagrams/pfa-process.md))
+
+```
+1. Ghi giao dịch có AI đề xuất
+   Người dùng : Có khoản thu/chi → Đăng nhập (Q-01) → Nhập giao dịch (F1.01)
+   App        : Ô danh mục trống?
+                 ├ Có    → hỏi Dịch vụ AI (Q-10) → AI đề xuất 1 danh mục (F2.01)
+                 │          → trả lời trong 3 giây? Có: hiện đề xuất đầu danh sách
+                 │                                  Không: hiện danh sách + MSG-21
+                 └ Không ─┐
+   Người dùng : Chọn danh mục, bấm Lưu
+   App        : Lưu giao dịch + nguồn danh mục → Đã lưu (MSG-10)
+   Dịch vụ AI : (song song) Học từ nguồn danh mục [giả định]
+
+2. Giao dịch định kỳ lúc 8:00
+   Lịch tự động : 8:00 ngày đến hạn → Lấy mẫu đến hạn (BR-12) → Chế độ Tự động?
+                   ├ Có    → App ghi giao dịch → Gửi MSG-23 → Đã ghi và báo
+                   └ Không → App đưa vào Chờ xác nhận → Gửi MSG-22
+   Người dùng   : Mở danh sách Chờ xác nhận → Ghi nhận    → App tạo giao dịch
+                                             → Bỏ qua     → Không tạo
+                                             → Chưa xử lý → Giữ Chờ xác nhận (BR-14)
+
+3. Xem báo cáo và hỏi chatbot
+   Người dùng : Mở báo cáo (F3.01, F3.02) ← App tính báo cáo; ngân sách? (Q-05)
+                Muốn hỏi thêm? Không → Kết thúc
+                               Có    → Hỏi chatbot (F4.01, F4.02)
+   App → AI   : Gửi câu hỏi + dữ liệu (Q-10) → AI trả lời
+   App        : Có câu trả lời? Có    → Hiện câu trả lời
+                                Không → Báo thử lại, giữ câu hỏi (Q-18) → hỏi lại
+```
+
+> Xem chi tiết (BPMN, kéo thả, tải file .bpmn): [pfa-process.html](../diagrams/pfa-process.html)
 
 ### 2.2 Tác nhân
 
@@ -92,6 +154,30 @@ Không có vai trò quản trị trong phạm vi hiện tại.
 | Phụ thuộc | Dịch vụ thông báo đẩy | Nhắc / báo định kỳ ở F1.11 |
 
 ## 3. Yêu cầu chức năng
+
+**Ai làm được việc gì (cả sản phẩm)** (nguồn: [pfa-usecase.md](../diagrams/pfa-usecase.md))
+
+```
+             ┌─────────────────── Personal Finance Assistant ───────────────────┐
+             │ Giao dịch     F1.01 Thêm ─include─▶ F1.07 Chọn danh mục          │
+             │               F1.02 Xem danh sách  ◀─extend─ F1.03 Lọc / tìm     │
+ Người dùng ─┤               F1.04 Sửa · F1.05 Xoá                              │
+             │               F1.01 Thêm ◀─extend─ F1.06 Đính kèm ảnh hoá đơn    │
+             │ Danh mục, AI  F1.08 Danh mục tự tạo · F1.09 Tuỳ chỉnh mặc định   │
+             │               F1.07 ◀─extend─ F2.01 Đề xuất danh mục ────────────┼─ Dịch vụ AI
+             │               F1.07 ─include─▶ F2.02 Học từ lựa chọn [giả định]  │
+             │ Định kỳ       F1.10 Tạo / sửa · F1.11 Xác nhận / bỏ qua          │
+ Lịch tự  ───┤               F1.11 Ghi / nhắc lúc 8:00 ─────────────────────────┼─ Dịch vụ thông
+ động        │               F1.12 Gợi ý tạo định kỳ (Q-16) ─extend─▶ F1.10     │  báo đẩy
+             │ Báo cáo       F3.01 Theo kỳ · F3.02 Theo danh mục · F3.03 Xuất   │
+             │               F3.04 Đặt ngân sách (Q-05)                         │
+             │ Chatbot       F4.01 Hỏi giao dịch · F4.02 Hỏi báo cáo ───────────┼─ Dịch vụ AI
+             └──────────────────────────────────────────────────────────────────┘
+```
+
+> Xem chi tiết (4 hình theo nhóm): [pfa-usecase.html](../diagrams/pfa-usecase.html)
+
+Luồng chi tiết, trạng thái và lần gọi dịch vụ ngoài của từng chức năng thuộc FRD, không đưa vào SRS.
 
 ### 3.1 F1 Expense Tracking — Chi tiết
 
@@ -185,12 +271,6 @@ BR-03 áp dụng ở mục 3.2.
 | 20 | Định kỳ đến hạn khi người dùng đã có 200 giao dịch trong ngày | Chờ Q-13 | — | FR-28, FR-30 |
 | 21 | Mẫu định kỳ dùng danh mục mặc định đã bị ẩn | Chờ Q-14 | — | FR-28, FR-29 |
 
-#### Sơ đồ liên quan
-
-- Màn hình: [expense-tracking-userflow.md](../../expense-tracking/diagrams/expense-tracking-userflow.md).
-- Sơ đồ dữ liệu: dùng ERD chung của sản phẩm (mục 5).
-- Luồng chi tiết, trạng thái của từng chức năng: thuộc FRD, không đưa vào SRS.
-
 ### 3.2 F2 AI Categorization — Tổng quan (F2.01 chi tiết)
 
 | Mã | Yêu cầu | Chức năng | Ưu tiên | Cách kiểm | Nguồn |
@@ -199,7 +279,7 @@ BR-03 áp dụng ở mục 3.2.
 | FR-34 | Nếu dịch vụ AI không trả lời trong 3 giây hoặc báo lỗi, thì hệ thống phải bỏ qua đề xuất, hiện danh sách danh mục kèm MSG-21 và vẫn cho lưu bình thường. | F2.01 | Must | Kiểm thử | BR-03, DEC-11 |
 | FR-35 | Hệ thống phải dùng nguồn danh mục của từng giao dịch (giữ đề xuất / tự chọn / tạo mới) để cải thiện đề xuất cho người dùng đó. `[chi tiết hoá sau]` | F2.02 | Should | Phân tích | BR-04; Feature List (**giả định**) |
 
-Quy tắc: BR-03 (đề xuất khi ô danh mục trống; 1 đề xuất; chờ tối đa 3 giây) → FR-33, FR-34 · BR-04 → FR-35. Lỗi: dòng 9 ở mục 3.1. Sơ đồ lần gọi dịch vụ AI: thuộc FRD, không đưa vào SRS.
+Quy tắc: BR-03 (đề xuất khi ô danh mục trống; 1 đề xuất; chờ tối đa 3 giây) → FR-33, FR-34 · BR-04 → FR-35. Lỗi: dòng 9 ở mục 3.1.
 
 ### 3.3 F3 Finance Analytics — Tổng quan `[chi tiết hoá sau]`
 
@@ -245,7 +325,21 @@ Không có FR cho F4.03 (mức Won't, chờ Q-06).
 | Mẫu giao dịch định kỳ | Thông tin giao dịch mẫu, chu kỳ, chế độ, ngày bắt đầu | BR-10, BR-12, BR-13, BR-18 | F1 |
 | Lần định kỳ | Ngày đến hạn, trạng thái (Chưa đến hạn / Chờ xác nhận / Đã ghi / Bỏ qua) | BR-11, BR-14 | F1 |
 
-F2, F3, F4 đọc các nhóm thông tin trên (**giả định**). Sơ đồ dữ liệu (cả sản phẩm): [pfa-erd.md](../diagrams/pfa-erd.md) — thêm 3 nhóm: Tài khoản, Ngân sách (Q-05), Tin nhắn chat (Q-19).
+F2, F3, F4 đọc các nhóm thông tin trên (**giả định**).
+
+**Sơ đồ dữ liệu cả sản phẩm** (nguồn: [pfa-erd.md](../diagrams/pfa-erd.md)) — thêm 3 nhóm so với bảng trên: Tài khoản, Ngân sách (Q-05), Tin nhắn chat (Q-19).
+
+```
+TAI_KHOAN (Tài khoản)
+ ├─1:n─ GIAO_DICH ◀──1:n── DANH_MUC (phân loại)
+ ├─1:n─ DANH_MUC (bộ riêng mỗi tài khoản)
+ ├─1:n─ MAU_DINH_KY ◀─1:n─ DANH_MUC (dùng cho)
+ │        └─1:n─ LAN_DINH_KY ──0..1 : 0..1── GIAO_DICH (ghi thành)
+ ├─1:n─ NGAN_SACH (Q-05) ◀─1:n─ DANH_MUC (giới hạn)
+ └─1:n─ TIN_NHAN_CHAT (Q-19)
+```
+
+> Xem chi tiết (thông tin chính từng nhóm): [pfa-erd.html](../diagrams/pfa-erd.html)
 
 ## 6. Dịch vụ bên ngoài
 
@@ -294,32 +388,32 @@ F3, F4: chưa có — chờ Discovery Note.
 
 ## 9. Ma trận truy vết
 
-| Chức năng | FR | BR | MSG | Sơ đồ |
-|---|---|---|---|---|
-| F1.01 | FR-01 → FR-08 | BR-04, BR-05, BR-06, BR-07, BR-17 | MSG-01, MSG-02, MSG-04, MSG-05, MSG-08, MSG-10 | — |
-| F1.02 | FR-09 | — | — | — |
-| F1.03 | FR-10, FR-11 | — | MSG-27 | — |
-| F1.04 | FR-12 | BR-05, BR-06, BR-08, BR-19 | MSG-04, MSG-05, MSG-11 | — |
-| F1.05 | FR-13 | BR-06, BR-09, BR-19 | MSG-05, MSG-12, MSG-20 | — |
-| F1.06 | FR-14 | — | MSG-06 | — |
-| F1.07 | FR-15, FR-16, FR-17 | BR-02, BR-08 | MSG-03 | — |
-| F1.08 | FR-18, FR-19, FR-20 | BR-16, BR-17 | MSG-07, MSG-08, MSG-24 | — |
-| F1.09 | FR-21, FR-22 | BR-15 | — | — |
-| F1.10 | FR-23 → FR-27 | BR-10, BR-12, BR-13, BR-17, BR-18 | MSG-08, MSG-13, MSG-26 | — |
-| F1.11 | FR-28 → FR-31 | BR-11, BR-14 | MSG-22, MSG-23 | — |
-| F1.12 | FR-32 | — | — | — |
-| F1.13 | — (Won't) | — | — | — |
-| F1.14 | — (Won't) | BR-06 | — | — |
-| F1.15 | — (Won't) | BR-01 | MSG-25 | — |
-| F2.01 | FR-33, FR-34 | BR-03 | MSG-21 | — |
-| F2.02 | FR-35 | BR-04 | — | — |
-| F3.01 | FR-36 | — | — | — |
-| F3.02 | FR-37 | — | — | — |
-| F3.03 | FR-38 | — | — | — |
-| F3.04 | FR-39 | — | — | — |
-| F4.01 | FR-40 | — | — | — |
-| F4.02 | FR-41 | — | — | — |
-| F4.03 | — (Won't) | — | — | — |
+| Chức năng | FR | BR | MSG |
+|---|---|---|---|
+| F1.01 | FR-01 → FR-08 | BR-04, BR-05, BR-06, BR-07, BR-17 | MSG-01, MSG-02, MSG-04, MSG-05, MSG-08, MSG-10 |
+| F1.02 | FR-09 | — | — |
+| F1.03 | FR-10, FR-11 | — | MSG-27 |
+| F1.04 | FR-12 | BR-05, BR-06, BR-08, BR-19 | MSG-04, MSG-05, MSG-11 |
+| F1.05 | FR-13 | BR-06, BR-09, BR-19 | MSG-05, MSG-12, MSG-20 |
+| F1.06 | FR-14 | — | MSG-06 |
+| F1.07 | FR-15, FR-16, FR-17 | BR-02, BR-08 | MSG-03 |
+| F1.08 | FR-18, FR-19, FR-20 | BR-16, BR-17 | MSG-07, MSG-08, MSG-24 |
+| F1.09 | FR-21, FR-22 | BR-15 | — |
+| F1.10 | FR-23 → FR-27 | BR-10, BR-12, BR-13, BR-17, BR-18 | MSG-08, MSG-13, MSG-26 |
+| F1.11 | FR-28 → FR-31 | BR-11, BR-14 | MSG-22, MSG-23 |
+| F1.12 | FR-32 | — | — |
+| F1.13 | — (Won't) | — | — |
+| F1.14 | — (Won't) | BR-06 | — |
+| F1.15 | — (Won't) | BR-01 | MSG-25 |
+| F2.01 | FR-33, FR-34 | BR-03 | MSG-21 |
+| F2.02 | FR-35 | BR-04 | — |
+| F3.01 | FR-36 | — | — |
+| F3.02 | FR-37 | — | — |
+| F3.03 | FR-38 | — | — |
+| F3.04 | FR-39 | — | — |
+| F4.01 | FR-40 | — | — |
+| F4.02 | FR-41 | — | — |
+| F4.03 | — (Won't) | — | — |
 
 ## 10. Câu hỏi mở
 

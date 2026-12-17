@@ -58,7 +58,69 @@ See [glossary.en.md](../../_shared/glossary.en.md). Terms specific to this docum
 
 ### 2.1 Product context
 
-The user enters transactions in the app (Expense Tracking). When the category field is empty, the app asks the AI service to suggest a category (AI Categorization). Transaction data feeds reports (Finance Analytics) and the chatbot (AI Chatbot). Recurring transactions are recorded automatically or reminded via the push notification service at 8:00. Overall flow: [product-scope.en.md](../product-scope.en.md) section 3. Context and module flow diagrams: [pfa-context.en.md](../diagrams/pfa-context.en.md). Overall business processes (BPMN): [pfa-process.en.md](../diagrams/pfa-process.en.md).
+The user enters transactions in the app (Expense Tracking). When the category field is empty, the app asks the AI service to suggest a category (AI Categorization). Transaction data feeds reports (Finance Analytics) and the chatbot (AI Chatbot). Recurring transactions are recorded automatically or reminded via the push notification service at 8:00. Overall flow: [product-scope.en.md](../product-scope.en.md) section 3.
+
+The diagrams below are ASCII summaries. The full versions live in the source diagram files and open as HTML.
+
+**Context and module flow** (source: [pfa-context.en.md](../diagrams/pfa-context.en.md))
+
+```
+                         ┌──────────────┐
+            ┌───────────▶│     User     │◀───────────────┐
+            │            └──────┬───────┘                │ MSG-22, MSG-23
+  Reports, suggestions,         │ Log in,                │
+  answers                       │ transactions, ask ┌────┴───────────────┐
+            │            ┌──────▼───────┐ Remind  │ Push               │
+            └────────────┤     PFA      ├────────▶│ notification svc   │
+                         └──────┬───────┘  8:00   └────────────────────┘
+          Transactions,         │  ▲  Suggestions,
+          questions (Q-10)      ▼  │  answers
+                         ┌─────────┴────┐
+                         │  AI service  │
+                         └──────────────┘
+
+Module flow:
+  Log in (Q-01) ──Logged in──▶ F1 Expense Tracking ◀──▶ F2 AI Categorization
+                                 │        │   transaction ↔ 1 suggestion within 3 seconds
+              Transactions,      │        │ Transactions
+              categories         ▼        ▼
+                   F3 Finance Analytics ──Report results──▶ F4 AI Chatbot
+```
+
+> See details: [pfa-context.en.html](../diagrams/pfa-context.en.html)
+
+**Overall business processes** (source: [pfa-process.en.md](../diagrams/pfa-process.en.md))
+
+```
+1. Record a transaction with AI suggestion
+   User       : Has an income/expense → Log in (Q-01) → Enter transaction (F1.01)
+   App        : Category field empty?
+                 ├ Yes → ask AI service (Q-10) → AI suggests 1 category (F2.01)
+                 │        → reply within 3 seconds? Yes: show suggestion at top of list
+                 │                                  No: show list + MSG-21
+                 └ No ─┐
+   User       : Choose category, tap Save
+   App        : Save transaction + category source → Saved (MSG-10)
+   AI service : (in parallel) Learn from category source [assumption]
+
+2. Recurring transactions at 8:00
+   Scheduler  : 8:00 on the due date → Get due templates (BR-12) → Automatic mode?
+                 ├ Yes → App records transaction → Send MSG-23 → Recorded and notified
+                 └ No  → App adds to Awaiting confirmation → Send MSG-22
+   User       : Open Awaiting confirmation list → Record      → App creates transaction
+                                                 → Skip        → Not created
+                                                 → Not handled → Kept awaiting (BR-14)
+
+3. View reports and ask the chatbot
+   User       : Open report (F3.01, F3.02) ← App builds report; budget? (Q-05)
+                Wants to ask more? No  → End
+                                   Yes → Ask chatbot (F4.01, F4.02)
+   App → AI   : Send question + data (Q-10) → AI answers
+   App        : Answer received? Yes → Show the answer
+                                 No  → Ask to retry, keep question (Q-18) → ask again
+```
+
+> See details (BPMN, drag and drop, download .bpmn file): [pfa-process.en.html](../diagrams/pfa-process.en.html)
 
 ### 2.2 Actors
 
@@ -94,6 +156,30 @@ No administrator role in the current scope.
 | Dependency | Push notification service | Recurring reminders / notices in F1.11 |
 
 ## 3. Functional requirements
+
+**Who can do what (whole product)** (source: [pfa-usecase.en.md](../diagrams/pfa-usecase.en.md))
+
+```
+             ┌─────────────────── Personal Finance Assistant ───────────────────┐
+             │ Transactions  F1.01 Add ─include─▶ F1.07 Choose a category       │
+             │               F1.02 View list  ◀─extend─ F1.03 Filter / search   │
+ User ───────┤               F1.04 Edit · F1.05 Delete                          │
+             │               F1.01 Add ◀─extend─ F1.06 Attach receipt photo     │
+             │ Categories,   F1.08 Custom categories · F1.09 Customize defaults │
+             │ AI            F1.07 ◀─extend─ F2.01 Suggest a category ──────────┼─ AI service
+             │               F1.07 ─include─▶ F2.02 Learn from choices [assum.] │
+             │ Recurring     F1.10 Create / edit · F1.11 Confirm / skip         │
+ Scheduler ──┤               F1.11 Record / remind at 8:00 ─────────────────────┼─ Push
+             │               F1.12 Suggest recurring (Q-16) ─extend─▶ F1.10     │  notification
+             │ Reports       F3.01 By period · F3.02 By category · F3.03 Export │  service
+             │               F3.04 Set a budget (Q-05)                          │
+             │ Chatbot       F4.01 Ask transactions · F4.02 Ask reports ────────┼─ AI service
+             └──────────────────────────────────────────────────────────────────┘
+```
+
+> See details (4 figures by group): [pfa-usecase.en.html](../diagrams/pfa-usecase.en.html)
+
+Detailed flows, states and external-service calls of each function belong to the FRD, not the SRS.
 
 ### 3.1 F1 Expense Tracking — Detailed
 
@@ -187,12 +273,6 @@ BR-03 applies in section 3.2.
 | 20 | Recurring due when the user already has 200 transactions that day | Pending Q-13 | — | FR-28, FR-30 |
 | 21 | Recurring template uses a hidden default category | Pending Q-14 | — | FR-28, FR-29 |
 
-#### Related diagrams
-
-- Screens: [expense-tracking-userflow.en.md](../../expense-tracking/diagrams/expense-tracking-userflow.en.md).
-- Data diagram: uses the product's shared ERD (section 5).
-- Detailed flows and states of each function: belong to the FRD, not the SRS.
-
 ### 3.2 F2 AI Categorization — Overview (F2.01 detailed)
 
 | Code | Requirement | Function | Priority | Verification | Source |
@@ -201,7 +281,7 @@ BR-03 applies in section 3.2.
 | FR-34 | If the AI service does not respond within 3 seconds or returns an error, then the system shall skip the suggestion, show the category list with MSG-21 and still allow saving normally. | F2.01 | Must | Test | BR-03, DEC-11 |
 | FR-35 | The system shall use each transaction's category source (kept suggestion / picked manually / newly created) to improve suggestions for that user. `[detail later]` | F2.02 | Should | Analysis | BR-04; Feature List (**assumption**) |
 
-Rules: BR-03 (suggest when the category field is empty; 1 suggestion; wait at most 3 seconds) → FR-33, FR-34 · BR-04 → FR-35. Errors: row 9 in section 3.1. Diagram of the call to the AI service: belongs to the FRD, not the SRS.
+Rules: BR-03 (suggest when the category field is empty; 1 suggestion; wait at most 3 seconds) → FR-33, FR-34 · BR-04 → FR-35. Errors: row 9 in section 3.1.
 
 ### 3.3 F3 Finance Analytics — Overview `[detail later]`
 
@@ -247,7 +327,21 @@ No FR for F4.03 (Won't, pending Q-06).
 | Recurring template | Template transaction details, cycle, mode, start date | BR-10, BR-12, BR-13, BR-18 | F1 |
 | Recurring occurrence | Due date, state (Not yet due / Awaiting confirmation / Recorded / Skipped) | BR-11, BR-14 | F1 |
 
-F2, F3, F4 read the groups above (**assumption**). Data diagram (whole product): [pfa-erd.en.md](../diagrams/pfa-erd.en.md) — adds 3 groups: Account, Budget (Q-05), Chat message (Q-19).
+F2, F3, F4 read the groups above (**assumption**).
+
+**Data diagram for the whole product** (source: [pfa-erd.en.md](../diagrams/pfa-erd.en.md)) — adds 3 groups beyond the table above: Account, Budget (Q-05), Chat message (Q-19).
+
+```
+TAI_KHOAN (Account)
+ ├─1:n─ GIAO_DICH ◀──1:n── DANH_MUC (classifies)
+ ├─1:n─ DANH_MUC (own set per account)
+ ├─1:n─ MAU_DINH_KY ◀─1:n─ DANH_MUC (used by)
+ │        └─1:n─ LAN_DINH_KY ──0..1 : 0..1── GIAO_DICH (recorded as)
+ ├─1:n─ NGAN_SACH (Q-05) ◀─1:n─ DANH_MUC (limits)
+ └─1:n─ TIN_NHAN_CHAT (Q-19)
+```
+
+> See details (main information of each group): [pfa-erd.en.html](../diagrams/pfa-erd.en.html)
 
 ## 6. External services
 
@@ -296,32 +390,32 @@ F3, F4: none yet — pending Discovery Notes.
 
 ## 9. Traceability matrix
 
-| Function | FR | BR | MSG | Diagram |
-|---|---|---|---|---|
-| F1.01 | FR-01 → FR-08 | BR-04, BR-05, BR-06, BR-07, BR-17 | MSG-01, MSG-02, MSG-04, MSG-05, MSG-08, MSG-10 | — |
-| F1.02 | FR-09 | — | — | — |
-| F1.03 | FR-10, FR-11 | — | MSG-27 | — |
-| F1.04 | FR-12 | BR-05, BR-06, BR-08, BR-19 | MSG-04, MSG-05, MSG-11 | — |
-| F1.05 | FR-13 | BR-06, BR-09, BR-19 | MSG-05, MSG-12, MSG-20 | — |
-| F1.06 | FR-14 | — | MSG-06 | — |
-| F1.07 | FR-15, FR-16, FR-17 | BR-02, BR-08 | MSG-03 | — |
-| F1.08 | FR-18, FR-19, FR-20 | BR-16, BR-17 | MSG-07, MSG-08, MSG-24 | — |
-| F1.09 | FR-21, FR-22 | BR-15 | — | — |
-| F1.10 | FR-23 → FR-27 | BR-10, BR-12, BR-13, BR-17, BR-18 | MSG-08, MSG-13, MSG-26 | — |
-| F1.11 | FR-28 → FR-31 | BR-11, BR-14 | MSG-22, MSG-23 | — |
-| F1.12 | FR-32 | — | — | — |
-| F1.13 | — (Won't) | — | — | — |
-| F1.14 | — (Won't) | BR-06 | — | — |
-| F1.15 | — (Won't) | BR-01 | MSG-25 | — |
-| F2.01 | FR-33, FR-34 | BR-03 | MSG-21 | — |
-| F2.02 | FR-35 | BR-04 | — | — |
-| F3.01 | FR-36 | — | — | — |
-| F3.02 | FR-37 | — | — | — |
-| F3.03 | FR-38 | — | — | — |
-| F3.04 | FR-39 | — | — | — |
-| F4.01 | FR-40 | — | — | — |
-| F4.02 | FR-41 | — | — | — |
-| F4.03 | — (Won't) | — | — | — |
+| Function | FR | BR | MSG |
+|---|---|---|---|
+| F1.01 | FR-01 → FR-08 | BR-04, BR-05, BR-06, BR-07, BR-17 | MSG-01, MSG-02, MSG-04, MSG-05, MSG-08, MSG-10 |
+| F1.02 | FR-09 | — | — |
+| F1.03 | FR-10, FR-11 | — | MSG-27 |
+| F1.04 | FR-12 | BR-05, BR-06, BR-08, BR-19 | MSG-04, MSG-05, MSG-11 |
+| F1.05 | FR-13 | BR-06, BR-09, BR-19 | MSG-05, MSG-12, MSG-20 |
+| F1.06 | FR-14 | — | MSG-06 |
+| F1.07 | FR-15, FR-16, FR-17 | BR-02, BR-08 | MSG-03 |
+| F1.08 | FR-18, FR-19, FR-20 | BR-16, BR-17 | MSG-07, MSG-08, MSG-24 |
+| F1.09 | FR-21, FR-22 | BR-15 | — |
+| F1.10 | FR-23 → FR-27 | BR-10, BR-12, BR-13, BR-17, BR-18 | MSG-08, MSG-13, MSG-26 |
+| F1.11 | FR-28 → FR-31 | BR-11, BR-14 | MSG-22, MSG-23 |
+| F1.12 | FR-32 | — | — |
+| F1.13 | — (Won't) | — | — |
+| F1.14 | — (Won't) | BR-06 | — |
+| F1.15 | — (Won't) | BR-01 | MSG-25 |
+| F2.01 | FR-33, FR-34 | BR-03 | MSG-21 |
+| F2.02 | FR-35 | BR-04 | — |
+| F3.01 | FR-36 | — | — |
+| F3.02 | FR-37 | — | — |
+| F3.03 | FR-38 | — | — |
+| F3.04 | FR-39 | — | — |
+| F4.01 | FR-40 | — | — |
+| F4.02 | FR-41 | — | — |
+| F4.03 | — (Won't) | — | — |
 
 ## 10. Open questions
 
