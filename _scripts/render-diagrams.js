@@ -317,6 +317,8 @@ function lintContextLayout(lines, base, out) {
   });
 }
 
+const UC_MAX = 8;
+const UC_MAX_ACTORS = 3;
 function lintPlantuml(b) {
   const out = [];
   const lines = b.code.split('\n');
@@ -332,6 +334,13 @@ function lintPlantuml(b) {
       if (/<<\s*(include|extend)\s*>>/.test(x.t) && !/\.\.>|<\.\./.test(x.t)) issue(out, 'error', 'struct', x.ln, 'Quan hệ include/extend phải là nét đứt `..>`', 'vd: (A) ..> (B) : <<include>>');
       if (/\.\.>|<\.\./.test(x.t) && !/<<\s*(include|extend)\s*>>/.test(x.t) && !/^note\b/.test(x.t)) issue(out, 'warn', 'struct', x.ln, 'Nét đứt `..>` nhưng không ghi <<include>> / <<extend>>', 'ghi rõ loại quan hệ, hoặc dùng `--` nếu là actor nối use case');
     });
+    // Dễ đọc (diagram-usecase/SKILL.md): ít use case, ít vai trò, không lồng khung
+    const ucCount = nonEmpty.filter(function (x) { return /^usecase\b/.test(x.t); }).length;
+    const actorCount = nonEmpty.filter(function (x) { return /^actor\b/.test(x.t); }).length;
+    const boxes = nonEmpty.filter(function (x) { return /^(rectangle|package)\b.*\{\s*$/.test(x.t); }).length;
+    if (ucCount > UC_MAX) issue(out, 'warn', 'struct', b.line, 'Hình có ' + ucCount + ' use case (tối đa ' + UC_MAX + ') — đường nối sẽ chồng chéo', 'tách mỗi nhóm chức năng 1 mục');
+    if (actorCount > UC_MAX_ACTORS) issue(out, 'warn', 'struct', b.line, 'Hình có ' + actorCount + ' vai trò (tối đa ' + UC_MAX_ACTORS + ')', 'chỉ giữ vai trò liên quan tới nhóm chức năng của mục này');
+    if (boxes > 1) issue(out, 'warn', 'struct', b.line, 'Có ' + boxes + ' khung lồng nhau', 'mỗi mục 1 khung ranh giới; tách module ra mục riêng');
   }
   if (isActivity) {
     const pairs = [

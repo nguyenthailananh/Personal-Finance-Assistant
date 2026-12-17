@@ -23,78 +23,156 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 <header><h1>Personal Finance Assistant — Use case</h1><div class="meta"><span>Source: <a href="pfa-usecase.en.md">pfa-usecase.en.md</a></span><span>Status: draft</span><span>Updated: 2026-12-17</span><span><a href="pfa-usecase.html">Tiếng Việt</a></span></div></header>
 <main>
 <section>
-<h2>1. Product-wide use case</h2>
-<div class="diagram"><img alt="1. Product-wide use case" src="https://www.plantuml.com/plantuml/svg/VLRVJzim47xFNt7Y2QJ1yejI449K7MYJDeajwwHfxC5DhedLr8viPwDC_Eyx9oqETU6fbzptdUyxtrrwhGrJfbtLGOqB0qQ2ucLbeE0ASyEb2FIIYuOfjeA6vKjMOcRMDO9rCr7M60GiDrB1mKoZEW2cORPzawsrmTMzEDHvXKLRephg0DdFR0kPV0AY_U4vTfx9fwtZhjKL26duWkVC9d8lXi2xMVOn29wJ83mgBGMhuPOB9dA4YTQSn0bp0Fy2W07qDeARXmOf7dnNf8cBiiS0j1fpfZlCIHZ1f2Y0WL5CQDPLezSt3QCmyl4n_E3u5qo5GmhKb8RZnJulePnhWmhUKosOogiXNJjgubDJk2cuUIt7r2USmWUiqU1hb5EVCeA9COooOhQ8o1i3JIMDTAIHJpg3QIMbjkVGzM4frThXptpy6BumGSq5UQkDN6r970Vwnpxj7AOTdZyY5BXWRMtsKiyzQXJ2L251gUhOrv3KjKfHD-mjJHJwCIAOIh7WQcMlRicR5q5aRYqKcuxjOaJxOdp3NAg2GYXSSL4CGZ03uuim7F0pFq0CMLkMg5-L08TVZwFHaOjYU_1fPoPYcZsORahto7hfkqCHsw5mf-tUREnDHModuZCrjO25ecibZxeNUILfZZNyObgtgyQUzTl5s9TTuiQQPdnjUAxzx1ARNJU22Xkf3CpNqA3YijW6Jxm4a-UnTPnTMOatj8aTMjeXbb0mmnmoyP4fP6YhDM-BaWowZF3qo37IFNBJxZ8gPkRI-3hJRZNf9R2vRCsBPV4ED2ssejje_G6f9pcraXszrqrCGxrQQCVhx-4f26PmVBnTUiwE1tOwi4y7zdXWdpkRHidPBcOI3kruO2S3svsL3l0sNVgikAWPvTrrf7r5dvKUFto8tOF5swV-gz9BXPEJgyswWWkulEGYhzi2hwvwGlYsdrvk_DJGlZ_su-E3eVflwUEttIFdZlQu4-UEVJTjZAsRPBnmNzCF_Hdu3m00"></div><p class="hint">PlantUML image comes from plantuml.com — needs Internet. &quot;Syntax Error&quot; in the image means the source is wrong. · <a href="https://www.plantuml.com/plantuml/uml/VLRVJzim47xFNt7Y2QJ1yejI449K7MYJDeajwwHfxC5DhedLr8viPwDC_Eyx9oqETU6fbzptdUyxtrrwhGrJfbtLGOqB0qQ2ucLbeE0ASyEb2FIIYuOfjeA6vKjMOcRMDO9rCr7M60GiDrB1mKoZEW2cORPzawsrmTMzEDHvXKLRephg0DdFR0kPV0AY_U4vTfx9fwtZhjKL26duWkVC9d8lXi2xMVOn29wJ83mgBGMhuPOB9dA4YTQSn0bp0Fy2W07qDeARXmOf7dnNf8cBiiS0j1fpfZlCIHZ1f2Y0WL5CQDPLezSt3QCmyl4n_E3u5qo5GmhKb8RZnJulePnhWmhUKosOogiXNJjgubDJk2cuUIt7r2USmWUiqU1hb5EVCeA9COooOhQ8o1i3JIMDTAIHJpg3QIMbjkVGzM4frThXptpy6BumGSq5UQkDN6r970Vwnpxj7AOTdZyY5BXWRMtsKiyzQXJ2L251gUhOrv3KjKfHD-mjJHJwCIAOIh7WQcMlRicR5q5aRYqKcuxjOaJxOdp3NAg2GYXSSL4CGZ03uuim7F0pFq0CMLkMg5-L08TVZwFHaOjYU_1fPoPYcZsORahto7hfkqCHsw5mf-tUREnDHModuZCrjO25ecibZxeNUILfZZNyObgtgyQUzTl5s9TTuiQQPdnjUAxzx1ARNJU22Xkf3CpNqA3YijW6Jxm4a-UnTPnTMOatj8aTMjeXbb0mmnmoyP4fP6YhDM-BaWowZF3qo37IFNBJxZ8gPkRI-3hJRZNf9R2vRCsBPV4ED2ssejje_G6f9pcraXszrqrCGxrQQCVhx-4f26PmVBnTUiwE1tOwi4y7zdXWdpkRHidPBcOI3kruO2S3svsL3l0sNVgikAWPvTrrf7r5dvKUFto8tOF5swV-gz9BXPEJgyswWWkulEGYhzi2hwvwGlYsdrvk_DJGlZ_su-E3eVflwUEttIFdZlQu4-UEVJTjZAsRPBnmNzCF_Hdu3m00" target="_blank" rel="noopener">Open / edit on plantuml.com</a></p>
+<h2>1. Transactions</h2>
+<div class="diagram"><img alt="1. Transactions" src="https://www.plantuml.com/plantuml/svg/TPF1JkCm48RlUOfHE5EQf0qiGXMXsvoHeDn7yP1Ok7OrdggBLYljG-mJyYGaePMzaV0be_p_D_DhBDzxGPR3pYI6NWN40Uks4r2QgH7jREBVjDqZumvyXyeTjMtX5OsdIC5673_9ko708tctYyMAsHtNpZY6Y-Lu8l7WgK5Fy3i1UC3chMLtiEhatcpglAu7nR4YFlqjYxAii-HFr6N8YhOrfpwn-yUYAXvkUdSoXeHqwubJG0_R90bS-aZidKK3jRPe6uBAUzqlnmfy_Fq7pupMuxWHduvJpidJEflDCwYK0WG9jgyPwtaspwRk75uq7K4wYW4m_Rn0vLEgwACP8OOhy8JST37i0rXCmGLib9RlqYsczYNy94D2tm7BAL129O9z7XmkWlHUODyvSG4ffyWrh3ld_32ZGQ7MyNjmNm-tjONBo_FwGfr7zIAgbpqmUc4sMvswm2tStMdRc8EYrUfBBuEUZJhz4hBgB1T1pl-Nx_jF_qe-0G00"></div><p class="hint">PlantUML image comes from plantuml.com — needs Internet. &quot;Syntax Error&quot; in the image means the source is wrong. · <a href="https://www.plantuml.com/plantuml/uml/TPF1JkCm48RlUOfHE5EQf0qiGXMXsvoHeDn7yP1Ok7OrdggBLYljG-mJyYGaePMzaV0be_p_D_DhBDzxGPR3pYI6NWN40Uks4r2QgH7jREBVjDqZumvyXyeTjMtX5OsdIC5673_9ko708tctYyMAsHtNpZY6Y-Lu8l7WgK5Fy3i1UC3chMLtiEhatcpglAu7nR4YFlqjYxAii-HFr6N8YhOrfpwn-yUYAXvkUdSoXeHqwubJG0_R90bS-aZidKK3jRPe6uBAUzqlnmfy_Fq7pupMuxWHduvJpidJEflDCwYK0WG9jgyPwtaspwRk75uq7K4wYW4m_Rn0vLEgwACP8OOhy8JST37i0rXCmGLib9RlqYsczYNy94D2tm7BAL129O9z7XmkWlHUODyvSG4ffyWrh3ld_32ZGQ7MyNjmNm-tjONBo_FwGfr7zIAgbpqmUc4sMvswm2tStMdRc8EYrUfBBuEUZJhz4hBgB1T1pl-Nx_jF_qe-0G00" target="_blank" rel="noopener">Open / edit on plantuml.com</a></p>
 <details><summary>Diagram source (plantuml)</summary><pre><code>@startuml
 left to right direction
-skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam ArrowColor #555555
+skinparam usecase {
+  BackgroundColor #EEF2FF
+  BorderColor #6366F1
+}
+skinparam rectangle {
+  BorderColor #94A3B8
+}
 
 actor &quot;User&quot; as U
-actor &quot;System\n(scheduler)&quot; as SYS
-actor &quot;AI service&quot; as AI
-actor &quot;Push notification\nservice&quot; as PUSH
 
-rectangle &quot;Personal Finance Assistant&quot; {
-  rectangle &quot;F1 Expense Tracking&quot; {
-    usecase &quot;F1.01 Add a transaction&quot; as UC0101
-    usecase &quot;F1.02 View the transaction list&quot; as UC0102
-    usecase &quot;F1.03 Filter / search transactions&quot; as UC0103
-    usecase &quot;F1.04 Edit a transaction&quot; as UC0104
-    usecase &quot;F1.05 Delete a transaction&quot; as UC0105
-    usecase &quot;F1.06 Attach a receipt photo&quot; as UC0106
-    usecase &quot;F1.07 Choose a category&quot; as UC0107
-    usecase &quot;F1.08 Manage custom categories&quot; as UC0108
-    usecase &quot;F1.09 Customize default categories&quot; as UC0109
-    usecase &quot;F1.10 Create / edit a recurring transaction&quot; as UC0110
-    usecase &quot;F1.11 Confirm / skip a recurring occurrence&quot; as UC0111
-    usecase &quot;F1.11 Record / remind recurring at 8:00&quot; as UC0111S
-    usecase &quot;F1.12 Suggest a recurring transaction (Q-16)&quot; as UC0112
-  }
-  rectangle &quot;F2 AI Categorization&quot; {
-    usecase &quot;F2.01 Suggest a category&quot; as UC0201
-    usecase &quot;F2.02 Learn from user\nchoices [assumption]&quot; as UC0202
-  }
-  rectangle &quot;F3 Finance Analytics&quot; {
-    usecase &quot;F3.01 View report by period&quot; as UC0301
-    usecase &quot;F3.02 View report by category&quot; as UC0302
-    usecase &quot;F3.03 Export data&quot; as UC0303
-    usecase &quot;F3.04 Set a budget (Q-05)&quot; as UC0304
-  }
-  rectangle &quot;F4 AI Chatbot&quot; {
-    usecase &quot;F4.01 Ask about transactions, spending&quot; as UC0401
-    usecase &quot;F4.02 Ask about reports, trends&quot; as UC0402
-  }
+rectangle &quot;Personal Finance Assistant — Transactions&quot; {
+  usecase &quot;F1.01 Add a transaction&quot; as UC0101
+  usecase &quot;F1.02 View the transaction list&quot; as UC0102
+  usecase &quot;F1.03 Filter / search transactions&quot; as UC0103
+  usecase &quot;F1.04 Edit a transaction&quot; as UC0104
+  usecase &quot;F1.05 Delete a transaction&quot; as UC0105
+  usecase &quot;F1.06 Attach a receipt photo&quot; as UC0106
+  usecase &quot;F1.07 Choose a category&quot; as UC0107
 }
 
 U -- UC0101
 U -- UC0102
 U -- UC0104
 U -- UC0105
+
+UC0101 ..&gt; UC0107 : &lt;&lt;include&gt;&gt;
+UC0106 ..&gt; UC0101 : &lt;&lt;extend&gt;&gt;
+UC0103 ..&gt; UC0102 : &lt;&lt;extend&gt;&gt;
+@enduml</code></pre></details>
+</section>
+<section>
+<h2>2. Categories and AI suggestion</h2>
+<div class="diagram"><img alt="2. Categories and AI suggestion" src="https://www.plantuml.com/plantuml/svg/VPBTQjmm48NlzHI3Svt5TjhzAM69Os88j508UvNsOf1dlIAo56RaRjDIw4Fq2ViabUrTrbr2V2Nfd6zqVEmR2SYXQwsoj0qGFB1fTW5gmwI3yKx9at7FoDY2xB3sU-CQsA8LcYYeW-U7y689S4_YswbOCFjzwQrdk7W_F1En4z8e13yLm2tgfuPzv-g3--wkogkgLppNn8VJ-TLyNcNgrsHAdnLTOmzpfkxLk-BgTXdTQWW9oKQ84q21ZL8dBlbCBDwXXSeuT9gW436n71VWx-y_K6AWnhCX0NGr5FSWNTEGz1Kbmwt7DqcgR9OkeDnv7tS8UYHVnZlBD4iNv-ubV4A73O7k9FZsYCJBJj3o75f1ERZD3uAQjjZPy2gu-W_CPsa63sFqLyBbQNPkp-4Z8JlOiXy-5tznUkUDZaqyeaZNFlSTV3rDo2TbzpqHVulkGI_kbTh0vUMnXzDwELclr9YaFnY8SJURhGySV83hQ_eUoDNhjHhvj-N5KOxn1jauRRkQeduJRV7__mS0"></div><p class="hint">PlantUML image comes from plantuml.com — needs Internet. &quot;Syntax Error&quot; in the image means the source is wrong. · <a href="https://www.plantuml.com/plantuml/uml/VPBTQjmm48NlzHI3Svt5TjhzAM69Os88j508UvNsOf1dlIAo56RaRjDIw4Fq2ViabUrTrbr2V2Nfd6zqVEmR2SYXQwsoj0qGFB1fTW5gmwI3yKx9at7FoDY2xB3sU-CQsA8LcYYeW-U7y689S4_YswbOCFjzwQrdk7W_F1En4z8e13yLm2tgfuPzv-g3--wkogkgLppNn8VJ-TLyNcNgrsHAdnLTOmzpfkxLk-BgTXdTQWW9oKQ84q21ZL8dBlbCBDwXXSeuT9gW436n71VWx-y_K6AWnhCX0NGr5FSWNTEGz1Kbmwt7DqcgR9OkeDnv7tS8UYHVnZlBD4iNv-ubV4A73O7k9FZsYCJBJj3o75f1ERZD3uAQjjZPy2gu-W_CPsa63sFqLyBbQNPkp-4Z8JlOiXy-5tznUkUDZaqyeaZNFlSTV3rDo2TbzpqHVulkGI_kbTh0vUMnXzDwELclr9YaFnY8SJURhGySV83hQ_eUoDNhjHhvj-N5KOxn1jauRRkQeduJRV7__mS0" target="_blank" rel="noopener">Open / edit on plantuml.com</a></p>
+<details><summary>Diagram source (plantuml)</summary><pre><code>@startuml
+left to right direction
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam ArrowColor #555555
+skinparam usecase {
+  BackgroundColor #EEF2FF
+  BorderColor #6366F1
+}
+skinparam rectangle {
+  BorderColor #94A3B8
+}
+
+actor &quot;User&quot; as U
+
+rectangle &quot;Personal Finance Assistant — Categories and AI suggestion&quot; {
+  usecase &quot;F1.07 Choose a category&quot; as UC0107
+  usecase &quot;F1.08 Manage custom categories&quot; as UC0108
+  usecase &quot;F1.09 Customize default categories&quot; as UC0109
+  usecase &quot;F2.01 Suggest a category&quot; as UC0201
+  usecase &quot;F2.02 Learn from user\nchoices [assumption]&quot; as UC0202
+}
+
+actor &quot;AI service&quot; as AI
+
+U -- UC0107
 U -- UC0108
 U -- UC0109
+UC0201 -- AI
+
+UC0201 ..&gt; UC0107 : &lt;&lt;extend&gt;&gt;
+UC0108 ..&gt; UC0107 : &lt;&lt;extend&gt;&gt;
+UC0107 ..&gt; UC0202 : &lt;&lt;include&gt;&gt;
+@enduml</code></pre></details>
+</section>
+<section>
+<h2>3. Recurring transactions</h2>
+<div class="diagram"><img alt="3. Recurring transactions" src="https://www.plantuml.com/plantuml/svg/TLD1Rjim4Bpp5GlraXpiYaxhf45Wn14YzEXMyA50BWjgBH6Xo619rJMA0dr4NzYNX5BaI7LGNKZkp0w7iz2j3yYXROmmj0iG7B2kwW2bPb91EolyexPFoDY0hx5qUsqhsA7nD45G1ST5E1W2t9DtpHHSCxjzvenZUFUn_oPWwqcX9_Wf0EvGFLRiMbiExFlxV97d7UAu91wgoulbCfVYrqIbyugsCeFEbFtfm_hYxYgoHMyIagqdJW0zR8-Luk03DG_spAkQojOGd_U4ubiXn2YTR8YzisWWrnQj8bXxhsD-Di3Vtt_WAwcMkOidC5gFVNm-wIqTdvdaSYvJo9Wm4Bm7AdK0xFo_RNqncQLIfgSA4Z9dTvgRA15JUFf7mgbkHz7Wg23VAaIxCQSemDHeMqu4CC3LTPfEkelJzWKKRLMH_wzvEFioaylpKMDn8f5UGbOx5qy8AePHEJwyijFBoS0shQ_1kg1tEXAZzeED8_okX_TjjiLd8ROmcnt36lTIn1cEfq8CQrSQ-leMcCzNmyLm3JStsYhJbhHQlU2BLpnIEvn-1B9bX6_Z4d-UPm00"></div><p class="hint">PlantUML image comes from plantuml.com — needs Internet. &quot;Syntax Error&quot; in the image means the source is wrong. · <a href="https://www.plantuml.com/plantuml/uml/TLD1Rjim4Bpp5GlraXpiYaxhf45Wn14YzEXMyA50BWjgBH6Xo619rJMA0dr4NzYNX5BaI7LGNKZkp0w7iz2j3yYXROmmj0iG7B2kwW2bPb91EolyexPFoDY0hx5qUsqhsA7nD45G1ST5E1W2t9DtpHHSCxjzvenZUFUn_oPWwqcX9_Wf0EvGFLRiMbiExFlxV97d7UAu91wgoulbCfVYrqIbyugsCeFEbFtfm_hYxYgoHMyIagqdJW0zR8-Luk03DG_spAkQojOGd_U4ubiXn2YTR8YzisWWrnQj8bXxhsD-Di3Vtt_WAwcMkOidC5gFVNm-wIqTdvdaSYvJo9Wm4Bm7AdK0xFo_RNqncQLIfgSA4Z9dTvgRA15JUFf7mgbkHz7Wg23VAaIxCQSemDHeMqu4CC3LTPfEkelJzWKKRLMH_wzvEFioaylpKMDn8f5UGbOx5qy8AePHEJwyijFBoS0shQ_1kg1tEXAZzeED8_okX_TjjiLd8ROmcnt36lTIn1cEfq8CQrSQ-leMcCzNmyLm3JStsYhJbhHQlU2BLpnIEvn-1B9bX6_Z4d-UPm00" target="_blank" rel="noopener">Open / edit on plantuml.com</a></p>
+<details><summary>Diagram source (plantuml)</summary><pre><code>@startuml
+left to right direction
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam ArrowColor #555555
+skinparam usecase {
+  BackgroundColor #EEF2FF
+  BorderColor #6366F1
+}
+skinparam rectangle {
+  BorderColor #94A3B8
+}
+
+actor &quot;User&quot; as U
+actor &quot;System\n(scheduler)&quot; as SYS
+
+rectangle &quot;Personal Finance Assistant — Recurring transactions&quot; {
+  usecase &quot;F1.10 Create / edit a recurring transaction&quot; as UC0110
+  usecase &quot;F1.11 Confirm / skip a recurring occurrence&quot; as UC0111
+  usecase &quot;F1.11 Record / remind recurring at 8:00&quot; as UC0111S
+  usecase &quot;F1.12 Suggest a recurring transaction (Q-16)&quot; as UC0112
+  usecase &quot;F1.07 Choose a category&quot; as UC0107
+}
+
+actor &quot;Push notification\nservice&quot; as PUSH
+
 U -- UC0110
 U -- UC0111
+SYS -- UC0111S
+UC0111S -- PUSH
+
+UC0110 ..&gt; UC0107 : &lt;&lt;include&gt;&gt;
+UC0112 ..&gt; UC0110 : &lt;&lt;extend&gt;&gt;
+@enduml</code></pre></details>
+</section>
+<section>
+<h2>4. Reports and Chatbot</h2>
+<div class="diagram"><img alt="4. Reports and Chatbot" src="https://www.plantuml.com/plantuml/svg/NLBBRjim4BppAnRA9GNYmfOKexr5CImWjpQ1Sr-BQvcmJ1gxL5sZAD2Fo1VcIqB9TiHAfz7Ep3wu-o0UsRVxHZMqyU0TiAct7hHXghnnLidEs0Coxa6sgDtHs1ess0X535RUyOi_DGHu977xc2oOtN7X6iTmSzz_4TaALIW4VnJ08rQxcbrhzKMzN9PfMNQCOqryYSwp-RoSgRzHbgvNj7LpoHEhl-T5zlWjg5NV92Gh8Ku01LPA3Rxa1x4uYmsKngAj20eH4nx7UdZ_zmRFT73i1T1gM6pHhvrF-cBN0P8o-pgTmQkXOsYd4yFw10TYu_Ivt6AQJMTZHpfsLEYfTdmQFEdOay7oTo_Nw77GPMDT3Y_a0M7TwZg0sv-JwVsNGP__fy-xxWlP0QvT6mw1qGhs5o1t80UoEYp-Qiv7W-JT88FvF4tmUGu-6Lnfj8VY2S8cVfcAUhvuKce5aydrdGQSHZYBSFw9yqZV5Jc7ka38UevTVXv2F-7OFm00"></div><p class="hint">PlantUML image comes from plantuml.com — needs Internet. &quot;Syntax Error&quot; in the image means the source is wrong. · <a href="https://www.plantuml.com/plantuml/uml/NLBBRjim4BppAnRA9GNYmfOKexr5CImWjpQ1Sr-BQvcmJ1gxL5sZAD2Fo1VcIqB9TiHAfz7Ep3wu-o0UsRVxHZMqyU0TiAct7hHXghnnLidEs0Coxa6sgDtHs1ess0X535RUyOi_DGHu977xc2oOtN7X6iTmSzz_4TaALIW4VnJ08rQxcbrhzKMzN9PfMNQCOqryYSwp-RoSgRzHbgvNj7LpoHEhl-T5zlWjg5NV92Gh8Ku01LPA3Rxa1x4uYmsKngAj20eH4nx7UdZ_zmRFT73i1T1gM6pHhvrF-cBN0P8o-pgTmQkXOsYd4yFw10TYu_Ivt6AQJMTZHpfsLEYfTdmQFEdOay7oTo_Nw77GPMDT3Y_a0M7TwZg0sv-JwVsNGP__fy-xxWlP0QvT6mw1qGhs5o1t80UoEYp-Qiv7W-JT88FvF4tmUGu-6Lnfj8VY2S8cVfcAUhvuKce5aydrdGQSHZYBSFw9yqZV5Jc7ka38UevTVXv2F-7OFm00" target="_blank" rel="noopener">Open / edit on plantuml.com</a></p>
+<details><summary>Diagram source (plantuml)</summary><pre><code>@startuml
+left to right direction
+skinparam shadowing false
+skinparam actorStyle awesome
+skinparam ArrowColor #555555
+skinparam usecase {
+  BackgroundColor #EEF2FF
+  BorderColor #6366F1
+}
+skinparam rectangle {
+  BorderColor #94A3B8
+}
+
+actor &quot;User&quot; as U
+
+rectangle &quot;Personal Finance Assistant — Reports and Chatbot&quot; {
+  usecase &quot;F3.01 View report by period&quot; as UC0301
+  usecase &quot;F3.02 View report by category&quot; as UC0302
+  usecase &quot;F3.03 Export data&quot; as UC0303
+  usecase &quot;F3.04 Set a budget (Q-05)&quot; as UC0304
+  usecase &quot;F4.01 Ask about transactions, spending&quot; as UC0401
+  usecase &quot;F4.02 Ask about reports, trends&quot; as UC0402
+}
+
+actor &quot;AI service&quot; as AI
+
 U -- UC0301
 U -- UC0302
 U -- UC0303
 U -- UC0304
 U -- UC0401
 U -- UC0402
-SYS -- UC0111S
-
-UC0201 -- AI
 UC0401 -- AI
 UC0402 -- AI
-UC0111S -- PUSH
-
-UC0101 ..&gt; UC0107 : &lt;&lt;include&gt;&gt;
-UC0110 ..&gt; UC0107 : &lt;&lt;include&gt;&gt;
-UC0107 ..&gt; UC0202 : &lt;&lt;include&gt;&gt;
-UC0201 ..&gt; UC0107 : &lt;&lt;extend&gt;&gt;
-UC0108 ..&gt; UC0107 : &lt;&lt;extend&gt;&gt;
-UC0106 ..&gt; UC0101 : &lt;&lt;extend&gt;&gt;
-UC0103 ..&gt; UC0102 : &lt;&lt;extend&gt;&gt;
-UC0112 ..&gt; UC0110 : &lt;&lt;extend&gt;&gt;
 @enduml</code></pre></details>
 </section>
 </main>
@@ -106,7 +184,7 @@ if (els.length) {
   try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")).default; }
   catch (e) { els.forEach(el => { el.className = "error"; el.textContent = "Could not load the Mermaid library — an Internet connection is needed."; }); }
   if (mermaid) {
-    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true } });
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true, nodeSpacing: 60, rankSpacing: 110, padding: 12 } });
     for (const el of els) {
       const src = el.textContent;
       try { const r = await mermaid.render("d" + el.dataset.i, src); el.className = "diagram"; el.innerHTML = r.svg; }

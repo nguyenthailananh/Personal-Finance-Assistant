@@ -24,7 +24,7 @@ Một hình cho thấy **phạm vi theo vai trò**: mỗi vai trò làm được
 
 ## Đầu ra
 
-`docs/_product/diagrams/{product}-usecase.md` + `.en.md` + `.html` + `.en.html`. Sơ đồ lớn → mỗi module 1 mục. Dưới sơ đồ: bảng vai trò và bảng quan hệ include / extend kèm lý do.
+`docs/_product/diagrams/{product}-usecase.md` + `.en.md` + `.html` + `.en.html`. Sơ đồ lớn → mỗi nhóm chức năng 1 mục (≤ 8 use case / mục). Dưới sơ đồ: bảng vai trò và bảng quan hệ include / extend kèm lý do.
 
 ## Quy tắc riêng — ĐÚNG / SAI
 
@@ -40,6 +40,13 @@ Cách viết đúng ngược với thói quen vẽ mũi tên ở các sơ đồ 
 | Tên việc | Động từ + đối tượng, kèm mã: `usecase "F1.01 Thêm giao dịch" as UC01` | Danh từ chung chung |
 | Ranh giới | `rectangle "{Tên sản phẩm}" { … }`; vai trò nằm ngoài | Vai trò trong ranh giới |
 | Won't | Không vẽ chức năng mức Won't | |
+| Kích thước | Mỗi mục **≤ 8 use case, ≤ 3 vai trò**; sản phẩm lớn → mỗi nhóm chức năng 1 mục (script cảnh báo) | Dồn cả sản phẩm vào 1 hình — 14 đường từ 1 vai trò, chéo nhau không đọc được |
+| Một khung / mục | 1 khung ranh giới mỗi mục: `rectangle "Personal Finance Assistant — Giao dịch" { … }` (script cảnh báo khung lồng) | Khung sản phẩm lồng 4 khung module |
+| Vị trí vai trò | Vai trò chính khai báo đầu, nối `U -- UC01` (bên trái); vai trò phụ (dịch vụ ngoài) khai báo cuối, nối `UC01 -- AI` (bên phải) | Dịch vụ ngoài nối từ trái → đường cắt ngang hình |
+| Use case dùng chung | Lặp lại ở mỗi mục cần nó, giữ nguyên mã và tên (vd F1.07 ở mục Giao dịch và mục Định kỳ); ghi "(xem mục n)" trong bảng | Kéo đường nối sang mục khác |
+| Kiểu dáng | Thêm đầu khối: `skinparam shadowing false`, `skinparam ArrowColor #555555`, `skinparam usecase { BackgroundColor #EEF2FF BorderColor #6366F1 }`, `skinparam actorStyle awesome` | Để mặc định — đường và chữ nhạt, khó nhìn |
+
+Vẽ ra được **chưa** chắc đọc được: sau khi ghi, mở HTML xem đường nối có chéo / đè chữ không; có thì tách mục hoặc đổi thứ tự khai báo trước khi báo xong.
 
 ## Các bước
 
