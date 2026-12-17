@@ -54,8 +54,7 @@ flowchart TD
     S04 -->|"Lưu, mở từ form<br/>giao dịch"| S02
     S04 -->|"Lưu, mở từ quản lý"| S06
     S04 -->|"Tên sai MSG-07<br/>đủ 50 MSG-08"| S04
-    S02 -->|"Dữ liệu sai<br/>MSG-01 đến 04, 06"| S02
-    S02 -->|"Mất mạng MSG-05<br/>đủ 200 MSG-08"| S02
+    S02 -->|"Lỗi MSG-01 đến 06<br/>đủ 200 MSG-08"| S02
     S02 -->|"Lưu khi thêm"| D10
     D10 -->|"Về danh sách"| S01
     D10 -->|"Thêm khoản khác"| S02
@@ -99,11 +98,11 @@ flowchart TD
 
 Cách đọc: khung chữ nhật `SCR-xx` là màn hình; khung lục giác là hộp thông báo / hộp xác nhận hiện đè lên màn hình; khung bo tròn là điểm vào từ ngoài (thông báo đẩy, tab) hoặc điểm đi ra feature khác. Mũi tên quay về chính màn hình đó = ở lại màn hình, hiện thông báo hoặc cập nhật nội dung.
 
-Hình tổng ở trên có đủ 53 mũi tên nên khó đọc. Các hình nhỏ dưới đây tách theo 6 flow ở mục 3 — mỗi hình là phạm vi một phần của `/wireframe`. Mũi tên giữ nguyên nhãn và số dòng ở bảng chuyển màn (mục 4); một mũi tên dùng chung có thể xuất hiện ở nhiều flow. Dòng 51–53 (đi ra feature khác) chỉ có ở hình tổng.
+Hình tổng ở trên có đủ 52 mũi tên nên khó đọc. Các hình nhỏ dưới đây tách theo 6 flow ở mục 3 — mỗi hình là phạm vi một phần của `/wireframe`. Mũi tên giữ nguyên nhãn và số dòng ở bảng chuyển màn (mục 4); một mũi tên dùng chung có thể xuất hiện ở nhiều flow. Dòng 50–52 (đi ra feature khác) chỉ có ở hình tổng.
 
 ### 1.1 Flow 1 — Thêm giao dịch
 
-- **Dòng bảng chuyển màn (mục 4):** 1, 6–10, 12–17
+- **Dòng bảng chuyển màn (mục 4):** 1, 6–10, 12–16
 
 ```mermaid
 flowchart TD
@@ -120,8 +119,7 @@ flowchart TD
     S03 -->|"+ Tạo danh mục mới"| S04
     S04 -->|"Lưu, mở từ form<br/>giao dịch"| S02
     S04 -->|"Tên sai MSG-07<br/>đủ 50 MSG-08"| S04
-    S02 -->|"Dữ liệu sai<br/>MSG-01 đến 04, 06"| S02
-    S02 -->|"Mất mạng MSG-05<br/>đủ 200 MSG-08"| S02
+    S02 -->|"Lỗi MSG-01 đến 06<br/>đủ 200 MSG-08"| S02
     S02 -->|"Lưu khi thêm"| D10
     D10 -->|"Về danh sách"| S01
     D10 -->|"Thêm khoản khác"| S02
@@ -143,7 +141,7 @@ flowchart TD
 
 ### 1.3 Flow 3 — Sửa, xoá giao dịch
 
-- **Dòng bảng chuyển màn (mục 4):** 2, 6–8, 13, 14, 18–22
+- **Dòng bảng chuyển màn (mục 4):** 2, 6–8, 13, 17–21
 
 ```mermaid
 flowchart TD
@@ -156,8 +154,7 @@ flowchart TD
     S02 -->|"Mở ô danh mục"| S03
     S03 -->|"AI quá 3 giây<br/>MSG-21"| S03
     S03 -->|"Chọn, mở từ form<br/>giao dịch"| S02
-    S02 -->|"Dữ liệu sai<br/>MSG-01 đến 04, 06"| S02
-    S02 -->|"Mất mạng MSG-05<br/>đủ 200 MSG-08"| S02
+    S02 -->|"Lỗi MSG-01 đến 06<br/>đủ 200 MSG-08"| S02
     S02 -->|"Lưu khi sửa<br/>MSG-11"| S01
     S02 -->|"Bấm Xoá"| D20
     D20 -->|"Xoá, MSG-12"| S01
@@ -167,7 +164,7 @@ flowchart TD
 
 ### 1.4 Flow 4 — Quản lý danh mục
 
-- **Dòng bảng chuyển màn (mục 4):** 11, 12, 23, 24, 26–31
+- **Dòng bảng chuyển màn (mục 4):** 11, 12, 22, 23, 25–30
 
 ```mermaid
 flowchart TD
@@ -191,7 +188,7 @@ flowchart TD
 
 ### 1.5 Flow 5 — Giao dịch định kỳ
 
-- **Dòng bảng chuyển màn (mục 4):** 9, 12, 23, 25, 32–46
+- **Dòng bảng chuyển màn (mục 4):** 9, 12, 22, 24, 31–45
 
 ```mermaid
 flowchart TD
@@ -227,7 +224,7 @@ flowchart TD
 
 ### 1.6 Flow 6 — Xử lý lần định kỳ đến hạn
 
-- **Dòng bảng chuyển màn (mục 4):** 47–50
+- **Dòng bảng chuyển màn (mục 4):** 46–49
 
 ```mermaid
 flowchart TD
@@ -287,58 +284,57 @@ Mỗi dòng = 1 mũi tên trên sơ đồ. Nút "quay lại" về màn hình tr�
 | 10 | SCR-04 | SCR-02 | Lưu danh mục hợp lệ | Mở từ SCR-03 của form giao dịch → danh mục mới được chọn luôn | FR-18 |
 | 11 | SCR-04 | SCR-06 | Lưu danh mục hợp lệ | Mở từ SCR-06 | FR-18 |
 | 12 | SCR-04 | SCR-04 | Lưu | Tên trùng / sai độ dài → MSG-07; đủ 50 danh mục tự tạo → MSG-08 | FR-18, FR-19, MSG-07, MSG-08 |
-| 13 | SCR-02 | SCR-02 | Nhập / Lưu | Số tiền trống / sai MSG-01, MSG-02; chưa chọn danh mục MSG-03; ngày tương lai MSG-04; ảnh sai MSG-06 → giữ form | FR-03, FR-04, FR-14, FR-15 |
-| 14 | SCR-02 | SCR-02 | Lưu | Mất mạng → MSG-05, giữ form; đủ 200 giao dịch trong ngày → MSG-08 | FR-06, FR-08, BR-06, BR-17 |
-| 15 | SCR-02 | MSG-10 | Lưu khi thêm, hợp lệ | Lưu giao dịch + nguồn danh mục; bấm nhiều lần chỉ tạo 1 (BR-07) | FR-05, FR-07 |
-| 16 | MSG-10 | SCR-01 | Bấm [Về danh sách] | — | FR-05 |
-| 17 | MSG-10 | SCR-02 | Bấm [Thêm khoản khác] | Form trống, chế độ thêm | FR-05 |
-| 18 | SCR-02 | SCR-01 | Lưu khi sửa, hợp lệ | Hiện MSG-11; giao dịch do định kỳ tạo chỉ sửa giao dịch đó (BR-19) | FR-12, MSG-11, BR-19 |
-| 19 | SCR-02 | MSG-20 | Bấm "Xoá" (chế độ sửa) | — | FR-13 |
-| 20 | MSG-20 | SCR-01 | Bấm [Xoá] | Xoá hẳn, hiện MSG-12; giao dịch do định kỳ tạo chỉ xoá giao dịch đó (BR-19) | FR-13, BR-09, BR-19 |
-| 21 | MSG-20 | SCR-02 | Bấm [Huỷ] | Không xoá | FR-13 |
-| 22 | MSG-20 | SCR-02 | Bấm [Xoá] khi mất mạng | Không xoá, hiện MSG-05 | FR-13, BR-06 |
-| 23 | SCR-01 | Tab Khác | Bấm tab "Khác" | Tab cấp sản phẩm, chứa "Danh mục" và "Giao dịch định kỳ" | — |
-| 24 | Tab Khác | SCR-06 | Bấm "Danh mục" | — | FR-18, FR-22 |
-| 25 | Tab Khác | SCR-07 | Bấm "Giao dịch định kỳ" | — | FR-23 |
-| 26 | SCR-06 | SCR-04 | Bấm tạo mới hoặc bấm vào danh mục | Danh mục mặc định: chỉ đổi tên / biểu tượng | FR-18, FR-22, BR-15 |
-| 27 | SCR-06 | SCR-06 | Ẩn / hiện danh mục mặc định | Danh mục mặc định không có nút xoá | FR-22, BR-15 |
-| 28 | SCR-06 | MSG-24 | Xoá danh mục tự tạo đang có giao dịch / mẫu định kỳ | — | FR-20, BR-16 |
-| 29 | MSG-24 | SCR-06 | Chọn danh mục thay thế (mặc định "Khác"), xác nhận | Chuyển giao dịch và mẫu định kỳ, xoá danh mục | FR-20, BR-16 |
-| 30 | MSG-24 | SCR-06 | Huỷ | Không xoá `[giả định]` — Discovery chưa ghi nút Huỷ | FR-20 |
-| 31 | SCR-06 | SCR-06 | Xoá danh mục tự tạo chưa dùng | Có hỏi xác nhận không: chờ Q-17 | FR-18, Q-17 |
-| 32 | SCR-07 | SCR-08 | Bấm "Tạo mới" | Chưa đủ 20 mẫu | FR-23 |
-| 33 | SCR-07 | SCR-07 | Bấm "Tạo mới" | Đủ 20 mẫu → MSG-08 | FR-24, MSG-08 |
-| 34 | SCR-07 | SCR-08 | Bấm vào một mẫu | Mở chế độ sửa | FR-26 |
-| 35 | SCR-08 | SCR-03 | Mở ô danh mục | Như dòng 6 | FR-17, FR-33 |
-| 36 | SCR-03 | SCR-08 | Chọn danh mục | Mở từ form định kỳ | FR-17 |
-| 37 | SCR-04 | SCR-08 | Lưu danh mục hợp lệ | Mở từ SCR-03 của form định kỳ → danh mục mới được chọn luôn | FR-18 |
-| 38 | SCR-08 | SCR-08 | Lưu | Dữ liệu sai (MSG-01 → 04) hoặc mất mạng (MSG-05) → giữ form | FR-23, BR-06 |
-| 39 | SCR-08 | SCR-07 | Lưu khi tạo, hợp lệ | Hiện MSG-13 | FR-23, MSG-13 |
-| 40 | SCR-08 | Hỏi BR-13 | Lưu khi sửa | — | FR-26, BR-13 |
-| 41 | Hỏi BR-13 | SCR-07 | Chọn "Chỉ lần này" | Lần đã ghi không đổi | FR-26 |
-| 42 | Hỏi BR-13 | SCR-07 | Chọn "Lần này và các lần sau" | Lần đã ghi không đổi | FR-26 |
-| 43 | SCR-08 | MSG-26 | Bấm "Xoá mẫu" | — | FR-27 |
-| 44 | MSG-26 | SCR-07 | Bấm [Xoá] | Xoá mẫu, giữ giao dịch đã ghi, huỷ lần đang chờ | FR-27, BR-18 |
-| 45 | MSG-26 | SCR-08 | Bấm [Huỷ] | Không xoá | FR-27 |
-| 46 | SCR-01 | SCR-08 | Bấm dải gợi ý tạo định kỳ | Form định kỳ điền sẵn theo khoản lặp lại `[giả định]`; cách nhận ra khoản lặp lại chờ Q-16 | FR-32, Q-16 |
-| 47 | SCR-01 | SCR-09 | Bấm dải "Có n khoản chờ xác nhận" | Chỉ hiện khi có lần đang chờ | FR-29, FR-31 |
-| 48 | Thông báo đẩy MSG-22 | SCR-09 | Bấm thông báo | 8:00 ngày đến hạn, chế độ Nhắc xác nhận | FR-29, BR-11 |
-| 49 | SCR-09 | SCR-09 | Bấm [Ghi nhận] / [Bỏ qua] một dòng | Ghi nhận → tạo giao dịch ngày = ngày đến hạn; dòng biến khỏi danh sách | FR-30, BR-14 |
-| 50 | Thông báo đẩy MSG-23 | SCR-01 | Bấm thông báo | Định kỳ Tự động đã ghi lúc 8:00 | FR-28 |
-| 51 | SCR-01 | Báo cáo | Bấm tab "Báo cáo" | Sang Finance Analytics | — |
-| 52 | SCR-01 | Trợ lý AI | Bấm tab "Trợ lý AI" | Sang AI Chatbot | — |
-| 53 | SCR-01 | Đăng nhập | (tự động) | Tài khoản đăng nhập trên máy khác → MSG-25, đăng xuất; xảy ra ở mọi màn hình, vẽ từ SCR-01 cho gọn | BR-01, MSG-25, Q-01 |
+| 13 | SCR-02 | SCR-02 | Nhập / Lưu | Số tiền trống / sai MSG-01, MSG-02; chưa chọn danh mục MSG-03; ngày tương lai MSG-04; mất mạng MSG-05; ảnh sai MSG-06; đủ 200 giao dịch trong ngày MSG-08 → giữ form | FR-03, FR-04, FR-06, FR-08, FR-14, FR-15, BR-06, BR-17 |
+| 14 | SCR-02 | MSG-10 | Lưu khi thêm, hợp lệ | Lưu giao dịch + nguồn danh mục; bấm nhiều lần chỉ tạo 1 (BR-07) | FR-05, FR-07 |
+| 15 | MSG-10 | SCR-01 | Bấm [Về danh sách] | — | FR-05 |
+| 16 | MSG-10 | SCR-02 | Bấm [Thêm khoản khác] | Form trống, chế độ thêm | FR-05 |
+| 17 | SCR-02 | SCR-01 | Lưu khi sửa, hợp lệ | Hiện MSG-11; giao dịch do định kỳ tạo chỉ sửa giao dịch đó (BR-19) | FR-12, MSG-11, BR-19 |
+| 18 | SCR-02 | MSG-20 | Bấm "Xoá" (chế độ sửa) | — | FR-13 |
+| 19 | MSG-20 | SCR-01 | Bấm [Xoá] | Xoá hẳn, hiện MSG-12; giao dịch do định kỳ tạo chỉ xoá giao dịch đó (BR-19) | FR-13, BR-09, BR-19 |
+| 20 | MSG-20 | SCR-02 | Bấm [Huỷ] | Không xoá | FR-13 |
+| 21 | MSG-20 | SCR-02 | Bấm [Xoá] khi mất mạng | Không xoá, hiện MSG-05 | FR-13, BR-06 |
+| 22 | SCR-01 | Tab Khác | Bấm tab "Khác" | Tab cấp sản phẩm, chứa "Danh mục" và "Giao dịch định kỳ" | — |
+| 23 | Tab Khác | SCR-06 | Bấm "Danh mục" | — | FR-18, FR-22 |
+| 24 | Tab Khác | SCR-07 | Bấm "Giao dịch định kỳ" | — | FR-23 |
+| 25 | SCR-06 | SCR-04 | Bấm tạo mới hoặc bấm vào danh mục | Danh mục mặc định: chỉ đổi tên / biểu tượng | FR-18, FR-22, BR-15 |
+| 26 | SCR-06 | SCR-06 | Ẩn / hiện danh mục mặc định | Danh mục mặc định không có nút xoá | FR-22, BR-15 |
+| 27 | SCR-06 | MSG-24 | Xoá danh mục tự tạo đang có giao dịch / mẫu định kỳ | — | FR-20, BR-16 |
+| 28 | MSG-24 | SCR-06 | Chọn danh mục thay thế (mặc định "Khác"), xác nhận | Chuyển giao dịch và mẫu định kỳ, xoá danh mục | FR-20, BR-16 |
+| 29 | MSG-24 | SCR-06 | Huỷ | Không xoá `[giả định]` — Discovery chưa ghi nút Huỷ | FR-20 |
+| 30 | SCR-06 | SCR-06 | Xoá danh mục tự tạo chưa dùng | Có hỏi xác nhận không: chờ Q-17 | FR-18, Q-17 |
+| 31 | SCR-07 | SCR-08 | Bấm "Tạo mới" | Chưa đủ 20 mẫu | FR-23 |
+| 32 | SCR-07 | SCR-07 | Bấm "Tạo mới" | Đủ 20 mẫu → MSG-08 | FR-24, MSG-08 |
+| 33 | SCR-07 | SCR-08 | Bấm vào một mẫu | Mở chế độ sửa | FR-26 |
+| 34 | SCR-08 | SCR-03 | Mở ô danh mục | Như dòng 6 | FR-17, FR-33 |
+| 35 | SCR-03 | SCR-08 | Chọn danh mục | Mở từ form định kỳ | FR-17 |
+| 36 | SCR-04 | SCR-08 | Lưu danh mục hợp lệ | Mở từ SCR-03 của form định kỳ → danh mục mới được chọn luôn | FR-18 |
+| 37 | SCR-08 | SCR-08 | Lưu | Dữ liệu sai (MSG-01 → 04) hoặc mất mạng (MSG-05) → giữ form | FR-23, BR-06 |
+| 38 | SCR-08 | SCR-07 | Lưu khi tạo, hợp lệ | Hiện MSG-13 | FR-23, MSG-13 |
+| 39 | SCR-08 | Hỏi BR-13 | Lưu khi sửa | — | FR-26, BR-13 |
+| 40 | Hỏi BR-13 | SCR-07 | Chọn "Chỉ lần này" | Lần đã ghi không đổi | FR-26 |
+| 41 | Hỏi BR-13 | SCR-07 | Chọn "Lần này và các lần sau" | Lần đã ghi không đổi | FR-26 |
+| 42 | SCR-08 | MSG-26 | Bấm "Xoá mẫu" | — | FR-27 |
+| 43 | MSG-26 | SCR-07 | Bấm [Xoá] | Xoá mẫu, giữ giao dịch đã ghi, huỷ lần đang chờ | FR-27, BR-18 |
+| 44 | MSG-26 | SCR-08 | Bấm [Huỷ] | Không xoá | FR-27 |
+| 45 | SCR-01 | SCR-08 | Bấm dải gợi ý tạo định kỳ | Form định kỳ điền sẵn theo khoản lặp lại `[giả định]`; cách nhận ra khoản lặp lại chờ Q-16 | FR-32, Q-16 |
+| 46 | SCR-01 | SCR-09 | Bấm dải "Có n khoản chờ xác nhận" | Chỉ hiện khi có lần đang chờ | FR-29, FR-31 |
+| 47 | Thông báo đẩy MSG-22 | SCR-09 | Bấm thông báo | 8:00 ngày đến hạn, chế độ Nhắc xác nhận | FR-29, BR-11 |
+| 48 | SCR-09 | SCR-09 | Bấm [Ghi nhận] / [Bỏ qua] một dòng | Ghi nhận → tạo giao dịch ngày = ngày đến hạn; dòng biến khỏi danh sách | FR-30, BR-14 |
+| 49 | Thông báo đẩy MSG-23 | SCR-01 | Bấm thông báo | Định kỳ Tự động đã ghi lúc 8:00 | FR-28 |
+| 50 | SCR-01 | Báo cáo | Bấm tab "Báo cáo" | Sang Finance Analytics | — |
+| 51 | SCR-01 | Trợ lý AI | Bấm tab "Trợ lý AI" | Sang AI Chatbot | — |
+| 52 | SCR-01 | Đăng nhập | (tự động) | Tài khoản đăng nhập trên máy khác → MSG-25, đăng xuất; xảy ra ở mọi màn hình, vẽ từ SCR-01 cho gọn | BR-01, MSG-25, Q-01 |
 
 **Không vẽ trên sơ đồ, kèm lý do:**
 
 - Đổi Thu ↔ Chi bỏ chọn danh mục (BR-08, FR-16): không chuyển màn, chỉ đổi nội dung SCR-02 / SCR-08.
 - Thoát app khi đang nhập: không lưu nháp, mở lại là SCR-01 — không có màn hay thông báo riêng.
-- Lần định kỳ đến hạn khi máy tắt / mất mạng, dịch vụ thông báo đẩy lỗi: hệ thống vẫn xử lý; người dùng thấy kết quả ở SCR-01 / SCR-09 qua dòng 47.
+- Lần định kỳ đến hạn khi máy tắt / mất mạng, dịch vụ thông báo đẩy lỗi: hệ thống vẫn xử lý; người dùng thấy kết quả ở SCR-01 / SCR-09 qua dòng 46.
 - Bấm [Ghi nhận] / [Bỏ qua] ngay trên thông báo đẩy MSG-22 mà không mở app: không qua màn hình nào.
 
 ## 5. Câu hỏi mở
 
-- [ ] Q-01: Đăng nhập / đăng ký / quy tắc 1 thiết bị thuộc module nào? (dòng 53)
+- [ ] Q-01: Đăng nhập / đăng ký / quy tắc 1 thiết bị thuộc module nào? (dòng 52)
 - [ ] Q-15: Lọc không có kết quả thì hiện thông báo gì — dùng chung MSG-27 không? (dòng 5)
-- [ ] Q-16: Thế nào là "khoản chi lặp lại" để gợi ý tạo giao dịch định kỳ? (dòng 46)
-- [ ] Q-17: Xoá danh mục tự tạo chưa có giao dịch / mẫu định kỳ có hỏi xác nhận không? Đề xuất: có, dùng hộp xác nhận giống MSG-20. (dòng 31)
+- [ ] Q-16: Thế nào là "khoản chi lặp lại" để gợi ý tạo giao dịch định kỳ? (dòng 45)
+- [ ] Q-17: Xoá danh mục tự tạo chưa có giao dịch / mẫu định kỳ có hỏi xác nhận không? Đề xuất: có, dùng hộp xác nhận giống MSG-20. (dòng 30)

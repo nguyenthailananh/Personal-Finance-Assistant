@@ -56,8 +56,7 @@ flowchart TD
     S04 -->|"Save, opened from<br/>transaction form"| S02
     S04 -->|"Save, opened from management"| S06
     S04 -->|"Invalid name MSG-07<br/>50 reached MSG-08"| S04
-    S02 -->|"Invalid data<br/>MSG-01 to 04, 06"| S02
-    S02 -->|"Offline MSG-05<br/>200 reached MSG-08"| S02
+    S02 -->|"Error MSG-01 to 06<br/>200 reached MSG-08"| S02
     S02 -->|"Save when adding"| D10
     D10 -->|"Back to list"| S01
     D10 -->|"Add another"| S02
@@ -101,11 +100,11 @@ flowchart TD
 
 How to read: `SCR-xx` rectangles are screens; hexagons are message / confirmation boxes shown over a screen; rounded boxes are entry points from outside (push notifications, tabs) or exits to other features. An arrow back to the same screen = stay on the screen, show a message or refresh its content.
 
-The overall diagram above has all 53 arrows and is hard to read. The small diagrams below split it by the 6 flows in section 3 — each is the scope of one `/wireframe` part. Arrows keep their labels and row numbers in the transition table (section 4); a shared arrow may appear in several flows. Rows 51–53 (exits to other features) appear only in the overall diagram.
+The overall diagram above has all 52 arrows and is hard to read. The small diagrams below split it by the 6 flows in section 3 — each is the scope of one `/wireframe` part. Arrows keep their labels and row numbers in the transition table (section 4); a shared arrow may appear in several flows. Rows 50–52 (exits to other features) appear only in the overall diagram.
 
 ### 1.1 Flow 1 — Add a transaction
 
-- **Transition table rows (section 4):** 1, 6–10, 12–17
+- **Transition table rows (section 4):** 1, 6–10, 12–16
 
 ```mermaid
 flowchart TD
@@ -122,8 +121,7 @@ flowchart TD
     S03 -->|"+ Create new category"| S04
     S04 -->|"Save, opened from<br/>transaction form"| S02
     S04 -->|"Invalid name MSG-07<br/>50 reached MSG-08"| S04
-    S02 -->|"Invalid data<br/>MSG-01 to 04, 06"| S02
-    S02 -->|"Offline MSG-05<br/>200 reached MSG-08"| S02
+    S02 -->|"Error MSG-01 to 06<br/>200 reached MSG-08"| S02
     S02 -->|"Save when adding"| D10
     D10 -->|"Back to list"| S01
     D10 -->|"Add another"| S02
@@ -145,7 +143,7 @@ flowchart TD
 
 ### 1.3 Flow 3 — Edit, delete a transaction
 
-- **Transition table rows (section 4):** 2, 6–8, 13, 14, 18–22
+- **Transition table rows (section 4):** 2, 6–8, 13, 17–21
 
 ```mermaid
 flowchart TD
@@ -158,8 +156,7 @@ flowchart TD
     S02 -->|"Open category field"| S03
     S03 -->|"AI over 3 seconds<br/>MSG-21"| S03
     S03 -->|"Pick, opened from<br/>transaction form"| S02
-    S02 -->|"Invalid data<br/>MSG-01 to 04, 06"| S02
-    S02 -->|"Offline MSG-05<br/>200 reached MSG-08"| S02
+    S02 -->|"Error MSG-01 to 06<br/>200 reached MSG-08"| S02
     S02 -->|"Save when editing<br/>MSG-11"| S01
     S02 -->|"Tap Delete"| D20
     D20 -->|"Delete, MSG-12"| S01
@@ -169,7 +166,7 @@ flowchart TD
 
 ### 1.4 Flow 4 — Manage categories
 
-- **Transition table rows (section 4):** 11, 12, 23, 24, 26–31
+- **Transition table rows (section 4):** 11, 12, 22, 23, 25–30
 
 ```mermaid
 flowchart TD
@@ -193,7 +190,7 @@ flowchart TD
 
 ### 1.5 Flow 5 — Recurring transactions
 
-- **Transition table rows (section 4):** 9, 12, 23, 25, 32–46
+- **Transition table rows (section 4):** 9, 12, 22, 24, 31–45
 
 ```mermaid
 flowchart TD
@@ -229,7 +226,7 @@ flowchart TD
 
 ### 1.6 Flow 6 — Handle a due recurring occurrence
 
-- **Transition table rows (section 4):** 47–50
+- **Transition table rows (section 4):** 46–49
 
 ```mermaid
 flowchart TD
@@ -289,58 +286,57 @@ Each row = 1 arrow on the diagram. "Back" buttons to the previous screen are not
 | 10 | SCR-04 | SCR-02 | Save a valid category | Opened from SCR-03 of the transaction form → new category selected right away | FR-18 |
 | 11 | SCR-04 | SCR-06 | Save a valid category | Opened from SCR-06 | FR-18 |
 | 12 | SCR-04 | SCR-04 | Save | Duplicate / wrong-length name → MSG-07; 50 custom categories reached → MSG-08 | FR-18, FR-19, MSG-07, MSG-08 |
-| 13 | SCR-02 | SCR-02 | Enter / Save | Amount empty / invalid MSG-01, MSG-02; no category MSG-03; future date MSG-04; invalid photo MSG-06 → keep form | FR-03, FR-04, FR-14, FR-15 |
-| 14 | SCR-02 | SCR-02 | Save | Offline → MSG-05, keep form; 200 transactions that day reached → MSG-08 | FR-06, FR-08, BR-06, BR-17 |
-| 15 | SCR-02 | MSG-10 | Save when adding, valid | Save transaction + category source; repeated taps create only 1 (BR-07) | FR-05, FR-07 |
-| 16 | MSG-10 | SCR-01 | Tap [Về danh sách] (Back to list) | — | FR-05 |
-| 17 | MSG-10 | SCR-02 | Tap [Thêm khoản khác] (Add another) | Empty form, add mode | FR-05 |
-| 18 | SCR-02 | SCR-01 | Save when editing, valid | Shows MSG-11; a transaction created by recurring is edited alone (BR-19) | FR-12, MSG-11, BR-19 |
-| 19 | SCR-02 | MSG-20 | Tap "Delete" (edit mode) | — | FR-13 |
-| 20 | MSG-20 | SCR-01 | Tap [Xoá] (Delete) | Permanent delete, shows MSG-12; a transaction created by recurring is deleted alone (BR-19) | FR-13, BR-09, BR-19 |
-| 21 | MSG-20 | SCR-02 | Tap [Huỷ] (Cancel) | Not deleted | FR-13 |
-| 22 | MSG-20 | SCR-02 | Tap [Xoá] while offline | Not deleted, shows MSG-05 | FR-13, BR-06 |
-| 23 | SCR-01 | More tab | Tap the "More" tab | Product-level tab holding "Categories" and "Recurring transactions" | — |
-| 24 | More tab | SCR-06 | Tap "Categories" | — | FR-18, FR-22 |
-| 25 | More tab | SCR-07 | Tap "Recurring transactions" | — | FR-23 |
-| 26 | SCR-06 | SCR-04 | Tap create or tap a category | Default category: rename / re-icon only | FR-18, FR-22, BR-15 |
-| 27 | SCR-06 | SCR-06 | Hide / show a default category | Default categories have no delete button | FR-22, BR-15 |
-| 28 | SCR-06 | MSG-24 | Delete a custom category with transactions / recurring templates | — | FR-20, BR-16 |
-| 29 | MSG-24 | SCR-06 | Pick a replacement category (default "Khác" / Other), confirm | Move transactions and recurring templates, delete the category | FR-20, BR-16 |
-| 30 | MSG-24 | SCR-06 | Cancel | Not deleted `[assumption]` — Discovery does not list a Cancel button | FR-20 |
-| 31 | SCR-06 | SCR-06 | Delete an unused custom category | Whether to confirm: pending Q-17 | FR-18, Q-17 |
-| 32 | SCR-07 | SCR-08 | Tap "Create new" | Fewer than 20 templates | FR-23 |
-| 33 | SCR-07 | SCR-07 | Tap "Create new" | 20 templates reached → MSG-08 | FR-24, MSG-08 |
-| 34 | SCR-07 | SCR-08 | Tap a template | Opens edit mode | FR-26 |
-| 35 | SCR-08 | SCR-03 | Open the category field | As row 6 | FR-17, FR-33 |
-| 36 | SCR-03 | SCR-08 | Pick a category | Opened from the recurring form | FR-17 |
-| 37 | SCR-04 | SCR-08 | Save a valid category | Opened from SCR-03 of the recurring form → new category selected right away | FR-18 |
-| 38 | SCR-08 | SCR-08 | Save | Invalid data (MSG-01 → 04) or offline (MSG-05) → keep form | FR-23, BR-06 |
-| 39 | SCR-08 | SCR-07 | Save when creating, valid | Shows MSG-13 | FR-23, MSG-13 |
-| 40 | SCR-08 | BR-13 question | Save when editing | — | FR-26, BR-13 |
-| 41 | BR-13 question | SCR-07 | Choose "This occurrence only" | Recorded occurrences unchanged | FR-26 |
-| 42 | BR-13 question | SCR-07 | Choose "This and following occurrences" | Recorded occurrences unchanged | FR-26 |
-| 43 | SCR-08 | MSG-26 | Tap "Delete template" | — | FR-27 |
-| 44 | MSG-26 | SCR-07 | Tap [Xoá] (Delete) | Delete template, keep recorded transactions, cancel the pending occurrence | FR-27, BR-18 |
-| 45 | MSG-26 | SCR-08 | Tap [Huỷ] (Cancel) | Not deleted | FR-27 |
-| 46 | SCR-01 | SCR-08 | Tap the recurring suggestion bar | Recurring form prefilled from the repeated item `[assumption]`; how repeats are detected pending Q-16 | FR-32, Q-16 |
-| 47 | SCR-01 | SCR-09 | Tap the "n items awaiting confirmation" bar | Shown only when occurrences are pending | FR-29, FR-31 |
-| 48 | Push MSG-22 | SCR-09 | Tap the notification | 8:00 on the due date, Confirm reminder mode | FR-29, BR-11 |
-| 49 | SCR-09 | SCR-09 | Tap [Ghi nhận] / [Bỏ qua] on a row | Record → create a transaction dated on the due date; the row leaves the list | FR-30, BR-14 |
-| 50 | Push MSG-23 | SCR-01 | Tap the notification | Automatic recurring recorded at 8:00 | FR-28 |
-| 51 | SCR-01 | Reports | Tap the "Reports" tab | Goes to Finance Analytics | — |
-| 52 | SCR-01 | AI assistant | Tap the "AI assistant" tab | Goes to AI Chatbot | — |
-| 53 | SCR-01 | Login | (automatic) | Account logged in on another device → MSG-25, logged out; happens on any screen, drawn from SCR-01 for brevity | BR-01, MSG-25, Q-01 |
+| 13 | SCR-02 | SCR-02 | Enter / Save | Amount empty / invalid MSG-01, MSG-02; no category MSG-03; future date MSG-04; offline MSG-05; invalid photo MSG-06; 200 transactions that day reached MSG-08 → keep form | FR-03, FR-04, FR-06, FR-08, FR-14, FR-15, BR-06, BR-17 |
+| 14 | SCR-02 | MSG-10 | Save when adding, valid | Save transaction + category source; repeated taps create only 1 (BR-07) | FR-05, FR-07 |
+| 15 | MSG-10 | SCR-01 | Tap [Về danh sách] (Back to list) | — | FR-05 |
+| 16 | MSG-10 | SCR-02 | Tap [Thêm khoản khác] (Add another) | Empty form, add mode | FR-05 |
+| 17 | SCR-02 | SCR-01 | Save when editing, valid | Shows MSG-11; a transaction created by recurring is edited alone (BR-19) | FR-12, MSG-11, BR-19 |
+| 18 | SCR-02 | MSG-20 | Tap "Delete" (edit mode) | — | FR-13 |
+| 19 | MSG-20 | SCR-01 | Tap [Xoá] (Delete) | Permanent delete, shows MSG-12; a transaction created by recurring is deleted alone (BR-19) | FR-13, BR-09, BR-19 |
+| 20 | MSG-20 | SCR-02 | Tap [Huỷ] (Cancel) | Not deleted | FR-13 |
+| 21 | MSG-20 | SCR-02 | Tap [Xoá] while offline | Not deleted, shows MSG-05 | FR-13, BR-06 |
+| 22 | SCR-01 | More tab | Tap the "More" tab | Product-level tab holding "Categories" and "Recurring transactions" | — |
+| 23 | More tab | SCR-06 | Tap "Categories" | — | FR-18, FR-22 |
+| 24 | More tab | SCR-07 | Tap "Recurring transactions" | — | FR-23 |
+| 25 | SCR-06 | SCR-04 | Tap create or tap a category | Default category: rename / re-icon only | FR-18, FR-22, BR-15 |
+| 26 | SCR-06 | SCR-06 | Hide / show a default category | Default categories have no delete button | FR-22, BR-15 |
+| 27 | SCR-06 | MSG-24 | Delete a custom category with transactions / recurring templates | — | FR-20, BR-16 |
+| 28 | MSG-24 | SCR-06 | Pick a replacement category (default "Khác" / Other), confirm | Move transactions and recurring templates, delete the category | FR-20, BR-16 |
+| 29 | MSG-24 | SCR-06 | Cancel | Not deleted `[assumption]` — Discovery does not list a Cancel button | FR-20 |
+| 30 | SCR-06 | SCR-06 | Delete an unused custom category | Whether to confirm: pending Q-17 | FR-18, Q-17 |
+| 31 | SCR-07 | SCR-08 | Tap "Create new" | Fewer than 20 templates | FR-23 |
+| 32 | SCR-07 | SCR-07 | Tap "Create new" | 20 templates reached → MSG-08 | FR-24, MSG-08 |
+| 33 | SCR-07 | SCR-08 | Tap a template | Opens edit mode | FR-26 |
+| 34 | SCR-08 | SCR-03 | Open the category field | As row 6 | FR-17, FR-33 |
+| 35 | SCR-03 | SCR-08 | Pick a category | Opened from the recurring form | FR-17 |
+| 36 | SCR-04 | SCR-08 | Save a valid category | Opened from SCR-03 of the recurring form → new category selected right away | FR-18 |
+| 37 | SCR-08 | SCR-08 | Save | Invalid data (MSG-01 → 04) or offline (MSG-05) → keep form | FR-23, BR-06 |
+| 38 | SCR-08 | SCR-07 | Save when creating, valid | Shows MSG-13 | FR-23, MSG-13 |
+| 39 | SCR-08 | BR-13 question | Save when editing | — | FR-26, BR-13 |
+| 40 | BR-13 question | SCR-07 | Choose "This occurrence only" | Recorded occurrences unchanged | FR-26 |
+| 41 | BR-13 question | SCR-07 | Choose "This and following occurrences" | Recorded occurrences unchanged | FR-26 |
+| 42 | SCR-08 | MSG-26 | Tap "Delete template" | — | FR-27 |
+| 43 | MSG-26 | SCR-07 | Tap [Xoá] (Delete) | Delete template, keep recorded transactions, cancel the pending occurrence | FR-27, BR-18 |
+| 44 | MSG-26 | SCR-08 | Tap [Huỷ] (Cancel) | Not deleted | FR-27 |
+| 45 | SCR-01 | SCR-08 | Tap the recurring suggestion bar | Recurring form prefilled from the repeated item `[assumption]`; how repeats are detected pending Q-16 | FR-32, Q-16 |
+| 46 | SCR-01 | SCR-09 | Tap the "n items awaiting confirmation" bar | Shown only when occurrences are pending | FR-29, FR-31 |
+| 47 | Push MSG-22 | SCR-09 | Tap the notification | 8:00 on the due date, Confirm reminder mode | FR-29, BR-11 |
+| 48 | SCR-09 | SCR-09 | Tap [Ghi nhận] / [Bỏ qua] on a row | Record → create a transaction dated on the due date; the row leaves the list | FR-30, BR-14 |
+| 49 | Push MSG-23 | SCR-01 | Tap the notification | Automatic recurring recorded at 8:00 | FR-28 |
+| 50 | SCR-01 | Reports | Tap the "Reports" tab | Goes to Finance Analytics | — |
+| 51 | SCR-01 | AI assistant | Tap the "AI assistant" tab | Goes to AI Chatbot | — |
+| 52 | SCR-01 | Login | (automatic) | Account logged in on another device → MSG-25, logged out; happens on any screen, drawn from SCR-01 for brevity | BR-01, MSG-25, Q-01 |
 
 **Not drawn on the diagram, with reasons:**
 
 - Switching Income ↔ Expense clears the category (BR-08, FR-16): no screen change, only SCR-02 / SCR-08 content changes.
 - Leaving the app while entering: no draft saved, reopening shows SCR-01 — no dedicated screen or message.
-- Recurring due while the phone is off / offline, push service failure: the system still processes it; the user sees the result on SCR-01 / SCR-09 via row 47.
+- Recurring due while the phone is off / offline, push service failure: the system still processes it; the user sees the result on SCR-01 / SCR-09 via row 46.
 - Tapping [Ghi nhận] / [Bỏ qua] directly on push MSG-22 without opening the app: passes through no screen.
 
 ## 5. Open questions
 
-- [ ] Q-01: Which module owns login / sign-up / the 1-device rule? (row 53)
+- [ ] Q-01: Which module owns login / sign-up / the 1-device rule? (row 52)
 - [ ] Q-15: Which message when a filter returns nothing — reuse MSG-27? (row 5)
-- [ ] Q-16: What counts as a "repeated expense" for suggesting a recurring transaction? (row 46)
-- [ ] Q-17: Does deleting a custom category with no transactions / recurring templates ask for confirmation? Proposed: yes, with a confirmation box like MSG-20. (row 31)
+- [ ] Q-16: What counts as a "repeated expense" for suggesting a recurring transaction? (row 45)
+- [ ] Q-17: Does deleting a custom category with no transactions / recurring templates ask for confirmation? Proposed: yes, with a confirmation box like MSG-20. (row 30)
