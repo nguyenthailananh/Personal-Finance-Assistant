@@ -110,3 +110,4 @@ Bảng theo dõi mọi câu hỏi mở của dự án (mã đánh số liên t�
 | Q-15 | Lọc không có kết quả thì hiện thông báo gì — dùng chung MSG-27 không? | Mở | [SRS](srs/pfa-srs.md) | |
 | Q-16 | Thế nào là "khoản chi lặp lại" để gợi ý tạo giao dịch định kỳ? | Mở | [SRS](srs/pfa-srs.md) | |
 | Q-17 | Xoá danh mục tự tạo chưa có giao dịch / mẫu định kỳ có hỏi xác nhận không? (đề xuất: có, như MSG-20) | Mở | [User flow Expense Tracking](../expense-tracking/diagrams/expense-tracking-userflow.md) | |
+| Q-18 | Chatbot không nhận được câu trả lời từ dịch vụ AI thì app làm gì? | Đã đóng | [Quy trình nghiệp vụ tổng](diagrams/pfa-process.md) | Báo "chưa trả lời được, vui lòng thử lại", giữ câu hỏi để gửi lại (BA chốt 2026-12-17) |

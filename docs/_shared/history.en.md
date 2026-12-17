@@ -27,3 +27,7 @@
 | 2026-12-17 | Edit | `docs/expense-tracking/discovery/expense-tracking-discovery.md` | @nguyenthailananh |  |
 | 2026-12-17 | Edit | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
 | 2026-12-17 | Edit | `docs/expense-tracking/diagrams/expense-tracking-flows.md` | @nguyenthailananh |  |
+| 2026-12-17 | Create / rewrite | `docs/_product/diagrams/pfa-process.md` | @nguyenthailananh |  |
+| 2026-12-17 | Edit | `docs/_product/diagrams/pfa-process.md` | @nguyenthailananh |  |
+| 2026-12-17 | Edit | `docs/_product/project-profile.md` | @nguyenthailananh |  |
+| 2026-12-17 | Edit | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |

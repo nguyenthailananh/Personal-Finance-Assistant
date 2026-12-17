@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Finance Assistant — Quy trình nghiệp vụ tổng</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}
+header{background:#fff;border-bottom:1px solid #d0d7de;padding:16px 32px}
+h1{font-size:22px;margin:0 0 6px}.meta{font-size:13px;color:#57606a}.meta span+span:before{content:" · "}
+main{padding:16px 32px 48px;max-width:1400px}
+section{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:16px 20px;margin:16px 0}
+h2{font-size:17px;margin:0 0 12px}
+.diagram{overflow:auto;text-align:center}.diagram img,.diagram svg{max-width:100%;height:auto}
+.mermaid-src{white-space:pre;font-family:monospace;color:#999;text-align:left}
+.error{color:#cf222e;background:#ffebe9;border:1px solid #ff8182;border-radius:6px;padding:10px;text-align:left;white-space:pre-wrap;font-family:monospace}
+.hint{font-size:12px;color:#57606a}
+details{margin-top:12px;font-size:13px}pre{background:#f6f8fa;padding:12px;overflow:auto;border-radius:6px}
+footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
+.bpmn-c{border:1px solid #eaeef2;border-radius:6px;background:#fff}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bpmn-js@17.11.1/dist/assets/diagram-js.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bpmn-js@17.11.1/dist/assets/bpmn-js.css">
+</head>
+<body>
+<header><h1>Personal Finance Assistant — Quy trình nghiệp vụ tổng</h1><div class="meta"><span>Nguồn: <a href="pfa-process.md">pfa-process.md</a></span><span>Trạng thái: draft</span><span>Cập nhật: 2026-12-17</span><span><a href="pfa-process.en.html">English</a></span></div></header>
+<main>
+<section>
+<h2>1. Ghi giao dịch có AI đề xuất</h2>
+<div class="bpmn-c" data-i="0" style="height:540px"></div><textarea class="bpmn-xml" data-i="0" hidden>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;bpmn:definitions xmlns:bpmn=&quot;http://www.omg.org/spec/BPMN/20100524/MODEL&quot; xmlns:bpmndi=&quot;http://www.omg.org/spec/BPMN/20100524/DI&quot; xmlns:dc=&quot;http://www.omg.org/spec/DD/20100524/DC&quot; xmlns:di=&quot;http://www.omg.org/spec/DD/20100524/DI&quot; id=&quot;Definitions_1&quot; targetNamespace=&quot;http://bpmn.io/schema/bpmn&quot;&gt;
+  &lt;bpmn:collaboration id=&quot;Collaboration_1&quot;&gt;&lt;bpmn:participant id=&quot;Participant_1&quot; name=&quot;Personal Finance Assistant&quot; processRef=&quot;Process_1&quot; /&gt;&lt;/bpmn:collaboration&gt;
+  &lt;bpmn:process id=&quot;Process_1&quot; isExecutable=&quot;false&quot;&gt;
+    &lt;bpmn:laneSet id=&quot;LaneSet_1&quot;&gt;
+      &lt;bpmn:lane id=&quot;Lane_U&quot; name=&quot;Người dùng&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;S&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T2&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T7&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;Lane_A&quot; name=&quot;App&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;G1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T3&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;G2&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T5&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T6&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;G3&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T8&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;P1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;E1&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;Lane_AI&quot; name=&quot;Dịch vụ AI&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;T4&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T9&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;E2&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+    &lt;/bpmn:laneSet&gt;
+    &lt;bpmn:startEvent id=&quot;S&quot; name=&quot;Có khoản thu / chi&quot;&gt;
+      &lt;bpmn:outgoing&gt;Flow_1&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:startEvent&gt;
+    &lt;bpmn:userTask id=&quot;T1&quot; name=&quot;Đăng nhập (Q-01)&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_1&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_2&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:userTask&gt;
+    &lt;bpmn:userTask id=&quot;T2&quot; name=&quot;Nhập giao dịch (F1.01)&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_2&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_3&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:userTask&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;G1&quot; name=&quot;Ô danh mục trống?&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_3&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_4&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;Flow_5&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:serviceTask id=&quot;T3&quot; name=&quot;Gửi thông tin giao dịch (Q-10)&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_4&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_6&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:serviceTask&gt;
+    &lt;bpmn:serviceTask id=&quot;T4&quot; name=&quot;Đề xuất 1 danh mục (F2.01)&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_6&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_7&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:serviceTask&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;G2&quot; name=&quot;Trả lời trong 3 giây?&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_7&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_8&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;Flow_9&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:serviceTask id=&quot;T5&quot; name=&quot;Hiện đề xuất đầu danh sách&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_8&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_10&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:serviceTask&gt;
+    &lt;bpmn:serviceTask id=&quot;T6&quot; name=&quot;Hiện danh sách kèm MSG-21&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_9&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_11&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:serviceTask&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;G3&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_5&lt;/bpmn:incoming&gt;
+      &lt;bpmn:incoming&gt;Flow_10&lt;/bpmn:incoming&gt;
+      &lt;bpmn:incoming&gt;Flow_11&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_12&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:userTask id=&quot;T7&quot; name=&quot;Chọn danh mục, bấm Lưu&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_12&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_13&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:userTask&gt;
+    &lt;bpmn:serviceTask id=&quot;T8&quot; name=&quot;Lưu giao dịch và nguồn danh mục&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_13&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_14&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:serviceTask&gt;
+    &lt;bpmn:parallelGateway id=&quot;P1&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_14&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_15&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;Flow_16&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:parallelGateway&gt;
+    &lt;bpmn:endEvent id=&quot;E1&quot; name=&quot;Đã lưu (MSG-10)&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_15&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:serviceTask id=&quot;T9&quot; name=&quot;Học từ nguồn danh mục [giả định]&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_16&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_17&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:serviceTask&gt;
+    &lt;bpmn:endEvent id=&quot;E2&quot; name=&quot;Đã cập nhật cách đề xuất&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_17&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_1&quot; sourceRef=&quot;S&quot; targetRef=&quot;T1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_2&quot; sourceRef=&quot;T1&quot; targetRef=&quot;T2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_3&quot; sourceRef=&quot;T2&quot; targetRef=&quot;G1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_4&quot; name=&quot;Có&quot; sourceRef=&quot;G1&quot; targetRef=&quot;T3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_5&quot; name=&quot;Không&quot; sourceRef=&quot;G1&quot; targetRef=&quot;G3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_6&quot; sourceRef=&quot;T3&quot; targetRef=&quot;T4&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_7&quot; sourceRef=&quot;T4&quot; targetRef=&quot;G2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_8&quot; name=&quot;Có&quot; sourceRef=&quot;G2&quot; targetRef=&quot;T5&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_9&quot; name=&quot;Không&quot; sourceRef=&quot;G2&quot; targetRef=&quot;T6&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_10&quot; sourceRef=&quot;T5&quot; targetRef=&quot;G3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_11&quot; sourceRef=&quot;T6&quot; targetRef=&quot;G3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_12&quot; sourceRef=&quot;G3&quot; targetRef=&quot;T7&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_13&quot; sourceRef=&quot;T7&quot; targetRef=&quot;T8&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_14&quot; sourceRef=&quot;T8&quot; targetRef=&quot;P1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_15&quot; sourceRef=&quot;P1&quot; targetRef=&quot;E1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_16&quot; sourceRef=&quot;P1&quot; targetRef=&quot;T9&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_17&quot; sourceRef=&quot;T9&quot; targetRef=&quot;E2&quot; /&gt;
+  &lt;/bpmn:process&gt;
+  &lt;bpmndi:BPMNDiagram id=&quot;BPMNDiagram_1&quot;&gt;&lt;bpmndi:BPMNPlane id=&quot;BPMNPlane_1&quot; bpmnElement=&quot;Collaboration_1&quot;&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Participant_1_di&quot; bpmnElement=&quot;Participant_1&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;0&quot; y=&quot;0&quot; width=&quot;2230&quot; height=&quot;480&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Lane_U_di&quot; bpmnElement=&quot;Lane_U&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;0&quot; width=&quot;2200&quot; height=&quot;120&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Lane_A_di&quot; bpmnElement=&quot;Lane_A&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;120&quot; width=&quot;2200&quot; height=&quot;240&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Lane_AI_di&quot; bpmnElement=&quot;Lane_AI&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;360&quot; width=&quot;2200&quot; height=&quot;120&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;S_di&quot; bpmnElement=&quot;S&quot;&gt;&lt;dc:Bounds x=&quot;147&quot; y=&quot;42&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T1_di&quot; bpmnElement=&quot;T1&quot;&gt;&lt;dc:Bounds x=&quot;260&quot; y=&quot;25&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T2_di&quot; bpmnElement=&quot;T2&quot;&gt;&lt;dc:Bounds x=&quot;410&quot; y=&quot;25&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;G1_di&quot; bpmnElement=&quot;G1&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;590&quot; y=&quot;155&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T3_di&quot; bpmnElement=&quot;T3&quot;&gt;&lt;dc:Bounds x=&quot;710&quot; y=&quot;145&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T4_di&quot; bpmnElement=&quot;T4&quot;&gt;&lt;dc:Bounds x=&quot;860&quot; y=&quot;385&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;G2_di&quot; bpmnElement=&quot;G2&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;1040&quot; y=&quot;155&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T5_di&quot; bpmnElement=&quot;T5&quot;&gt;&lt;dc:Bounds x=&quot;1160&quot; y=&quot;145&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T6_di&quot; bpmnElement=&quot;T6&quot;&gt;&lt;dc:Bounds x=&quot;1160&quot; y=&quot;265&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;G3_di&quot; bpmnElement=&quot;G3&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;1340&quot; y=&quot;155&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T7_di&quot; bpmnElement=&quot;T7&quot;&gt;&lt;dc:Bounds x=&quot;1460&quot; y=&quot;25&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T8_di&quot; bpmnElement=&quot;T8&quot;&gt;&lt;dc:Bounds x=&quot;1610&quot; y=&quot;145&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;P1_di&quot; bpmnElement=&quot;P1&quot;&gt;&lt;dc:Bounds x=&quot;1790&quot; y=&quot;155&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;E1_di&quot; bpmnElement=&quot;E1&quot;&gt;&lt;dc:Bounds x=&quot;1947&quot; y=&quot;162&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T9_di&quot; bpmnElement=&quot;T9&quot;&gt;&lt;dc:Bounds x=&quot;1910&quot; y=&quot;385&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;E2_di&quot; bpmnElement=&quot;E2&quot;&gt;&lt;dc:Bounds x=&quot;2097&quot; y=&quot;402&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_1_di&quot; bpmnElement=&quot;Flow_1&quot;&gt;&lt;di:waypoint x=&quot;183&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;260&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_2_di&quot; bpmnElement=&quot;Flow_2&quot;&gt;&lt;di:waypoint x=&quot;370&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;410&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_3_di&quot; bpmnElement=&quot;Flow_3&quot;&gt;&lt;di:waypoint x=&quot;520&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;565&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;565&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;590&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_4_di&quot; bpmnElement=&quot;Flow_4&quot;&gt;&lt;di:waypoint x=&quot;640&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;710&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_5_di&quot; bpmnElement=&quot;Flow_5&quot;&gt;&lt;di:waypoint x=&quot;640&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1340&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_6_di&quot; bpmnElement=&quot;Flow_6&quot;&gt;&lt;di:waypoint x=&quot;820&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;835&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;835&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;860&quot; y=&quot;420&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_7_di&quot; bpmnElement=&quot;Flow_7&quot;&gt;&lt;di:waypoint x=&quot;970&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;1015&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;1015&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1040&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_8_di&quot; bpmnElement=&quot;Flow_8&quot;&gt;&lt;di:waypoint x=&quot;1090&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1160&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_9_di&quot; bpmnElement=&quot;Flow_9&quot;&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;205&quot; /&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1160&quot; y=&quot;300&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_10_di&quot; bpmnElement=&quot;Flow_10&quot;&gt;&lt;di:waypoint x=&quot;1270&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1340&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_11_di&quot; bpmnElement=&quot;Flow_11&quot;&gt;&lt;di:waypoint x=&quot;1270&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1315&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1315&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1340&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_12_di&quot; bpmnElement=&quot;Flow_12&quot;&gt;&lt;di:waypoint x=&quot;1365&quot; y=&quot;155&quot; /&gt;&lt;di:waypoint x=&quot;1365&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;1460&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_13_di&quot; bpmnElement=&quot;Flow_13&quot;&gt;&lt;di:waypoint x=&quot;1570&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;1585&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;1585&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1610&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_14_di&quot; bpmnElement=&quot;Flow_14&quot;&gt;&lt;di:waypoint x=&quot;1720&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1790&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_15_di&quot; bpmnElement=&quot;Flow_15&quot;&gt;&lt;di:waypoint x=&quot;1840&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1947&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_16_di&quot; bpmnElement=&quot;Flow_16&quot;&gt;&lt;di:waypoint x=&quot;1815&quot; y=&quot;205&quot; /&gt;&lt;di:waypoint x=&quot;1815&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;1910&quot; y=&quot;420&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_17_di&quot; bpmnElement=&quot;Flow_17&quot;&gt;&lt;di:waypoint x=&quot;2020&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;2097&quot; y=&quot;420&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+  &lt;/bpmndi:BPMNPlane&gt;&lt;/bpmndi:BPMNDiagram&gt;
+&lt;/bpmn:definitions&gt;</textarea><p class="hint">BPMN 2.0 — kéo để di chuyển, cuộn để phóng to. Cần Internet để tải thư viện xem. · <a download="pfa-process-1.bpmn" href="data:application/xml;charset=utf-8,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Cbpmn%3Adefinitions%20xmlns%3Abpmn%3D%22http%3A%2F%2Fwww.omg.org%2Fspec%2FBPMN%2F20100524%2FMODEL%22%20xmlns%3Abpmndi%3D%22http%3A%2F%2Fwww.omg.org%2Fspec%2FBPMN%2F20100524%2FDI%22%20xmlns%3Adc%3D%22http%3A%2F%2Fwww.omg.org%2Fspec%2FDD%2F20100524%2FDC%22%20xmlns%3Adi%3D%22http%3A%2F%2Fwww.omg.org%2Fspec%2FDD%2F20100524%2FDI%22%20id%3D%22Definitions_1%22%20targetNamespace%3D%22http%3A%2F%2Fbpmn.io%2Fschema%2Fbpmn%22%3E%0A%20%20%3Cbpmn%3Acollaboration%20id%3D%22Collaboration_1%22%3E%3Cbpmn%3Aparticipant%20id%3D%22Participant_1%22%20name%3D%22Personal%20Finance%20Assistant%22%20processRef%3D%22Process_1%22%20%2F%3E%3C%2Fbpmn%3Acollaboration%3E%0A%20%20%3Cbpmn%3Aprocess%20id%3D%22Process_1%22%20isExecutable%3D%22false%22%3E%0A%20%20%20%20%3Cbpmn%3AlaneSet%20id%3D%22LaneSet_1%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Alane%20id%3D%22Lane_U%22%20name%3D%22Ng%C6%B0%E1%BB%9Di%20d%C3%B9ng%22%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ES%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET1%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET2%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET7%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%3C%2Fbpmn%3Alane%3E%0A%20%20%20%20%20%20%3Cbpmn%3Alane%20id%3D%22Lane_A%22%20name%3D%22App%22%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3EG1%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET3%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3EG2%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET5%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET6%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3EG3%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET8%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3EP1%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3EE1%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%3C%2Fbpmn%3Alane%3E%0A%20%20%20%20%20%20%3Cbpmn%3Alane%20id%3D%22Lane_AI%22%20name%3D%22D%E1%BB%8Bch%20v%E1%BB%A5%20AI%22%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET4%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET9%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3EE2%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%3C%2Fbpmn%3Alane%3E%0A%20%20%20%20%3C%2Fbpmn%3AlaneSet%3E%0A%20%20%20%20%3Cbpmn%3AstartEvent%20id%3D%22S%22%20name%3D%22C%C3%B3%20kho%E1%BA%A3n%20thu%20%2F%20chi%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_1%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AstartEvent%3E%0A%20%20%20%20%3Cbpmn%3AuserTask%20id%3D%22T1%22%20name%3D%22%C4%90%C4%83ng%20nh%E1%BA%ADp%20(Q-01)%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_1%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_2%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AuserTask%3E%0A%20%20%20%20%3Cbpmn%3AuserTask%20id%3D%22T2%22%20name%3D%22Nh%E1%BA%ADp%20giao%20d%E1%BB%8Bch%20(F1.01)%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_2%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_3%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AuserTask%3E%0A%20%20%20%20%3Cbpmn%3AexclusiveGateway%20id%3D%22G1%22%20name%3D%22%C3%94%20danh%20m%E1%BB%A5c%20tr%E1%BB%91ng%3F%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_3%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_4%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_5%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AexclusiveGateway%3E%0A%20%20%20%20%3Cbpmn%3AserviceTask%20id%3D%22T3%22%20name%3D%22G%E1%BB%ADi%20th%C3%B4ng%20tin%20giao%20d%E1%BB%8Bch%20(Q-10)%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_4%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_6%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AserviceTask%3E%0A%20%20%20%20%3Cbpmn%3AserviceTask%20id%3D%22T4%22%20name%3D%22%C4%90%E1%BB%81%20xu%E1%BA%A5t%201%20danh%20m%E1%BB%A5c%20(F2.01)%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_6%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_7%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AserviceTask%3E%0A%20%20%20%20%3Cbpmn%3AexclusiveGateway%20id%3D%22G2%22%20name%3D%22Tr%E1%BA%A3%20l%E1%BB%9Di%20trong%203%20gi%C3%A2y%3F%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_7%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_8%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_9%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AexclusiveGateway%3E%0A%20%20%20%20%3Cbpmn%3AserviceTask%20id%3D%22T5%22%20name%3D%22Hi%E1%BB%87n%20%C4%91%E1%BB%81%20xu%E1%BA%A5t%20%C4%91%E1%BA%A7u%20danh%20s%C3%A1ch%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_8%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_10%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AserviceTask%3E%0A%20%20%20%20%3Cbpmn%3AserviceTask%20id%3D%22T6%22%20name%3D%22Hi%E1%BB%87n%20danh%20s%C3%A1ch%20k%C3%A8m%20MSG-21%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_9%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_11%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AserviceTask%3E%0A%20%20%20%20%3Cbpmn%3AexclusiveGateway%20id%3D%22G3%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_5%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_10%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_11%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_12%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AexclusiveGateway%3E%0A%20%20%20%20%3Cbpmn%3AuserTask%20id%3D%22T7%22%20name%3D%22Ch%E1%BB%8Dn%20danh%20m%E1%BB%A5c%2C%20b%E1%BA%A5m%20L%C6%B0u%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_12%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_13%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AuserTask%3E%0A%20%20%20%20%3Cbpmn%3AserviceTask%20id%3D%22T8%22%20name%3D%22L%C6%B0u%20giao%20d%E1%BB%8Bch%20v%C3%A0%20ngu%E1%BB%93n%20danh%20m%E1%BB%A5c%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_13%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_14%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AserviceTask%3E%0A%20%20%20%20%3Cbpmn%3AparallelGateway%20id%3D%22P1%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_14%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_15%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_16%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AparallelGateway%3E%0A%20%20%20%20%3Cbpmn%3AendEvent%20id%3D%22E1%22%20name%3D%22%C4%90%C3%A3%20l%C6%B0u%20(MSG-10)%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_15%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%3C%2Fbpmn%3AendEvent%3E%0A%20%20%20%20%3Cbpmn%3AserviceTask%20id%3D%22T9%22%20name%3D%22H%E1%BB%8Dc%20t%E1%BB%AB%20ngu%E1%BB%93n%20danh%20m%E1%BB%A5c%20%5Bgi%E1%BA%A3%20%C4%91%E1%BB%8Bnh%5D%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_16%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_17%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AserviceTask%3E%0A%20%20%20%20%3Cbpmn%3AendEvent%20id%3D%22E2%22%20name%3D%22%C4%90%C3%A3%20c%E1%BA%ADp%20nh%E1%BA%ADt%20c%C3%A1ch%20%C4%91%E1%BB%81%20xu%E1%BA%A5t%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_17%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%3C%2Fbpmn%3AendEvent%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_1%22%20sourceRef%3D%22S%22%20targetRef%3D%22T1%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_2%22%20sourceRef%3D%22T1%22%20targetRef%3D%22T2%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_3%22%20sourceRef%3D%22T2%22%20targetRef%3D%22G1%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_4%22%20name%3D%22C%C3%B3%22%20sourceRef%3D%22G1%22%20targetRef%3D%22T3%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_5%22%20name%3D%22Kh%C3%B4ng%22%20sourceRef%3D%22G1%22%20targetRef%3D%22G3%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_6%22%20sourceRef%3D%22T3%22%20targetRef%3D%22T4%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_7%22%20sourceRef%3D%22T4%22%20targetRef%3D%22G2%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_8%22%20name%3D%22C%C3%B3%22%20sourceRef%3D%22G2%22%20targetRef%3D%22T5%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_9%22%20name%3D%22Kh%C3%B4ng%22%20sourceRef%3D%22G2%22%20targetRef%3D%22T6%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_10%22%20sourceRef%3D%22T5%22%20targetRef%3D%22G3%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_11%22%20sourceRef%3D%22T6%22%20targetRef%3D%22G3%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_12%22%20sourceRef%3D%22G3%22%20targetRef%3D%22T7%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_13%22%20sourceRef%3D%22T7%22%20targetRef%3D%22T8%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_14%22%20sourceRef%3D%22T8%22%20targetRef%3D%22P1%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_15%22%20sourceRef%3D%22P1%22%20targetRef%3D%22E1%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_16%22%20sourceRef%3D%22P1%22%20targetRef%3D%22T9%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_17%22%20sourceRef%3D%22T9%22%20targetRef%3D%22E2%22%20%2F%3E%0A%20%20%3C%2Fbpmn%3Aprocess%3E%0A%20%20%3Cbpmndi%3ABPMNDiagram%20id%3D%22BPMNDiagram_1%22%3E%3Cbpmndi%3ABPMNPlane%20id%3D%22BPMNPlane_1%22%20bpmnElement%3D%22Collaboration_1%22%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22Participant_1_di%22%20bpmnElement%3D%22Participant_1%22%20isHorizontal%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%220%22%20y%3D%220%22%20width%3D%222230%22%20height%3D%22480%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22Lane_U_di%22%20bpmnElement%3D%22Lane_U%22%20isHorizontal%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%2230%22%20y%3D%220%22%20width%3D%222200%22%20height%3D%22120%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22Lane_A_di%22%20bpmnElement%3D%22Lane_A%22%20isHorizontal%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%2230%22%20y%3D%22120%22%20width%3D%222200%22%20height%3D%22240%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22Lane_AI_di%22%20bpmnElement%3D%22Lane_AI%22%20isHorizontal%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%2230%22%20y%3D%22360%22%20width%3D%222200%22%20height%3D%22120%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22S_di%22%20bpmnElement%3D%22S%22%3E%3Cdc%3ABounds%20x%3D%22147%22%20y%3D%2242%22%20width%3D%2236%22%20height%3D%2236%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T1_di%22%20bpmnElement%3D%22T1%22%3E%3Cdc%3ABounds%20x%3D%22260%22%20y%3D%2225%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T2_di%22%20bpmnElement%3D%22T2%22%3E%3Cdc%3ABounds%20x%3D%22410%22%20y%3D%2225%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22G1_di%22%20bpmnElement%3D%22G1%22%20isMarkerVisible%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%22590%22%20y%3D%22155%22%20width%3D%2250%22%20height%3D%2250%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T3_di%22%20bpmnElement%3D%22T3%22%3E%3Cdc%3ABounds%20x%3D%22710%22%20y%3D%22145%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T4_di%22%20bpmnElement%3D%22T4%22%3E%3Cdc%3ABounds%20x%3D%22860%22%20y%3D%22385%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22G2_di%22%20bpmnElement%3D%22G2%22%20isMarkerVisible%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%221040%22%20y%3D%22155%22%20width%3D%2250%22%20height%3D%2250%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T5_di%22%20bpmnElement%3D%22T5%22%3E%3Cdc%3ABounds%20x%3D%221160%22%20y%3D%22145%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T6_di%22%20bpmnElement%3D%22T6%22%3E%3Cdc%3ABounds%20x%3D%221160%22%20y%3D%22265%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22G3_di%22%20bpmnElement%3D%22G3%22%20isMarkerVisible%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%221340%22%20y%3D%22155%22%20width%3D%2250%22%20height%3D%2250%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T7_di%22%20bpmnElement%3D%22T7%22%3E%3Cdc%3ABounds%20x%3D%221460%22%20y%3D%2225%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T8_di%22%20bpmnElement%3D%22T8%22%3E%3Cdc%3ABounds%20x%3D%221610%22%20y%3D%22145%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22P1_di%22%20bpmnElement%3D%22P1%22%3E%3Cdc%3ABounds%20x%3D%221790%22%20y%3D%22155%22%20width%3D%2250%22%20height%3D%2250%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22E1_di%22%20bpmnElement%3D%22E1%22%3E%3Cdc%3ABounds%20x%3D%221947%22%20y%3D%22162%22%20width%3D%2236%22%20height%3D%2236%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T9_di%22%20bpmnElement%3D%22T9%22%3E%3Cdc%3ABounds%20x%3D%221910%22%20y%3D%22385%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22E2_di%22%20bpmnElement%3D%22E2%22%3E%3Cdc%3ABounds%20x%3D%222097%22%20y%3D%22402%22%20width%3D%2236%22%20height%3D%2236%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_1_di%22%20bpmnElement%3D%22Flow_1%22%3E%3Cdi%3Awaypoint%20x%3D%22183%22%20y%3D%2260%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22260%22%20y%3D%2260%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_2_di%22%20bpmnElement%3D%22Flow_2%22%3E%3Cdi%3Awaypoint%20x%3D%22370%22%20y%3D%2260%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22410%22%20y%3D%2260%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_3_di%22%20bpmnElement%3D%22Flow_3%22%3E%3Cdi%3Awaypoint%20x%3D%22520%22%20y%3D%2260%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22565%22%20y%3D%2260%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22565%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22590%22%20y%3D%22180%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_4_di%22%20bpmnElement%3D%22Flow_4%22%3E%3Cdi%3Awaypoint%20x%3D%22640%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22710%22%20y%3D%22180%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_5_di%22%20bpmnElement%3D%22Flow_5%22%3E%3Cdi%3Awaypoint%20x%3D%22640%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221340%22%20y%3D%22180%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_6_di%22%20bpmnElement%3D%22Flow_6%22%3E%3Cdi%3Awaypoint%20x%3D%22820%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22835%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22835%22%20y%3D%22420%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22860%22%20y%3D%22420%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_7_di%22%20bpmnElement%3D%22Flow_7%22%3E%3Cdi%3Awaypoint%20x%3D%22970%22%20y%3D%22420%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221015%22%20y%3D%22420%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221015%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221040%22%20y%3D%22180%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_8_di%22%20bpmnElement%3D%22Flow_8%22%3E%3Cdi%3Awaypoint%20x%3D%221090%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221160%22%20y%3D%22180%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_9_di%22%20bpmnElement%3D%22Flow_9%22%3E%3Cdi%3Awaypoint%20x%3D%221065%22%20y%3D%22205%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221065%22%20y%3D%22300%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221160%22%20y%3D%22300%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_10_di%22%20bpmnElement%3D%22Flow_10%22%3E%3Cdi%3Awaypoint%20x%3D%221270%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221340%22%20y%3D%22180%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_11_di%22%20bpmnElement%3D%22Flow_11%22%3E%3Cdi%3Awaypoint%20x%3D%221270%22%20y%3D%22300%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221315%22%20y%3D%22300%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221315%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221340%22%20y%3D%22180%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_12_di%22%20bpmnElement%3D%22Flow_12%22%3E%3Cdi%3Awaypoint%20x%3D%221365%22%20y%3D%22155%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221365%22%20y%3D%2260%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221460%22%20y%3D%2260%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_13_di%22%20bpmnElement%3D%22Flow_13%22%3E%3Cdi%3Awaypoint%20x%3D%221570%22%20y%3D%2260%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221585%22%20y%3D%2260%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221585%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221610%22%20y%3D%22180%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_14_di%22%20bpmnElement%3D%22Flow_14%22%3E%3Cdi%3Awaypoint%20x%3D%221720%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221790%22%20y%3D%22180%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_15_di%22%20bpmnElement%3D%22Flow_15%22%3E%3Cdi%3Awaypoint%20x%3D%221840%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221947%22%20y%3D%22180%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_16_di%22%20bpmnElement%3D%22Flow_16%22%3E%3Cdi%3Awaypoint%20x%3D%221815%22%20y%3D%22205%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221815%22%20y%3D%22420%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221910%22%20y%3D%22420%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_17_di%22%20bpmnElement%3D%22Flow_17%22%3E%3Cdi%3Awaypoint%20x%3D%222020%22%20y%3D%22420%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%222097%22%20y%3D%22420%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%3C%2Fbpmndi%3ABPMNPlane%3E%3C%2Fbpmndi%3ABPMNDiagram%3E%0A%3C%2Fbpmn%3Adefinitions%3E">Tải file .bpmn (mở bằng Camunda Modeler / Bizagi / bpmn.io)</a></p>
+<details><summary>Mã nguồn sơ đồ (bpmn)</summary><pre><code>pool &quot;Personal Finance Assistant&quot;
+lane U &quot;Người dùng&quot;
+lane A &quot;App&quot;
+lane AI &quot;Dịch vụ AI&quot;
+
+U: start S &quot;Có khoản thu / chi&quot;
+U: user T1 &quot;Đăng nhập (Q-01)&quot;
+U: user T2 &quot;Nhập giao dịch (F1.01)&quot;
+A: xor G1 &quot;Ô danh mục trống?&quot;
+A: service T3 &quot;Gửi thông tin giao dịch (Q-10)&quot;
+AI: service T4 &quot;Đề xuất 1 danh mục (F2.01)&quot;
+A: xor G2 &quot;Trả lời trong 3 giây?&quot;
+A: service T5 &quot;Hiện đề xuất đầu danh sách&quot;
+A: service T6 &quot;Hiện danh sách kèm MSG-21&quot;
+A: xor G3
+U: user T7 &quot;Chọn danh mục, bấm Lưu&quot;
+A: service T8 &quot;Lưu giao dịch và nguồn danh mục&quot;
+A: and P1
+A: end E1 &quot;Đã lưu (MSG-10)&quot;
+AI: service T9 &quot;Học từ nguồn danh mục [giả định]&quot;
+AI: end E2 &quot;Đã cập nhật cách đề xuất&quot;
+
+S -&gt; T1
+T1 -&gt; T2
+T2 -&gt; G1
+G1 -&gt; T3 &quot;Có&quot;
+G1 -&gt; G3 &quot;Không&quot;
+T3 -&gt; T4
+T4 -&gt; G2
+G2 -&gt; T5 &quot;Có&quot;
+G2 -&gt; T6 &quot;Không&quot;
+T5 -&gt; G3
+T6 -&gt; G3
+G3 -&gt; T7
+T7 -&gt; T8
+T8 -&gt; P1
+P1 -&gt; E1
+P1 -&gt; T9
+T9 -&gt; E2</code></pre></details>
+</section>
+<section>
+<h2>2. Giao dịch định kỳ lúc 8:00</h2>
+<div class="bpmn-c" data-i="1" style="height:820px"></div><textarea class="bpmn-xml" data-i="1" hidden>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;bpmn:definitions xmlns:bpmn=&quot;http://www.omg.org/spec/BPMN/20100524/MODEL&quot; xmlns:bpmndi=&quot;http://www.omg.org/spec/BPMN/20100524/DI&quot; xmlns:dc=&quot;http://www.omg.org/spec/DD/20100524/DC&quot; xmlns:di=&quot;http://www.omg.org/spec/DD/20100524/DI&quot; id=&quot;Definitions_1&quot; targetNamespace=&quot;http://bpmn.io/schema/bpmn&quot;&gt;
+  &lt;bpmn:collaboration id=&quot;Collaboration_1&quot;&gt;&lt;bpmn:participant id=&quot;Participant_1&quot; name=&quot;Personal Finance Assistant&quot; processRef=&quot;Process_1&quot; /&gt;&lt;/bpmn:collaboration&gt;
+  &lt;bpmn:process id=&quot;Process_1&quot; isExecutable=&quot;false&quot;&gt;
+    &lt;bpmn:laneSet id=&quot;LaneSet_1&quot;&gt;
+      &lt;bpmn:lane id=&quot;Lane_SYS&quot; name=&quot;Hệ thống (lịch tự động)&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;S&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;G1&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;Lane_A&quot; name=&quot;App&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;T2&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T4&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T7&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;E2&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;Lane_PUSH&quot; name=&quot;Dịch vụ thông báo đẩy&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;T3&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;E1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T5&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;Lane_U&quot; name=&quot;Người dùng&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;T6&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;G2&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;E3&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;E4&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+    &lt;/bpmn:laneSet&gt;
+    &lt;bpmn:startEvent id=&quot;S&quot; name=&quot;8:00 ngày đến hạn&quot;&gt;
+      &lt;bpmn:outgoing&gt;Flow_1&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:timerEventDefinition id=&quot;S_def&quot; /&gt;
+    &lt;/bpmn:startEvent&gt;
+    &lt;bpmn:serviceTask id=&quot;T1&quot; name=&quot;Lấy mẫu đến hạn (BR-12)&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_1&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_2&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:serviceTask&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;G1&quot; name=&quot;Chế độ Tự động?&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_2&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_3&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;Flow_4&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:serviceTask id=&quot;T2&quot; name=&quot;Ghi giao dịch&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_3&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_5&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:serviceTask&gt;
+    &lt;bpmn:sendTask id=&quot;T3&quot; name=&quot;Gửi MSG-23&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_5&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_6&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:sendTask&gt;
+    &lt;bpmn:endEvent id=&quot;E1&quot; name=&quot;Đã ghi và báo&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_6&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:serviceTask id=&quot;T4&quot; name=&quot;Đưa vào Chờ xác nhận&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_4&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_7&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:serviceTask&gt;
+    &lt;bpmn:sendTask id=&quot;T5&quot; name=&quot;Gửi MSG-22&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_7&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_8&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:sendTask&gt;
+    &lt;bpmn:userTask id=&quot;T6&quot; name=&quot;Mở danh sách Chờ xác nhận&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_8&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_9&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:userTask&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;G2&quot; name=&quot;Người dùng chọn?&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_9&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_10&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;Flow_11&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;Flow_12&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:serviceTask id=&quot;T7&quot; name=&quot;Tạo giao dịch ngày đến hạn&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_10&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_13&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:serviceTask&gt;
+    &lt;bpmn:endEvent id=&quot;E2&quot; name=&quot;Đã ghi&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_13&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:endEvent id=&quot;E3&quot; name=&quot;Không tạo&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_11&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:endEvent id=&quot;E4&quot; name=&quot;Giữ Chờ xác nhận (BR-14)&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_12&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_1&quot; sourceRef=&quot;S&quot; targetRef=&quot;T1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_2&quot; sourceRef=&quot;T1&quot; targetRef=&quot;G1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_3&quot; name=&quot;Có&quot; sourceRef=&quot;G1&quot; targetRef=&quot;T2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_4&quot; name=&quot;Không&quot; sourceRef=&quot;G1&quot; targetRef=&quot;T4&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_5&quot; sourceRef=&quot;T2&quot; targetRef=&quot;T3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_6&quot; sourceRef=&quot;T3&quot; targetRef=&quot;E1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_7&quot; sourceRef=&quot;T4&quot; targetRef=&quot;T5&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_8&quot; sourceRef=&quot;T5&quot; targetRef=&quot;T6&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_9&quot; sourceRef=&quot;T6&quot; targetRef=&quot;G2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_10&quot; name=&quot;Ghi nhận&quot; sourceRef=&quot;G2&quot; targetRef=&quot;T7&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_11&quot; name=&quot;Bỏ qua&quot; sourceRef=&quot;G2&quot; targetRef=&quot;E3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_12&quot; name=&quot;Chưa xử lý&quot; sourceRef=&quot;G2&quot; targetRef=&quot;E4&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_13&quot; sourceRef=&quot;T7&quot; targetRef=&quot;E2&quot; /&gt;
+  &lt;/bpmn:process&gt;
+  &lt;bpmndi:BPMNDiagram id=&quot;BPMNDiagram_1&quot;&gt;&lt;bpmndi:BPMNPlane id=&quot;BPMNPlane_1&quot; bpmnElement=&quot;Collaboration_1&quot;&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Participant_1_di&quot; bpmnElement=&quot;Participant_1&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;0&quot; y=&quot;0&quot; width=&quot;1480&quot; height=&quot;840&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Lane_SYS_di&quot; bpmnElement=&quot;Lane_SYS&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;0&quot; width=&quot;1450&quot; height=&quot;120&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Lane_A_di&quot; bpmnElement=&quot;Lane_A&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;120&quot; width=&quot;1450&quot; height=&quot;240&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Lane_PUSH_di&quot; bpmnElement=&quot;Lane_PUSH&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;360&quot; width=&quot;1450&quot; height=&quot;240&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Lane_U_di&quot; bpmnElement=&quot;Lane_U&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;600&quot; width=&quot;1450&quot; height=&quot;240&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;S_di&quot; bpmnElement=&quot;S&quot;&gt;&lt;dc:Bounds x=&quot;147&quot; y=&quot;42&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T1_di&quot; bpmnElement=&quot;T1&quot;&gt;&lt;dc:Bounds x=&quot;260&quot; y=&quot;25&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;G1_di&quot; bpmnElement=&quot;G1&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;440&quot; y=&quot;35&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T2_di&quot; bpmnElement=&quot;T2&quot;&gt;&lt;dc:Bounds x=&quot;560&quot; y=&quot;145&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T3_di&quot; bpmnElement=&quot;T3&quot;&gt;&lt;dc:Bounds x=&quot;710&quot; y=&quot;385&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;E1_di&quot; bpmnElement=&quot;E1&quot;&gt;&lt;dc:Bounds x=&quot;897&quot; y=&quot;402&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T4_di&quot; bpmnElement=&quot;T4&quot;&gt;&lt;dc:Bounds x=&quot;560&quot; y=&quot;265&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T5_di&quot; bpmnElement=&quot;T5&quot;&gt;&lt;dc:Bounds x=&quot;710&quot; y=&quot;505&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T6_di&quot; bpmnElement=&quot;T6&quot;&gt;&lt;dc:Bounds x=&quot;860&quot; y=&quot;625&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;G2_di&quot; bpmnElement=&quot;G2&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;1040&quot; y=&quot;635&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T7_di&quot; bpmnElement=&quot;T7&quot;&gt;&lt;dc:Bounds x=&quot;1160&quot; y=&quot;145&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;E2_di&quot; bpmnElement=&quot;E2&quot;&gt;&lt;dc:Bounds x=&quot;1347&quot; y=&quot;162&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;E3_di&quot; bpmnElement=&quot;E3&quot;&gt;&lt;dc:Bounds x=&quot;1197&quot; y=&quot;642&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;E4_di&quot; bpmnElement=&quot;E4&quot;&gt;&lt;dc:Bounds x=&quot;1197&quot; y=&quot;762&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_1_di&quot; bpmnElement=&quot;Flow_1&quot;&gt;&lt;di:waypoint x=&quot;183&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;260&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_2_di&quot; bpmnElement=&quot;Flow_2&quot;&gt;&lt;di:waypoint x=&quot;370&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;440&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_3_di&quot; bpmnElement=&quot;Flow_3&quot;&gt;&lt;di:waypoint x=&quot;465&quot; y=&quot;85&quot; /&gt;&lt;di:waypoint x=&quot;465&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;560&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_4_di&quot; bpmnElement=&quot;Flow_4&quot;&gt;&lt;di:waypoint x=&quot;465&quot; y=&quot;85&quot; /&gt;&lt;di:waypoint x=&quot;465&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;560&quot; y=&quot;300&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_5_di&quot; bpmnElement=&quot;Flow_5&quot;&gt;&lt;di:waypoint x=&quot;670&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;685&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;685&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;710&quot; y=&quot;420&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_6_di&quot; bpmnElement=&quot;Flow_6&quot;&gt;&lt;di:waypoint x=&quot;820&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;897&quot; y=&quot;420&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_7_di&quot; bpmnElement=&quot;Flow_7&quot;&gt;&lt;di:waypoint x=&quot;670&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;685&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;685&quot; y=&quot;540&quot; /&gt;&lt;di:waypoint x=&quot;710&quot; y=&quot;540&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_8_di&quot; bpmnElement=&quot;Flow_8&quot;&gt;&lt;di:waypoint x=&quot;820&quot; y=&quot;540&quot; /&gt;&lt;di:waypoint x=&quot;835&quot; y=&quot;540&quot; /&gt;&lt;di:waypoint x=&quot;835&quot; y=&quot;660&quot; /&gt;&lt;di:waypoint x=&quot;860&quot; y=&quot;660&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_9_di&quot; bpmnElement=&quot;Flow_9&quot;&gt;&lt;di:waypoint x=&quot;970&quot; y=&quot;660&quot; /&gt;&lt;di:waypoint x=&quot;1040&quot; y=&quot;660&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_10_di&quot; bpmnElement=&quot;Flow_10&quot;&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;635&quot; /&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1160&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_11_di&quot; bpmnElement=&quot;Flow_11&quot;&gt;&lt;di:waypoint x=&quot;1090&quot; y=&quot;660&quot; /&gt;&lt;di:waypoint x=&quot;1197&quot; y=&quot;660&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_12_di&quot; bpmnElement=&quot;Flow_12&quot;&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;685&quot; /&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;780&quot; /&gt;&lt;di:waypoint x=&quot;1197&quot; y=&quot;780&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_13_di&quot; bpmnElement=&quot;Flow_13&quot;&gt;&lt;di:waypoint x=&quot;1270&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1347&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+  &lt;/bpmndi:BPMNPlane&gt;&lt;/bpmndi:BPMNDiagram&gt;
+&lt;/bpmn:definitions&gt;</textarea><p class="hint">BPMN 2.0 — kéo để di chuyển, cuộn để phóng to. Cần Internet để tải thư viện xem. · <a download="pfa-process-2.bpmn" href="data:application/xml;charset=utf-8,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Cbpmn%3Adefinitions%20xmlns%3Abpmn%3D%22http%3A%2F%2Fwww.omg.org%2Fspec%2FBPMN%2F20100524%2FMODEL%22%20xmlns%3Abpmndi%3D%22http%3A%2F%2Fwww.omg.org%2Fspec%2FBPMN%2F20100524%2FDI%22%20xmlns%3Adc%3D%22http%3A%2F%2Fwww.omg.org%2Fspec%2FDD%2F20100524%2FDC%22%20xmlns%3Adi%3D%22http%3A%2F%2Fwww.omg.org%2Fspec%2FDD%2F20100524%2FDI%22%20id%3D%22Definitions_1%22%20targetNamespace%3D%22http%3A%2F%2Fbpmn.io%2Fschema%2Fbpmn%22%3E%0A%20%20%3Cbpmn%3Acollaboration%20id%3D%22Collaboration_1%22%3E%3Cbpmn%3Aparticipant%20id%3D%22Participant_1%22%20name%3D%22Personal%20Finance%20Assistant%22%20processRef%3D%22Process_1%22%20%2F%3E%3C%2Fbpmn%3Acollaboration%3E%0A%20%20%3Cbpmn%3Aprocess%20id%3D%22Process_1%22%20isExecutable%3D%22false%22%3E%0A%20%20%20%20%3Cbpmn%3AlaneSet%20id%3D%22LaneSet_1%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Alane%20id%3D%22Lane_SYS%22%20name%3D%22H%E1%BB%87%20th%E1%BB%91ng%20(l%E1%BB%8Bch%20t%E1%BB%B1%20%C4%91%E1%BB%99ng)%22%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ES%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET1%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3EG1%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%3C%2Fbpmn%3Alane%3E%0A%20%20%20%20%20%20%3Cbpmn%3Alane%20id%3D%22Lane_A%22%20name%3D%22App%22%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET2%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET4%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET7%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3EE2%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%3C%2Fbpmn%3Alane%3E%0A%20%20%20%20%20%20%3Cbpmn%3Alane%20id%3D%22Lane_PUSH%22%20name%3D%22D%E1%BB%8Bch%20v%E1%BB%A5%20th%C3%B4ng%20b%C3%A1o%20%C4%91%E1%BA%A9y%22%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET3%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3EE1%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET5%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%3C%2Fbpmn%3Alane%3E%0A%20%20%20%20%20%20%3Cbpmn%3Alane%20id%3D%22Lane_U%22%20name%3D%22Ng%C6%B0%E1%BB%9Di%20d%C3%B9ng%22%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET6%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3EG2%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3EE3%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3EE4%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%3C%2Fbpmn%3Alane%3E%0A%20%20%20%20%3C%2Fbpmn%3AlaneSet%3E%0A%20%20%20%20%3Cbpmn%3AstartEvent%20id%3D%22S%22%20name%3D%228%3A00%20ng%C3%A0y%20%C4%91%E1%BA%BFn%20h%E1%BA%A1n%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_1%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%20%20%3Cbpmn%3AtimerEventDefinition%20id%3D%22S_def%22%20%2F%3E%0A%20%20%20%20%3C%2Fbpmn%3AstartEvent%3E%0A%20%20%20%20%3Cbpmn%3AserviceTask%20id%3D%22T1%22%20name%3D%22L%E1%BA%A5y%20m%E1%BA%ABu%20%C4%91%E1%BA%BFn%20h%E1%BA%A1n%20(BR-12)%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_1%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_2%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AserviceTask%3E%0A%20%20%20%20%3Cbpmn%3AexclusiveGateway%20id%3D%22G1%22%20name%3D%22Ch%E1%BA%BF%20%C4%91%E1%BB%99%20T%E1%BB%B1%20%C4%91%E1%BB%99ng%3F%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_2%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_3%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_4%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AexclusiveGateway%3E%0A%20%20%20%20%3Cbpmn%3AserviceTask%20id%3D%22T2%22%20name%3D%22Ghi%20giao%20d%E1%BB%8Bch%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_3%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_5%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AserviceTask%3E%0A%20%20%20%20%3Cbpmn%3AsendTask%20id%3D%22T3%22%20name%3D%22G%E1%BB%ADi%20MSG-23%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_5%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_6%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AsendTask%3E%0A%20%20%20%20%3Cbpmn%3AendEvent%20id%3D%22E1%22%20name%3D%22%C4%90%C3%A3%20ghi%20v%C3%A0%20b%C3%A1o%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_6%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%3C%2Fbpmn%3AendEvent%3E%0A%20%20%20%20%3Cbpmn%3AserviceTask%20id%3D%22T4%22%20name%3D%22%C4%90%C6%B0a%20v%C3%A0o%20Ch%E1%BB%9D%20x%C3%A1c%20nh%E1%BA%ADn%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_4%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_7%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AserviceTask%3E%0A%20%20%20%20%3Cbpmn%3AsendTask%20id%3D%22T5%22%20name%3D%22G%E1%BB%ADi%20MSG-22%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_7%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_8%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AsendTask%3E%0A%20%20%20%20%3Cbpmn%3AuserTask%20id%3D%22T6%22%20name%3D%22M%E1%BB%9F%20danh%20s%C3%A1ch%20Ch%E1%BB%9D%20x%C3%A1c%20nh%E1%BA%ADn%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_8%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_9%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AuserTask%3E%0A%20%20%20%20%3Cbpmn%3AexclusiveGateway%20id%3D%22G2%22%20name%3D%22Ng%C6%B0%E1%BB%9Di%20d%C3%B9ng%20ch%E1%BB%8Dn%3F%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_9%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_10%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_11%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_12%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AexclusiveGateway%3E%0A%20%20%20%20%3Cbpmn%3AserviceTask%20id%3D%22T7%22%20name%3D%22T%E1%BA%A1o%20giao%20d%E1%BB%8Bch%20ng%C3%A0y%20%C4%91%E1%BA%BFn%20h%E1%BA%A1n%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_10%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_13%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AserviceTask%3E%0A%20%20%20%20%3Cbpmn%3AendEvent%20id%3D%22E2%22%20name%3D%22%C4%90%C3%A3%20ghi%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_13%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%3C%2Fbpmn%3AendEvent%3E%0A%20%20%20%20%3Cbpmn%3AendEvent%20id%3D%22E3%22%20name%3D%22Kh%C3%B4ng%20t%E1%BA%A1o%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_11%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%3C%2Fbpmn%3AendEvent%3E%0A%20%20%20%20%3Cbpmn%3AendEvent%20id%3D%22E4%22%20name%3D%22Gi%E1%BB%AF%20Ch%E1%BB%9D%20x%C3%A1c%20nh%E1%BA%ADn%20(BR-14)%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_12%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%3C%2Fbpmn%3AendEvent%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_1%22%20sourceRef%3D%22S%22%20targetRef%3D%22T1%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_2%22%20sourceRef%3D%22T1%22%20targetRef%3D%22G1%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_3%22%20name%3D%22C%C3%B3%22%20sourceRef%3D%22G1%22%20targetRef%3D%22T2%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_4%22%20name%3D%22Kh%C3%B4ng%22%20sourceRef%3D%22G1%22%20targetRef%3D%22T4%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_5%22%20sourceRef%3D%22T2%22%20targetRef%3D%22T3%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_6%22%20sourceRef%3D%22T3%22%20targetRef%3D%22E1%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_7%22%20sourceRef%3D%22T4%22%20targetRef%3D%22T5%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_8%22%20sourceRef%3D%22T5%22%20targetRef%3D%22T6%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_9%22%20sourceRef%3D%22T6%22%20targetRef%3D%22G2%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_10%22%20name%3D%22Ghi%20nh%E1%BA%ADn%22%20sourceRef%3D%22G2%22%20targetRef%3D%22T7%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_11%22%20name%3D%22B%E1%BB%8F%20qua%22%20sourceRef%3D%22G2%22%20targetRef%3D%22E3%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_12%22%20name%3D%22Ch%C6%B0a%20x%E1%BB%AD%20l%C3%BD%22%20sourceRef%3D%22G2%22%20targetRef%3D%22E4%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_13%22%20sourceRef%3D%22T7%22%20targetRef%3D%22E2%22%20%2F%3E%0A%20%20%3C%2Fbpmn%3Aprocess%3E%0A%20%20%3Cbpmndi%3ABPMNDiagram%20id%3D%22BPMNDiagram_1%22%3E%3Cbpmndi%3ABPMNPlane%20id%3D%22BPMNPlane_1%22%20bpmnElement%3D%22Collaboration_1%22%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22Participant_1_di%22%20bpmnElement%3D%22Participant_1%22%20isHorizontal%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%220%22%20y%3D%220%22%20width%3D%221480%22%20height%3D%22840%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22Lane_SYS_di%22%20bpmnElement%3D%22Lane_SYS%22%20isHorizontal%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%2230%22%20y%3D%220%22%20width%3D%221450%22%20height%3D%22120%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22Lane_A_di%22%20bpmnElement%3D%22Lane_A%22%20isHorizontal%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%2230%22%20y%3D%22120%22%20width%3D%221450%22%20height%3D%22240%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22Lane_PUSH_di%22%20bpmnElement%3D%22Lane_PUSH%22%20isHorizontal%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%2230%22%20y%3D%22360%22%20width%3D%221450%22%20height%3D%22240%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22Lane_U_di%22%20bpmnElement%3D%22Lane_U%22%20isHorizontal%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%2230%22%20y%3D%22600%22%20width%3D%221450%22%20height%3D%22240%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22S_di%22%20bpmnElement%3D%22S%22%3E%3Cdc%3ABounds%20x%3D%22147%22%20y%3D%2242%22%20width%3D%2236%22%20height%3D%2236%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T1_di%22%20bpmnElement%3D%22T1%22%3E%3Cdc%3ABounds%20x%3D%22260%22%20y%3D%2225%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22G1_di%22%20bpmnElement%3D%22G1%22%20isMarkerVisible%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%22440%22%20y%3D%2235%22%20width%3D%2250%22%20height%3D%2250%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T2_di%22%20bpmnElement%3D%22T2%22%3E%3Cdc%3ABounds%20x%3D%22560%22%20y%3D%22145%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T3_di%22%20bpmnElement%3D%22T3%22%3E%3Cdc%3ABounds%20x%3D%22710%22%20y%3D%22385%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22E1_di%22%20bpmnElement%3D%22E1%22%3E%3Cdc%3ABounds%20x%3D%22897%22%20y%3D%22402%22%20width%3D%2236%22%20height%3D%2236%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T4_di%22%20bpmnElement%3D%22T4%22%3E%3Cdc%3ABounds%20x%3D%22560%22%20y%3D%22265%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T5_di%22%20bpmnElement%3D%22T5%22%3E%3Cdc%3ABounds%20x%3D%22710%22%20y%3D%22505%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T6_di%22%20bpmnElement%3D%22T6%22%3E%3Cdc%3ABounds%20x%3D%22860%22%20y%3D%22625%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22G2_di%22%20bpmnElement%3D%22G2%22%20isMarkerVisible%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%221040%22%20y%3D%22635%22%20width%3D%2250%22%20height%3D%2250%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T7_di%22%20bpmnElement%3D%22T7%22%3E%3Cdc%3ABounds%20x%3D%221160%22%20y%3D%22145%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22E2_di%22%20bpmnElement%3D%22E2%22%3E%3Cdc%3ABounds%20x%3D%221347%22%20y%3D%22162%22%20width%3D%2236%22%20height%3D%2236%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22E3_di%22%20bpmnElement%3D%22E3%22%3E%3Cdc%3ABounds%20x%3D%221197%22%20y%3D%22642%22%20width%3D%2236%22%20height%3D%2236%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22E4_di%22%20bpmnElement%3D%22E4%22%3E%3Cdc%3ABounds%20x%3D%221197%22%20y%3D%22762%22%20width%3D%2236%22%20height%3D%2236%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_1_di%22%20bpmnElement%3D%22Flow_1%22%3E%3Cdi%3Awaypoint%20x%3D%22183%22%20y%3D%2260%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22260%22%20y%3D%2260%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_2_di%22%20bpmnElement%3D%22Flow_2%22%3E%3Cdi%3Awaypoint%20x%3D%22370%22%20y%3D%2260%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22440%22%20y%3D%2260%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_3_di%22%20bpmnElement%3D%22Flow_3%22%3E%3Cdi%3Awaypoint%20x%3D%22465%22%20y%3D%2285%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22465%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22560%22%20y%3D%22180%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_4_di%22%20bpmnElement%3D%22Flow_4%22%3E%3Cdi%3Awaypoint%20x%3D%22465%22%20y%3D%2285%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22465%22%20y%3D%22300%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22560%22%20y%3D%22300%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_5_di%22%20bpmnElement%3D%22Flow_5%22%3E%3Cdi%3Awaypoint%20x%3D%22670%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22685%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22685%22%20y%3D%22420%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22710%22%20y%3D%22420%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_6_di%22%20bpmnElement%3D%22Flow_6%22%3E%3Cdi%3Awaypoint%20x%3D%22820%22%20y%3D%22420%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22897%22%20y%3D%22420%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_7_di%22%20bpmnElement%3D%22Flow_7%22%3E%3Cdi%3Awaypoint%20x%3D%22670%22%20y%3D%22300%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22685%22%20y%3D%22300%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22685%22%20y%3D%22540%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22710%22%20y%3D%22540%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_8_di%22%20bpmnElement%3D%22Flow_8%22%3E%3Cdi%3Awaypoint%20x%3D%22820%22%20y%3D%22540%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22835%22%20y%3D%22540%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22835%22%20y%3D%22660%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22860%22%20y%3D%22660%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_9_di%22%20bpmnElement%3D%22Flow_9%22%3E%3Cdi%3Awaypoint%20x%3D%22970%22%20y%3D%22660%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221040%22%20y%3D%22660%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_10_di%22%20bpmnElement%3D%22Flow_10%22%3E%3Cdi%3Awaypoint%20x%3D%221065%22%20y%3D%22635%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221065%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221160%22%20y%3D%22180%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_11_di%22%20bpmnElement%3D%22Flow_11%22%3E%3Cdi%3Awaypoint%20x%3D%221090%22%20y%3D%22660%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221197%22%20y%3D%22660%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_12_di%22%20bpmnElement%3D%22Flow_12%22%3E%3Cdi%3Awaypoint%20x%3D%221065%22%20y%3D%22685%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221065%22%20y%3D%22780%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221197%22%20y%3D%22780%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_13_di%22%20bpmnElement%3D%22Flow_13%22%3E%3Cdi%3Awaypoint%20x%3D%221270%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221347%22%20y%3D%22180%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%3C%2Fbpmndi%3ABPMNPlane%3E%3C%2Fbpmndi%3ABPMNDiagram%3E%0A%3C%2Fbpmn%3Adefinitions%3E">Tải file .bpmn (mở bằng Camunda Modeler / Bizagi / bpmn.io)</a></p>
+<details><summary>Mã nguồn sơ đồ (bpmn)</summary><pre><code>pool &quot;Personal Finance Assistant&quot;
+lane SYS &quot;Hệ thống (lịch tự động)&quot;
+lane A &quot;App&quot;
+lane PUSH &quot;Dịch vụ thông báo đẩy&quot;
+lane U &quot;Người dùng&quot;
+
+SYS: start-timer S &quot;8:00 ngày đến hạn&quot;
+SYS: service T1 &quot;Lấy mẫu đến hạn (BR-12)&quot;
+SYS: xor G1 &quot;Chế độ Tự động?&quot;
+A: service T2 &quot;Ghi giao dịch&quot;
+PUSH: send T3 &quot;Gửi MSG-23&quot;
+PUSH: end E1 &quot;Đã ghi và báo&quot;
+A: service T4 &quot;Đưa vào Chờ xác nhận&quot;
+PUSH: send T5 &quot;Gửi MSG-22&quot;
+U: user T6 &quot;Mở danh sách Chờ xác nhận&quot;
+U: xor G2 &quot;Người dùng chọn?&quot;
+A: service T7 &quot;Tạo giao dịch ngày đến hạn&quot;
+A: end E2 &quot;Đã ghi&quot;
+U: end E3 &quot;Không tạo&quot;
+U: end E4 &quot;Giữ Chờ xác nhận (BR-14)&quot;
+
+S -&gt; T1
+T1 -&gt; G1
+G1 -&gt; T2 &quot;Có&quot;
+G1 -&gt; T4 &quot;Không&quot;
+T2 -&gt; T3
+T3 -&gt; E1
+T4 -&gt; T5
+T5 -&gt; T6
+T6 -&gt; G2
+G2 -&gt; T7 &quot;Ghi nhận&quot;
+G2 -&gt; E3 &quot;Bỏ qua&quot;
+G2 -&gt; E4 &quot;Chưa xử lý&quot;
+T7 -&gt; E2</code></pre></details>
+</section>
+<section>
+<h2>3. Xem báo cáo và hỏi chatbot</h2>
+<div class="bpmn-c" data-i="2" style="height:660px"></div><textarea class="bpmn-xml" data-i="2" hidden>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;bpmn:definitions xmlns:bpmn=&quot;http://www.omg.org/spec/BPMN/20100524/MODEL&quot; xmlns:bpmndi=&quot;http://www.omg.org/spec/BPMN/20100524/DI&quot; xmlns:dc=&quot;http://www.omg.org/spec/DD/20100524/DC&quot; xmlns:di=&quot;http://www.omg.org/spec/DD/20100524/DI&quot; id=&quot;Definitions_1&quot; targetNamespace=&quot;http://bpmn.io/schema/bpmn&quot;&gt;
+  &lt;bpmn:collaboration id=&quot;Collaboration_1&quot;&gt;&lt;bpmn:participant id=&quot;Participant_1&quot; name=&quot;Personal Finance Assistant&quot; processRef=&quot;Process_1&quot; /&gt;&lt;/bpmn:collaboration&gt;
+  &lt;bpmn:process id=&quot;Process_1&quot; isExecutable=&quot;false&quot;&gt;
+    &lt;bpmn:laneSet id=&quot;LaneSet_1&quot;&gt;
+      &lt;bpmn:lane id=&quot;Lane_U&quot; name=&quot;Người dùng&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;S&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;G1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;E1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T3&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;E2&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;Lane_A&quot; name=&quot;App&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;T2&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T4&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;G2&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T6&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T7&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+      &lt;bpmn:lane id=&quot;Lane_AI&quot; name=&quot;Dịch vụ AI&quot;&gt;
+        &lt;bpmn:flowNodeRef&gt;T5&lt;/bpmn:flowNodeRef&gt;
+      &lt;/bpmn:lane&gt;
+    &lt;/bpmn:laneSet&gt;
+    &lt;bpmn:startEvent id=&quot;S&quot; name=&quot;Muốn xem tình hình tài chính&quot;&gt;
+      &lt;bpmn:outgoing&gt;Flow_1&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:startEvent&gt;
+    &lt;bpmn:userTask id=&quot;T1&quot; name=&quot;Mở báo cáo (F3.01, F3.02)&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_1&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_2&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:userTask&gt;
+    &lt;bpmn:serviceTask id=&quot;T2&quot; name=&quot;Tính báo cáo; ngân sách? (Q-05)&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_2&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_3&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:serviceTask&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;G1&quot; name=&quot;Muốn hỏi thêm?&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_3&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_4&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;Flow_5&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:endEvent id=&quot;E1&quot; name=&quot;Đã xem báo cáo&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_4&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:userTask id=&quot;T3&quot; name=&quot;Hỏi chatbot (F4.01, F4.02)&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_5&lt;/bpmn:incoming&gt;
+      &lt;bpmn:incoming&gt;Flow_12&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_6&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:userTask&gt;
+    &lt;bpmn:serviceTask id=&quot;T4&quot; name=&quot;Gửi câu hỏi và dữ liệu (Q-10)&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_6&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_7&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:serviceTask&gt;
+    &lt;bpmn:serviceTask id=&quot;T5&quot; name=&quot;Trả lời câu hỏi&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_7&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_8&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:serviceTask&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;G2&quot; name=&quot;Có câu trả lời?&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_8&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_9&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;Flow_10&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:serviceTask id=&quot;T6&quot; name=&quot;Hiện câu trả lời&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_9&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_11&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:serviceTask&gt;
+    &lt;bpmn:endEvent id=&quot;E2&quot; name=&quot;Đã nhận câu trả lời&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_11&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:serviceTask id=&quot;T7&quot; name=&quot;Báo thử lại, giữ câu hỏi (Q-18)&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_10&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_12&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:serviceTask&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_1&quot; sourceRef=&quot;S&quot; targetRef=&quot;T1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_2&quot; sourceRef=&quot;T1&quot; targetRef=&quot;T2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_3&quot; sourceRef=&quot;T2&quot; targetRef=&quot;G1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_4&quot; name=&quot;Không&quot; sourceRef=&quot;G1&quot; targetRef=&quot;E1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_5&quot; name=&quot;Có&quot; sourceRef=&quot;G1&quot; targetRef=&quot;T3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_6&quot; sourceRef=&quot;T3&quot; targetRef=&quot;T4&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_7&quot; sourceRef=&quot;T4&quot; targetRef=&quot;T5&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_8&quot; sourceRef=&quot;T5&quot; targetRef=&quot;G2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_9&quot; name=&quot;Có&quot; sourceRef=&quot;G2&quot; targetRef=&quot;T6&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_10&quot; name=&quot;Không&quot; sourceRef=&quot;G2&quot; targetRef=&quot;T7&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_11&quot; sourceRef=&quot;T6&quot; targetRef=&quot;E2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_12&quot; sourceRef=&quot;T7&quot; targetRef=&quot;T3&quot; /&gt;
+  &lt;/bpmn:process&gt;
+  &lt;bpmndi:BPMNDiagram id=&quot;BPMNDiagram_1&quot;&gt;&lt;bpmndi:BPMNPlane id=&quot;BPMNPlane_1&quot; bpmnElement=&quot;Collaboration_1&quot;&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Participant_1_di&quot; bpmnElement=&quot;Participant_1&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;0&quot; y=&quot;0&quot; width=&quot;1630&quot; height=&quot;600&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Lane_U_di&quot; bpmnElement=&quot;Lane_U&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;0&quot; width=&quot;1600&quot; height=&quot;240&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Lane_A_di&quot; bpmnElement=&quot;Lane_A&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;240&quot; width=&quot;1600&quot; height=&quot;240&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Lane_AI_di&quot; bpmnElement=&quot;Lane_AI&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;480&quot; width=&quot;1600&quot; height=&quot;120&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;S_di&quot; bpmnElement=&quot;S&quot;&gt;&lt;dc:Bounds x=&quot;147&quot; y=&quot;42&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T1_di&quot; bpmnElement=&quot;T1&quot;&gt;&lt;dc:Bounds x=&quot;260&quot; y=&quot;25&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T2_di&quot; bpmnElement=&quot;T2&quot;&gt;&lt;dc:Bounds x=&quot;410&quot; y=&quot;265&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;G1_di&quot; bpmnElement=&quot;G1&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;590&quot; y=&quot;35&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;E1_di&quot; bpmnElement=&quot;E1&quot;&gt;&lt;dc:Bounds x=&quot;747&quot; y=&quot;42&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T3_di&quot; bpmnElement=&quot;T3&quot;&gt;&lt;dc:Bounds x=&quot;710&quot; y=&quot;145&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T4_di&quot; bpmnElement=&quot;T4&quot;&gt;&lt;dc:Bounds x=&quot;860&quot; y=&quot;265&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T5_di&quot; bpmnElement=&quot;T5&quot;&gt;&lt;dc:Bounds x=&quot;1010&quot; y=&quot;505&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;G2_di&quot; bpmnElement=&quot;G2&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;1190&quot; y=&quot;275&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T6_di&quot; bpmnElement=&quot;T6&quot;&gt;&lt;dc:Bounds x=&quot;1310&quot; y=&quot;265&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;E2_di&quot; bpmnElement=&quot;E2&quot;&gt;&lt;dc:Bounds x=&quot;1497&quot; y=&quot;42&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T7_di&quot; bpmnElement=&quot;T7&quot;&gt;&lt;dc:Bounds x=&quot;1310&quot; y=&quot;385&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_1_di&quot; bpmnElement=&quot;Flow_1&quot;&gt;&lt;di:waypoint x=&quot;183&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;260&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_2_di&quot; bpmnElement=&quot;Flow_2&quot;&gt;&lt;di:waypoint x=&quot;370&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;385&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;385&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;410&quot; y=&quot;300&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_3_di&quot; bpmnElement=&quot;Flow_3&quot;&gt;&lt;di:waypoint x=&quot;520&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;565&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;565&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;590&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_4_di&quot; bpmnElement=&quot;Flow_4&quot;&gt;&lt;di:waypoint x=&quot;640&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;747&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_5_di&quot; bpmnElement=&quot;Flow_5&quot;&gt;&lt;di:waypoint x=&quot;615&quot; y=&quot;85&quot; /&gt;&lt;di:waypoint x=&quot;615&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;710&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_6_di&quot; bpmnElement=&quot;Flow_6&quot;&gt;&lt;di:waypoint x=&quot;820&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;835&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;835&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;860&quot; y=&quot;300&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_7_di&quot; bpmnElement=&quot;Flow_7&quot;&gt;&lt;di:waypoint x=&quot;970&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;985&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;985&quot; y=&quot;540&quot; /&gt;&lt;di:waypoint x=&quot;1010&quot; y=&quot;540&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_8_di&quot; bpmnElement=&quot;Flow_8&quot;&gt;&lt;di:waypoint x=&quot;1120&quot; y=&quot;540&quot; /&gt;&lt;di:waypoint x=&quot;1165&quot; y=&quot;540&quot; /&gt;&lt;di:waypoint x=&quot;1165&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1190&quot; y=&quot;300&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_9_di&quot; bpmnElement=&quot;Flow_9&quot;&gt;&lt;di:waypoint x=&quot;1240&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1310&quot; y=&quot;300&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_10_di&quot; bpmnElement=&quot;Flow_10&quot;&gt;&lt;di:waypoint x=&quot;1215&quot; y=&quot;325&quot; /&gt;&lt;di:waypoint x=&quot;1215&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;1310&quot; y=&quot;420&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_11_di&quot; bpmnElement=&quot;Flow_11&quot;&gt;&lt;di:waypoint x=&quot;1420&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1472&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1472&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;1497&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_12_di&quot; bpmnElement=&quot;Flow_12&quot;&gt;&lt;di:waypoint x=&quot;1365&quot; y=&quot;455&quot; /&gt;&lt;di:waypoint x=&quot;1365&quot; y=&quot;477&quot; /&gt;&lt;di:waypoint x=&quot;765&quot; y=&quot;477&quot; /&gt;&lt;di:waypoint x=&quot;765&quot; y=&quot;215&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+  &lt;/bpmndi:BPMNPlane&gt;&lt;/bpmndi:BPMNDiagram&gt;
+&lt;/bpmn:definitions&gt;</textarea><p class="hint">BPMN 2.0 — kéo để di chuyển, cuộn để phóng to. Cần Internet để tải thư viện xem. · <a download="pfa-process-3.bpmn" href="data:application/xml;charset=utf-8,%3C%3Fxml%20version%3D%221.0%22%20encoding%3D%22UTF-8%22%3F%3E%0A%3Cbpmn%3Adefinitions%20xmlns%3Abpmn%3D%22http%3A%2F%2Fwww.omg.org%2Fspec%2FBPMN%2F20100524%2FMODEL%22%20xmlns%3Abpmndi%3D%22http%3A%2F%2Fwww.omg.org%2Fspec%2FBPMN%2F20100524%2FDI%22%20xmlns%3Adc%3D%22http%3A%2F%2Fwww.omg.org%2Fspec%2FDD%2F20100524%2FDC%22%20xmlns%3Adi%3D%22http%3A%2F%2Fwww.omg.org%2Fspec%2FDD%2F20100524%2FDI%22%20id%3D%22Definitions_1%22%20targetNamespace%3D%22http%3A%2F%2Fbpmn.io%2Fschema%2Fbpmn%22%3E%0A%20%20%3Cbpmn%3Acollaboration%20id%3D%22Collaboration_1%22%3E%3Cbpmn%3Aparticipant%20id%3D%22Participant_1%22%20name%3D%22Personal%20Finance%20Assistant%22%20processRef%3D%22Process_1%22%20%2F%3E%3C%2Fbpmn%3Acollaboration%3E%0A%20%20%3Cbpmn%3Aprocess%20id%3D%22Process_1%22%20isExecutable%3D%22false%22%3E%0A%20%20%20%20%3Cbpmn%3AlaneSet%20id%3D%22LaneSet_1%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Alane%20id%3D%22Lane_U%22%20name%3D%22Ng%C6%B0%E1%BB%9Di%20d%C3%B9ng%22%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ES%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET1%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3EG1%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3EE1%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET3%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3EE2%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%3C%2Fbpmn%3Alane%3E%0A%20%20%20%20%20%20%3Cbpmn%3Alane%20id%3D%22Lane_A%22%20name%3D%22App%22%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET2%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET4%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3EG2%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET6%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET7%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%3C%2Fbpmn%3Alane%3E%0A%20%20%20%20%20%20%3Cbpmn%3Alane%20id%3D%22Lane_AI%22%20name%3D%22D%E1%BB%8Bch%20v%E1%BB%A5%20AI%22%3E%0A%20%20%20%20%20%20%20%20%3Cbpmn%3AflowNodeRef%3ET5%3C%2Fbpmn%3AflowNodeRef%3E%0A%20%20%20%20%20%20%3C%2Fbpmn%3Alane%3E%0A%20%20%20%20%3C%2Fbpmn%3AlaneSet%3E%0A%20%20%20%20%3Cbpmn%3AstartEvent%20id%3D%22S%22%20name%3D%22Mu%E1%BB%91n%20xem%20t%C3%ACnh%20h%C3%ACnh%20t%C3%A0i%20ch%C3%ADnh%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_1%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AstartEvent%3E%0A%20%20%20%20%3Cbpmn%3AuserTask%20id%3D%22T1%22%20name%3D%22M%E1%BB%9F%20b%C3%A1o%20c%C3%A1o%20(F3.01%2C%20F3.02)%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_1%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_2%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AuserTask%3E%0A%20%20%20%20%3Cbpmn%3AserviceTask%20id%3D%22T2%22%20name%3D%22T%C3%ADnh%20b%C3%A1o%20c%C3%A1o%3B%20ng%C3%A2n%20s%C3%A1ch%3F%20(Q-05)%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_2%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_3%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AserviceTask%3E%0A%20%20%20%20%3Cbpmn%3AexclusiveGateway%20id%3D%22G1%22%20name%3D%22Mu%E1%BB%91n%20h%E1%BB%8Fi%20th%C3%AAm%3F%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_3%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_4%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_5%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AexclusiveGateway%3E%0A%20%20%20%20%3Cbpmn%3AendEvent%20id%3D%22E1%22%20name%3D%22%C4%90%C3%A3%20xem%20b%C3%A1o%20c%C3%A1o%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_4%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%3C%2Fbpmn%3AendEvent%3E%0A%20%20%20%20%3Cbpmn%3AuserTask%20id%3D%22T3%22%20name%3D%22H%E1%BB%8Fi%20chatbot%20(F4.01%2C%20F4.02)%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_5%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_12%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_6%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AuserTask%3E%0A%20%20%20%20%3Cbpmn%3AserviceTask%20id%3D%22T4%22%20name%3D%22G%E1%BB%ADi%20c%C3%A2u%20h%E1%BB%8Fi%20v%C3%A0%20d%E1%BB%AF%20li%E1%BB%87u%20(Q-10)%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_6%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_7%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AserviceTask%3E%0A%20%20%20%20%3Cbpmn%3AserviceTask%20id%3D%22T5%22%20name%3D%22Tr%E1%BA%A3%20l%E1%BB%9Di%20c%C3%A2u%20h%E1%BB%8Fi%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_7%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_8%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AserviceTask%3E%0A%20%20%20%20%3Cbpmn%3AexclusiveGateway%20id%3D%22G2%22%20name%3D%22C%C3%B3%20c%C3%A2u%20tr%E1%BA%A3%20l%E1%BB%9Di%3F%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_8%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_9%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_10%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AexclusiveGateway%3E%0A%20%20%20%20%3Cbpmn%3AserviceTask%20id%3D%22T6%22%20name%3D%22Hi%E1%BB%87n%20c%C3%A2u%20tr%E1%BA%A3%20l%E1%BB%9Di%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_9%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_11%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AserviceTask%3E%0A%20%20%20%20%3Cbpmn%3AendEvent%20id%3D%22E2%22%20name%3D%22%C4%90%C3%A3%20nh%E1%BA%ADn%20c%C3%A2u%20tr%E1%BA%A3%20l%E1%BB%9Di%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_11%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%3C%2Fbpmn%3AendEvent%3E%0A%20%20%20%20%3Cbpmn%3AserviceTask%20id%3D%22T7%22%20name%3D%22B%C3%A1o%20th%E1%BB%AD%20l%E1%BA%A1i%2C%20gi%E1%BB%AF%20c%C3%A2u%20h%E1%BB%8Fi%20(Q-18)%22%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aincoming%3EFlow_10%3C%2Fbpmn%3Aincoming%3E%0A%20%20%20%20%20%20%3Cbpmn%3Aoutgoing%3EFlow_12%3C%2Fbpmn%3Aoutgoing%3E%0A%20%20%20%20%3C%2Fbpmn%3AserviceTask%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_1%22%20sourceRef%3D%22S%22%20targetRef%3D%22T1%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_2%22%20sourceRef%3D%22T1%22%20targetRef%3D%22T2%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_3%22%20sourceRef%3D%22T2%22%20targetRef%3D%22G1%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_4%22%20name%3D%22Kh%C3%B4ng%22%20sourceRef%3D%22G1%22%20targetRef%3D%22E1%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_5%22%20name%3D%22C%C3%B3%22%20sourceRef%3D%22G1%22%20targetRef%3D%22T3%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_6%22%20sourceRef%3D%22T3%22%20targetRef%3D%22T4%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_7%22%20sourceRef%3D%22T4%22%20targetRef%3D%22T5%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_8%22%20sourceRef%3D%22T5%22%20targetRef%3D%22G2%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_9%22%20name%3D%22C%C3%B3%22%20sourceRef%3D%22G2%22%20targetRef%3D%22T6%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_10%22%20name%3D%22Kh%C3%B4ng%22%20sourceRef%3D%22G2%22%20targetRef%3D%22T7%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_11%22%20sourceRef%3D%22T6%22%20targetRef%3D%22E2%22%20%2F%3E%0A%20%20%20%20%3Cbpmn%3AsequenceFlow%20id%3D%22Flow_12%22%20sourceRef%3D%22T7%22%20targetRef%3D%22T3%22%20%2F%3E%0A%20%20%3C%2Fbpmn%3Aprocess%3E%0A%20%20%3Cbpmndi%3ABPMNDiagram%20id%3D%22BPMNDiagram_1%22%3E%3Cbpmndi%3ABPMNPlane%20id%3D%22BPMNPlane_1%22%20bpmnElement%3D%22Collaboration_1%22%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22Participant_1_di%22%20bpmnElement%3D%22Participant_1%22%20isHorizontal%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%220%22%20y%3D%220%22%20width%3D%221630%22%20height%3D%22600%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22Lane_U_di%22%20bpmnElement%3D%22Lane_U%22%20isHorizontal%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%2230%22%20y%3D%220%22%20width%3D%221600%22%20height%3D%22240%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22Lane_A_di%22%20bpmnElement%3D%22Lane_A%22%20isHorizontal%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%2230%22%20y%3D%22240%22%20width%3D%221600%22%20height%3D%22240%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22Lane_AI_di%22%20bpmnElement%3D%22Lane_AI%22%20isHorizontal%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%2230%22%20y%3D%22480%22%20width%3D%221600%22%20height%3D%22120%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22S_di%22%20bpmnElement%3D%22S%22%3E%3Cdc%3ABounds%20x%3D%22147%22%20y%3D%2242%22%20width%3D%2236%22%20height%3D%2236%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T1_di%22%20bpmnElement%3D%22T1%22%3E%3Cdc%3ABounds%20x%3D%22260%22%20y%3D%2225%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T2_di%22%20bpmnElement%3D%22T2%22%3E%3Cdc%3ABounds%20x%3D%22410%22%20y%3D%22265%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22G1_di%22%20bpmnElement%3D%22G1%22%20isMarkerVisible%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%22590%22%20y%3D%2235%22%20width%3D%2250%22%20height%3D%2250%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22E1_di%22%20bpmnElement%3D%22E1%22%3E%3Cdc%3ABounds%20x%3D%22747%22%20y%3D%2242%22%20width%3D%2236%22%20height%3D%2236%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T3_di%22%20bpmnElement%3D%22T3%22%3E%3Cdc%3ABounds%20x%3D%22710%22%20y%3D%22145%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T4_di%22%20bpmnElement%3D%22T4%22%3E%3Cdc%3ABounds%20x%3D%22860%22%20y%3D%22265%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T5_di%22%20bpmnElement%3D%22T5%22%3E%3Cdc%3ABounds%20x%3D%221010%22%20y%3D%22505%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22G2_di%22%20bpmnElement%3D%22G2%22%20isMarkerVisible%3D%22true%22%3E%3Cdc%3ABounds%20x%3D%221190%22%20y%3D%22275%22%20width%3D%2250%22%20height%3D%2250%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T6_di%22%20bpmnElement%3D%22T6%22%3E%3Cdc%3ABounds%20x%3D%221310%22%20y%3D%22265%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22E2_di%22%20bpmnElement%3D%22E2%22%3E%3Cdc%3ABounds%20x%3D%221497%22%20y%3D%2242%22%20width%3D%2236%22%20height%3D%2236%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNShape%20id%3D%22T7_di%22%20bpmnElement%3D%22T7%22%3E%3Cdc%3ABounds%20x%3D%221310%22%20y%3D%22385%22%20width%3D%22110%22%20height%3D%2270%22%20%2F%3E%3C%2Fbpmndi%3ABPMNShape%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_1_di%22%20bpmnElement%3D%22Flow_1%22%3E%3Cdi%3Awaypoint%20x%3D%22183%22%20y%3D%2260%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22260%22%20y%3D%2260%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_2_di%22%20bpmnElement%3D%22Flow_2%22%3E%3Cdi%3Awaypoint%20x%3D%22370%22%20y%3D%2260%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22385%22%20y%3D%2260%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22385%22%20y%3D%22300%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22410%22%20y%3D%22300%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_3_di%22%20bpmnElement%3D%22Flow_3%22%3E%3Cdi%3Awaypoint%20x%3D%22520%22%20y%3D%22300%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22565%22%20y%3D%22300%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22565%22%20y%3D%2260%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22590%22%20y%3D%2260%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_4_di%22%20bpmnElement%3D%22Flow_4%22%3E%3Cdi%3Awaypoint%20x%3D%22640%22%20y%3D%2260%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22747%22%20y%3D%2260%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_5_di%22%20bpmnElement%3D%22Flow_5%22%3E%3Cdi%3Awaypoint%20x%3D%22615%22%20y%3D%2285%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22615%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22710%22%20y%3D%22180%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_6_di%22%20bpmnElement%3D%22Flow_6%22%3E%3Cdi%3Awaypoint%20x%3D%22820%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22835%22%20y%3D%22180%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22835%22%20y%3D%22300%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22860%22%20y%3D%22300%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_7_di%22%20bpmnElement%3D%22Flow_7%22%3E%3Cdi%3Awaypoint%20x%3D%22970%22%20y%3D%22300%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22985%22%20y%3D%22300%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22985%22%20y%3D%22540%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221010%22%20y%3D%22540%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_8_di%22%20bpmnElement%3D%22Flow_8%22%3E%3Cdi%3Awaypoint%20x%3D%221120%22%20y%3D%22540%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221165%22%20y%3D%22540%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221165%22%20y%3D%22300%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221190%22%20y%3D%22300%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_9_di%22%20bpmnElement%3D%22Flow_9%22%3E%3Cdi%3Awaypoint%20x%3D%221240%22%20y%3D%22300%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221310%22%20y%3D%22300%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_10_di%22%20bpmnElement%3D%22Flow_10%22%3E%3Cdi%3Awaypoint%20x%3D%221215%22%20y%3D%22325%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221215%22%20y%3D%22420%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221310%22%20y%3D%22420%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_11_di%22%20bpmnElement%3D%22Flow_11%22%3E%3Cdi%3Awaypoint%20x%3D%221420%22%20y%3D%22300%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221472%22%20y%3D%22300%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221472%22%20y%3D%2260%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221497%22%20y%3D%2260%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%20%20%3Cbpmndi%3ABPMNEdge%20id%3D%22Flow_12_di%22%20bpmnElement%3D%22Flow_12%22%3E%3Cdi%3Awaypoint%20x%3D%221365%22%20y%3D%22455%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%221365%22%20y%3D%22477%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22765%22%20y%3D%22477%22%20%2F%3E%3Cdi%3Awaypoint%20x%3D%22765%22%20y%3D%22215%22%20%2F%3E%3C%2Fbpmndi%3ABPMNEdge%3E%0A%20%20%3C%2Fbpmndi%3ABPMNPlane%3E%3C%2Fbpmndi%3ABPMNDiagram%3E%0A%3C%2Fbpmn%3Adefinitions%3E">Tải file .bpmn (mở bằng Camunda Modeler / Bizagi / bpmn.io)</a></p>
+<details><summary>Mã nguồn sơ đồ (bpmn)</summary><pre><code>pool &quot;Personal Finance Assistant&quot;
+lane U &quot;Người dùng&quot;
+lane A &quot;App&quot;
+lane AI &quot;Dịch vụ AI&quot;
+
+U: start S &quot;Muốn xem tình hình tài chính&quot;
+U: user T1 &quot;Mở báo cáo (F3.01, F3.02)&quot;
+A: service T2 &quot;Tính báo cáo; ngân sách? (Q-05)&quot;
+U: xor G1 &quot;Muốn hỏi thêm?&quot;
+U: end E1 &quot;Đã xem báo cáo&quot;
+U: user T3 &quot;Hỏi chatbot (F4.01, F4.02)&quot;
+A: service T4 &quot;Gửi câu hỏi và dữ liệu (Q-10)&quot;
+AI: service T5 &quot;Trả lời câu hỏi&quot;
+A: xor G2 &quot;Có câu trả lời?&quot;
+A: service T6 &quot;Hiện câu trả lời&quot;
+U: end E2 &quot;Đã nhận câu trả lời&quot;
+A: service T7 &quot;Báo thử lại, giữ câu hỏi (Q-18)&quot;
+
+S -&gt; T1
+T1 -&gt; T2
+T2 -&gt; G1
+G1 -&gt; E1 &quot;Không&quot;
+G1 -&gt; T3 &quot;Có&quot;
+T3 -&gt; T4
+T4 -&gt; T5
+T5 -&gt; G2
+G2 -&gt; T6 &quot;Có&quot;
+G2 -&gt; T7 &quot;Không&quot;
+T6 -&gt; E2
+T7 -&gt; T3</code></pre></details>
+</section>
+</main>
+<footer>Tự sinh từ file .md — không sửa tay. Sinh lại: node _scripts/render-diagrams.js</footer>
+<script type="module">
+const els = document.querySelectorAll(".mermaid-src");
+if (els.length) {
+  let mermaid;
+  try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")).default; }
+  catch (e) { els.forEach(el => { el.className = "error"; el.textContent = "Không tải được thư viện Mermaid — cần kết nối Internet."; }); }
+  if (mermaid) {
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true, nodeSpacing: 60, rankSpacing: 110, padding: 12 } });
+    for (const el of els) {
+      const src = el.textContent;
+      try { const r = await mermaid.render("d" + el.dataset.i, src); el.className = "diagram"; el.innerHTML = r.svg; }
+      catch (e) { el.className = "error"; el.textContent = "Sơ đồ bị lỗi cú pháp" + ":\n" + (e && e.message ? e.message : e); }
+    }
+  }
+}
+const bs = document.querySelectorAll(".bpmn-c");
+if (bs.length) {
+  const loaded = await new Promise(ok => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/bpmn-js@17.11.1/dist/bpmn-navigated-viewer.production.min.js"; s.onload = () => ok(true); s.onerror = () => ok(false); document.head.appendChild(s); });
+  for (const el of bs) {
+    if (!loaded || !window.BpmnJS) { el.className = "error"; el.textContent = "Không tải được thư viện xem BPMN — cần kết nối Internet."; continue; }
+    const xml = document.querySelector('.bpmn-xml[data-i="' + el.dataset.i + '"]').value;
+    const v = new BpmnJS({ container: el });
+    try { await v.importXML(xml); const c = v.get("canvas"); const vb = c.viewbox().inner; const sc = Math.max(0.75, Math.min(1, (el.clientWidth - 24) / vb.width)); el.style.height = Math.ceil(vb.height * sc + 80) + "px"; c.resized(); c.viewbox({ x: vb.x - 12, y: vb.y - 30, width: el.clientWidth / sc, height: el.clientHeight / sc }); el.classList.add("bpmn-ok"); }
+    catch (e) { el.className = "error"; el.textContent = "Sơ đồ bị lỗi cú pháp" + ":\n" + (e && e.message ? e.message : e); }
+  }
+}
+</script>
+</body>
+</html>
