@@ -54,7 +54,7 @@ Tài liệu chi tiết của từng feature (Discovery Note, Wireframe, User Sto
  CR ──► Lịch sử / Phiên bản
 ```
 
-`[sơ đồ tổng]` = 4a context, 4b use case, 4g ERD — sơ đồ cấp sản phẩm mà SRS cần (IEEE 29148), gọi lẻ hoặc qua tầng 2 của `/srs`. `4h` user flow vẽ sau SRS, trước wireframe. `[sơ đồ luồng]` = 4c–4f, vẽ cho từng chức năng khi viết FRD. Chọn theo [diagram-selection.md](.claude/rules/diagram-selection.md).
+`[sơ đồ tổng]` = 4a context, 4b use case, 4i BPMN, 4g ERD — sơ đồ cấp sản phẩm mà SRS cần (IEEE 29148), gọi lẻ hoặc qua tầng 2 của `/srs`. `4h` user flow vẽ sau SRS, trước wireframe. `[sơ đồ luồng]` = 4c–4f, vẽ cho từng chức năng khi viết FRD. Chọn theo [diagram-selection.md](.claude/rules/diagram-selection.md).
 
 Mỗi bước là một skill; skill sau đọc đầu ra của các bước trước làm nguồn. Mã `BR / MSG / Q / DEC / F / FR / SCR / US / TC` giữ nguyên xuyên suốt để truy vết.
 
@@ -71,6 +71,7 @@ Mỗi bước là một skill; skill sau đọc đầu ra của các bước tr�
 | 4f | [/diagram-state](.claude/skills/diagram-state/SKILL.md) | `/diagram-state <feature>` | Vòng đời trạng thái của một đối tượng (Mermaid) | Product Scope, Feature List, luồng Discovery | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
 | 4g | [/diagram-erd](.claude/skills/diagram-erd/SKILL.md) | `/diagram-erd <feature>` | Nhóm thông tin được lưu và quan hệ (Mermaid) | Product Scope, Feature List, luồng Discovery | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
 | 4h | [/diagram-userflow](.claude/skills/diagram-userflow/SKILL.md) | `/diagram-userflow <feature>` | Màn hình, chuyển màn, chia flow cho wireframe (Mermaid) | Product Scope, Feature List, luồng Discovery | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
+| 4i | [/diagram-bpmn](.claude/skills/diagram-bpmn/SKILL.md) | `/diagram-bpmn` | Quy trình nghiệp vụ tổng qua các vai trò, chuẩn BPMN 2.0, tải được file .bpmn | Product Scope, project-profile, luồng Discovery | [_product/diagrams/](docs/_product/diagrams/) | Hoàn thiện |
 | 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs [module]` | Đặc tả yêu cầu chung cho cả sản phẩm (IEEE 29148): FR theo mẫu "Khi / Nếu", NFR đo được, lỗi & ngoại lệ, truy vết. Chọn 1 lần chạy tới tầng nào (spec · + sơ đồ tổng · + user flow) và module nào viết chi tiết | Product Scope, Feature List, Discovery, sơ đồ, glossary | [_product/srs/](docs/_product/srs/) | Hoàn thiện |
 | 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Wireframe từng màn hình, theo các flow đã chia ở user flow | User flow, SRS | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Khung |
 | 7 | [/user-story](.claude/skills/user-story/SKILL.md) | `/user-story <feature>` | User story + tiêu chí chấp nhận (Given/When/Then) | SRS, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Khung |
@@ -111,7 +112,7 @@ Personal-Finance-Assistant/
     ├── product-scope/             ← SKILL.md + product-scope-template.md
     ├── feature-list/              ← SKILL.md + feature-list-template.md
     ├── context-diagram/ usecase-diagram/ activity/ activity-swimlane/
-    │   sequence/ state/ erd/ user-flow/   ← SKILL.md (mỗi loại sơ đồ 1 skill)
+    │   sequence/ state/ erd/ user-flow/ bpmn/ ← SKILL.md (mỗi loại sơ đồ 1 skill)
     ├── srs/                       ← SKILL.md + srs-template.md
     └── wireframe/ user-story/ frd/ test-cases/   ← SKILL.md (khung)
 ```
@@ -153,7 +154,7 @@ docs/
 | Thư mục | Chứa gì | Skill ghi vào |
 |---|---|---|
 | [_shared/](docs/_shared/) | Thuật ngữ dùng chung (đọc trước khi chạy skill) và lịch sử tài liệu | Glossary: cập nhật khi có thuật ngữ mới; history: hook tự ghi |
-| [_product/](docs/_product/) | Tài liệu cấp sản phẩm, bao trùm cả 4 module: project-profile, product-scope, feature-list, diagrams, SRS | `/feature-discovery`, `/product-scope` (cập nhật project-profile), `/feature-list`, `/diagram-context`, `/diagram-usecase`, `/srs` |
+| [_product/](docs/_product/) | Tài liệu cấp sản phẩm, bao trùm cả 4 module: project-profile, product-scope, feature-list, diagrams, SRS | `/feature-discovery`, `/product-scope` (cập nhật project-profile), `/feature-list`, `/diagram-context`, `/diagram-usecase`, `/diagram-bpmn`, `/srs` |
 | `{feature}/` (vd [expense-tracking/](docs/expense-tracking/)) | Tài liệu chi tiết của một feature, mỗi bước một thư mục con | `/feature-discovery`, các skill sơ đồ (4c–4h), `/wireframe`, `/user-story`, `/frd`, `/test-cases` |
 | [cr/](docs/cr/) | Yêu cầu thay đổi sau khi tài liệu đã chốt | Ghi tay theo quy trình trong [cr/README.md](docs/cr/README.md) |
 | [meetings/](docs/meetings/) | Biên bản họp | Ghi tay |
@@ -165,7 +166,7 @@ docs/
 | [CHANGELOG.md](CHANGELOG.md) | Các mốc phiên bản của bộ tài liệu (ghi tay, kèm git tag `docs-vX.Y.Z`) |
 | [LICENSE](LICENSE) · [tóm tắt](LICENSE.vi.md) | Giấy phép CC BY-NC 4.0 |
 | [check-before-push.sh](_scripts/check-before-push.sh) | Quét trước khi push: không lộ nội dung bản quyền bên thứ ba hay email cá nhân |
-| [render-diagrams.js](_scripts/render-diagrams.js) | Kiểm tra sơ đồ Mermaid / PlantUML trong file `.md` và sinh file `.html` để xem bằng trình duyệt: `node _scripts/render-diagrams.js <file.md \| thư mục>` |
+| [render-diagrams.js](_scripts/render-diagrams.js) | Kiểm tra sơ đồ Mermaid / PlantUML / BPMN trong file `.md` và sinh file `.html` để xem bằng trình duyệt: `node _scripts/render-diagrams.js <file.md \| thư mục>` |
 
 ## 3. Kiểm soát chất lượng output của AI
 
@@ -179,7 +180,7 @@ docs/
 
 ## 4. Công cụ & giấy phép
 
-**Công cụ:** Claude Code (VS Code extension) · Git + GitHub Desktop · Markdown · Mermaid + PlantUML (sơ đồ, xem bằng HTML).
+**Công cụ:** Claude Code (VS Code extension) · Git + GitHub Desktop · Markdown · Mermaid + PlantUML + BPMN (sơ đồ, xem bằng HTML).
 
 **Bộ khung dùng lại:** skill, rule, hook của repo này được tách thành repo mẫu [ba-ai-workspace-starter](https://github.com/nguyenthailananh/ba-ai-workspace-starter) để dùng cho dự án khác.
 

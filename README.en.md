@@ -54,7 +54,7 @@ Detailed per-feature documents (Discovery Note, Wireframe, User Story, FRD, Test
  CR ──► History / Versions
 ```
 
-`[overview diagrams]` = 4a context, 4b use case, 4g ERD — the product-level diagrams the SRS needs (IEEE 29148), run on their own or via tier 2 of `/srs`. `4h` user flow is drawn after the SRS, before wireframes. `[flow diagrams]` = 4c–4f, drawn per function while writing the FRD. Chosen via [diagram-selection.md](.claude/rules/diagram-selection.md).
+`[overview diagrams]` = 4a context, 4b use case, 4i BPMN, 4g ERD — the product-level diagrams the SRS needs (IEEE 29148), run on their own or via tier 2 of `/srs`. `4h` user flow is drawn after the SRS, before wireframes. `[flow diagrams]` = 4c–4f, drawn per function while writing the FRD. Chosen via [diagram-selection.md](.claude/rules/diagram-selection.md).
 
 Each step is a skill; each skill reads the outputs of earlier steps as its source. `BR / MSG / Q / DEC / F / FR / SCR / US / TC` codes stay unchanged throughout for traceability.
 
@@ -71,6 +71,7 @@ Each step is a skill; each skill reads the outputs of earlier steps as its sourc
 | 4f | [/diagram-state](.claude/skills/diagram-state/SKILL.md) | `/diagram-state <feature>` | State lifecycle of an object (Mermaid) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
 | 4g | [/diagram-erd](.claude/skills/diagram-erd/SKILL.md) | `/diagram-erd <feature>` | Stored information groups and relations (Mermaid) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
 | 4h | [/diagram-userflow](.claude/skills/diagram-userflow/SKILL.md) | `/diagram-userflow <feature>` | Screens, transitions, flow split for wireframes (Mermaid) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
+| 4i | [/diagram-bpmn](.claude/skills/diagram-bpmn/SKILL.md) | `/diagram-bpmn` | Product-level business process across roles, BPMN 2.0, downloadable .bpmn file | Product Scope, project-profile, Discovery flows | [_product/diagrams/](docs/_product/diagrams/) | Complete |
 | 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs [module]` | One requirements specification for the whole product (IEEE 29148): FRs in "When / If" form, measurable NFRs, errors & exceptions, traceability. Choose once how far to run (spec · + overview diagrams · + user flow) and which modules are detailed | Product Scope, Feature List, Discovery, diagrams, glossary | [_product/srs/](docs/_product/srs/) | Complete |
 | 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Wireframe per screen, following the flows split in the user flow | User flow, SRS | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Skeleton |
 | 7 | [/user-story](.claude/skills/user-story/SKILL.md) | `/user-story <feature>` | User stories + acceptance criteria (Given/When/Then) | SRS, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Skeleton |
@@ -111,7 +112,7 @@ Personal-Finance-Assistant/
     ├── product-scope/             ← SKILL.md + product-scope-template.md
     ├── feature-list/              ← SKILL.md + feature-list-template.md
     ├── context-diagram/ usecase-diagram/ activity/ activity-swimlane/
-    │   sequence/ state/ erd/ user-flow/   ← SKILL.md (one skill per diagram type)
+    │   sequence/ state/ erd/ user-flow/ bpmn/ ← SKILL.md (one skill per diagram type)
     ├── srs/                       ← SKILL.md + srs-template.md
     └── wireframe/ user-story/ frd/ test-cases/   ← SKILL.md (skeleton)
 ```
@@ -153,7 +154,7 @@ docs/
 | Folder | Contains | Written by skill |
 |---|---|---|
 | [_shared/](docs/_shared/) | Shared glossary (read before running a skill) and document history | Glossary: updated when new terms appear; history: written by hook |
-| [_product/](docs/_product/) | Product-level documents covering all 4 modules: project-profile, product-scope, feature-list, diagrams, SRS | `/feature-discovery`, `/product-scope` (update project-profile), `/feature-list`, `/diagram-context`, `/diagram-usecase`, `/srs` |
+| [_product/](docs/_product/) | Product-level documents covering all 4 modules: project-profile, product-scope, feature-list, diagrams, SRS | `/feature-discovery`, `/product-scope` (update project-profile), `/feature-list`, `/diagram-context`, `/diagram-usecase`, `/diagram-bpmn`, `/srs` |
 | `{feature}/` (e.g. [expense-tracking/](docs/expense-tracking/)) | Detailed documents for one feature, one subfolder per step | `/feature-discovery`, diagram skills (4c–4h), `/wireframe`, `/user-story`, `/frd`, `/test-cases` |
 | [cr/](docs/cr/) | Change requests after documents are baselined | Written by hand following [cr/README.en.md](docs/cr/README.en.md) |
 | [meetings/](docs/meetings/) | Meeting notes | Written by hand |
@@ -165,7 +166,7 @@ docs/
 | [CHANGELOG.en.md](CHANGELOG.en.md) | Version milestones of the document set (by hand, with git tag `docs-vX.Y.Z`) |
 | [LICENSE](LICENSE) · [summary](LICENSE.en.md) | CC BY-NC 4.0 license |
 | [check-before-push.sh](_scripts/check-before-push.sh) | Pre-push scan: no third-party copyrighted content or personal email leaks |
-| [render-diagrams.js](_scripts/render-diagrams.js) | Checks Mermaid / PlantUML diagrams in a `.md` file and generates an `.html` file to view in a browser: `node _scripts/render-diagrams.js <file.md \| folder>` |
+| [render-diagrams.js](_scripts/render-diagrams.js) | Checks Mermaid / PlantUML / BPMN diagrams in a `.md` file and generates an `.html` file to view in a browser: `node _scripts/render-diagrams.js <file.md \| folder>` |
 
 ## 3. Controlling AI output quality
 
@@ -179,7 +180,7 @@ docs/
 
 ## 4. Tools & license
 
-**Tools:** Claude Code (VS Code extension) · Git + GitHub Desktop · Markdown · Mermaid + PlantUML (diagrams, viewed as HTML).
+**Tools:** Claude Code (VS Code extension) · Git + GitHub Desktop · Markdown · Mermaid + PlantUML + BPMN (diagrams, viewed as HTML).
 
 **Reusable starter kit:** this repo's skills, rules and hooks are packaged as the template repo [ba-ai-workspace-starter](https://github.com/nguyenthailananh/ba-ai-workspace-starter) for use in other projects.
 
