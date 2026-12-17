@@ -113,3 +113,4 @@ Tracker of every open question in the project (numbered continuously). Details l
 | Q-16 | What counts as a "repeated expense" for suggesting a recurring transaction? | Open | [SRS](srs/pfa-srs.en.md) | |
 | Q-17 | Does deleting a custom category with no transactions / recurring templates ask for confirmation? (proposed: yes, like MSG-20) | Open | [Expense Tracking user flow](../expense-tracking/diagrams/expense-tracking-userflow.en.md) | |
 | Q-18 | What does the app do when the chatbot gets no answer from the AI service? | Closed | [Overall business processes](diagrams/pfa-process.en.md) | Show "chưa trả lời được, vui lòng thử lại" (cannot answer yet, please try again), keep the question to resend (BA decided 2026-12-17) |
+| Q-19 | Does the chatbot store Q&A history? | Closed | [Business data model](diagrams/pfa-erd.en.md) | Yes, stored per account for review; retention per Q-11 (BA decided 2026-12-17) |

@@ -247,7 +247,7 @@ No FR for F4.03 (Won't, pending Q-06).
 | Recurring template | Template transaction details, cycle, mode, start date | BR-10, BR-12, BR-13, BR-18 | F1 |
 | Recurring occurrence | Due date, state (Not yet due / Awaiting confirmation / Recorded / Skipped) | BR-11, BR-14 | F1 |
 
-F2, F3, F4 read the groups above (**assumption**). Data diagram (whole product): none yet — suggested `/diagram-erd`, written to `../diagrams/pfa-erd.en.md`.
+F2, F3, F4 read the groups above (**assumption**). Data diagram (whole product): [pfa-erd.en.md](../diagrams/pfa-erd.en.md) — adds 3 groups: Account, Budget (Q-05), Chat message (Q-19).
 
 ## 6. External services
 

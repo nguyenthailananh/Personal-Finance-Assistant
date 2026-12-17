@@ -22,6 +22,12 @@ source: glossary.md
 | Ví / nguồn tiền | Wallet / Payment source | Cash, card, e-wallet | |
 | Giao dịch định kỳ | Recurring transaction | Transaction repeating on a schedule | |
 | Đề xuất danh mục (AI) | AI category suggestion | Category suggested by AI for a transaction | |
+| Tài khoản | Account | A registered user; all information belongs to 1 account | ERD: `TAI_KHOAN` |
+| Mẫu giao dịch định kỳ | Recurring template | Template transaction details + cycle + mode, used to create recurring transactions | ERD: `MAU_DINH_KY` |
+| Lần định kỳ | Recurring occurrence | One due date of a recurring template, with a state | ERD: `LAN_DINH_KY` |
+| Nguồn danh mục | Category source | How a transaction's category was chosen: kept AI suggestion / picked / newly created | BR-04 |
+| Ngân sách | Budget | Spending limit per category / month | Awaits Q-05; ERD: `NGAN_SACH` |
+| Tin nhắn chat | Chat message | One chatbot question and answer, stored per account | ERD: `TIN_NHAN_CHAT` |
 | BA | Business Analyst | Business analysis specialist | |
 | SRS | Software Requirements Specification | Software requirements specification | |
 | FRD | Functional Requirements Document | Functional requirements document | |

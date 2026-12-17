@@ -20,6 +20,12 @@ links: []
 | Ví / nguồn tiền | Wallet / Payment source | Tiền mặt, thẻ, ví điện tử | |
 | Giao dịch định kỳ | Recurring transaction | Giao dịch lặp lại theo chu kỳ | |
 | Đề xuất danh mục (AI) | AI category suggestion | Danh mục AI gợi ý cho giao dịch | |
+| Tài khoản | Account | Người dùng đã đăng ký; mọi thông tin thuộc 1 tài khoản | ERD: `TAI_KHOAN` |
+| Mẫu giao dịch định kỳ | Recurring template | Thông tin giao dịch mẫu + chu kỳ + chế độ, dùng để tạo giao dịch định kỳ | ERD: `MAU_DINH_KY` |
+| Lần định kỳ | Recurring occurrence | Một lần đến hạn của mẫu định kỳ, có trạng thái | ERD: `LAN_DINH_KY` |
+| Nguồn danh mục | Category source | Danh mục của giao dịch được chọn thế nào: giữ đề xuất AI / tự chọn / tạo mới | BR-04 |
+| Ngân sách | Budget | Hạn mức chi theo danh mục / tháng | Chờ Q-05; ERD: `NGAN_SACH` |
+| Tin nhắn chat | Chat message | Một câu hỏi và câu trả lời của chatbot, lưu theo tài khoản | ERD: `TIN_NHAN_CHAT` |
 | BA | Business Analyst | Chuyên viên phân tích nghiệp vụ | |
 | SRS | Software Requirements Specification | Đặc tả yêu cầu phần mềm | |
 | FRD | Functional Requirements Document | Tài liệu yêu cầu chức năng | |

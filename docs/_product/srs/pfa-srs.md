@@ -245,7 +245,7 @@ Không có FR cho F4.03 (mức Won't, chờ Q-06).
 | Mẫu giao dịch định kỳ | Thông tin giao dịch mẫu, chu kỳ, chế độ, ngày bắt đầu | BR-10, BR-12, BR-13, BR-18 | F1 |
 | Lần định kỳ | Ngày đến hạn, trạng thái (Chưa đến hạn / Chờ xác nhận / Đã ghi / Bỏ qua) | BR-11, BR-14 | F1 |
 
-F2, F3, F4 đọc các nhóm thông tin trên (**giả định**). Sơ đồ dữ liệu (cả sản phẩm): chưa có — gợi ý `/diagram-erd`, ghi vào `../diagrams/pfa-erd.md`.
+F2, F3, F4 đọc các nhóm thông tin trên (**giả định**). Sơ đồ dữ liệu (cả sản phẩm): [pfa-erd.md](../diagrams/pfa-erd.md) — thêm 3 nhóm: Tài khoản, Ngân sách (Q-05), Tin nhắn chat (Q-19).
 
 ## 6. Dịch vụ bên ngoài
 
