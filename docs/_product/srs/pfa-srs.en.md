@@ -112,8 +112,8 @@ No administrator role in the current scope.
 | FR-09 | When the user opens the Transactions tab, the system shall show the newest transactions first, grouped by day, with total income and total expense for the month being viewed. | F1.02 | Must | Test | Discovery 5.2 |
 | FR-10 | The system shall allow filtering transactions by month, by Income / Expense type and by category. Message when a filter returns nothing: pending Q-15. | F1.03 | Should | Test | Discovery 5.2 |
 | FR-11 | When the user searches by note, the system shall return transactions whose note partially matches, case-insensitive and accent-insensitive; if nothing is found, show MSG-27. | F1.03 | Should | Test | Discovery 5.2; decided by BA while writing the SRS |
-| FR-12 | When the user edits and saves a transaction, the system shall validate it as when adding (FR-03, FR-04, FR-06, FR-15, FR-16) and show MSG-11. | F1.04 | Must | Test | Discovery 5.2, BR-08 |
-| FR-13 | When the user chooses "Delete" on a transaction, the system shall ask for confirmation with MSG-20; if the user chooses [Xoá], delete it permanently (no trash) and show MSG-12. | F1.05 | Must | Test | BR-09, DEC-04 |
+| FR-12 | When the user edits and saves a transaction, the system shall validate it as when adding (FR-03, FR-04, FR-06, FR-15, FR-16) and show MSG-11. For a transaction created by recurring: edit only that transaction, never the recurring template. | F1.04 | Must | Test | Discovery 5.2, BR-08, BR-19 |
+| FR-13 | When the user chooses "Delete" on a transaction, the system shall ask for confirmation with MSG-20; if the user chooses [Xoá], delete it permanently (no trash) and show MSG-12. For a transaction created by recurring: delete only that transaction, never the recurring template. | F1.05 | Must | Test | BR-09, DEC-04, BR-19 |
 | FR-14 | The system shall allow attaching at most 1 JPG / PNG receipt photo ≤ 5MB to a transaction; wrong format or too large shows MSG-06. The photo is only stored, never sent to the AI service. | F1.06 | Could | Test | Discovery sections 3, 8 |
 | FR-15 | If the user taps "Save" without choosing a category, then the system shall show MSG-03 and not save. The category must match the transaction type. | F1.07 | Must | Test | BR-02, DEC-02 |
 | FR-16 | When the user switches Income ↔ Expense after choosing a category, the system shall clear the category so the user picks again. | F1.07 | Must | Test | BR-08 |
@@ -157,6 +157,7 @@ No FR for F1.13, F1.14, F1.15 (Won't).
 | BR-16 | Deleting a custom category in use → move transactions and recurring templates to another category | FR-20 | Discovery section 6 |
 | BR-17 | Limits: 50 custom categories, 20 recurring, 200 transactions / day | FR-08, FR-19, FR-24 | Discovery section 6 |
 | BR-18 | Deleting a recurring template: confirm; keep recorded transactions; cancel occurrences "Awaiting confirmation" | FR-27 | SRS — decided by BA while writing the SRS |
+| BR-19 | Editing / deleting a transaction created by recurring affects only that transaction, never the recurring template | FR-12, FR-13 | SRS — decided by BA during SRS review |
 
 BR-03 applies in section 3.2.
 
@@ -229,7 +230,7 @@ No FR for F4.03 (Won't, pending Q-06).
 | NFR-05 | Availability | A due recurring occurrence is recorded / reminded between 8:00 and 8:15, even if the user's phone is off or offline (15-minute window: proposed, pending Q-08). | Test | Should | BR-11, Q-08 |
 | NFR-06 | Security & privacy | Transactions, categories and receipt photos are visible only to the account owner. | Test | Must | Proposed while writing the SRS |
 | NFR-07 | Security & privacy | Information sent to the AI service includes only what is needed to suggest / answer; no receipt photos, no name / email / phone number (exact scope: pending Q-10). | Inspection | Must | Discovery section 3, Q-10 |
-| NFR-08 | Data | A transaction reported as saved successfully is never lost. | Test | Must | Proposed while writing the SRS |
+| NFR-08 | Data | After the app is force-closed or the phone restarts, every transaction that showed MSG-10 is still in the list. | Test | Must | Proposed while writing the SRS |
 | NFR-09 | Data | Data is kept until the user deletes the account; deleting the account removes all data within ≤ 30 days (proposed, pending Q-11). | Inspection | Should | Q-11 |
 | NFR-10 | Usability | Vietnamese UI; amounts shown as `1.000.000 đ`. | Inspection | Must | Project Profile section 1; format: proposed while writing the SRS |
 | NFR-11 | Compatibility | Runs on iOS and Android, the 3 latest OS versions (proposed, pending Q-12). | Test | Must | Q-12 |
@@ -298,8 +299,8 @@ F3, F4: none yet — pending Discovery Notes.
 | F1.01 | FR-01 → FR-08 | BR-04, BR-05, BR-06, BR-07, BR-17 | MSG-01, MSG-02, MSG-04, MSG-05, MSG-08, MSG-10 | — |
 | F1.02 | FR-09 | — | — | — |
 | F1.03 | FR-10, FR-11 | — | MSG-27 | — |
-| F1.04 | FR-12 | BR-05, BR-06, BR-08 | MSG-04, MSG-05, MSG-11 | — |
-| F1.05 | FR-13 | BR-06, BR-09 | MSG-05, MSG-12, MSG-20 | — |
+| F1.04 | FR-12 | BR-05, BR-06, BR-08, BR-19 | MSG-04, MSG-05, MSG-11 | — |
+| F1.05 | FR-13 | BR-06, BR-09, BR-19 | MSG-05, MSG-12, MSG-20 | — |
 | F1.06 | FR-14 | — | MSG-06 | — |
 | F1.07 | FR-15, FR-16, FR-17 | BR-02, BR-08 | MSG-03 | — |
 | F1.08 | FR-18, FR-19, FR-20 | BR-16, BR-17 | MSG-07, MSG-08, MSG-24 | — |

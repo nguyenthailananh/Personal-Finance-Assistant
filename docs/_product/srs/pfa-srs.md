@@ -110,8 +110,8 @@ Không có vai trò quản trị trong phạm vi hiện tại.
 | FR-09 | Khi người dùng mở tab Giao dịch, hệ thống phải hiện giao dịch mới nhất lên đầu, nhóm theo ngày, kèm tổng thu và tổng chi của tháng đang xem. | F1.02 | Must | Kiểm thử | Discovery 5.2 |
 | FR-10 | Hệ thống phải cho lọc giao dịch theo tháng, theo loại Thu / Chi và theo danh mục. Thông báo khi lọc không có kết quả: chờ Q-15. | F1.03 | Should | Kiểm thử | Discovery 5.2 |
 | FR-11 | Khi người dùng tìm theo ghi chú, hệ thống phải trả về giao dịch có ghi chú khớp một phần, không phân biệt hoa thường và có dấu / không dấu; không có kết quả thì hiện MSG-27. | F1.03 | Should | Kiểm thử | Discovery 5.2; BA chốt khi viết SRS |
-| FR-12 | Khi người dùng sửa và lưu một giao dịch, hệ thống phải kiểm tra như khi thêm (FR-03, FR-04, FR-06, FR-15, FR-16) và hiện MSG-11. | F1.04 | Must | Kiểm thử | Discovery 5.2, BR-08 |
-| FR-13 | Khi người dùng chọn "Xoá" một giao dịch, hệ thống phải hỏi xác nhận bằng MSG-20; người dùng chọn [Xoá] thì xoá hẳn (không có thùng rác) và hiện MSG-12. | F1.05 | Must | Kiểm thử | BR-09, DEC-04 |
+| FR-12 | Khi người dùng sửa và lưu một giao dịch, hệ thống phải kiểm tra như khi thêm (FR-03, FR-04, FR-06, FR-15, FR-16) và hiện MSG-11. Giao dịch do định kỳ tạo ra: chỉ sửa giao dịch đó, không đổi mẫu định kỳ. | F1.04 | Must | Kiểm thử | Discovery 5.2, BR-08, BR-19 |
+| FR-13 | Khi người dùng chọn "Xoá" một giao dịch, hệ thống phải hỏi xác nhận bằng MSG-20; người dùng chọn [Xoá] thì xoá hẳn (không có thùng rác) và hiện MSG-12. Giao dịch do định kỳ tạo ra: chỉ xoá giao dịch đó, không đổi mẫu định kỳ. | F1.05 | Must | Kiểm thử | BR-09, DEC-04, BR-19 |
 | FR-14 | Hệ thống phải cho đính kèm tối đa 1 ảnh hoá đơn JPG / PNG ≤ 5MB vào giao dịch; sai định dạng hoặc quá dung lượng thì báo MSG-06. Ảnh chỉ được lưu, không gửi cho dịch vụ AI. | F1.06 | Could | Kiểm thử | Discovery mục 3, 8 |
 | FR-15 | Nếu người dùng bấm "Lưu" khi chưa chọn danh mục, thì hệ thống phải báo MSG-03 và không lưu. Danh mục phải cùng loại với giao dịch. | F1.07 | Must | Kiểm thử | BR-02, DEC-02 |
 | FR-16 | Khi người dùng đổi loại Thu ↔ Chi sau khi đã chọn danh mục, hệ thống phải bỏ chọn danh mục để người dùng chọn lại. | F1.07 | Must | Kiểm thử | BR-08 |
@@ -155,6 +155,7 @@ Không có FR cho F1.13, F1.14, F1.15 (mức Won't).
 | BR-16 | Xoá danh mục tự tạo đang dùng → chuyển giao dịch và mẫu định kỳ sang danh mục khác | FR-20 | Discovery mục 6 |
 | BR-17 | Giới hạn: 50 danh mục tự tạo, 20 định kỳ, 200 giao dịch / ngày | FR-08, FR-19, FR-24 | Discovery mục 6 |
 | BR-18 | Xoá mẫu định kỳ: hỏi xác nhận; giữ các giao dịch đã ghi; huỷ lần đang "Chờ xác nhận" | FR-27 | SRS — BA chốt khi viết SRS |
+| BR-19 | Sửa / xoá giao dịch do định kỳ tạo ra chỉ tác động tới đúng giao dịch đó, không đổi mẫu định kỳ | FR-12, FR-13 | SRS — BA chốt khi rà soát SRS |
 
 BR-03 áp dụng ở mục 3.2.
 
@@ -227,7 +228,7 @@ Không có FR cho F4.03 (mức Won't, chờ Q-06).
 | NFR-05 | Khả dụng | Lần định kỳ đến hạn được ghi / gửi nhắc trong khoảng 8:00–8:15, kể cả khi máy người dùng tắt hoặc mất mạng (khoảng 15 phút: đề xuất, chờ Q-08). | Kiểm thử | Should | BR-11, Q-08 |
 | NFR-06 | Bảo mật & riêng tư | Giao dịch, danh mục và ảnh hoá đơn chỉ chủ tài khoản xem được. | Kiểm thử | Must | Đề xuất khi viết SRS |
 | NFR-07 | Bảo mật & riêng tư | Thông tin gửi cho dịch vụ AI chỉ gồm những gì cần để đề xuất / trả lời; không gửi ảnh hoá đơn, không gửi tên / email / số điện thoại (phạm vi cụ thể: chờ Q-10). | Xem xét | Must | Discovery mục 3, Q-10 |
-| NFR-08 | Dữ liệu | Giao dịch đã báo lưu thành công không bị mất. | Kiểm thử | Must | Đề xuất khi viết SRS |
+| NFR-08 | Dữ liệu | Sau khi app bị tắt đột ngột hoặc máy khởi động lại, mọi giao dịch đã hiện MSG-10 vẫn còn trong danh sách. | Kiểm thử | Must | Đề xuất khi viết SRS |
 | NFR-09 | Dữ liệu | Dữ liệu được giữ tới khi người dùng xoá tài khoản; xoá tài khoản thì xoá hết dữ liệu trong ≤ 30 ngày (đề xuất, chờ Q-11). | Xem xét | Should | Q-11 |
 | NFR-10 | Dễ dùng | Giao diện tiếng Việt; số tiền hiện theo dạng `1.000.000 đ`. | Xem xét | Must | Project Profile mục 1; định dạng: đề xuất khi viết SRS |
 | NFR-11 | Tương thích | Chạy trên iOS và Android, 3 phiên bản hệ điều hành gần nhất (đề xuất, chờ Q-12). | Kiểm thử | Must | Q-12 |
@@ -296,8 +297,8 @@ F3, F4: chưa có — chờ Discovery Note.
 | F1.01 | FR-01 → FR-08 | BR-04, BR-05, BR-06, BR-07, BR-17 | MSG-01, MSG-02, MSG-04, MSG-05, MSG-08, MSG-10 | — |
 | F1.02 | FR-09 | — | — | — |
 | F1.03 | FR-10, FR-11 | — | MSG-27 | — |
-| F1.04 | FR-12 | BR-05, BR-06, BR-08 | MSG-04, MSG-05, MSG-11 | — |
-| F1.05 | FR-13 | BR-06, BR-09 | MSG-05, MSG-12, MSG-20 | — |
+| F1.04 | FR-12 | BR-05, BR-06, BR-08, BR-19 | MSG-04, MSG-05, MSG-11 | — |
+| F1.05 | FR-13 | BR-06, BR-09, BR-19 | MSG-05, MSG-12, MSG-20 | — |
 | F1.06 | FR-14 | — | MSG-06 | — |
 | F1.07 | FR-15, FR-16, FR-17 | BR-02, BR-08 | MSG-03 | — |
 | F1.08 | FR-18, FR-19, FR-20 | BR-16, BR-17 | MSG-07, MSG-08, MSG-24 | — |
