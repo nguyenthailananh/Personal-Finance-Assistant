@@ -50,7 +50,7 @@ Không dùng trong dự án này: **BPMN** (không có quy trình duyệt nhiề
 | Giai đoạn | Cách vẽ | Lý do |
 |---|---|---|
 | `/feature-discovery`, `/product-scope`, `/feature-list` | **ASCII** trong tài liệu, BA sửa tối đa 3 lần ngay trong chat | Luồng còn đổi nhiều; ASCII sửa nhanh, đọc được ngay trong chat |
-| Bước Diagrams | BA gọi lẻ từng skill theo bộ sơ đồ ở mục 5; khi `/srs` hoàn thiện, tầng sơ đồ của `/srs` gọi **chuỗi**: ghi bản đầu → kiểm tra bằng script → BA xem HTML | Nội dung đã chốt ở các bước trước, chỉ cần chuyển thành sơ đồ chuẩn |
+| Bước Diagrams | BA gọi lẻ từng skill theo bộ sơ đồ ở mục 5, hoặc chọn tầng 2 của `/srs` để gọi **chuỗi**: ghi bản đầu → kiểm tra bằng script → BA xem HTML | Nội dung đã chốt ở các bước trước, chỉ cần chuyển thành sơ đồ chuẩn |
 | `/wireframe` | Cần `{feature}-userflow.md` từ `/diagram-userflow` trước | Biết flow gồm màn nào mới vẽ wireframe đúng phạm vi |
 | `/frd` | Gọi lẻ `/diagram-activity`, `/diagram-sequence`, `/diagram-state` khi một chức năng cần hình riêng | |
 | Sửa một sơ đồ đã có | Gọi **lẻ** skill của loại đó | Sửa tài liệu nguồn không tự vẽ lại sơ đồ |

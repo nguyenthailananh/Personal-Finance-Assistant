@@ -69,7 +69,7 @@ Mỗi bước là một skill; skill sau đọc đầu ra của các bước tr�
 | 4f | [/diagram-state](.claude/skills/diagram-state/SKILL.md) | `/diagram-state <feature>` | Vòng đời trạng thái của một đối tượng (Mermaid) | Product Scope, Feature List, luồng Discovery | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
 | 4g | [/diagram-erd](.claude/skills/diagram-erd/SKILL.md) | `/diagram-erd <feature>` | Nhóm thông tin được lưu và quan hệ (Mermaid) | Product Scope, Feature List, luồng Discovery | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
 | 4h | [/diagram-userflow](.claude/skills/diagram-userflow/SKILL.md) | `/diagram-userflow <feature>` | Màn hình, chuyển màn, chia flow cho wireframe (Mermaid) | Product Scope, Feature List, luồng Discovery | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
-| 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs` | Đặc tả yêu cầu cho cả sản phẩm (IEEE 29148) | Product Scope, Feature List, Diagrams, Discovery, glossary | [_product/srs/](docs/_product/srs/) | Khung |
+| 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs [module]` | Đặc tả yêu cầu chung cho cả sản phẩm (IEEE 29148): FR theo mẫu "Khi / Nếu", NFR đo được, lỗi & ngoại lệ, truy vết. Chọn 1 lần chạy tới tầng nào (spec · + sơ đồ · + user flow) và module nào viết chi tiết | Product Scope, Feature List, Discovery, sơ đồ, glossary | [_product/srs/](docs/_product/srs/) | Hoàn thiện |
 | 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Wireframe từng màn hình, theo các flow đã chia ở user flow | User flow, SRS | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Khung |
 | 7 | [/user-story](.claude/skills/user-story/SKILL.md) | `/user-story <feature>` | User story + tiêu chí chấp nhận (Given/When/Then) | SRS, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Khung |
 | 8 | [/frd](.claude/skills/frd/SKILL.md) | `/frd <feature>` | Đặc tả chi tiết từng chức năng: trường, kiểm tra, thông báo, xử lý | User Story, Wireframe, SRS, BR, MSG | [{feature}/frd/](docs/expense-tracking/frd/) | Khung |
@@ -110,7 +110,8 @@ Personal-Finance-Assistant/
     ├── feature-list/              ← SKILL.md + feature-list-template.md
     ├── context-diagram/ usecase-diagram/ activity/ activity-swimlane/
     │   sequence/ state/ erd/ user-flow/   ← SKILL.md (mỗi loại sơ đồ 1 skill)
-    └── srs/ wireframe/ user-story/ frd/ test-cases/   ← SKILL.md (khung)
+    ├── srs/                       ← SKILL.md + srs-template.md
+    └── wireframe/ user-story/ frd/ test-cases/   ← SKILL.md (khung)
 ```
 
 | File / thư mục | Vai trò |

@@ -56,7 +56,7 @@ Frontmatter of every document: `type`, `feature`, `status` (`draft → in-review
 | `/diagram-state` | Diagrams | `docs/{feature}/diagrams/{feature}-states.md` | Complete |
 | `/diagram-erd` | Diagrams | `docs/{feature}/diagrams/{feature}-erd.md` | Complete |
 | `/diagram-userflow` | Diagrams | `docs/{feature}/diagrams/{feature}-userflow.md` | Complete |
-| `/srs` | SRS | `docs/_product/srs/` | Skeleton |
+| `/srs` | SRS | `docs/_product/srs/` | Complete |
 | `/wireframe` | Wireframe | `docs/{feature}/wireframes/` | Skeleton |
 | `/user-story` | User Story | `docs/{feature}/userstories/` | Skeleton |
 | `/frd` | FRD | `docs/{feature}/frd/` | Skeleton |
