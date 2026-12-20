@@ -157,7 +157,7 @@ sources:
 | Main flow | FR-09 | US-04 AC-1 |
 | Step 4 | FR-31 | US-16 AC-1 |
 | Step 5 | FR-12 | US-04 AC-2 |
-| 2a | — (BA decided, SRS update needed) | — |
+| 2a | FR-09 (BR-06, SRS error row 22) | — (US-04 update pending) |
 | 3a | FR-09 | US-04 AC-3 |
 | 3b | — (Q-21) | — |
 
@@ -205,7 +205,7 @@ sources:
 | A. Filter | FR-10 | US-05 AC-1 |
 | B. Search | FR-11 | US-06 AC-1 |
 | A4a, B3a | FR-10, FR-11 | US-05 AC-2, US-06 AC-2 |
-| A4b, B2a | — (BA decided, SRS update needed) | — |
+| A4b, B2a | FR-10, FR-11 (BR-06, SRS error row 22) | — (US-05, US-06 update pending) |
 
 ### 3.4 F1.04 — Edit a transaction
 
@@ -641,7 +641,7 @@ The cycle is only **every 1** day / week / month / year; there is no end date �
 | B1a, B3a | FR-29, FR-31 | US-16 AC-6 |
 | C. Record | FR-30 | US-16 AC-2 |
 | C2a | FR-30 | US-16 AC-3 |
-| C2b | — (BA decided, SRS, user flow, US-16 update needed) | — |
+| C2b | FR-44 | — (US-16 update pending) |
 | C2c | FR-31 | US-16 AC-4 |
 | C2d | FR-30 | US-16 AC-7, AC-8 |
 | C3a | FR-30 | US-16 AC-9 |
@@ -689,7 +689,7 @@ The cycle is only **every 1** day / week / month / year; there is no end date �
 | Main flow | FR-33 | US-17 AC-1, AC-2 |
 | 1a | FR-33 | US-17 AC-3 |
 | 4a | FR-34 | US-17 AC-4 |
-| 5a | — (BA decided, SRS update needed) | — |
+| 5a | FR-33, FR-34 | — (US-17 update pending) |
 | 6a, 6b | FR-33 | US-17 AC-2 |
 
 ## 4. Data
@@ -820,6 +820,7 @@ MSG-09 belongs to AI Chatbot; MSG-25 waits for Q-01 — not used in this FRD.
 | FR-33 | F2.01 | US-17 AC-1 → AC-3 | SCR-03 | |
 | FR-34 | F2.01 4a | US-17 AC-4 | SCR-03 | |
 | FR-35 | — | — | — | F2.02 `[detail later]` |
+| FR-44 | F1.11 C2b | — | SCR-09, SCR-02 | US-16 has no AC yet |
 
 Every SCR of the user flow (SCR-01 → SCR-09) appears in ≥ 1 step. SRS section 3.1 error row 14 (MSG-25) has no branch — waits for Q-01.
 
@@ -835,13 +836,13 @@ Every SCR of the user flow (SCR-01 → SCR-09) appears in ≥ 1 step. SRS sectio
 
 **Updates needed in other documents** (decided by the BA while writing the FRD 2026-12-20; to be applied when running the matching skill):
 
-| # | Content | Document | Function |
-|---|---|---|---|
-| 1 | No network when opening the list / filtering / searching → MSG-05 with "Thử lại" (Retry), no stale data shown | SRS (error row 5, FR-09 → FR-11), user stories US-04 → US-06 | F1.02, F1.03 |
-| 2 | Note search covers all months, keeping the active type / category filter | SRS FR-11, US-06 | F1.03 |
-| 3 | A category's type is chosen only at creation; duplicate name check is case-insensitive, ignores leading / trailing spaces, accent-sensitive; icons come from the built-in set, default generic icon | SRS FR-18, FR-22 | F1.08, F1.09 |
-| 4 | The AI suggestion must be a visible, same-type category; invalid → handled as an error (MSG-21) | SRS FR-33, FR-34, US-17 | F2.01 |
-| 5 | Recurring occurrence gets a "Cancelled" state (BR-18) | ERD (`/diagram-erd`), SRS section 5 | F1.10, F1.11 |
-| 6 | `{tên}` in MSG-22 / MSG-23 = template note, else category name | SRS section 7 | F1.11 |
-| 7 | SCR-09 offers editing the details before recording (date stays = due date) | SRS FR-30, user flow (new transition SCR-09 → SCR-02), US-16 | F1.11 |
-| 8 | Cycle is only "every 1" day / week / month / year, no end date; weekly by weekday, monthly by day of the start date; templates have no photo | SRS FR-23 | F1.10 |
+| # | Content | Updated | Still to update | Function |
+|---|---|---|---|---|
+| 1 | No network when opening the list / filtering / searching → MSG-05 with "Thử lại" (Retry), no stale data shown | SRS BR-06, error row 22 | User stories US-04 → US-06 | F1.02, F1.03 |
+| 2 | Note search covers all months, keeping the active type / category filter | SRS FR-11 | US-06 | F1.03 |
+| 3 | A category's type is chosen only at creation; duplicate name check is case-insensitive, ignores leading / trailing spaces, accent-sensitive; icons come from the built-in set, default generic icon | SRS FR-18 | — | F1.08, F1.09 |
+| 4 | The AI suggestion must be a visible, same-type category; invalid → handled as an error (MSG-21) | SRS FR-33, FR-34, error row 9 | US-17 | F2.01 |
+| 5 | Recurring occurrence gets a "Cancelled" state (BR-18) | ERD, SRS sections 1.4, 5, BR-18, FR-27 | — | F1.10, F1.11 |
+| 6 | `{tên}` in MSG-22 / MSG-23 = template note, else category name | SRS section 7 | — | F1.11 |
+| 7 | SCR-09 offers editing the details before recording (date stays = due date) | SRS FR-44 | User flow (new transition SCR-09 → SCR-02), US-16 | F1.11 |
+| 8 | Cycle is only "every 1" day / week / month / year, no end date; weekly by weekday, monthly by day of the start date; templates have no photo | SRS FR-23, BR-10, section 5; ERD | — | F1.10 |

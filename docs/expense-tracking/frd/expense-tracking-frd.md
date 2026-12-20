@@ -155,7 +155,7 @@ sources:
 | Luồng chính | FR-09 | US-04 AC-1 |
 | Bước 4 | FR-31 | US-16 AC-1 |
 | Bước 5 | FR-12 | US-04 AC-2 |
-| 2a | — (BA chốt, cần cập nhật SRS) | — |
+| 2a | FR-09 (BR-06, SRS dòng lỗi 22) | — (chờ cập nhật US-04) |
 | 3a | FR-09 | US-04 AC-3 |
 | 3b | — (Q-21) | — |
 
@@ -203,7 +203,7 @@ sources:
 | A. Lọc | FR-10 | US-05 AC-1 |
 | B. Tìm | FR-11 | US-06 AC-1 |
 | A4a, B3a | FR-10, FR-11 | US-05 AC-2, US-06 AC-2 |
-| A4b, B2a | — (BA chốt, cần cập nhật SRS) | — |
+| A4b, B2a | FR-10, FR-11 (BR-06, SRS dòng lỗi 22) | — (chờ cập nhật US-05, US-06) |
 
 ### 3.4 F1.04 — Sửa giao dịch
 
@@ -639,7 +639,7 @@ Chỗ `{tên}` trong MSG-22 / MSG-23 là ghi chú của mẫu (hoặc của lầ
 | B1a, B3a | FR-29, FR-31 | US-16 AC-6 |
 | C. Ghi nhận | FR-30 | US-16 AC-2 |
 | C2a | FR-30 | US-16 AC-3 |
-| C2b | — (BA chốt, cần cập nhật SRS, user flow, US-16) | — |
+| C2b | FR-44 | — (chờ cập nhật US-16) |
 | C2c | FR-31 | US-16 AC-4 |
 | C2d | FR-30 | US-16 AC-7, AC-8 |
 | C3a | FR-30 | US-16 AC-9 |
@@ -687,7 +687,7 @@ Chỗ `{tên}` trong MSG-22 / MSG-23 là ghi chú của mẫu (hoặc của lầ
 | Luồng chính | FR-33 | US-17 AC-1, AC-2 |
 | 1a | FR-33 | US-17 AC-3 |
 | 4a | FR-34 | US-17 AC-4 |
-| 5a | — (BA chốt, cần cập nhật SRS) | — |
+| 5a | FR-33, FR-34 | — (chờ cập nhật US-17) |
 | 6a, 6b | FR-33 | US-17 AC-2 |
 
 ## 4. Dữ liệu
@@ -818,6 +818,7 @@ MSG-09 thuộc AI Chatbot; MSG-25 chờ Q-01 — không dùng trong FRD này.
 | FR-33 | F2.01 | US-17 AC-1 → AC-3 | SCR-03 | |
 | FR-34 | F2.01 4a | US-17 AC-4 | SCR-03 | |
 | FR-35 | — | — | — | F2.02 `[chi tiết hoá sau]` |
+| FR-44 | F1.11 C2b | — | SCR-09, SCR-02 | US-16 chưa có AC |
 
 Mọi SCR của user flow (SCR-01 → SCR-09) xuất hiện ở ≥ 1 bước. SRS mục 3.1 dòng lỗi 14 (MSG-25) không có nhánh — chờ Q-01.
 
@@ -833,13 +834,13 @@ Mọi SCR của user flow (SCR-01 → SCR-09) xuất hiện ở ≥ 1 bước. S
 
 **Cần cập nhật tài liệu khác** (BA chốt khi viết FRD 2026-12-20; cập nhật ở lần chạy skill tương ứng):
 
-| # | Nội dung | Tài liệu | Chức năng |
-|---|---|---|---|
-| 1 | Mất mạng khi mở danh sách / lọc / tìm → MSG-05 kèm "Thử lại", không hiện dữ liệu cũ | SRS (dòng lỗi 5, FR-09 → FR-11), user story US-04 → US-06 | F1.02, F1.03 |
-| 2 | Tìm theo ghi chú trên mọi tháng, giữ điều kiện loại / danh mục đang lọc | SRS FR-11, US-06 | F1.03 |
-| 3 | Loại của danh mục chỉ chọn lúc tạo; so trùng tên không phân biệt hoa thường, bỏ khoảng trắng đầu / cuối, có phân biệt dấu; biểu tượng chọn trong bộ có sẵn, mặc định biểu tượng chung | SRS FR-18, FR-22 | F1.08, F1.09 |
-| 4 | Đề xuất AI chỉ là danh mục đang hiện, cùng loại; không hợp lệ → xử lý như lỗi (MSG-21) | SRS FR-33, FR-34, US-17 | F2.01 |
-| 5 | Lần định kỳ thêm trạng thái "Đã huỷ" (BR-18) | ERD (`/diagram-erd`), SRS mục 5 | F1.10, F1.11 |
-| 6 | `{tên}` trong MSG-22 / MSG-23 = ghi chú của mẫu, trống thì tên danh mục | SRS mục 7 | F1.11 |
-| 7 | Ở SCR-09 có cách sửa thông tin rồi mới ghi (ngày giữ = ngày đến hạn) | SRS FR-30, user flow (thêm chuyển màn SCR-09 → SCR-02), US-16 | F1.11 |
-| 8 | Chu kỳ chỉ "mỗi 1" ngày / tuần / tháng / năm, không có ngày kết thúc; tuần theo thứ, tháng theo ngày của ngày bắt đầu; mẫu không có ảnh | SRS FR-23 | F1.10 |
+| # | Nội dung | Đã cập nhật | Còn phải cập nhật | Chức năng |
+|---|---|---|---|---|
+| 1 | Mất mạng khi mở danh sách / lọc / tìm → MSG-05 kèm "Thử lại", không hiện dữ liệu cũ | SRS BR-06, dòng lỗi 22 | User story US-04 → US-06 | F1.02, F1.03 |
+| 2 | Tìm theo ghi chú trên mọi tháng, giữ điều kiện loại / danh mục đang lọc | SRS FR-11 | US-06 | F1.03 |
+| 3 | Loại của danh mục chỉ chọn lúc tạo; so trùng tên không phân biệt hoa thường, bỏ khoảng trắng đầu / cuối, có phân biệt dấu; biểu tượng chọn trong bộ có sẵn, mặc định biểu tượng chung | SRS FR-18 | — | F1.08, F1.09 |
+| 4 | Đề xuất AI chỉ là danh mục đang hiện, cùng loại; không hợp lệ → xử lý như lỗi (MSG-21) | SRS FR-33, FR-34, dòng lỗi 9 | US-17 | F2.01 |
+| 5 | Lần định kỳ thêm trạng thái "Đã huỷ" (BR-18) | ERD, SRS mục 1.4, 5, BR-18, FR-27 | — | F1.10, F1.11 |
+| 6 | `{tên}` trong MSG-22 / MSG-23 = ghi chú của mẫu, trống thì tên danh mục | SRS mục 7 | — | F1.11 |
+| 7 | Ở SCR-09 có cách sửa thông tin rồi mới ghi (ngày giữ = ngày đến hạn) | SRS FR-44 | User flow (thêm chuyển màn SCR-09 → SCR-02), US-16 | F1.11 |
+| 8 | Chu kỳ chỉ "mỗi 1" ngày / tuần / tháng / năm, không có ngày kết thúc; tuần theo thứ, tháng theo ngày của ngày bắt đầu; mẫu không có ảnh | SRS FR-23, BR-10, mục 5; ERD | — | F1.10 |

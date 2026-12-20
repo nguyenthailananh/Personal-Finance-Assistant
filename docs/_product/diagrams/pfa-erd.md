@@ -60,14 +60,14 @@ erDiagram
         string hien_thi "ẩn hoặc hiện"
     }
     MAU_DINH_KY {
-        string chu_ky "ngày, tuần, tháng, năm"
+        string chu_ky "mỗi 1 ngày, tuần, tháng, năm"
         string che_do "Tự động hoặc Nhắc xác nhận (BR-10)"
         date ngay_bat_dau
         int so_tien
     }
     LAN_DINH_KY {
         date ngay_den_han "29 đến 31 lùi về cuối tháng (BR-12)"
-        string trang_thai "Chưa đến hạn, Chờ xác nhận, Đã ghi, Bỏ qua"
+        string trang_thai "Chưa đến hạn, Chờ xác nhận, Đã ghi, Bỏ qua, Đã huỷ"
     }
     NGAN_SACH {
         string thang "giả định, chờ Q-05"
@@ -85,8 +85,8 @@ erDiagram
 | 1 | Tài khoản | Người dùng đã đăng ký; mọi thông tin khác thuộc 1 tài khoản; các giới hạn tính theo tài khoản | Đăng nhập (Q-01) | Mọi module | BR-01, BR-17, DEC-08, Q-01 |
 | 2 | Giao dịch | 1 khoản thu / chi; có đúng 1 danh mục cùng loại; kèm nguồn danh mục; ảnh hoá đơn (≤ 1) | F1 | F2 (học), F3 (báo cáo), F4 (trả lời) | BR-02, BR-04, BR-05, BR-07, BR-17 |
 | 3 | Danh mục | Mỗi tài khoản có bộ riêng: bộ mặc định (10 Chi, 5 Thu) tạo sẵn khi đăng ký + tối đa 50 danh mục tự tạo | F1 | F2, F3 | BR-15, BR-16, BR-17, DEC-09 |
-| 4 | Mẫu giao dịch định kỳ | Thông tin giao dịch mẫu + chu kỳ + chế độ; tối đa 20 / tài khoản | F1 | F1 | BR-10, BR-12, BR-13, BR-17, BR-18 |
-| 5 | Lần định kỳ | Mỗi lần đến hạn của 1 mẫu; "Đã ghi" tạo ra 1 giao dịch | F1 | F1 | BR-11, BR-14, BR-19 |
+| 4 | Mẫu giao dịch định kỳ | Thông tin giao dịch mẫu (không có ảnh) + chu kỳ mỗi 1 ngày / tuần / tháng / năm, không có ngày kết thúc + chế độ; tối đa 20 / tài khoản | F1 | F1 | BR-10, BR-12, BR-13, BR-17, BR-18 |
+| 5 | Lần định kỳ | Mỗi lần đến hạn của 1 mẫu; "Đã ghi" tạo ra 1 giao dịch; lần đang "Chờ xác nhận" chuyển sang "Đã huỷ" khi mẫu bị xoá | F1 | F1 | BR-11, BR-14, BR-18, BR-19 |
 | 6 | Ngân sách | Hạn mức chi theo danh mục / tháng `[giả định]` | F3 | F3, F4 | F3.04, Q-05 |
 | 7 | Tin nhắn chat | Câu hỏi và câu trả lời của chatbot, lưu theo tài khoản để xem lại; giữ tới khi xoá tài khoản (NFR-09) | F4 | F4 | F4.01, F4.02, FR-43, NFR-09 |
 

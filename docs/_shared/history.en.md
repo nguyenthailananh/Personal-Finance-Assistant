@@ -60,3 +60,5 @@
 | 2026-12-20 | Create / rewrite | `docs/expense-tracking/diagrams/expense-tracking-states.md` | @nguyenthailananh |  |
 | 2026-12-20 | Edit | `docs/expense-tracking/frd/expense-tracking-frd.md` | @nguyenthailananh |  |
 | 2026-12-20 | Edit | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
+| 2026-12-20 | Edit | `docs/_product/diagrams/pfa-erd.md` | @nguyenthailananh |  |
+| 2026-12-20 | Edit | `docs/expense-tracking/frd/expense-tracking-frd.md` | @nguyenthailananh |  |

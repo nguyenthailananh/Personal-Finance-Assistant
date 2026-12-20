@@ -62,14 +62,14 @@ erDiagram
         string hien_thi "hidden or shown"
     }
     MAU_DINH_KY {
-        string chu_ky "day, week, month, year"
+        string chu_ky "every 1 day, week, month, year"
         string che_do "Automatic or Remind to confirm (BR-10)"
         date ngay_bat_dau "start date"
         int so_tien "amount"
     }
     LAN_DINH_KY {
         date ngay_den_han "29 to 31 moves to month end (BR-12)"
-        string trang_thai "Not yet due, Awaiting, Recorded, Skipped"
+        string trang_thai "Not yet due, Awaiting, Recorded, Skipped, Cancelled"
     }
     NGAN_SACH {
         string thang "assumption, awaits Q-05"
@@ -89,8 +89,8 @@ Entity and attribute codes stay in Vietnamese without diacritics (same as the VI
 | 1 | Account (`TAI_KHOAN`) | A registered user; all other information belongs to 1 account; limits are per account | Login (Q-01) | All modules | BR-01, BR-17, DEC-08, Q-01 |
 | 2 | Transaction (`GIAO_DICH`) | 1 income / expense; exactly 1 category of the same type; with category source; receipt photo (≤ 1) | F1 | F2 (learning), F3 (reports), F4 (answers) | BR-02, BR-04, BR-05, BR-07, BR-17 |
 | 3 | Category (`DANH_MUC`) | Each account has its own set: the default set (10 Expense, 5 Income) created at sign-up + up to 50 custom categories | F1 | F2, F3 | BR-15, BR-16, BR-17, DEC-09 |
-| 4 | Recurring template (`MAU_DINH_KY`) | Template transaction details + cycle + mode; up to 20 per account | F1 | F1 | BR-10, BR-12, BR-13, BR-17, BR-18 |
-| 5 | Recurring occurrence (`LAN_DINH_KY`) | Each due date of a template; "Recorded" creates 1 transaction | F1 | F1 | BR-11, BR-14, BR-19 |
+| 4 | Recurring template (`MAU_DINH_KY`) | Template transaction details (no photo) + cycle every 1 day / week / month / year, no end date + mode; up to 20 per account | F1 | F1 | BR-10, BR-12, BR-13, BR-17, BR-18 |
+| 5 | Recurring occurrence (`LAN_DINH_KY`) | Each due date of a template; "Recorded" creates 1 transaction; an occurrence "Awaiting confirmation" moves to "Cancelled" when the template is deleted | F1 | F1 | BR-11, BR-14, BR-18, BR-19 |
 | 6 | Budget (`NGAN_SACH`) | Spending limit per category / month `[assumption]` | F3 | F3, F4 | F3.04, Q-05 |
 | 7 | Chat message (`TIN_NHAN_CHAT`) | Chatbot questions and answers, stored per account for review; kept until the account is deleted (NFR-09) | F4 | F4 | F4.01, F4.02, FR-43, NFR-09 |
 
