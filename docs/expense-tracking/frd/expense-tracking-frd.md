@@ -24,7 +24,7 @@ sources:
 
 | F | Chức năng | Tác nhân | Kích hoạt | FR | US | SCR | Sơ đồ |
 |---|---|---|---|---|---|---|---|
-| F1.01 | Thêm giao dịch | Người dùng | Bấm "+" | FR-01 → FR-08 | US-01 | SCR-01, SCR-02 | — |
+| F1.01 | Thêm giao dịch | Người dùng | Bấm "+" | FR-01 → FR-08 | US-01 | SCR-01, SCR-02 | [Activity](../diagrams/expense-tracking-flows.md#1-f101-thêm-giao-dịch) |
 | F1.02 | Xem danh sách giao dịch | Người dùng | Mở tab Giao dịch | FR-09 | US-04 | SCR-01 | — |
 | F1.03 | Lọc, tìm giao dịch | Người dùng | Bấm nút lọc / gõ ô tìm | FR-10, FR-11 | US-05, US-06 | SCR-01, SCR-05 | — |
 | F1.04 | Sửa giao dịch | Người dùng | Bấm vào một giao dịch | FR-12 | US-07, US-04 | SCR-01, SCR-02, SCR-03 | — |
@@ -33,9 +33,9 @@ sources:
 | F1.07 | Chọn danh mục | Người dùng | Mở ô danh mục | FR-15, FR-16, FR-17 | US-02 | SCR-02, SCR-03, SCR-08 | — |
 | F1.08 | Danh mục tự tạo | Người dùng | Tạo / sửa / xoá ở SCR-06, tạo nhanh ở SCR-03 | FR-18, FR-19, FR-20 | US-09, US-10 | SCR-03, SCR-04, SCR-06 | — |
 | F1.09 | Danh mục mặc định | App, Người dùng | Tạo tài khoản / mở danh mục mặc định ở SCR-06 | FR-21, FR-22 | US-02, US-11 | SCR-04, SCR-06 | — |
-| F1.10 | Giao dịch định kỳ (tạo / sửa / xoá mẫu) | Người dùng | Bấm "Tạo mới" / bấm vào một mẫu ở SCR-07 | FR-23 → FR-27 | US-12, US-13, US-14 | SCR-07, SCR-08, SCR-03 | — |
-| F1.11 | Ghi / nhắc giao dịch định kỳ | Hệ thống (lịch tự động), Dịch vụ thông báo đẩy, Người dùng | 8:00 ngày đến hạn | FR-25, FR-28 → FR-31 | US-15, US-16 | SCR-01, SCR-09, SCR-02 | — |
-| F2.01 | Đề xuất danh mục *(module AI Categorization)* | Người dùng, App, Dịch vụ AI | Mở ô danh mục đang trống | FR-33, FR-34 | US-17 | SCR-03 | — |
+| F1.10 | Giao dịch định kỳ (tạo / sửa / xoá mẫu) | Người dùng | Bấm "Tạo mới" / bấm vào một mẫu ở SCR-07 | FR-23 → FR-27 | US-12, US-13, US-14 | SCR-07, SCR-08, SCR-03 | [State](../diagrams/expense-tracking-states.md#1-lần-định-kỳ) |
+| F1.11 | Ghi / nhắc giao dịch định kỳ | Hệ thống (lịch tự động), Dịch vụ thông báo đẩy, Người dùng | 8:00 ngày đến hạn | FR-25, FR-28 → FR-31 | US-15, US-16 | SCR-01, SCR-09, SCR-02 | [Swimlane](../diagrams/expense-tracking-flows.md#3-f111-ghi--nhắc-giao-dịch-định-kỳ) · [State](../diagrams/expense-tracking-states.md#1-lần-định-kỳ) |
+| F2.01 | Đề xuất danh mục *(module AI Categorization)* | Người dùng, App, Dịch vụ AI | Mở ô danh mục đang trống | FR-33, FR-34 | US-17 | SCR-03 | [Sequence](../diagrams/expense-tracking-flows.md#2-f201-đề-xuất-danh-mục) |
 
 ## 3. Đặc tả chức năng
 
@@ -97,7 +97,7 @@ sources:
 
 **Quy tắc:** BR-02 — danh mục bắt buộc, cùng loại · BR-04 — ghi nguồn danh mục · BR-05 — ngày không ở tương lai · BR-06 — phải có mạng mới lưu · BR-07 — bấm Lưu nhiều lần chỉ tạo 1 · BR-08 — đổi loại bỏ chọn danh mục · BR-17 — 200 giao dịch / ngày
 
-**Sơ đồ:** —
+**Sơ đồ:** [Activity — F1.01 Thêm giao dịch](../diagrams/expense-tracking-flows.md#1-f101-thêm-giao-dịch) ([HTML](../diagrams/expense-tracking-flows.html))
 
 **Truy vết**
 
@@ -550,7 +550,7 @@ Chu kỳ chỉ có kiểu **mỗi 1** ngày / tuần / tháng / năm; không có
 
 **Quy tắc:** BR-06 · BR-10 — chu kỳ, chế độ · BR-12 — ngày 29–31 · BR-13 — sửa chỉ lần này / các lần sau, không sửa lần đã ghi · BR-17 — 20 mẫu · BR-18 — xoá mẫu giữ giao dịch đã ghi, huỷ lần đang chờ
 
-**Sơ đồ:** —
+**Sơ đồ:** [State — Lần định kỳ](../diagrams/expense-tracking-states.md#1-lần-định-kỳ) ([HTML](../diagrams/expense-tracking-states.html))
 
 **Truy vết**
 
@@ -624,7 +624,7 @@ Chỗ `{tên}` trong MSG-22 / MSG-23 là ghi chú của mẫu (hoặc của lầ
 
 **Quy tắc:** BR-06 · BR-11 — 8:00 qua thông báo đẩy · BR-12 · BR-14 — lần chờ không tự huỷ, ghi muộn vẫn theo ngày đến hạn · BR-17 — giao dịch do định kỳ ghi không tính giới hạn 200 · BR-18
 
-**Sơ đồ:** —
+**Sơ đồ:** [Swimlane — F1.11 Ghi / nhắc giao dịch định kỳ](../diagrams/expense-tracking-flows.md#3-f111-ghi--nhắc-giao-dịch-định-kỳ) · [State — Lần định kỳ](../diagrams/expense-tracking-states.md#1-lần-định-kỳ) ([HTML](../diagrams/expense-tracking-flows.html))
 
 **Truy vết**
 
@@ -678,7 +678,7 @@ Chỗ `{tên}` trong MSG-22 / MSG-23 là ghi chú của mẫu (hoặc của lầ
 
 **Quy tắc:** BR-03 — đề xuất khi ô trống, 1 đề xuất, chờ tối đa 3 giây · BR-04 — nguồn danh mục
 
-**Sơ đồ:** —
+**Sơ đồ:** [Sequence — F2.01 Đề xuất danh mục](../diagrams/expense-tracking-flows.md#2-f201-đề-xuất-danh-mục) ([HTML](../diagrams/expense-tracking-flows.html))
 
 **Truy vết**
 

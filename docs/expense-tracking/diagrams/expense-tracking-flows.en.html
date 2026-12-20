@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Tracking — Flows</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}
+header{background:#fff;border-bottom:1px solid #d0d7de;padding:16px 32px}
+h1{font-size:22px;margin:0 0 6px}.meta{font-size:13px;color:#57606a}.meta span+span:before{content:" · "}
+main{padding:16px 32px 48px;max-width:1400px}
+section{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:16px 20px;margin:16px 0}
+h2{font-size:17px;margin:0 0 12px}
+.diagram{overflow:auto;text-align:center}.diagram img,.diagram svg{max-width:100%;height:auto}
+.mermaid-src{white-space:pre;font-family:monospace;color:#999;text-align:left}
+.error{color:#cf222e;background:#ffebe9;border:1px solid #ff8182;border-radius:6px;padding:10px;text-align:left;white-space:pre-wrap;font-family:monospace}
+.hint{font-size:12px;color:#57606a}
+details{margin-top:12px;font-size:13px}pre{background:#f6f8fa;padding:12px;overflow:auto;border-radius:6px}
+footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
+.bpmn-c{border:1px solid #eaeef2;border-radius:6px;background:#fff;position:relative}
+.bpmn-dl{font-size:13px;padding:6px 12px;border:1px solid #d0d7de;border-radius:6px;background:#f6f8fa;cursor:pointer}
+</style>
+</head>
+<body>
+<header><h1>Expense Tracking — Flows</h1><div class="meta"><span>Source: <a href="expense-tracking-flows.en.md">expense-tracking-flows.en.md</a></span><span>Status: draft</span><span>Updated: 2026-12-20</span><span><a href="expense-tracking-flows.html">Tiếng Việt</a></span></div></header>
+<main>
+<section>
+<h2>1. F1.01 Add a transaction</h2>
+<div class="diagram mermaid-src" data-i="0">flowchart TD
+    S([&quot;Tap + on SCR-01&quot;])
+    A[&quot;Open SCR-02&lt;br/&gt;type Expense, date today&quot;]
+    B[&quot;Enter type, amount,&lt;br/&gt;date, note, photo&quot;]
+    C[&quot;Choose category&lt;br/&gt;(F1.07, F2.01)&quot;]
+    D[&quot;Tap Save (BR-07)&quot;]
+    V1{&quot;Amount, date&lt;br/&gt;valid?&quot;}
+    E1[&quot;Show MSG-01, MSG-02&lt;br/&gt;or MSG-04&quot;]
+    V2{&quot;Category chosen?&quot;}
+    E2[&quot;Show MSG-03&quot;]
+    V3{&quot;Under 200 transactions&lt;br/&gt;today? (BR-17)&quot;}
+    E3([&quot;Show MSG-08, not saved&quot;])
+    V4{&quot;Network? (BR-06)&quot;}
+    E4[&quot;Show MSG-05, keep form&quot;]
+    F[&quot;Save transaction&lt;br/&gt;and category source&quot;]
+    G[&quot;Show MSG-10&quot;]
+    V5{&quot;User chooses?&quot;}
+    H([&quot;Back to SCR-01&lt;br/&gt;monthly totals updated&quot;])
+
+    S --&gt; A
+    A --&gt; B
+    B --&gt; C
+    C --&gt; D
+    D --&gt; V1
+    V1 --&gt;|&quot;No&quot;| E1
+    E1 --&gt; B
+    V1 --&gt;|&quot;Yes&quot;| V2
+    V2 --&gt;|&quot;No&quot;| E2
+    E2 --&gt; C
+    V2 --&gt;|&quot;Yes&quot;| V3
+    V3 --&gt;|&quot;No&quot;| E3
+    V3 --&gt;|&quot;Yes&quot;| V4
+    V4 --&gt;|&quot;No&quot;| E4
+    E4 --&gt; D
+    V4 --&gt;|&quot;Yes&quot;| F
+    F --&gt; G
+    G --&gt; V5
+    V5 --&gt;|&quot;Add another&quot;| A
+    V5 --&gt;|&quot;Back to list&quot;| H</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    S([&quot;Tap + on SCR-01&quot;])
+    A[&quot;Open SCR-02&lt;br/&gt;type Expense, date today&quot;]
+    B[&quot;Enter type, amount,&lt;br/&gt;date, note, photo&quot;]
+    C[&quot;Choose category&lt;br/&gt;(F1.07, F2.01)&quot;]
+    D[&quot;Tap Save (BR-07)&quot;]
+    V1{&quot;Amount, date&lt;br/&gt;valid?&quot;}
+    E1[&quot;Show MSG-01, MSG-02&lt;br/&gt;or MSG-04&quot;]
+    V2{&quot;Category chosen?&quot;}
+    E2[&quot;Show MSG-03&quot;]
+    V3{&quot;Under 200 transactions&lt;br/&gt;today? (BR-17)&quot;}
+    E3([&quot;Show MSG-08, not saved&quot;])
+    V4{&quot;Network? (BR-06)&quot;}
+    E4[&quot;Show MSG-05, keep form&quot;]
+    F[&quot;Save transaction&lt;br/&gt;and category source&quot;]
+    G[&quot;Show MSG-10&quot;]
+    V5{&quot;User chooses?&quot;}
+    H([&quot;Back to SCR-01&lt;br/&gt;monthly totals updated&quot;])
+
+    S --&gt; A
+    A --&gt; B
+    B --&gt; C
+    C --&gt; D
+    D --&gt; V1
+    V1 --&gt;|&quot;No&quot;| E1
+    E1 --&gt; B
+    V1 --&gt;|&quot;Yes&quot;| V2
+    V2 --&gt;|&quot;No&quot;| E2
+    E2 --&gt; C
+    V2 --&gt;|&quot;Yes&quot;| V3
+    V3 --&gt;|&quot;No&quot;| E3
+    V3 --&gt;|&quot;Yes&quot;| V4
+    V4 --&gt;|&quot;No&quot;| E4
+    E4 --&gt; D
+    V4 --&gt;|&quot;Yes&quot;| F
+    F --&gt; G
+    G --&gt; V5
+    V5 --&gt;|&quot;Add another&quot;| A
+    V5 --&gt;|&quot;Back to list&quot;| H</code></pre></details>
+</section>
+<section>
+<h2>2. F2.01 Category suggestion</h2>
+<div class="diagram mermaid-src" data-i="1">sequenceDiagram
+    participant U as User
+    participant A as App
+    participant AI as AI service
+    U-&gt;&gt;A: Open the category field
+    alt Field already has a category (BR-03)
+        A--&gt;&gt;U: SCR-03 with the list only
+    else Field is empty
+        A-&gt;&gt;AI: Send type, amount, note (NFR-07)
+        A--&gt;&gt;U: Open SCR-03 with the list, wait for suggestion
+        alt Answer within 3 seconds (BR-03)
+            AI--&gt;&gt;A: 1 suggested category
+            alt Visible and same type
+                A--&gt;&gt;U: Show suggestion at the top
+            else Invalid
+                A--&gt;&gt;U: Show MSG-21
+            end
+        else Over 3 seconds or error (FR-34)
+            A--&gt;&gt;U: Show MSG-21, ignore late answer
+        end
+    end
+    alt Keep suggestion
+        U-&gt;&gt;A: Pick the suggested category
+        A--&gt;&gt;U: Fill field, source &quot;Kept suggestion&quot;
+    else Pick another existing category
+        U-&gt;&gt;A: Pick a category
+        A--&gt;&gt;U: Fill field, source &quot;Picked&quot;
+    else Create a new category (F1.08)
+        U-&gt;&gt;A: Create and save a new category
+        A--&gt;&gt;U: Fill field, source &quot;Newly created&quot;
+    end</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>sequenceDiagram
+    participant U as User
+    participant A as App
+    participant AI as AI service
+    U-&gt;&gt;A: Open the category field
+    alt Field already has a category (BR-03)
+        A--&gt;&gt;U: SCR-03 with the list only
+    else Field is empty
+        A-&gt;&gt;AI: Send type, amount, note (NFR-07)
+        A--&gt;&gt;U: Open SCR-03 with the list, wait for suggestion
+        alt Answer within 3 seconds (BR-03)
+            AI--&gt;&gt;A: 1 suggested category
+            alt Visible and same type
+                A--&gt;&gt;U: Show suggestion at the top
+            else Invalid
+                A--&gt;&gt;U: Show MSG-21
+            end
+        else Over 3 seconds or error (FR-34)
+            A--&gt;&gt;U: Show MSG-21, ignore late answer
+        end
+    end
+    alt Keep suggestion
+        U-&gt;&gt;A: Pick the suggested category
+        A--&gt;&gt;U: Fill field, source &quot;Kept suggestion&quot;
+    else Pick another existing category
+        U-&gt;&gt;A: Pick a category
+        A--&gt;&gt;U: Fill field, source &quot;Picked&quot;
+    else Create a new category (F1.08)
+        U-&gt;&gt;A: Create and save a new category
+        A--&gt;&gt;U: Fill field, source &quot;Newly created&quot;
+    end</code></pre></details>
+</section>
+<section>
+<h2>3. F1.11 Record / remind recurring transactions</h2>
+<div class="diagram"><img alt="3. F1.11 Record / remind recurring transactions" src="https://www.plantuml.com/plantuml/svg/bLJBRjim4BphAnRknGBardRg88bH9AxHzDIaYD93ZmovYWXBf41IKGtuLt8eUkwfj_IOBycVT4bPZlD2MmCs8MjsPcSVFBAE6LUNHMGNKbNCi19ipeHkfBg4Z1KMjzxCZD7DN1VQmAj9-4IhT6aTbj2tF4TH5sZYLHH8euEzW-4Gj0AN8uYQlinX0fNa2z2SryQWucZ3AwS5MquZcK7_7Ckg82IKMk1XxACLz6UrqoLpaiSHmC7Se4SumvHbt4cjai0ExpP2q3y-6uptuYdXbQPd8ozpHmy0gPD50GQvDi92u_bzYfoYBhLPWhIGIo5G1JIP7PEFBIsAGOF02if2B867P4JhWK9GYQ3e4ptT-AJNq3iBcYXwFglLvzhc7YapITf431RDbUIuyg6fv_cKVXoCT-02NOEKPgZeW8xH931yeO00FcTLyB3D5X2pgWg0quh2q_dPO3XAgCEw2N2ppcVRdG-pJbSHKlEXFzSgawOaQ2cLeFO-OslMCEdymF0M7EHxRGVsu__oEeP6kXpIXQpW3RJrUc0azRbVC0Ez-UqlKB38zTtD3mKyl_jz3TzkltDG-TtDpxN-pYZ-UwLyZ_r_HFj2qVOVa8Gn9HwVvMP2lwADmy1quK_hvF4LTJyXzSSbNnUTnYUK_KItP5xgWv2EHY3JfkiOrVgfxhRoW-J7K1dCQEPHhDUaq7n1NR_Vbcd7q5aC55uuQMMSjykkxe7RKlCSQQUPXUFHw-68Z605kosoSvC4XhQVRRhKSfazAfXtUqAphitY4FhlAVVT-1cV_xR_53vw6qytzNXX5PCmJLpNoW7TUweBMBVZSKEw4VJJEfpGBeNBv8KLUCgrDjsUxUyH7NG3_m40"></div><p class="hint">PlantUML image comes from plantuml.com — needs Internet. &quot;Syntax Error&quot; in the image means the source is wrong. · <a href="https://www.plantuml.com/plantuml/uml/bLJBRjim4BphAnRknGBardRg88bH9AxHzDIaYD93ZmovYWXBf41IKGtuLt8eUkwfj_IOBycVT4bPZlD2MmCs8MjsPcSVFBAE6LUNHMGNKbNCi19ipeHkfBg4Z1KMjzxCZD7DN1VQmAj9-4IhT6aTbj2tF4TH5sZYLHH8euEzW-4Gj0AN8uYQlinX0fNa2z2SryQWucZ3AwS5MquZcK7_7Ckg82IKMk1XxACLz6UrqoLpaiSHmC7Se4SumvHbt4cjai0ExpP2q3y-6uptuYdXbQPd8ozpHmy0gPD50GQvDi92u_bzYfoYBhLPWhIGIo5G1JIP7PEFBIsAGOF02if2B867P4JhWK9GYQ3e4ptT-AJNq3iBcYXwFglLvzhc7YapITf431RDbUIuyg6fv_cKVXoCT-02NOEKPgZeW8xH931yeO00FcTLyB3D5X2pgWg0quh2q_dPO3XAgCEw2N2ppcVRdG-pJbSHKlEXFzSgawOaQ2cLeFO-OslMCEdymF0M7EHxRGVsu__oEeP6kXpIXQpW3RJrUc0azRbVC0Ez-UqlKB38zTtD3mKyl_jz3TzkltDG-TtDpxN-pYZ-UwLyZ_r_HFj2qVOVa8Gn9HwVvMP2lwADmy1quK_hvF4LTJyXzSSbNnUTnYUK_KItP5xgWv2EHY3JfkiOrVgfxhRoW-J7K1dCQEPHhDUaq7n1NR_Vbcd7q5aC55uuQMMSjykkxe7RKlCSQQUPXUFHw-68Z605kosoSvC4XhQVRRhKSfazAfXtUqAphitY4FhlAVVT-1cV_xR_53vw6qytzNXX5PCmJLpNoW7TUweBMBVZSKEw4VJJEfpGBeNBv8KLUCgrDjsUxUyH7NG3_m40" target="_blank" rel="noopener">Open / edit on plantuml.com</a></p>
+<details><summary>Diagram source (plantuml)</summary><pre><code>@startuml
+skinparam shadowing false
+skinparam ArrowColor #555555
+|System (scheduler)|
+start
+:8:00 on the due date, pick occurrences due today;
+if (Template mode?) then (Automatic)
+  :Create transaction, date = due date (FR-28);
+  note right
+    Still records when the category is hidden
+    or 200 transactions were already created today
+  end note
+  :Occurrence to &quot;Recorded&quot;;
+  |Push notification service|
+  :Send MSG-23 between 8:00 - 8:15;
+  |User|
+  :Tap the notification;
+  |App|
+  :Open SCR-01, show the recorded transaction;
+  stop
+else (Confirm reminder)
+  :Occurrence to &quot;Awaiting confirmation&quot; (FR-29);
+  |Push notification service|
+  :Send MSG-22 with Skip / Record;
+  |App|
+  :Show bar &quot;Có n khoản chờ xác nhận&quot; (FR-31);
+  |User|
+  :Tap the notification or the bar;
+  |App|
+  :Open SCR-09;
+  |User|
+  if (Tap Skip?) then (Yes)
+    |App|
+    :Occurrence to &quot;Skipped&quot;, no transaction;
+    stop
+  else (No)
+    if (Edit before recording?) then (Yes)
+      |App|
+      :Open SCR-02 prefilled, date locked = due date;
+      |User|
+      :Edit, then tap Save;
+      |App|
+      :Check as F1.01 step 6;
+    else (No, tap Record)
+    endif
+    |App|
+    if (Network? (BR-06)) then (Yes)
+      :Create transaction, date = due date (BR-14);
+      :Occurrence to &quot;Recorded&quot;, bar count down;
+      stop
+    else (No)
+      :Show MSG-05, still &quot;Awaiting confirmation&quot;;
+      stop
+    endif
+  endif
+endif
+@enduml</code></pre></details>
+</section>
+</main>
+<footer>Generated from the .md file — do not edit by hand. Regenerate: node _scripts/render-diagrams.js</footer>
+<script type="module">
+const els = document.querySelectorAll(".mermaid-src");
+if (els.length) {
+  let mermaid;
+  try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@13/dist/mermaid.esm.min.mjs")).default; }
+  catch (e) { els.forEach(el => { el.className = "error"; el.textContent = "Could not load the Mermaid library — an Internet connection is needed."; }); }
+  if (mermaid) {
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default" });
+    for (const el of els) {
+      const src = el.textContent;
+      try { const r = await mermaid.render("d" + el.dataset.i, src); el.className = "diagram"; el.innerHTML = r.svg; }
+      catch (e) { el.className = "error"; el.textContent = "Diagram syntax error" + ":\n" + (e && e.message ? e.message : e); }
+    }
+  }
+}
+const bs = document.querySelectorAll(".bpmn-c");
+if (bs.length) {
+  const loaded = await new Promise(ok => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/bpmn-js@17.11.1/dist/bpmn-modeler.production.min.js"; s.onload = () => ok(true); s.onerror = () => ok(false); document.head.appendChild(s); });
+  for (const el of bs) {
+    if (!loaded || !window.BpmnJS) { el.className = "error"; el.textContent = "Could not load the BPMN library — an Internet connection is needed."; continue; }
+    const xml = document.querySelector('.bpmn-xml[data-i="' + el.dataset.i + '"]').value;
+    const v = new BpmnJS({ container: el, keyboard: { bindTo: document } });
+    try { await v.importXML(xml); const c = v.get("canvas"); const vb = c.viewbox().inner; const sc = Math.max(0.75, Math.min(1, (el.clientWidth - 24) / vb.width)); el.style.height = Math.ceil(vb.height * sc + 80) + "px"; c.resized(); c.viewbox({ x: vb.x - 110 / sc, y: vb.y - 30, width: el.clientWidth / sc, height: el.clientHeight / sc }); el.classList.add("bpmn-ok");
+      const btn = document.querySelector('.bpmn-dl[data-i="' + el.dataset.i + '"]');
+      if (btn) btn.onclick = async () => { const r = await v.saveXML({ format: true }); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([r.xml], { type: "application/xml" })); a.download = btn.dataset.name; a.click(); };
+    }
+    catch (e) { el.className = "error"; el.textContent = "Diagram syntax error" + ":\n" + (e && e.message ? e.message : e); }
+  }
+}
+</script>
+</body>
+</html>
