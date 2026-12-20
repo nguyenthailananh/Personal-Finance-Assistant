@@ -18,7 +18,7 @@ sources:
 
 Product-level overview diagrams, referenced from SRS section 2.1. Not drawn here, with reasons:
 
-- **Edit / delete transactions, manage categories:** detailed flows of single functions — already in [expense-tracking-flows.en.md](../../expense-tracking/diagrams/expense-tracking-flows.en.md) (source for the FRD).
+- **Edit / delete transactions, manage categories:** detailed flows of single functions — drawn in `docs/expense-tracking/diagrams/expense-tracking-flows.en.md` when writing the FRD (`/frd`).
 - **Export data (F3.03):** 1 step, no branching.
 - **Input errors (MSG-01 → MSG-04, MSG-06 → MSG-08), the 200 transactions / day limit:** belong to the FRD; only error branches that change the course of the process are drawn here.
 

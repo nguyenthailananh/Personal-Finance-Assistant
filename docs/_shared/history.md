@@ -45,3 +45,4 @@
 | 2026-12-20 | Sửa | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
 | 2026-12-20 | Sửa | `docs/_product/feature-list.md` | @nguyenthailananh |  |
 | 2026-12-20 | Sửa | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
+| 2026-12-20 | Sửa | `docs/_product/diagrams/pfa-process.md` | @nguyenthailananh |  |

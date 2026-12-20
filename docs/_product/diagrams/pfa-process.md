@@ -16,7 +16,7 @@ sources:
 
 Sơ đồ tổng cấp sản phẩm, đặt trong SRS mục 2.1. Không vẽ ở đây, kèm lý do:
 
-- **Sửa / xoá giao dịch, quản lý danh mục:** luồng chi tiết của từng chức năng — đã có ở [expense-tracking-flows.md](../../expense-tracking/diagrams/expense-tracking-flows.md) (nguồn cho FRD).
+- **Sửa / xoá giao dịch, quản lý danh mục:** luồng chi tiết của từng chức năng — vẽ ở `docs/expense-tracking/diagrams/expense-tracking-flows.md` khi viết FRD (`/frd`).
 - **Xuất dữ liệu (F3.03):** 1 bước, không rẽ nhánh.
 - **Lỗi nhập liệu (MSG-01 → MSG-04, MSG-06 → MSG-08), giới hạn 200 giao dịch / ngày:** thuộc FRD; ở đây chỉ vẽ nhánh lỗi làm đổi hướng quy trình.
 
