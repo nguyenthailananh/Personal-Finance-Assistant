@@ -1,7 +1,7 @@
 ---
 type: glossary
 status: draft
-updated: 2026-12-17
+updated: 2026-12-20
 links: []
 ---
 
@@ -30,6 +30,9 @@ links: []
 | SRS | Software Requirements Specification | Đặc tả yêu cầu phần mềm | |
 | FRD | Functional Requirements Document | Tài liệu yêu cầu chức năng | |
 | CR | Change Request | Yêu cầu thay đổi sau khi tài liệu đã chốt | |
+| User story | User story | Mô tả một kết quả người dùng muốn: "Là … tôi muốn … để …" | Mã `US-xx` |
+| Tiêu chí chấp nhận | Acceptance criteria | Điều kiện để chấp nhận một story là xong, viết Given / When / Then | Mã `AC-n` |
+| Chờ xác nhận | Awaiting confirmation | Trạng thái lần định kỳ chế độ Nhắc xác nhận đã đến hạn, chờ người dùng Ghi nhận / Bỏ qua | BR-14 |
 
 ## Mã định danh
 
@@ -45,3 +48,5 @@ Mã giữ nguyên qua mọi tài liệu (Discovery, SRS, User Story, Test case, 
 | FR-xx | Yêu cầu chức năng (SRS); đánh số liên tục toàn sản phẩm, mỗi FR trỏ 1 chức năng F | FR-05: Lưu giao dịch hợp lệ và hiện MSG-10 |
 | NFR-xx | Yêu cầu phi chức năng (SRS), đo / kiểm được; đánh số liên tục | NFR-01: Thêm xong 1 giao dịch trong ≤ 15 giây |
 | SCR-xx | Mã màn hình (Screen), cấp ở user flow (`/diagram-userflow`), đánh số theo feature; wireframe, FRD, test case dùng lại | SCR-02: Thêm / sửa giao dịch |
+| US-xx | User story (`/user-story`); đánh số liên tục toàn sản phẩm, mỗi story trỏ ≥ 1 FR | US-01: Ghi một khoản thu / chi |
+| AC-n | Tiêu chí chấp nhận của một story, đánh số trong từng story; nhắc ở tài liệu khác viết kèm story | US-01 AC-3: Số tiền trống / ngoài khoảng → MSG-01, MSG-02 |

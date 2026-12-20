@@ -1,7 +1,7 @@
 ---
 type: glossary
 status: draft
-updated: 2026-12-17
+updated: 2026-12-20
 links: []
 lang: en
 source: glossary.md
@@ -32,6 +32,9 @@ source: glossary.md
 | SRS | Software Requirements Specification | Software requirements specification | |
 | FRD | Functional Requirements Document | Functional requirements document | |
 | CR | Change Request | Request to change a document after baseline | |
+| User story | User story | Describes an outcome the user wants: "As a … I want … so that …" | Code `US-xx` |
+| Tiêu chí chấp nhận | Acceptance criteria | Conditions for accepting a story as done, written as Given / When / Then | Code `AC-n` |
+| Chờ xác nhận | Awaiting confirmation | State of a due occurrence in Confirm reminder mode, waiting for the user to Record / Skip | BR-14 |
 
 ## Identifier codes
 
@@ -47,3 +50,5 @@ Codes stay unchanged across all documents (Discovery, SRS, User Story, Test case
 | FR-xx | Functional requirement (SRS); numbered continuously product-wide, each FR points to 1 F function | FR-05: Save a valid transaction and show MSG-10 |
 | NFR-xx | Non-functional requirement (SRS), measurable / testable; numbered continuously | NFR-01: Finish adding 1 transaction in ≤ 15 seconds |
 | SCR-xx | Screen code, assigned in the user flow (`/diagram-userflow`), numbered per feature; reused by wireframe, FRD, test cases | SCR-02: Add / edit transaction |
+| US-xx | User story (`/user-story`); numbered continuously product-wide, each story points to ≥ 1 FR | US-01: Record an income / expense |
+| AC-n | Acceptance criterion of a story, numbered within each story; when cited elsewhere, write it with the story | US-01 AC-3: Empty / out-of-range amount → MSG-01, MSG-02 |
