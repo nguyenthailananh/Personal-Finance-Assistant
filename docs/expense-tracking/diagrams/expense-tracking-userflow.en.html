@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Tracking — User flow</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}
+header{background:#fff;border-bottom:1px solid #d0d7de;padding:16px 32px}
+h1{font-size:22px;margin:0 0 6px}.meta{font-size:13px;color:#57606a}.meta span+span:before{content:" · "}
+main{padding:16px 32px 48px;max-width:1400px}
+section{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:16px 20px;margin:16px 0}
+h2{font-size:17px;margin:0 0 12px}
+.diagram{overflow:auto;text-align:center}.diagram img,.diagram svg{max-width:100%;height:auto}
+.mermaid-src{white-space:pre;font-family:monospace;color:#999;text-align:left}
+.error{color:#cf222e;background:#ffebe9;border:1px solid #ff8182;border-radius:6px;padding:10px;text-align:left;white-space:pre-wrap;font-family:monospace}
+.hint{font-size:12px;color:#57606a}
+details{margin-top:12px;font-size:13px}pre{background:#f6f8fa;padding:12px;overflow:auto;border-radius:6px}
+footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
+.bpmn-c{border:1px solid #eaeef2;border-radius:6px;background:#fff;position:relative}
+.bpmn-dl{font-size:13px;padding:6px 12px;border:1px solid #d0d7de;border-radius:6px;background:#f6f8fa;cursor:pointer}
+</style>
+</head>
+<body>
+<header><h1>Expense Tracking — User flow</h1><div class="meta"><span>Source: <a href="expense-tracking-userflow.en.md">expense-tracking-userflow.en.md</a></span><span>Status: draft</span><span>Updated: 2026-12-20</span><span><a href="expense-tracking-userflow.html">Tiếng Việt</a></span></div></header>
+<main>
+<section>
+<h2>1. Overall user flow</h2>
+<div class="diagram mermaid-src" data-i="0">flowchart TD
+    S01[&quot;SCR-01 Transaction list&quot;]
+    S02[&quot;SCR-02 Add / edit transaction&quot;]
+    S03[&quot;SCR-03 Choose category&quot;]
+    S04[&quot;SCR-04 Create / edit category&quot;]
+    S05[&quot;SCR-05 Filter&quot;]
+    S06[&quot;SCR-06 Manage categories&quot;]
+    S07[&quot;SCR-07 Recurring list&quot;]
+    S08[&quot;SCR-08 Create / edit recurring&quot;]
+    S09[&quot;SCR-09 Awaiting confirmation&quot;]
+    KHAC([&quot;More tab&quot;])
+    P22([&quot;Push notification MSG-22&quot;])
+    P23([&quot;Push notification MSG-23&quot;])
+    OBC([&quot;Reports&lt;br/&gt;Finance Analytics&quot;])
+    OAI([&quot;AI assistant&lt;br/&gt;AI Chatbot&quot;])
+    OLG([&quot;Login&lt;br/&gt;outside feature (Q-01)&quot;])
+    D10{{&quot;MSG-10 Saved&quot;}}
+    D20{{&quot;MSG-20 Delete transaction?&quot;}}
+    D24{{&quot;MSG-24 Move category&quot;}}
+    D28{{&quot;MSG-28 Delete category?&quot;}}
+    D13{{&quot;This only or&lt;br/&gt;following too? (BR-13)&quot;}}
+    D26{{&quot;MSG-26 Delete recurring?&quot;}}
+
+    S01 --&gt;|&quot;Tap +&quot;| S02
+    S01 --&gt;|&quot;Tap a transaction&quot;| S02
+    S01 --&gt;|&quot;Tap filter&quot;| S05
+    S05 --&gt;|&quot;Apply or close&quot;| S01
+    S01 --&gt;|&quot;Search / filter&lt;br/&gt;no results MSG-27&quot;| S01
+    S02 --&gt;|&quot;Open category field&quot;| S03
+    S03 --&gt;|&quot;AI over 3 seconds&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;transaction form&quot;| S02
+    S03 --&gt;|&quot;+ Create new category&quot;| S04
+    S04 --&gt;|&quot;Save, opened from&lt;br/&gt;transaction form&quot;| S02
+    S04 --&gt;|&quot;Save, opened from management&quot;| S06
+    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
+    S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
+    S02 --&gt;|&quot;Save when adding&quot;| D10
+    D10 --&gt;|&quot;Back to list&quot;| S01
+    D10 --&gt;|&quot;Add another&quot;| S02
+    S02 --&gt;|&quot;Save when editing&lt;br/&gt;MSG-11&quot;| S01
+    S02 --&gt;|&quot;Tap Delete&quot;| D20
+    D20 --&gt;|&quot;Delete, MSG-12&quot;| S01
+    D20 --&gt;|&quot;Cancel&quot;| S02
+    D20 --&gt;|&quot;Offline MSG-05&quot;| S02
+    S01 --&gt;|&quot;More tab&quot;| KHAC
+    KHAC --&gt;|&quot;Categories&quot;| S06
+    KHAC --&gt;|&quot;Recurring transactions&quot;| S07
+    S06 --&gt;|&quot;Create or edit&quot;| S04
+    S06 --&gt;|&quot;Hide / show default&quot;| S06
+    S06 --&gt;|&quot;Delete category in use&quot;| D24
+    D24 --&gt;|&quot;Pick category, confirm&quot;| S06
+    D24 --&gt;|&quot;Cancel [assumption]&quot;| S06
+    S06 --&gt;|&quot;Delete unused category&quot;| D28
+    D28 --&gt;|&quot;Delete or Cancel&quot;| S06
+    S07 --&gt;|&quot;Create new&quot;| S08
+    S07 --&gt;|&quot;20 templates reached&lt;br/&gt;MSG-08&quot;| S07
+    S07 --&gt;|&quot;Tap a template&quot;| S08
+    S08 --&gt;|&quot;Open category field&quot;| S03
+    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;recurring form&quot;| S08
+    S04 --&gt;|&quot;Save, opened from&lt;br/&gt;recurring form&quot;| S08
+    S08 --&gt;|&quot;Invalid data&lt;br/&gt;or offline&quot;| S08
+    S08 --&gt;|&quot;Save when creating&lt;br/&gt;MSG-13&quot;| S07
+    S08 --&gt;|&quot;Save when editing&quot;| D13
+    D13 --&gt;|&quot;This only&quot;| S07
+    D13 --&gt;|&quot;This and following&quot;| S07
+    S08 --&gt;|&quot;Delete template&quot;| D26
+    D26 --&gt;|&quot;Delete&quot;| S07
+    D26 --&gt;|&quot;Cancel&quot;| S08
+    S01 --&gt;|&quot;Tap suggestion bar&lt;br/&gt;(Q-16)&quot;| S08
+    S01 --&gt;|&quot;Tap pending bar&quot;| S09
+    P22 --&gt;|&quot;Tap notification&quot;| S09
+    S09 --&gt;|&quot;Record or Skip&quot;| S09
+    P23 --&gt;|&quot;Tap notification&quot;| S01
+    S01 --&gt;|&quot;Reports tab&quot;| OBC
+    S01 --&gt;|&quot;AI assistant tab&quot;| OAI
+    S01 --&gt;|&quot;Login on another device&lt;br/&gt;MSG-25&quot;| OLG</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    S01[&quot;SCR-01 Transaction list&quot;]
+    S02[&quot;SCR-02 Add / edit transaction&quot;]
+    S03[&quot;SCR-03 Choose category&quot;]
+    S04[&quot;SCR-04 Create / edit category&quot;]
+    S05[&quot;SCR-05 Filter&quot;]
+    S06[&quot;SCR-06 Manage categories&quot;]
+    S07[&quot;SCR-07 Recurring list&quot;]
+    S08[&quot;SCR-08 Create / edit recurring&quot;]
+    S09[&quot;SCR-09 Awaiting confirmation&quot;]
+    KHAC([&quot;More tab&quot;])
+    P22([&quot;Push notification MSG-22&quot;])
+    P23([&quot;Push notification MSG-23&quot;])
+    OBC([&quot;Reports&lt;br/&gt;Finance Analytics&quot;])
+    OAI([&quot;AI assistant&lt;br/&gt;AI Chatbot&quot;])
+    OLG([&quot;Login&lt;br/&gt;outside feature (Q-01)&quot;])
+    D10{{&quot;MSG-10 Saved&quot;}}
+    D20{{&quot;MSG-20 Delete transaction?&quot;}}
+    D24{{&quot;MSG-24 Move category&quot;}}
+    D28{{&quot;MSG-28 Delete category?&quot;}}
+    D13{{&quot;This only or&lt;br/&gt;following too? (BR-13)&quot;}}
+    D26{{&quot;MSG-26 Delete recurring?&quot;}}
+
+    S01 --&gt;|&quot;Tap +&quot;| S02
+    S01 --&gt;|&quot;Tap a transaction&quot;| S02
+    S01 --&gt;|&quot;Tap filter&quot;| S05
+    S05 --&gt;|&quot;Apply or close&quot;| S01
+    S01 --&gt;|&quot;Search / filter&lt;br/&gt;no results MSG-27&quot;| S01
+    S02 --&gt;|&quot;Open category field&quot;| S03
+    S03 --&gt;|&quot;AI over 3 seconds&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;transaction form&quot;| S02
+    S03 --&gt;|&quot;+ Create new category&quot;| S04
+    S04 --&gt;|&quot;Save, opened from&lt;br/&gt;transaction form&quot;| S02
+    S04 --&gt;|&quot;Save, opened from management&quot;| S06
+    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
+    S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
+    S02 --&gt;|&quot;Save when adding&quot;| D10
+    D10 --&gt;|&quot;Back to list&quot;| S01
+    D10 --&gt;|&quot;Add another&quot;| S02
+    S02 --&gt;|&quot;Save when editing&lt;br/&gt;MSG-11&quot;| S01
+    S02 --&gt;|&quot;Tap Delete&quot;| D20
+    D20 --&gt;|&quot;Delete, MSG-12&quot;| S01
+    D20 --&gt;|&quot;Cancel&quot;| S02
+    D20 --&gt;|&quot;Offline MSG-05&quot;| S02
+    S01 --&gt;|&quot;More tab&quot;| KHAC
+    KHAC --&gt;|&quot;Categories&quot;| S06
+    KHAC --&gt;|&quot;Recurring transactions&quot;| S07
+    S06 --&gt;|&quot;Create or edit&quot;| S04
+    S06 --&gt;|&quot;Hide / show default&quot;| S06
+    S06 --&gt;|&quot;Delete category in use&quot;| D24
+    D24 --&gt;|&quot;Pick category, confirm&quot;| S06
+    D24 --&gt;|&quot;Cancel [assumption]&quot;| S06
+    S06 --&gt;|&quot;Delete unused category&quot;| D28
+    D28 --&gt;|&quot;Delete or Cancel&quot;| S06
+    S07 --&gt;|&quot;Create new&quot;| S08
+    S07 --&gt;|&quot;20 templates reached&lt;br/&gt;MSG-08&quot;| S07
+    S07 --&gt;|&quot;Tap a template&quot;| S08
+    S08 --&gt;|&quot;Open category field&quot;| S03
+    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;recurring form&quot;| S08
+    S04 --&gt;|&quot;Save, opened from&lt;br/&gt;recurring form&quot;| S08
+    S08 --&gt;|&quot;Invalid data&lt;br/&gt;or offline&quot;| S08
+    S08 --&gt;|&quot;Save when creating&lt;br/&gt;MSG-13&quot;| S07
+    S08 --&gt;|&quot;Save when editing&quot;| D13
+    D13 --&gt;|&quot;This only&quot;| S07
+    D13 --&gt;|&quot;This and following&quot;| S07
+    S08 --&gt;|&quot;Delete template&quot;| D26
+    D26 --&gt;|&quot;Delete&quot;| S07
+    D26 --&gt;|&quot;Cancel&quot;| S08
+    S01 --&gt;|&quot;Tap suggestion bar&lt;br/&gt;(Q-16)&quot;| S08
+    S01 --&gt;|&quot;Tap pending bar&quot;| S09
+    P22 --&gt;|&quot;Tap notification&quot;| S09
+    S09 --&gt;|&quot;Record or Skip&quot;| S09
+    P23 --&gt;|&quot;Tap notification&quot;| S01
+    S01 --&gt;|&quot;Reports tab&quot;| OBC
+    S01 --&gt;|&quot;AI assistant tab&quot;| OAI
+    S01 --&gt;|&quot;Login on another device&lt;br/&gt;MSG-25&quot;| OLG</code></pre></details>
+</section>
+<section>
+<h2>1.1 Flow 1 — Add a transaction</h2>
+<div class="diagram mermaid-src" data-i="1">flowchart TD
+    S01[&quot;SCR-01 Transaction list&quot;]
+    S02[&quot;SCR-02 Add / edit transaction&quot;]
+    S03[&quot;SCR-03 Choose category&quot;]
+    S04[&quot;SCR-04 Create / edit category&quot;]
+    D10{{&quot;MSG-10 Saved&quot;}}
+
+    S01 --&gt;|&quot;Tap +&quot;| S02
+    S02 --&gt;|&quot;Open category field&quot;| S03
+    S03 --&gt;|&quot;AI over 3 seconds&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;transaction form&quot;| S02
+    S03 --&gt;|&quot;+ Create new category&quot;| S04
+    S04 --&gt;|&quot;Save, opened from&lt;br/&gt;transaction form&quot;| S02
+    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
+    S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
+    S02 --&gt;|&quot;Save when adding&quot;| D10
+    D10 --&gt;|&quot;Back to list&quot;| S01
+    D10 --&gt;|&quot;Add another&quot;| S02</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    S01[&quot;SCR-01 Transaction list&quot;]
+    S02[&quot;SCR-02 Add / edit transaction&quot;]
+    S03[&quot;SCR-03 Choose category&quot;]
+    S04[&quot;SCR-04 Create / edit category&quot;]
+    D10{{&quot;MSG-10 Saved&quot;}}
+
+    S01 --&gt;|&quot;Tap +&quot;| S02
+    S02 --&gt;|&quot;Open category field&quot;| S03
+    S03 --&gt;|&quot;AI over 3 seconds&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;transaction form&quot;| S02
+    S03 --&gt;|&quot;+ Create new category&quot;| S04
+    S04 --&gt;|&quot;Save, opened from&lt;br/&gt;transaction form&quot;| S02
+    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
+    S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
+    S02 --&gt;|&quot;Save when adding&quot;| D10
+    D10 --&gt;|&quot;Back to list&quot;| S01
+    D10 --&gt;|&quot;Add another&quot;| S02</code></pre></details>
+</section>
+<section>
+<h2>1.2 Flow 2 — View, filter, search</h2>
+<div class="diagram mermaid-src" data-i="2">flowchart TD
+    S01[&quot;SCR-01 Transaction list&quot;]
+    S05[&quot;SCR-05 Filter&quot;]
+
+    S01 --&gt;|&quot;Tap filter&quot;| S05
+    S05 --&gt;|&quot;Apply or close&quot;| S01
+    S01 --&gt;|&quot;Search / filter&lt;br/&gt;no results MSG-27&quot;| S01</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    S01[&quot;SCR-01 Transaction list&quot;]
+    S05[&quot;SCR-05 Filter&quot;]
+
+    S01 --&gt;|&quot;Tap filter&quot;| S05
+    S05 --&gt;|&quot;Apply or close&quot;| S01
+    S01 --&gt;|&quot;Search / filter&lt;br/&gt;no results MSG-27&quot;| S01</code></pre></details>
+</section>
+<section>
+<h2>1.3 Flow 3 — Edit, delete a transaction</h2>
+<div class="diagram mermaid-src" data-i="3">flowchart TD
+    S01[&quot;SCR-01 Transaction list&quot;]
+    S02[&quot;SCR-02 Add / edit transaction&quot;]
+    S03[&quot;SCR-03 Choose category&quot;]
+    D20{{&quot;MSG-20 Delete transaction?&quot;}}
+
+    S01 --&gt;|&quot;Tap a transaction&quot;| S02
+    S02 --&gt;|&quot;Open category field&quot;| S03
+    S03 --&gt;|&quot;AI over 3 seconds&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;transaction form&quot;| S02
+    S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
+    S02 --&gt;|&quot;Save when editing&lt;br/&gt;MSG-11&quot;| S01
+    S02 --&gt;|&quot;Tap Delete&quot;| D20
+    D20 --&gt;|&quot;Delete, MSG-12&quot;| S01
+    D20 --&gt;|&quot;Cancel&quot;| S02
+    D20 --&gt;|&quot;Offline MSG-05&quot;| S02</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    S01[&quot;SCR-01 Transaction list&quot;]
+    S02[&quot;SCR-02 Add / edit transaction&quot;]
+    S03[&quot;SCR-03 Choose category&quot;]
+    D20{{&quot;MSG-20 Delete transaction?&quot;}}
+
+    S01 --&gt;|&quot;Tap a transaction&quot;| S02
+    S02 --&gt;|&quot;Open category field&quot;| S03
+    S03 --&gt;|&quot;AI over 3 seconds&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;transaction form&quot;| S02
+    S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
+    S02 --&gt;|&quot;Save when editing&lt;br/&gt;MSG-11&quot;| S01
+    S02 --&gt;|&quot;Tap Delete&quot;| D20
+    D20 --&gt;|&quot;Delete, MSG-12&quot;| S01
+    D20 --&gt;|&quot;Cancel&quot;| S02
+    D20 --&gt;|&quot;Offline MSG-05&quot;| S02</code></pre></details>
+</section>
+<section>
+<h2>1.4 Flow 4 — Manage categories</h2>
+<div class="diagram mermaid-src" data-i="4">flowchart TD
+    S01[&quot;SCR-01 Transaction list&quot;]
+    KHAC([&quot;More tab&quot;])
+    S06[&quot;SCR-06 Manage categories&quot;]
+    S04[&quot;SCR-04 Create / edit category&quot;]
+    D24{{&quot;MSG-24 Move category&quot;}}
+    D28{{&quot;MSG-28 Delete category?&quot;}}
+
+    S01 --&gt;|&quot;More tab&quot;| KHAC
+    KHAC --&gt;|&quot;Categories&quot;| S06
+    S06 --&gt;|&quot;Create or edit&quot;| S04
+    S06 --&gt;|&quot;Hide / show default&quot;| S06
+    S06 --&gt;|&quot;Delete category in use&quot;| D24
+    D24 --&gt;|&quot;Pick category, confirm&quot;| S06
+    D24 --&gt;|&quot;Cancel [assumption]&quot;| S06
+    S06 --&gt;|&quot;Delete unused category&quot;| D28
+    D28 --&gt;|&quot;Delete or Cancel&quot;| S06
+    S04 --&gt;|&quot;Save, opened from management&quot;| S06
+    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    S01[&quot;SCR-01 Transaction list&quot;]
+    KHAC([&quot;More tab&quot;])
+    S06[&quot;SCR-06 Manage categories&quot;]
+    S04[&quot;SCR-04 Create / edit category&quot;]
+    D24{{&quot;MSG-24 Move category&quot;}}
+    D28{{&quot;MSG-28 Delete category?&quot;}}
+
+    S01 --&gt;|&quot;More tab&quot;| KHAC
+    KHAC --&gt;|&quot;Categories&quot;| S06
+    S06 --&gt;|&quot;Create or edit&quot;| S04
+    S06 --&gt;|&quot;Hide / show default&quot;| S06
+    S06 --&gt;|&quot;Delete category in use&quot;| D24
+    D24 --&gt;|&quot;Pick category, confirm&quot;| S06
+    D24 --&gt;|&quot;Cancel [assumption]&quot;| S06
+    S06 --&gt;|&quot;Delete unused category&quot;| D28
+    D28 --&gt;|&quot;Delete or Cancel&quot;| S06
+    S04 --&gt;|&quot;Save, opened from management&quot;| S06
+    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04</code></pre></details>
+</section>
+<section>
+<h2>1.5 Flow 5 — Recurring transactions</h2>
+<div class="diagram mermaid-src" data-i="5">flowchart TD
+    S01[&quot;SCR-01 Transaction list&quot;]
+    KHAC([&quot;More tab&quot;])
+    S07[&quot;SCR-07 Recurring list&quot;]
+    S08[&quot;SCR-08 Create / edit recurring&quot;]
+    S03[&quot;SCR-03 Choose category&quot;]
+    S04[&quot;SCR-04 Create / edit category&quot;]
+    D13{{&quot;This only or&lt;br/&gt;following too? (BR-13)&quot;}}
+    D26{{&quot;MSG-26 Delete recurring?&quot;}}
+
+    S01 --&gt;|&quot;More tab&quot;| KHAC
+    KHAC --&gt;|&quot;Recurring transactions&quot;| S07
+    S07 --&gt;|&quot;Create new&quot;| S08
+    S07 --&gt;|&quot;20 templates reached&lt;br/&gt;MSG-08&quot;| S07
+    S07 --&gt;|&quot;Tap a template&quot;| S08
+    S08 --&gt;|&quot;Open category field&quot;| S03
+    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;recurring form&quot;| S08
+    S03 --&gt;|&quot;+ Create new category&quot;| S04
+    S04 --&gt;|&quot;Save, opened from&lt;br/&gt;recurring form&quot;| S08
+    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
+    S08 --&gt;|&quot;Invalid data&lt;br/&gt;or offline&quot;| S08
+    S08 --&gt;|&quot;Save when creating&lt;br/&gt;MSG-13&quot;| S07
+    S08 --&gt;|&quot;Save when editing&quot;| D13
+    D13 --&gt;|&quot;This only&quot;| S07
+    D13 --&gt;|&quot;This and following&quot;| S07
+    S08 --&gt;|&quot;Delete template&quot;| D26
+    D26 --&gt;|&quot;Delete&quot;| S07
+    D26 --&gt;|&quot;Cancel&quot;| S08
+    S01 --&gt;|&quot;Tap suggestion bar&lt;br/&gt;(Q-16)&quot;| S08</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    S01[&quot;SCR-01 Transaction list&quot;]
+    KHAC([&quot;More tab&quot;])
+    S07[&quot;SCR-07 Recurring list&quot;]
+    S08[&quot;SCR-08 Create / edit recurring&quot;]
+    S03[&quot;SCR-03 Choose category&quot;]
+    S04[&quot;SCR-04 Create / edit category&quot;]
+    D13{{&quot;This only or&lt;br/&gt;following too? (BR-13)&quot;}}
+    D26{{&quot;MSG-26 Delete recurring?&quot;}}
+
+    S01 --&gt;|&quot;More tab&quot;| KHAC
+    KHAC --&gt;|&quot;Recurring transactions&quot;| S07
+    S07 --&gt;|&quot;Create new&quot;| S08
+    S07 --&gt;|&quot;20 templates reached&lt;br/&gt;MSG-08&quot;| S07
+    S07 --&gt;|&quot;Tap a template&quot;| S08
+    S08 --&gt;|&quot;Open category field&quot;| S03
+    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;recurring form&quot;| S08
+    S03 --&gt;|&quot;+ Create new category&quot;| S04
+    S04 --&gt;|&quot;Save, opened from&lt;br/&gt;recurring form&quot;| S08
+    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
+    S08 --&gt;|&quot;Invalid data&lt;br/&gt;or offline&quot;| S08
+    S08 --&gt;|&quot;Save when creating&lt;br/&gt;MSG-13&quot;| S07
+    S08 --&gt;|&quot;Save when editing&quot;| D13
+    D13 --&gt;|&quot;This only&quot;| S07
+    D13 --&gt;|&quot;This and following&quot;| S07
+    S08 --&gt;|&quot;Delete template&quot;| D26
+    D26 --&gt;|&quot;Delete&quot;| S07
+    D26 --&gt;|&quot;Cancel&quot;| S08
+    S01 --&gt;|&quot;Tap suggestion bar&lt;br/&gt;(Q-16)&quot;| S08</code></pre></details>
+</section>
+<section>
+<h2>1.6 Flow 6 — Handle a due recurring occurrence</h2>
+<div class="diagram mermaid-src" data-i="6">flowchart TD
+    S01[&quot;SCR-01 Transaction list&quot;]
+    S09[&quot;SCR-09 Awaiting confirmation&quot;]
+    P22([&quot;Push notification MSG-22&quot;])
+    P23([&quot;Push notification MSG-23&quot;])
+
+    S01 --&gt;|&quot;Tap pending bar&quot;| S09
+    P22 --&gt;|&quot;Tap notification&quot;| S09
+    S09 --&gt;|&quot;Record or Skip&quot;| S09
+    P23 --&gt;|&quot;Tap notification&quot;| S01</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    S01[&quot;SCR-01 Transaction list&quot;]
+    S09[&quot;SCR-09 Awaiting confirmation&quot;]
+    P22([&quot;Push notification MSG-22&quot;])
+    P23([&quot;Push notification MSG-23&quot;])
+
+    S01 --&gt;|&quot;Tap pending bar&quot;| S09
+    P22 --&gt;|&quot;Tap notification&quot;| S09
+    S09 --&gt;|&quot;Record or Skip&quot;| S09
+    P23 --&gt;|&quot;Tap notification&quot;| S01</code></pre></details>
+</section>
+</main>
+<footer>Generated from the .md file — do not edit by hand. Regenerate: node _scripts/render-diagrams.js</footer>
+<script type="module">
+const els = document.querySelectorAll(".mermaid-src");
+if (els.length) {
+  let mermaid;
+  try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@13/dist/mermaid.esm.min.mjs")).default; }
+  catch (e) { els.forEach(el => { el.className = "error"; el.textContent = "Could not load the Mermaid library — an Internet connection is needed."; }); }
+  if (mermaid) {
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default" });
+    for (const el of els) {
+      const src = el.textContent;
+      try { const r = await mermaid.render("d" + el.dataset.i, src); el.className = "diagram"; el.innerHTML = r.svg; }
+      catch (e) { el.className = "error"; el.textContent = "Diagram syntax error" + ":\n" + (e && e.message ? e.message : e); }
+    }
+  }
+}
+const bs = document.querySelectorAll(".bpmn-c");
+if (bs.length) {
+  const loaded = await new Promise(ok => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/bpmn-js@17.11.1/dist/bpmn-modeler.production.min.js"; s.onload = () => ok(true); s.onerror = () => ok(false); document.head.appendChild(s); });
+  for (const el of bs) {
+    if (!loaded || !window.BpmnJS) { el.className = "error"; el.textContent = "Could not load the BPMN library — an Internet connection is needed."; continue; }
+    const xml = document.querySelector('.bpmn-xml[data-i="' + el.dataset.i + '"]').value;
+    const v = new BpmnJS({ container: el, keyboard: { bindTo: document } });
+    try { await v.importXML(xml); const c = v.get("canvas"); const vb = c.viewbox().inner; const sc = Math.max(0.75, Math.min(1, (el.clientWidth - 24) / vb.width)); el.style.height = Math.ceil(vb.height * sc + 80) + "px"; c.resized(); c.viewbox({ x: vb.x - 110 / sc, y: vb.y - 30, width: el.clientWidth / sc, height: el.clientHeight / sc }); el.classList.add("bpmn-ok");
+      const btn = document.querySelector('.bpmn-dl[data-i="' + el.dataset.i + '"]');
+      if (btn) btn.onclick = async () => { const r = await v.saveXML({ format: true }); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([r.xml], { type: "application/xml" })); a.download = btn.dataset.name; a.click(); };
+    }
+    catch (e) { el.className = "error"; el.textContent = "Diagram syntax error" + ":\n" + (e && e.message ? e.message : e); }
+  }
+}
+</script>
+</body>
+</html>
