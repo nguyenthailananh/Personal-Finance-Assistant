@@ -102,15 +102,15 @@ Tracker of every open question in the project (numbered continuously). Details l
 | Q-05 | Does Finance Analytics include budgets per category / per month? | Open | [Product Scope](product-scope.en.md) | |
 | Q-06 | Can the AI Chatbot add transactions via chat, or is it Q&A only? | Open | [Product Scope](product-scope.en.md) | |
 | Q-07 | Which monetization model does the app use (fully free / free + Premium / subscription)? | Open | Project Profile | |
-| Q-08 | Performance figures (list / filter / search ≤ 2 seconds, save result ≤ 2 seconds, recurring processed within 8:00–8:15) — agreed? | Open | [SRS](srs/pfa-srs.en.md) | |
-| Q-09 | Must the app be usable 24/7; how much notice for maintenance? | Open | [SRS](srs/pfa-srs.en.md) | |
-| Q-10 | What information is sent to the AI service (proposed: type, amount, note; no photos and no personal information)? | Open | [SRS](srs/pfa-srs.en.md) | |
-| Q-11 | How long is data kept, how soon is data removed after account deletion; which Vietnamese personal data protection rules apply? | Open | [SRS](srs/pfa-srs.en.md) | |
-| Q-12 | Which platforms (iOS / Android) and from which OS versions? | Open | [SRS](srs/pfa-srs.en.md) | |
-| Q-13 | Do transactions recorded by recurring count toward the 200 transactions / day limit (BR-17)? | Open | [SRS](srs/pfa-srs.en.md) | |
-| Q-14 | For a recurring template using a hidden default category — is it still recorded with that category when due? | Open | [SRS](srs/pfa-srs.en.md) | |
-| Q-15 | Which message when a filter returns nothing — reuse MSG-27? | Open | [SRS](srs/pfa-srs.en.md) | |
+| Q-08 | Performance figures (list / filter / search ≤ 2 seconds, save result ≤ 2 seconds, recurring processed within 8:00–8:15) — agreed? | Closed | [SRS](srs/pfa-srs.en.md) | All 3 figures agreed — NFR-02, NFR-03, NFR-05 (BA decided 2026-12-17) |
+| Q-09 | Must the app be usable 24/7; how much notice for maintenance? | Closed | [SRS](srs/pfa-srs.en.md) | 24/7, maintenance announced ≥ 24 hours ahead — NFR-04 (BA decided 2026-12-17) |
+| Q-10 | What information is sent to the AI service (proposed: type, amount, note; no photos and no personal information)? | Closed | [SRS](srs/pfa-srs.en.md) | Type, amount, note; chat question + figures needed to answer; no photos or personal information — NFR-07 (BA decided 2026-12-17) |
+| Q-11 | How long is data kept, how soon is data removed after account deletion; which Vietnamese personal data protection rules apply? | Open | [SRS](srs/pfa-srs.en.md) | Partly decided: deleting the account removes all data within ≤ 30 days (NFR-09); the applicable legal rules remain open |
+| Q-12 | Which platforms (iOS / Android) and from which OS versions? | Closed | [SRS](srs/pfa-srs.en.md) | iOS and Android, the 3 latest OS versions — NFR-11 (BA decided 2026-12-17) |
+| Q-13 | Do transactions recorded by recurring count toward the 200 transactions / day limit (BR-17)? | Closed | [SRS](srs/pfa-srs.en.md) | Not counted — BR-17, FR-08 (BA decided 2026-12-17) |
+| Q-14 | For a recurring template using a hidden default category — is it still recorded with that category when due? | Closed | [SRS](srs/pfa-srs.en.md) | Still recorded with that category — FR-22 (BA decided 2026-12-17) |
+| Q-15 | Which message when a filter returns nothing — reuse MSG-27? | Closed | [SRS](srs/pfa-srs.en.md) | Reuse MSG-27 — FR-10 (BA decided 2026-12-17) |
 | Q-16 | What counts as a "repeated expense" for suggesting a recurring transaction? | Open | [SRS](srs/pfa-srs.en.md) | |
-| Q-17 | Does deleting a custom category with no transactions / recurring templates ask for confirmation? (proposed: yes, like MSG-20) | Open | [Expense Tracking user flow](../expense-tracking/diagrams/expense-tracking-userflow.en.md) | |
-| Q-18 | What does the app do when the chatbot gets no answer from the AI service? | Closed | [Overall business processes](diagrams/pfa-process.en.md) | Show "chưa trả lời được, vui lòng thử lại" (cannot answer yet, please try again), keep the question to resend (BA decided 2026-12-17) |
-| Q-19 | Does the chatbot store Q&A history? | Closed | [Business data model](diagrams/pfa-erd.en.md) | Yes, stored per account for review; retention per Q-11 (BA decided 2026-12-17) |
+| Q-17 | Does deleting a custom category with no transactions / recurring templates ask for confirmation? (proposed: yes, like MSG-20) | Closed | [Expense Tracking user flow](../expense-tracking/diagrams/expense-tracking-userflow.en.md) | Yes, confirm with MSG-28 — FR-20 (BA decided 2026-12-17) |
+| Q-18 | What does the app do when the chatbot gets no answer from the AI service? | Closed | [SRS](srs/pfa-srs.en.md) (FR-42, MSG-09) | Show "chưa trả lời được, vui lòng thử lại" (cannot answer yet, please try again), keep the question to resend (BA decided 2026-12-17) |
+| Q-19 | Does the chatbot store Q&A history? | Closed | [SRS](srs/pfa-srs.en.md) (FR-43) | Yes, stored per account for review; retention per Q-11 (BA decided 2026-12-17) |

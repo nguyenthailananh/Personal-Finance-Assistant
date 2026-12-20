@@ -35,3 +35,12 @@
 | 2026-12-17 | Edit | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
 | 2026-12-17 | Edit | `docs/_product/project-profile.md` | @nguyenthailananh |  |
 | 2026-12-17 | Edit | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
+| 2026-12-17 | Create / rewrite | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
+| 2026-12-17 | Edit | `docs/_product/project-profile.md` | @nguyenthailananh |  |
+| 2026-12-20 | Create / rewrite | `docs/_product/diagrams/pfa-context.md` | @nguyenthailananh |  |
+| 2026-12-20 | Create / rewrite | `docs/_product/diagrams/pfa-process.md` | @nguyenthailananh |  |
+| 2026-12-20 | Edit | `docs/_product/diagrams/pfa-erd.md` | @nguyenthailananh |  |
+| 2026-12-20 | Edit | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
+| 2026-12-20 | Edit | `docs/_product/diagrams/pfa-usecase.md` | @nguyenthailananh |  |
+| 2026-12-20 | Edit | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
+| 2026-12-20 | Edit | `docs/_product/feature-list.md` | @nguyenthailananh |  |

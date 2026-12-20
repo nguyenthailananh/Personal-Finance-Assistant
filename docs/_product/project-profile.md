@@ -100,15 +100,15 @@ Bảng theo dõi mọi câu hỏi mở của dự án (mã đánh số liên t�
 | Q-05 | Finance Analytics có chức năng đặt ngân sách theo danh mục / theo tháng không? | Mở | [Product Scope](product-scope.md) | |
 | Q-06 | AI Chatbot có cho phép thêm giao dịch bằng cách chat không, hay chỉ hỏi đáp? | Mở | [Product Scope](product-scope.md) | |
 | Q-07 | App thu phí theo mô hình nào (miễn phí hoàn toàn / miễn phí + Premium / thuê bao)? | Mở | Project Profile | |
-| Q-08 | Con số hiệu năng (danh sách / lọc / tìm ≤ 2 giây, báo kết quả lưu ≤ 2 giây, xử lý định kỳ trong 8:00–8:15) có đồng ý không? | Mở | [SRS](srs/pfa-srs.md) | |
-| Q-09 | App cần dùng được 24/7 không; bảo trì phải báo trước bao lâu? | Mở | [SRS](srs/pfa-srs.md) | |
-| Q-10 | Thông tin nào được gửi cho dịch vụ AI (đề xuất: loại, số tiền, ghi chú; không gửi ảnh và thông tin cá nhân)? | Mở | [SRS](srs/pfa-srs.md) | |
-| Q-11 | Giữ dữ liệu bao lâu, xoá tài khoản thì xoá dữ liệu trong bao lâu; quy định bảo vệ dữ liệu cá nhân nào của Việt Nam áp dụng? | Mở | [SRS](srs/pfa-srs.md) | |
-| Q-12 | App chạy trên nền tảng nào (iOS / Android) và từ phiên bản hệ điều hành nào? | Mở | [SRS](srs/pfa-srs.md) | |
-| Q-13 | Giao dịch do định kỳ ghi có tính vào giới hạn 200 giao dịch / ngày (BR-17) không? | Mở | [SRS](srs/pfa-srs.md) | |
-| Q-14 | Mẫu định kỳ dùng danh mục mặc định đã bị ẩn — đến hạn có vẫn ghi với danh mục đó không? | Mở | [SRS](srs/pfa-srs.md) | |
-| Q-15 | Lọc không có kết quả thì hiện thông báo gì — dùng chung MSG-27 không? | Mở | [SRS](srs/pfa-srs.md) | |
+| Q-08 | Con số hiệu năng (danh sách / lọc / tìm ≤ 2 giây, báo kết quả lưu ≤ 2 giây, xử lý định kỳ trong 8:00–8:15) có đồng ý không? | Đã đóng | [SRS](srs/pfa-srs.md) | Đồng ý cả 3 con số — NFR-02, NFR-03, NFR-05 (BA chốt 2026-12-17) |
+| Q-09 | App cần dùng được 24/7 không; bảo trì phải báo trước bao lâu? | Đã đóng | [SRS](srs/pfa-srs.md) | 24/7, báo trước bảo trì ≥ 24 giờ — NFR-04 (BA chốt 2026-12-17) |
+| Q-10 | Thông tin nào được gửi cho dịch vụ AI (đề xuất: loại, số tiền, ghi chú; không gửi ảnh và thông tin cá nhân)? | Đã đóng | [SRS](srs/pfa-srs.md) | Loại, số tiền, ghi chú; câu hỏi chat + số liệu cần trả lời; không gửi ảnh, thông tin cá nhân — NFR-07 (BA chốt 2026-12-17) |
+| Q-11 | Giữ dữ liệu bao lâu, xoá tài khoản thì xoá dữ liệu trong bao lâu; quy định bảo vệ dữ liệu cá nhân nào của Việt Nam áp dụng? | Mở | [SRS](srs/pfa-srs.md) | Đã chốt một phần: xoá tài khoản thì xoá hết dữ liệu trong ≤ 30 ngày (NFR-09); còn mở phần quy định pháp luật áp dụng |
+| Q-12 | App chạy trên nền tảng nào (iOS / Android) và từ phiên bản hệ điều hành nào? | Đã đóng | [SRS](srs/pfa-srs.md) | iOS và Android, 3 phiên bản hệ điều hành gần nhất — NFR-11 (BA chốt 2026-12-17) |
+| Q-13 | Giao dịch do định kỳ ghi có tính vào giới hạn 200 giao dịch / ngày (BR-17) không? | Đã đóng | [SRS](srs/pfa-srs.md) | Không tính — BR-17, FR-08 (BA chốt 2026-12-17) |
+| Q-14 | Mẫu định kỳ dùng danh mục mặc định đã bị ẩn — đến hạn có vẫn ghi với danh mục đó không? | Đã đóng | [SRS](srs/pfa-srs.md) | Vẫn ghi với danh mục đó — FR-22 (BA chốt 2026-12-17) |
+| Q-15 | Lọc không có kết quả thì hiện thông báo gì — dùng chung MSG-27 không? | Đã đóng | [SRS](srs/pfa-srs.md) | Dùng chung MSG-27 — FR-10 (BA chốt 2026-12-17) |
 | Q-16 | Thế nào là "khoản chi lặp lại" để gợi ý tạo giao dịch định kỳ? | Mở | [SRS](srs/pfa-srs.md) | |
-| Q-17 | Xoá danh mục tự tạo chưa có giao dịch / mẫu định kỳ có hỏi xác nhận không? (đề xuất: có, như MSG-20) | Mở | [User flow Expense Tracking](../expense-tracking/diagrams/expense-tracking-userflow.md) | |
-| Q-18 | Chatbot không nhận được câu trả lời từ dịch vụ AI thì app làm gì? | Đã đóng | [Quy trình nghiệp vụ tổng](diagrams/pfa-process.md) | Báo "chưa trả lời được, vui lòng thử lại", giữ câu hỏi để gửi lại (BA chốt 2026-12-17) |
-| Q-19 | Chatbot có lưu lịch sử hỏi đáp không? | Đã đóng | [Data model nghiệp vụ](diagrams/pfa-erd.md) | Có, lưu theo tài khoản để xem lại; thời gian giữ theo Q-11 (BA chốt 2026-12-17) |
+| Q-17 | Xoá danh mục tự tạo chưa có giao dịch / mẫu định kỳ có hỏi xác nhận không? (đề xuất: có, như MSG-20) | Đã đóng | [User flow Expense Tracking](../expense-tracking/diagrams/expense-tracking-userflow.md) | Có, hỏi bằng MSG-28 — FR-20 (BA chốt 2026-12-17) |
+| Q-18 | Chatbot không nhận được câu trả lời từ dịch vụ AI thì app làm gì? | Đã đóng | [SRS](srs/pfa-srs.md) (FR-42, MSG-09) | Báo "chưa trả lời được, vui lòng thử lại", giữ câu hỏi để gửi lại (BA chốt 2026-12-17) |
+| Q-19 | Chatbot có lưu lịch sử hỏi đáp không? | Đã đóng | [SRS](srs/pfa-srs.md) (FR-43) | Có, lưu theo tài khoản để xem lại; thời gian giữ theo Q-11 (BA chốt 2026-12-17) |

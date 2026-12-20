@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Finance Assistant — Data model nghiệp vụ</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}
+header{background:#fff;border-bottom:1px solid #d0d7de;padding:16px 32px}
+h1{font-size:22px;margin:0 0 6px}.meta{font-size:13px;color:#57606a}.meta span+span:before{content:" · "}
+main{padding:16px 32px 48px;max-width:1400px}
+section{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:16px 20px;margin:16px 0}
+h2{font-size:17px;margin:0 0 12px}
+.diagram{overflow:auto;text-align:center}.diagram img,.diagram svg{max-width:100%;height:auto}
+.mermaid-src{white-space:pre;font-family:monospace;color:#999;text-align:left}
+.error{color:#cf222e;background:#ffebe9;border:1px solid #ff8182;border-radius:6px;padding:10px;text-align:left;white-space:pre-wrap;font-family:monospace}
+.hint{font-size:12px;color:#57606a}
+details{margin-top:12px;font-size:13px}pre{background:#f6f8fa;padding:12px;overflow:auto;border-radius:6px}
+footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
+.bpmn-c{border:1px solid #eaeef2;border-radius:6px;background:#fff;position:relative}
+.bpmn-dl{font-size:13px;padding:6px 12px;border:1px solid #d0d7de;border-radius:6px;background:#f6f8fa;cursor:pointer}
+</style>
+</head>
+<body>
+<header><h1>Personal Finance Assistant — Data model nghiệp vụ</h1><div class="meta"><span>Nguồn: <a href="pfa-erd.md">pfa-erd.md</a></span><span>Trạng thái: draft</span><span>Cập nhật: 2026-12-20</span><span><a href="pfa-erd.en.html">English</a></span></div></header>
+<main>
+<section>
+<h2>1. ERD tổng</h2>
+<div class="diagram mermaid-src" data-i="0">erDiagram
+    TAI_KHOAN ||--o{ GIAO_DICH : &quot;ghi&quot;
+    TAI_KHOAN ||--o{ DANH_MUC : &quot;có bộ riêng&quot;
+    TAI_KHOAN ||--o{ MAU_DINH_KY : &quot;tạo&quot;
+    TAI_KHOAN ||--o{ NGAN_SACH : &quot;đặt (Q-05)&quot;
+    TAI_KHOAN ||--o{ TIN_NHAN_CHAT : &quot;hỏi đáp&quot;
+    DANH_MUC ||--o{ GIAO_DICH : &quot;phân loại&quot;
+    DANH_MUC ||--o{ MAU_DINH_KY : &quot;dùng cho&quot;
+    DANH_MUC ||--o{ NGAN_SACH : &quot;giới hạn (Q-05)&quot;
+    MAU_DINH_KY ||--o{ LAN_DINH_KY : &quot;sinh ra&quot;
+    LAN_DINH_KY |o--o| GIAO_DICH : &quot;ghi thành&quot;
+
+    TAI_KHOAN {
+        string thiet_bi &quot;1 thiết bị / tài khoản (BR-01)&quot;
+        date ngay_tao
+    }
+    GIAO_DICH {
+        string loai &quot;Thu hoặc Chi&quot;
+        int so_tien &quot;1.000 đến 10 tỷ đồng&quot;
+        date ngay &quot;không ở tương lai (BR-05)&quot;
+        string nguon_danh_muc &quot;giữ đề xuất, tự chọn, tạo mới (BR-04)&quot;
+        string ghi_chu &quot;tối đa 200 ký tự&quot;
+    }
+    DANH_MUC {
+        string ten &quot;2 đến 30 ký tự&quot;
+        string loai &quot;Thu hoặc Chi&quot;
+        string kieu &quot;mặc định hoặc tự tạo (BR-15)&quot;
+        string hien_thi &quot;ẩn hoặc hiện&quot;
+    }
+    MAU_DINH_KY {
+        string chu_ky &quot;ngày, tuần, tháng, năm&quot;
+        string che_do &quot;Tự động hoặc Nhắc xác nhận (BR-10)&quot;
+        date ngay_bat_dau
+        int so_tien
+    }
+    LAN_DINH_KY {
+        date ngay_den_han &quot;29 đến 31 lùi về cuối tháng (BR-12)&quot;
+        string trang_thai &quot;Chưa đến hạn, Chờ xác nhận, Đã ghi, Bỏ qua&quot;
+    }
+    NGAN_SACH {
+        string thang &quot;giả định, chờ Q-05&quot;
+        int han_muc
+    }
+    TIN_NHAN_CHAT {
+        string cau_hoi
+        string cau_tra_loi
+        datetime thoi_diem
+    }</div>
+<details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>erDiagram
+    TAI_KHOAN ||--o{ GIAO_DICH : &quot;ghi&quot;
+    TAI_KHOAN ||--o{ DANH_MUC : &quot;có bộ riêng&quot;
+    TAI_KHOAN ||--o{ MAU_DINH_KY : &quot;tạo&quot;
+    TAI_KHOAN ||--o{ NGAN_SACH : &quot;đặt (Q-05)&quot;
+    TAI_KHOAN ||--o{ TIN_NHAN_CHAT : &quot;hỏi đáp&quot;
+    DANH_MUC ||--o{ GIAO_DICH : &quot;phân loại&quot;
+    DANH_MUC ||--o{ MAU_DINH_KY : &quot;dùng cho&quot;
+    DANH_MUC ||--o{ NGAN_SACH : &quot;giới hạn (Q-05)&quot;
+    MAU_DINH_KY ||--o{ LAN_DINH_KY : &quot;sinh ra&quot;
+    LAN_DINH_KY |o--o| GIAO_DICH : &quot;ghi thành&quot;
+
+    TAI_KHOAN {
+        string thiet_bi &quot;1 thiết bị / tài khoản (BR-01)&quot;
+        date ngay_tao
+    }
+    GIAO_DICH {
+        string loai &quot;Thu hoặc Chi&quot;
+        int so_tien &quot;1.000 đến 10 tỷ đồng&quot;
+        date ngay &quot;không ở tương lai (BR-05)&quot;
+        string nguon_danh_muc &quot;giữ đề xuất, tự chọn, tạo mới (BR-04)&quot;
+        string ghi_chu &quot;tối đa 200 ký tự&quot;
+    }
+    DANH_MUC {
+        string ten &quot;2 đến 30 ký tự&quot;
+        string loai &quot;Thu hoặc Chi&quot;
+        string kieu &quot;mặc định hoặc tự tạo (BR-15)&quot;
+        string hien_thi &quot;ẩn hoặc hiện&quot;
+    }
+    MAU_DINH_KY {
+        string chu_ky &quot;ngày, tuần, tháng, năm&quot;
+        string che_do &quot;Tự động hoặc Nhắc xác nhận (BR-10)&quot;
+        date ngay_bat_dau
+        int so_tien
+    }
+    LAN_DINH_KY {
+        date ngay_den_han &quot;29 đến 31 lùi về cuối tháng (BR-12)&quot;
+        string trang_thai &quot;Chưa đến hạn, Chờ xác nhận, Đã ghi, Bỏ qua&quot;
+    }
+    NGAN_SACH {
+        string thang &quot;giả định, chờ Q-05&quot;
+        int han_muc
+    }
+    TIN_NHAN_CHAT {
+        string cau_hoi
+        string cau_tra_loi
+        datetime thoi_diem
+    }</code></pre></details>
+</section>
+</main>
+<footer>Tự sinh từ file .md — không sửa tay. Sinh lại: node _scripts/render-diagrams.js</footer>
+<script type="module">
+const els = document.querySelectorAll(".mermaid-src");
+if (els.length) {
+  let mermaid;
+  try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")).default; }
+  catch (e) { els.forEach(el => { el.className = "error"; el.textContent = "Không tải được thư viện Mermaid — cần kết nối Internet."; }); }
+  if (mermaid) {
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true, nodeSpacing: 60, rankSpacing: 110, padding: 12 } });
+    for (const el of els) {
+      const src = el.textContent;
+      try { const r = await mermaid.render("d" + el.dataset.i, src); el.className = "diagram"; el.innerHTML = r.svg; }
+      catch (e) { el.className = "error"; el.textContent = "Sơ đồ bị lỗi cú pháp" + ":\n" + (e && e.message ? e.message : e); }
+    }
+  }
+}
+const bs = document.querySelectorAll(".bpmn-c");
+if (bs.length) {
+  const loaded = await new Promise(ok => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/bpmn-js@17.11.1/dist/bpmn-modeler.production.min.js"; s.onload = () => ok(true); s.onerror = () => ok(false); document.head.appendChild(s); });
+  for (const el of bs) {
+    if (!loaded || !window.BpmnJS) { el.className = "error"; el.textContent = "Không tải được thư viện BPMN — cần kết nối Internet."; continue; }
+    const xml = document.querySelector('.bpmn-xml[data-i="' + el.dataset.i + '"]').value;
+    const v = new BpmnJS({ container: el, keyboard: { bindTo: document } });
+    try { await v.importXML(xml); const c = v.get("canvas"); const vb = c.viewbox().inner; const sc = Math.max(0.75, Math.min(1, (el.clientWidth - 24) / vb.width)); el.style.height = Math.ceil(vb.height * sc + 80) + "px"; c.resized(); c.viewbox({ x: vb.x - 110 / sc, y: vb.y - 30, width: el.clientWidth / sc, height: el.clientHeight / sc }); el.classList.add("bpmn-ok");
+      const btn = document.querySelector('.bpmn-dl[data-i="' + el.dataset.i + '"]');
+      if (btn) btn.onclick = async () => { const r = await v.saveXML({ format: true }); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([r.xml], { type: "application/xml" })); a.download = btn.dataset.name; a.click(); };
+    }
+    catch (e) { el.className = "error"; el.textContent = "Sơ đồ bị lỗi cú pháp" + ":\n" + (e && e.message ? e.message : e); }
+  }
+}
+</script>
+</body>
+</html>
