@@ -104,9 +104,11 @@ Personal-Finance-Assistant/
 │   ├── working-agreement.md       ← cách AI làm việc với BA
 │   ├── bilingual-docs.md          ← quy tắc song ngữ
 │   ├── diagram-selection.md       ← chọn loại sơ đồ → skill nào
-│   └── diagram-correctness.md     ← cách viết + kiểm tra sơ đồ
+│   ├── diagram-correctness.md     ← cách viết + kiểm tra sơ đồ
+│   └── change-request.md          ← sửa tài liệu đã approved qua CR
 ├── hooks/
-│   └── doc-history.js             ← tự ghi lịch sử tài liệu
+│   ├── doc-history.js             ← tự ghi lịch sử tài liệu
+│   └── approved-guard.js          ← chặn sửa tài liệu approved khi chưa có CR
 └── skills/                        ← mỗi skill 1 thư mục
     ├── feature-discovery/         ← SKILL.md + discovery-note.md (khung tài liệu)
     ├── product-scope/             ← SKILL.md + product-scope-template.md
@@ -126,6 +128,7 @@ Personal-Finance-Assistant/
 | [bilingual-docs.md](.claude/rules/bilingual-docs.md) | Mọi tài liệu có bản Việt + Anh, cùng cấu trúc |
 | [diagram-selection.md](.claude/rules/diagram-selection.md) · [diagram-correctness.md](.claude/rules/diagram-correctness.md) | Chọn loại sơ đồ và skill vẽ; cách viết Mermaid / PlantUML khỏi lỗi, kiểm tra tách 4 mức |
 | [doc-history.js](.claude/hooks/doc-history.js) | Mỗi lần AI tạo/sửa tài liệu trong `docs/` → tự ghi 1 dòng vào lịch sử (2 bản) |
+| [change-request.md](.claude/rules/change-request.md) · [approved-guard.js](.claude/hooks/approved-guard.js) | Tài liệu đã `approved` chỉ sửa qua Change Request (`docs/cr/`); hook chặn sửa thẳng |
 | [skills/](.claude/skills/) | `SKILL.md` = các bước AI làm; file khung = hình dạng tài liệu đầu ra |
 
 ### 2.3 `docs/` — tài liệu BA

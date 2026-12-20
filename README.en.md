@@ -104,9 +104,11 @@ Personal-Finance-Assistant/
 │   ├── working-agreement.md       ← how the AI works with the BA
 │   ├── bilingual-docs.md          ← bilingual rule
 │   ├── diagram-selection.md       ← which diagram → which skill
-│   └── diagram-correctness.md     ← how to write + check diagrams
+│   ├── diagram-correctness.md     ← how to write + check diagrams
+│   └── change-request.md          ← changing approved documents via CR
 ├── hooks/
-│   └── doc-history.js             ← auto-logs document history
+│   ├── doc-history.js             ← auto-logs document history
+│   └── approved-guard.js          ← blocks edits to approved documents without a CR
 └── skills/                        ← one folder per skill
     ├── feature-discovery/         ← SKILL.md + discovery-note.md (document template)
     ├── product-scope/             ← SKILL.md + product-scope-template.md
@@ -126,6 +128,7 @@ Personal-Finance-Assistant/
 | [bilingual-docs.md](.claude/rules/bilingual-docs.md) | Every document in Vietnamese + English, same structure |
 | [diagram-selection.md](.claude/rules/diagram-selection.md) · [diagram-correctness.md](.claude/rules/diagram-correctness.md) | Which diagram type and skill; how to write Mermaid / PlantUML without errors, 4-level checks |
 | [doc-history.js](.claude/hooks/doc-history.js) | Each AI create/edit of a document in `docs/` → automatically logs 1 row in the history (both languages) |
+| [change-request.md](.claude/rules/change-request.md) · [approved-guard.js](.claude/hooks/approved-guard.js) | `approved` documents change only through a Change Request (`docs/cr/`); the hook blocks direct edits |
 | [skills/](.claude/skills/) | `SKILL.md` = the steps the AI follows; template file = shape of the output document |
 
 ### 2.3 `docs/` — BA documents

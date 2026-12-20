@@ -51,3 +51,4 @@
 | 2026-12-20 | Sửa | `docs/_product/feature-list.md` | @nguyenthailananh |  |
 | 2026-12-20 | Sửa | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
 | 2026-12-20 | Sửa | `docs/expense-tracking/userstories/expense-tracking-userstories.md` | @nguyenthailananh |  |
+| 2026-12-20 | Tạo / ghi lại | `docs/cr/README.md` | @nguyenthailananh |  |
