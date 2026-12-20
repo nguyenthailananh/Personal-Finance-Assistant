@@ -16,6 +16,7 @@ sources:
   - docs/_product/diagrams/pfa-usecase.md
   - docs/_product/diagrams/pfa-erd.md
   - docs/expense-tracking/userstories/expense-tracking-userstories.md
+  - docs/expense-tracking/frd/expense-tracking-frd.md
 ---
 
 # Personal Finance Assistant — Software Requirements Specification
@@ -46,7 +47,7 @@ Out of scope this time: multiple currencies (F1.13), offline use (F1.14), simult
 See [glossary.en.md](../../_shared/glossary.en.md). Terms specific to this document:
 
 - **Recurring template:** a template transaction with a cycle, used to create repeating transactions.
-- **Recurring occurrence:** one due instance of a recurring template; states: Not yet due → Awaiting confirmation / Recorded / Skipped.
+- **Recurring occurrence:** one due instance of a recurring template; states: Not yet due → Awaiting confirmation / Recorded / Skipped; a pending occurrence moves to Cancelled when the template is deleted.
 - **Category source:** how a transaction's category was chosen — kept AI suggestion / picked manually / newly created (BR-04).
 
 ### 1.5 References
@@ -216,29 +217,30 @@ Detailed flows, states and external-service calls of each function belong to the
 | FR-06 | If the connection is lost when the user taps "Save", then the system shall not save, keep the data on the form and show MSG-05. | F1.01 | Must | Test | BR-06 |
 | FR-07 | When the user taps "Save" several times in a row, the system shall create only 1 transaction. | F1.01 | Must | Test | BR-07 |
 | FR-08 | If, on tapping Save, the account has already created 200 transactions that day (counted by creation date, excluding transactions recorded by recurring), then the system shall not save and shall show MSG-08. | F1.01 | Must | Test | BR-17, DEC-10, DEC-12; Q-13 |
-| FR-09 | When the user opens the Transactions tab, the system shall show the newest transactions first, grouped by day, with total income and total expense for the month being viewed. If there are no transactions yet, it shall show MSG-29. | F1.02 | Must | Test | Discovery 5.2; MSG-29: BA decided while writing user stories (2026-12-20) |
+| FR-09 | When the user opens the Transactions tab, the system shall show the newest transactions first, grouped by day, with total income and total expense for the month being viewed. If there are no transactions yet, it shall show MSG-29. Month being viewed is empty but the account has transactions in other months: awaits Q-21. | F1.02 | Must | Test | Discovery 5.2; MSG-29: BA decided while writing user stories (2026-12-20) |
 | FR-10 | The system shall allow filtering transactions by month, by Income / Expense type and by category; if nothing is found, show MSG-27. | F1.03 | Should | Test | Discovery 5.2; Q-15 |
-| FR-11 | When the user searches by note, the system shall return transactions whose note partially matches, case-insensitive and accent-insensitive; if nothing is found, show MSG-27. | F1.03 | Should | Test | Discovery 5.2 |
+| FR-11 | When the user searches by note, the system shall return transactions in all months whose note partially matches, case-insensitive and accent-insensitive, keeping the active type / category filter; if nothing is found, show MSG-27. | F1.03 | Should | Test | Discovery 5.2; all months, keep filter: BA decided while writing the FRD (2026-12-20) |
 | FR-12 | When the user edits and saves a transaction, the system shall validate it as when adding (FR-03, FR-04, FR-06, FR-15, FR-16) and show MSG-11. For a transaction created by recurring: edit only that transaction, never the recurring template. | F1.04 | Must | Test | Discovery 5.2, BR-08, BR-19 |
 | FR-13 | When the user chooses "Delete" on a transaction, the system shall ask for confirmation with MSG-20; if the user chooses [Xoá], delete it permanently (no trash) and show MSG-12. For a transaction created by recurring: delete only that transaction, never the recurring template. | F1.05 | Must | Test | BR-09, DEC-04, BR-19 |
 | FR-14 | The system shall allow attaching at most 1 JPG / PNG receipt photo ≤ 5MB to a transaction; wrong format or too large shows MSG-06. The photo is only stored, never sent to the AI service. Picking a new photo replaces the old one; the user can remove the photo. | F1.06 | Could | Test | Discovery sections 3, 8; replace / remove photo: BA decided while writing user stories (2026-12-20) |
 | FR-15 | If the user taps "Save" without choosing a category, then the system shall show MSG-03 and not save. The category must match the transaction type. | F1.07 | Must | Test | BR-02, DEC-02 |
 | FR-16 | When the user switches Income ↔ Expense after choosing a category, the system shall clear the category so the user picks again. | F1.07 | Must | Test | BR-08 |
 | FR-17 | When the user opens the category field, the system shall offer 3 ways: keep the AI suggestion (if any), pick an existing category of the same type, or "+ Tạo danh mục mới" (create new category) right in the form. | F1.07 | Must | Test | Discovery 5.1 |
-| FR-18 | The system shall allow creating and editing custom categories on the category management screen or right in the form; name 2–30 characters, unique within the same type, otherwise show MSG-07. | F1.08 | Should | Test | Discovery 5.4, section 8 |
+| FR-18 | The system shall allow creating and editing custom categories on the category management screen or right in the form; name 2–30 characters, unique within the same type (compared case-insensitive, ignoring leading / trailing spaces, accent-sensitive), otherwise show MSG-07. The Income / Expense type is chosen only at creation and cannot be changed later. The icon is picked from the built-in set; if none is picked, the generic icon is used. | F1.08 | Should | Test | Discovery 5.4, section 8; name comparison, type, icon: BA decided while writing the FRD (2026-12-20) |
 | FR-19 | If the account already has 50 custom categories, then the system shall block creating more and show MSG-08. | F1.08 | Should | Test | BR-17 |
 | FR-20 | When the user deletes a custom category, the system shall ask before deleting: if no transaction / recurring template uses it → confirm with MSG-28; if it is in use → show MSG-24 to choose a replacement category (default "Khác" / Other) and move both transactions and recurring templates to it. | F1.08 | Should | Test | BR-16; Q-17 |
 | FR-21 | The system shall provide a default category set of 10 Expense categories and 5 Income categories. | F1.09 | Must (needed by F1.07) | Inspection | DEC-09, Discovery section 8 |
 | FR-22 | The system shall allow renaming, changing the icon, hiding / unhiding default categories, and shall not allow deleting them. Hidden categories do not appear when choosing for new transactions but still show on existing transactions and recurring templates. New names follow the rule of FR-18. | F1.09 | Should | Test | BR-15, DEC-07; name rule: BA decided while writing user stories (2026-12-20) |
-| FR-23 | When the user creates a recurring transaction (same details as a normal transaction + cycle day / week / month / year + mode Automatic / Confirm reminder, default Confirm reminder), the system shall save the template and show MSG-13. The start date may be in the future; if it is in the past, the first occurrence is the next period from today, with no back-fill of past periods. | F1.10 | Should | Test | BR-10, DEC-05; start date: BA decided while writing user stories (2026-12-20) |
+| FR-23 | When the user creates a recurring transaction (same details as a normal transaction, without a photo + cycle every 1 day / week / month / year, no end date + mode Automatic / Confirm reminder, default Confirm reminder), the system shall save the template and show MSG-13. A weekly cycle repeats on the weekday, a monthly cycle on the day of the month of the start date. The start date may be in the future; if it is in the past, the first occurrence is the next period from today, with no back-fill of past periods. Start date today but created after 8:00: awaits Q-22. | F1.10 | Should | Test | BR-10, DEC-05; start date: BA decided while writing user stories (2026-12-20); cycle, photo: BA decided while writing the FRD (2026-12-20) |
 | FR-24 | If the account already has 20 recurring transactions, then the system shall block creating more and show MSG-08. | F1.10 | Should | Test | BR-17 |
 | FR-25 | When the due day is 29, 30 or 31 and that month has no such day, the system shall use the last day of the month as the due date. | F1.10 | Should | Test | BR-12 |
-| FR-26 | When the user edits a recurring transaction, the system shall ask "This occurrence only / This and following occurrences" and not change occurrences already recorded. "This occurrence" is the nearest due occurrence not yet recorded; if an occurrence is "Awaiting confirmation", it is that one. | F1.10 | Should | Test | BR-13, DEC-06; "this occurrence": BA decided while writing user stories (2026-12-20) |
-| FR-27 | When the user deletes a recurring template, the system shall ask for confirmation with MSG-26; on confirmation, delete the template, keep transactions already recorded and cancel any occurrence "Awaiting confirmation". | F1.10 | Should | Test | BR-18 |
+| FR-26 | When the user edits a recurring transaction, the system shall ask "This occurrence only / This and following occurrences" and not change occurrences already recorded. "This occurrence" is the nearest due occurrence not yet recorded; if an occurrence is "Awaiting confirmation", it is that one. Whether changing the cycle, mode or start date asks: awaits Q-20. | F1.10 | Should | Test | BR-13, DEC-06; "this occurrence": BA decided while writing user stories (2026-12-20) |
+| FR-27 | When the user deletes a recurring template, the system shall ask for confirmation with MSG-26; on confirmation, delete the template, keep transactions already recorded and move any occurrence "Awaiting confirmation" to "Cancelled". | F1.10 | Should | Test | BR-18; "Cancelled" state: BA decided while writing the FRD (2026-12-20) |
 | FR-28 | While in Automatic mode, at 8:00 a.m. on the due date the system shall record the transaction and send push notification MSG-23, even if the user does not open the app. | F1.11 | Should | Test | BR-11, Discovery 5.3 |
 | FR-29 | While in Confirm reminder mode, at 8:00 a.m. on the due date the system shall send push notification MSG-22 and put that occurrence into the "Awaiting confirmation" list. | F1.11 | Should | Test | BR-11, Discovery 5.3 |
 | FR-30 | When the user chooses [Ghi nhận] (Record) on a pending occurrence, the system shall create a transaction with date = due date; choosing [Bỏ qua] (Skip) creates no transaction. | F1.11 | Should | Test | BR-14, Discovery 5.3 |
 | FR-31 | The system shall keep a recurring occurrence "Awaiting confirmation" until the user handles it, never cancelling it automatically. | F1.11 | Should | Test | BR-14, DEC-11 |
+| FR-44 | When the user chooses to edit an occurrence "Awaiting confirmation" before recording, the system shall open the form prefilled with that occurrence's details, date = due date and not editable; a valid save records it like [Record] (FR-30). | F1.11 | Should | Test | BR-14; BA decided while writing the FRD (2026-12-20) |
 | FR-32 | The system shall detect repeated expenses and suggest the user create a recurring transaction. How a "repeated expense" is detected: pending Q-16. `[detail later]` | F1.12 | Could | Demo | Discovery section 4 |
 
 No FR for F1.13, F1.14, F1.15 (Won't).
@@ -251,19 +253,19 @@ No FR for F1.13, F1.14, F1.15 (Won't).
 | BR-02 | Category required, same type as the transaction | FR-15 | Discovery section 6 |
 | BR-04 | Record the category source of every transaction | FR-05, FR-35 | Discovery section 6 |
 | BR-05 | Transaction date not in the future | FR-04, FR-12 | Discovery section 6 |
-| BR-06 | Must be online to save | FR-06, FR-12, FR-13, FR-18, FR-20, FR-22, FR-23, FR-26, FR-27, FR-30 | Discovery section 6; extended to categories, recurring: BA decided while writing user stories (2026-12-20) |
+| BR-06 | Must be online to save and view data | FR-06, FR-09, FR-10, FR-11, FR-12, FR-13, FR-18, FR-20, FR-22, FR-23, FR-26, FR-27, FR-30, FR-44 | Discovery section 6; extended to categories, recurring: BA decided while writing user stories (2026-12-20); viewing, filtering, searching: BA decided while writing the FRD (2026-12-20) |
 | BR-07 | Tapping "Save" repeatedly creates only 1 transaction | FR-07 | Discovery section 6 |
 | BR-08 | Switching Income ↔ Expense clears the category | FR-16, FR-12 | Discovery section 6 |
 | BR-09 | Deleting a transaction is permanent, always confirmed | FR-13 | Discovery section 6 |
-| BR-10 | Recurring: cycle day / week / month / year; mode Automatic / Confirm reminder | FR-23 | Discovery section 6 |
+| BR-10 | Recurring: cycle every 1 day / week / month / year, no end date; mode Automatic / Confirm reminder | FR-23 | Discovery section 6; "every 1", no end date: BA decided while writing the FRD (2026-12-20) |
 | BR-11 | Record or remind at 8:00 on the due date via push notification | FR-28, FR-29 | Discovery section 6 |
 | BR-12 | Due day 29–31 missing → last day of the month | FR-25 | Discovery section 6 |
 | BR-13 | Editing recurring: this only / this and following; never edit recorded occurrences | FR-26 | Discovery section 6 |
-| BR-14 | "Awaiting confirmation" never auto-cancels; late recording still uses the due date | FR-30, FR-31 | Discovery section 6 |
+| BR-14 | "Awaiting confirmation" never auto-cancels; late recording still uses the due date | FR-30, FR-31, FR-44 | Discovery section 6 |
 | BR-15 | Default categories can only be renamed / re-iconed / hidden, not deleted | FR-22 | Discovery section 6 |
 | BR-16 | Deleting a custom category in use → move transactions and recurring templates to another category | FR-20 | Discovery section 6 |
 | BR-17 | Limits: 50 custom categories, 20 recurring, 200 transactions / day (transactions recorded by recurring do not count — Q-13) | FR-08, FR-19, FR-24 | Discovery section 6; Q-13 |
-| BR-18 | Deleting a recurring template: keep recorded transactions; cancel occurrences "Awaiting confirmation" | FR-27 | Decided by BA while writing the SRS |
+| BR-18 | Deleting a recurring template: keep recorded transactions; occurrences "Awaiting confirmation" move to "Cancelled" | FR-27 | Decided by BA while writing the SRS; "Cancelled": BA decided while writing the FRD (2026-12-20) |
 | BR-19 | Editing / deleting a transaction created by recurring affects only that transaction, never the recurring template | FR-12, FR-13 | Decided by BA while writing the SRS |
 
 BR-03 applies in section 3.2.
@@ -276,11 +278,11 @@ BR-03 applies in section 3.2.
 | 2 | Amount outside 1,000 – 10,000,000,000 VND | Keep form, show at the field | MSG-02 | FR-03 |
 | 3 | No category chosen | Do not save | MSG-03 | FR-15 |
 | 4 | Future date (add / edit) | Do not save | MSG-04 | FR-04, FR-12 |
-| 5 | Connection lost when saving / editing / deleting a transaction, category or recurring template, or when recording a pending occurrence | Do nothing, keep the data on the form | MSG-05 | FR-06, FR-12, FR-13, FR-18, FR-20, FR-22, FR-23, FR-26, FR-27, FR-30 |
+| 5 | Connection lost when saving / editing / deleting a transaction, category or recurring template, or when recording a pending occurrence | Do nothing, keep the data on the form | MSG-05 | FR-06, FR-12, FR-13, FR-18, FR-20, FR-22, FR-23, FR-26, FR-27, FR-30, FR-44 |
 | 6 | Photo wrong format or over 5MB | Do not attach | MSG-06 | FR-14 |
 | 7 | Category name duplicate or wrong length | Do not create / save | MSG-07 | FR-18, FR-22 |
 | 8 | Over 50 custom categories / 20 recurring / 200 transactions that day | Block creating more | MSG-08 | FR-08, FR-19, FR-24 |
-| 9 | AI service over 3 seconds or errors | Skip the suggestion, saving still works | MSG-21 | FR-34 |
+| 9 | AI service over 3 seconds, errors, or suggests an invalid category (hidden, other type) | Skip the suggestion, saving still works | MSG-21 | FR-34 |
 | 10 | "Save" tapped several times in a row | Create only 1 transaction | — | FR-07 |
 | 11 | App closed while entering | No draft saved; reopening shows an empty form | — | FR-01 |
 | 12 | Recurring due while the phone is off or offline | Automatic: still recorded on the right date · Reminder: stays "Awaiting confirmation" | MSG-23 / MSG-22 | FR-28, FR-29, FR-31 |
@@ -288,18 +290,19 @@ BR-03 applies in section 3.2.
 | 14 | Logged out because of login on another device | Data being entered is lost | MSG-25 | — (Q-01) |
 | 15 | Deleting a custom category that has transactions / recurring templates | Move to the category the user picks | MSG-24 | FR-20 |
 | 16 | Deleting a custom category not in use | Confirm before deleting | MSG-28 | FR-20 |
-| 17 | Deleting a recurring template with an occurrence "Awaiting confirmation" | Cancel that occurrence, keep recorded transactions | MSG-26 | FR-27 |
+| 17 | Deleting a recurring template with an occurrence "Awaiting confirmation" | Move that occurrence to "Cancelled", keep recorded transactions | MSG-26 | FR-27 |
 | 18 | Filter or note search returns nothing | Show empty state | MSG-27 | FR-10, FR-11 |
 | 19 | Switching Income ↔ Expense after choosing a category | Clear the category | — | FR-16 |
 | 20 | Recurring due when the user already has 200 transactions that day | Still recorded / can still be confirmed — transactions recorded by recurring do not count toward the limit | — | FR-28, FR-30 |
 | 21 | Recurring template uses a hidden default category | Still recorded with that category | MSG-23 / MSG-22 | FR-22, FR-28, FR-29 |
+| 22 | Connection lost when opening the transaction list, filtering or searching | Show no stale data, show a "Thử lại" (Retry) button | MSG-05 | FR-09, FR-10, FR-11 |
 
 ### 3.2 F2 AI Categorization — Overview (F2.01 detailed)
 
 | Code | Requirement | Function | Priority | Verification | Source |
 |---|---|---|---|---|---|
-| FR-33 | When the user opens an empty category field (even with no note yet), the system shall send the transaction details to the AI service and show 1 suggested category at the top of the list if received within ≤ 3 seconds. | F2.01 | Must | Test | BR-03, DEC-03 |
-| FR-34 | If the AI service does not respond within 3 seconds or returns an error, then the system shall skip the suggestion, show the category list with MSG-21 and still allow saving normally. | F2.01 | Must | Test | BR-03, DEC-11 |
+| FR-33 | When the user opens an empty category field (even with no note yet), the system shall send the transaction details to the AI service and show 1 suggested category at the top of the list if received within ≤ 3 seconds. The suggestion must be a visible category of the same type as the transaction. | F2.01 | Must | Test | BR-03, DEC-03; valid suggestion: BA decided while writing the FRD (2026-12-20) |
+| FR-34 | If the AI service does not respond within 3 seconds, returns an error or suggests an invalid category, then the system shall skip the suggestion, show the category list with MSG-21 and still allow saving normally. | F2.01 | Must | Test | BR-03, DEC-11 |
 | FR-35 | The system shall use each transaction's category source (kept suggestion / picked manually / newly created) to improve suggestions for that user. `[detail later]` | F2.02 | Should | Analysis | BR-04; Feature List (**assumption**) |
 
 Rules: BR-03 (suggest when the category field is empty; 1 suggestion; wait at most 3 seconds) → FR-33, FR-34 · BR-04 → FR-35. Errors: row 9 in section 3.1.
@@ -347,8 +350,8 @@ No FR for F4.03 (Won't, pending Q-06).
 |---|---|---|---|
 | Transaction | Type, amount, date, category, category source, note, photo, recurring template it belongs to (if any), created and last edited time | BR-02, BR-04, BR-05, BR-17 | F1 |
 | Category | Name, icon, type (Income / Expense), default or custom, hidden or shown | BR-15, BR-16, BR-17 | F1 |
-| Recurring template | Template transaction details, cycle, mode, start date | BR-10, BR-12, BR-13, BR-18 | F1 |
-| Recurring occurrence | Due date, state (Not yet due / Awaiting confirmation / Recorded / Skipped) | BR-11, BR-14 | F1 |
+| Recurring template | Template transaction details (no photo), cycle (every 1 day / week / month / year, no end date), mode, start date | BR-10, BR-12, BR-13, BR-18 | F1 |
+| Recurring occurrence | Due date, state (Not yet due / Awaiting confirmation / Recorded / Skipped / Cancelled), own details when edited "This occurrence only" | BR-11, BR-14, BR-18 | F1 |
 | Chat message | Question, answer, time, owning account | NFR-06, NFR-09 | F4 |
 
 F2, F3, F4 read the groups above (**assumption**). Account (Q-01) and Budget (Q-05) are not listed in the table yet because their open questions are pending; the data diagram below still shows both groups, tagged with their question codes.
@@ -387,7 +390,7 @@ TAI_KHOAN — Account (Q-01)
 | MSG-02 | "Số tiền phải từ 1.000 đến 10.000.000.000 đ" | "Amount must be between 1,000 and 10,000,000,000 VND" | Amount out of range | FR-03 |
 | MSG-03 | "Vui lòng chọn danh mục" | "Please choose a category" | No category chosen | FR-15 |
 | MSG-04 | "Không thể chọn ngày trong tương lai" | "You can't choose a future date" | Future date chosen | FR-04, FR-12 |
-| MSG-05 | "Không có kết nối mạng. Vui lòng thử lại" | "No internet connection. Please try again" | Offline when saving / editing / deleting a transaction, category or recurring template, or when recording | FR-06, FR-12, FR-13, FR-18, FR-20, FR-22, FR-23, FR-26, FR-27, FR-30 |
+| MSG-05 | "Không có kết nối mạng. Vui lòng thử lại" | "No internet connection. Please try again" | Offline when saving / editing / deleting a transaction, category or recurring template, when recording, or when opening the list / filtering / searching | FR-06, FR-09, FR-10, FR-11, FR-12, FR-13, FR-18, FR-20, FR-22, FR-23, FR-26, FR-27, FR-30, FR-44 |
 | MSG-06 | "Ảnh phải là JPG/PNG và không quá 5MB" | "Photo must be JPG/PNG and no larger than 5MB" | Photo wrong format or over 5MB | FR-14 |
 | MSG-07 | "Tên danh mục phải từ 2–30 ký tự và chưa tồn tại" | "Category name must be 2–30 characters and not already exist" | Category name duplicate or wrong length | FR-18, FR-22 |
 | MSG-08 | "Bạn đã đạt giới hạn {số} {loại}" | "You have reached the limit of {number} {type}" | Over the category / recurring / daily transaction limit | FR-08, FR-19, FR-24 |
@@ -409,6 +412,8 @@ TAI_KHOAN — Account (Q-01)
 
 MSG-01 → MSG-08, MSG-10 → MSG-25 are taken verbatim from Expense Tracking Discovery section 9; MSG-09, MSG-26 → MSG-28 were decided by the BA while writing the SRS; MSG-29 was decided by the BA while writing user stories (2026-12-20).
 
+`{tên}` ({name}) in MSG-22 / MSG-23 is the recurring template's note (or the occurrence's, if edited "This occurrence only"); if the note is empty, the category name (BA decided while writing the FRD 2026-12-20).
+
 ## 8. Success criteria
 
 | # | Business outcome | Measured by | Target | Source |
@@ -424,8 +429,8 @@ F3, F4: none yet — pending Discovery Notes.
 | Function | FR | BR | MSG |
 |---|---|---|---|
 | F1.01 | FR-01 → FR-08 | BR-04, BR-05, BR-06, BR-07, BR-17 | MSG-01, MSG-02, MSG-04, MSG-05, MSG-08, MSG-10 |
-| F1.02 | FR-09 | — | MSG-29 |
-| F1.03 | FR-10, FR-11 | — | MSG-27 |
+| F1.02 | FR-09 | BR-06 | MSG-05, MSG-29 |
+| F1.03 | FR-10, FR-11 | BR-06 | MSG-05, MSG-27 |
 | F1.04 | FR-12 | BR-05, BR-06, BR-08, BR-19 | MSG-04, MSG-05, MSG-11 |
 | F1.05 | FR-13 | BR-06, BR-09, BR-19 | MSG-05, MSG-12, MSG-20 |
 | F1.06 | FR-14 | — | MSG-06 |
@@ -433,7 +438,7 @@ F3, F4: none yet — pending Discovery Notes.
 | F1.08 | FR-18, FR-19, FR-20 | BR-06, BR-16, BR-17 | MSG-05, MSG-07, MSG-08, MSG-24, MSG-28 |
 | F1.09 | FR-21, FR-22 | BR-06, BR-15 | MSG-05, MSG-07 |
 | F1.10 | FR-23 → FR-27 | BR-06, BR-10, BR-12, BR-13, BR-17, BR-18 | MSG-05, MSG-08, MSG-13, MSG-26 |
-| F1.11 | FR-28 → FR-31 | BR-06, BR-11, BR-14 | MSG-05, MSG-22, MSG-23 |
+| F1.11 | FR-28 → FR-31, FR-44 | BR-06, BR-11, BR-14 | MSG-05, MSG-22, MSG-23 |
 | F1.12 | FR-32 | — | — |
 | F1.13 | — (Won't) | — | — |
 | F1.14 | — (Won't) | BR-06 | — |
@@ -457,5 +462,8 @@ Full project question list: [project-profile.en.md](../project-profile.en.md), s
 - [ ] Q-06: Can the AI Chatbot add transactions via chat? (affects: F4.03)
 - [ ] Q-11: Which Vietnamese personal data protection rules apply? Decided: deleting the account removes all data within ≤ 30 days. (affects: NFR-09; related to Q-01)
 - [ ] Q-16: What counts as a "repeated expense" for suggesting a recurring transaction? (affects: FR-32)
+- [ ] Q-20: When editing a recurring template changes the cycle, mode or start date, is "This occurrence only / This and following occurrences" asked? (affects: FR-26)
+- [ ] Q-21: The month being viewed has no transactions but the account has transactions in other months — what does the list show? (affects: FR-09)
+- [ ] Q-22: A recurring template whose start date is today but created after 8:00 — is the first occurrence today or the next period? (affects: FR-23, FR-28, FR-29)
 
 Closed while writing the SRS: Q-08, Q-09, Q-10, Q-12, Q-13, Q-14, Q-15, Q-17 — results in [project-profile.en.md](../project-profile.en.md) section 9.

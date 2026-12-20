@@ -33,6 +33,7 @@ links: []
 | User story | User story | Mô tả một kết quả người dùng muốn: "Là … tôi muốn … để …" | Mã `US-xx` |
 | Tiêu chí chấp nhận | Acceptance criteria | Điều kiện để chấp nhận một story là xong, viết Given / When / Then | Mã `AC-n` |
 | Chờ xác nhận | Awaiting confirmation | Trạng thái lần định kỳ chế độ Nhắc xác nhận đã đến hạn, chờ người dùng Ghi nhận / Bỏ qua | BR-14 |
+| Đã huỷ (lần định kỳ) | Cancelled (recurring occurrence) | Trạng thái của lần đang "Chờ xác nhận" khi mẫu định kỳ bị xoá; không tạo giao dịch | BR-18 |
 
 ## Mã định danh
 

@@ -35,6 +35,7 @@ source: glossary.md
 | User story | User story | Describes an outcome the user wants: "As a … I want … so that …" | Code `US-xx` |
 | Tiêu chí chấp nhận | Acceptance criteria | Conditions for accepting a story as done, written as Given / When / Then | Code `AC-n` |
 | Chờ xác nhận | Awaiting confirmation | State of a due occurrence in Confirm reminder mode, waiting for the user to Record / Skip | BR-14 |
+| Đã huỷ (lần định kỳ) | Cancelled (recurring occurrence) | State of an occurrence "Awaiting confirmation" when its recurring template is deleted; no transaction is created | BR-18 |
 
 ## Identifier codes
 
