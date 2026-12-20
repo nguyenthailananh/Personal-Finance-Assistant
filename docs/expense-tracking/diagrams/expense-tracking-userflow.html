@@ -55,7 +55,7 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S05 --&gt;|&quot;Áp dụng hoặc đóng&quot;| S01
     S01 --&gt;|&quot;Tìm / lọc không có&lt;br/&gt;kết quả MSG-27&quot;| S01
     S02 --&gt;|&quot;Mở ô danh mục&quot;| S03
-    S03 --&gt;|&quot;AI quá 3 giây&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;Không có đề xuất&lt;br/&gt;MSG-21&quot;| S03
     S03 --&gt;|&quot;Chọn, mở từ form&lt;br/&gt;giao dịch&quot;| S02
     S03 --&gt;|&quot;+ Tạo danh mục mới&quot;| S04
     S04 --&gt;|&quot;Lưu, mở từ form&lt;br/&gt;giao dịch&quot;| S02
@@ -101,7 +101,10 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     P23 --&gt;|&quot;Bấm thông báo&quot;| S01
     S01 --&gt;|&quot;Tab Báo cáo&quot;| OBC
     S01 --&gt;|&quot;Tab Trợ lý AI&quot;| OAI
-    S01 --&gt;|&quot;Đăng nhập máy khác&lt;br/&gt;MSG-25&quot;| OLG</div>
+    S01 --&gt;|&quot;Đăng nhập máy khác&lt;br/&gt;MSG-25&quot;| OLG
+    S09 --&gt;|&quot;Sửa rồi ghi&quot;| S02
+    S02 --&gt;|&quot;Lưu khi sửa rồi ghi&quot;| S09
+    S01 --&gt;|&quot;Mất mạng MSG-05&lt;br/&gt;Thử lại&quot;| S01</div>
 <details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     S02[&quot;SCR-02 Thêm / sửa giao dịch&quot;]
@@ -131,7 +134,7 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S05 --&gt;|&quot;Áp dụng hoặc đóng&quot;| S01
     S01 --&gt;|&quot;Tìm / lọc không có&lt;br/&gt;kết quả MSG-27&quot;| S01
     S02 --&gt;|&quot;Mở ô danh mục&quot;| S03
-    S03 --&gt;|&quot;AI quá 3 giây&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;Không có đề xuất&lt;br/&gt;MSG-21&quot;| S03
     S03 --&gt;|&quot;Chọn, mở từ form&lt;br/&gt;giao dịch&quot;| S02
     S03 --&gt;|&quot;+ Tạo danh mục mới&quot;| S04
     S04 --&gt;|&quot;Lưu, mở từ form&lt;br/&gt;giao dịch&quot;| S02
@@ -177,7 +180,10 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     P23 --&gt;|&quot;Bấm thông báo&quot;| S01
     S01 --&gt;|&quot;Tab Báo cáo&quot;| OBC
     S01 --&gt;|&quot;Tab Trợ lý AI&quot;| OAI
-    S01 --&gt;|&quot;Đăng nhập máy khác&lt;br/&gt;MSG-25&quot;| OLG</code></pre></details>
+    S01 --&gt;|&quot;Đăng nhập máy khác&lt;br/&gt;MSG-25&quot;| OLG
+    S09 --&gt;|&quot;Sửa rồi ghi&quot;| S02
+    S02 --&gt;|&quot;Lưu khi sửa rồi ghi&quot;| S09
+    S01 --&gt;|&quot;Mất mạng MSG-05&lt;br/&gt;Thử lại&quot;| S01</code></pre></details>
 </section>
 <section>
 <h2>1.1 Flow 1 — Thêm giao dịch</h2>
@@ -190,7 +196,7 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 
     S01 --&gt;|&quot;Bấm +&quot;| S02
     S02 --&gt;|&quot;Mở ô danh mục&quot;| S03
-    S03 --&gt;|&quot;AI quá 3 giây&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;Không có đề xuất&lt;br/&gt;MSG-21&quot;| S03
     S03 --&gt;|&quot;Chọn, mở từ form&lt;br/&gt;giao dịch&quot;| S02
     S03 --&gt;|&quot;+ Tạo danh mục mới&quot;| S04
     S04 --&gt;|&quot;Lưu, mở từ form&lt;br/&gt;giao dịch&quot;| S02
@@ -208,7 +214,7 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 
     S01 --&gt;|&quot;Bấm +&quot;| S02
     S02 --&gt;|&quot;Mở ô danh mục&quot;| S03
-    S03 --&gt;|&quot;AI quá 3 giây&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;Không có đề xuất&lt;br/&gt;MSG-21&quot;| S03
     S03 --&gt;|&quot;Chọn, mở từ form&lt;br/&gt;giao dịch&quot;| S02
     S03 --&gt;|&quot;+ Tạo danh mục mới&quot;| S04
     S04 --&gt;|&quot;Lưu, mở từ form&lt;br/&gt;giao dịch&quot;| S02
@@ -226,14 +232,16 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 
     S01 --&gt;|&quot;Bấm lọc&quot;| S05
     S05 --&gt;|&quot;Áp dụng hoặc đóng&quot;| S01
-    S01 --&gt;|&quot;Tìm / lọc không có&lt;br/&gt;kết quả MSG-27&quot;| S01</div>
+    S01 --&gt;|&quot;Tìm / lọc không có&lt;br/&gt;kết quả MSG-27&quot;| S01
+    S01 --&gt;|&quot;Mất mạng MSG-05&lt;br/&gt;Thử lại&quot;| S01</div>
 <details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     S05[&quot;SCR-05 Bộ lọc&quot;]
 
     S01 --&gt;|&quot;Bấm lọc&quot;| S05
     S05 --&gt;|&quot;Áp dụng hoặc đóng&quot;| S01
-    S01 --&gt;|&quot;Tìm / lọc không có&lt;br/&gt;kết quả MSG-27&quot;| S01</code></pre></details>
+    S01 --&gt;|&quot;Tìm / lọc không có&lt;br/&gt;kết quả MSG-27&quot;| S01
+    S01 --&gt;|&quot;Mất mạng MSG-05&lt;br/&gt;Thử lại&quot;| S01</code></pre></details>
 </section>
 <section>
 <h2>1.3 Flow 3 — Sửa, xoá giao dịch</h2>
@@ -245,7 +253,7 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 
     S01 --&gt;|&quot;Bấm vào giao dịch&quot;| S02
     S02 --&gt;|&quot;Mở ô danh mục&quot;| S03
-    S03 --&gt;|&quot;AI quá 3 giây&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;Không có đề xuất&lt;br/&gt;MSG-21&quot;| S03
     S03 --&gt;|&quot;Chọn, mở từ form&lt;br/&gt;giao dịch&quot;| S02
     S02 --&gt;|&quot;Lỗi MSG-01 đến 06&lt;br/&gt;đủ 200 MSG-08&quot;| S02
     S02 --&gt;|&quot;Lưu khi sửa&lt;br/&gt;MSG-11&quot;| S01
@@ -261,7 +269,7 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 
     S01 --&gt;|&quot;Bấm vào giao dịch&quot;| S02
     S02 --&gt;|&quot;Mở ô danh mục&quot;| S03
-    S03 --&gt;|&quot;AI quá 3 giây&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;Không có đề xuất&lt;br/&gt;MSG-21&quot;| S03
     S03 --&gt;|&quot;Chọn, mở từ form&lt;br/&gt;giao dịch&quot;| S02
     S02 --&gt;|&quot;Lỗi MSG-01 đến 06&lt;br/&gt;đủ 200 MSG-08&quot;| S02
     S02 --&gt;|&quot;Lưu khi sửa&lt;br/&gt;MSG-11&quot;| S01
@@ -377,22 +385,30 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 <div class="diagram mermaid-src" data-i="6">flowchart TD
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     S09[&quot;SCR-09 Chờ xác nhận&quot;]
+    S02[&quot;SCR-02 Thêm / sửa giao dịch&quot;]
     P22([&quot;Thông báo đẩy MSG-22&quot;])
     P23([&quot;Thông báo đẩy MSG-23&quot;])
 
     S01 --&gt;|&quot;Bấm dải khoản chờ&quot;| S09
     P22 --&gt;|&quot;Bấm thông báo&quot;| S09
     S09 --&gt;|&quot;Ghi nhận hoặc Bỏ qua&quot;| S09
+    S09 --&gt;|&quot;Sửa rồi ghi&quot;| S02
+    S02 --&gt;|&quot;Lỗi MSG-01 đến 06&lt;br/&gt;đủ 200 MSG-08&quot;| S02
+    S02 --&gt;|&quot;Lưu khi sửa rồi ghi&quot;| S09
     P23 --&gt;|&quot;Bấm thông báo&quot;| S01</div>
 <details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     S09[&quot;SCR-09 Chờ xác nhận&quot;]
+    S02[&quot;SCR-02 Thêm / sửa giao dịch&quot;]
     P22([&quot;Thông báo đẩy MSG-22&quot;])
     P23([&quot;Thông báo đẩy MSG-23&quot;])
 
     S01 --&gt;|&quot;Bấm dải khoản chờ&quot;| S09
     P22 --&gt;|&quot;Bấm thông báo&quot;| S09
     S09 --&gt;|&quot;Ghi nhận hoặc Bỏ qua&quot;| S09
+    S09 --&gt;|&quot;Sửa rồi ghi&quot;| S02
+    S02 --&gt;|&quot;Lỗi MSG-01 đến 06&lt;br/&gt;đủ 200 MSG-08&quot;| S02
+    S02 --&gt;|&quot;Lưu khi sửa rồi ghi&quot;| S09
     P23 --&gt;|&quot;Bấm thông báo&quot;| S01</code></pre></details>
 </section>
 </main>
