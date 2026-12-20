@@ -75,7 +75,7 @@ Mỗi bước là một skill; skill sau đọc đầu ra của các bước tr�
 | 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs [module]` | Đặc tả yêu cầu chung cho cả sản phẩm (IEEE 29148): FR theo mẫu "Khi / Nếu", NFR đo được, lỗi & ngoại lệ, truy vết. Đầu buổi hỏi module nào viết chi tiết; ghi SRS xong hỏi muốn tạo sơ đồ tổng nào rồi gọi skill tương ứng, nhúng bản ASCII + link HTML | Product Scope, Feature List, Discovery, sơ đồ, glossary | [_product/srs/](docs/_product/srs/) | Hoàn thiện |
 | 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Wireframe từng màn hình, theo các flow đã chia ở user flow | User flow, SRS | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Khung |
 | 7 | [/user-story](.claude/skills/user-story/SKILL.md) | `/user-story <feature>` | User story + tiêu chí chấp nhận (Given/When/Then) | SRS, User flow, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Hoàn thiện |
-| 8 | [/frd](.claude/skills/frd/SKILL.md) | `/frd <feature>` | Đặc tả chi tiết từng chức năng: trường, kiểm tra, thông báo, xử lý; sơ đồ luồng / trạng thái / sequence (4c–4f) | User Story, Wireframe, SRS, BR, MSG | [{feature}/frd/](docs/expense-tracking/frd/) | Khung |
+| 8 | [/frd](.claude/skills/frd/SKILL.md) | `/frd <feature>` | Đặc tả từng chức năng (luồng chính, rẽ nhánh / ngoại lệ), trường dữ liệu, thông báo, truy vết; sơ đồ luồng / trạng thái / sequence (4c–4f) | SRS, User Story, User flow, ERD | [{feature}/frd/](docs/expense-tracking/frd/) | Hoàn thiện |
 | 9 | [/test-cases](.claude/skills/test-cases/SKILL.md) | `/test-cases <feature>` | Test case + ma trận truy vết FR → US → TC | FRD, tiêu chí chấp nhận, BR, MSG | [{feature}/test/testcases/](docs/expense-tracking/test/testcases/) | Khung |
 
 - Gõ lệnh trong Claude Code (VS Code). AI đưa bản nháp từng vòng, BA trả lời "đồng ý" hoặc sửa; AI xin duyệt trước khi ghi file, mỗi tài liệu ghi 2 bản Việt + Anh.
@@ -117,7 +117,8 @@ Personal-Finance-Assistant/
     │   sequence/ state/ erd/ user-flow/ bpmn/ ← SKILL.md (mỗi loại sơ đồ 1 skill)
     ├── srs/                       ← SKILL.md + srs-template.md
     ├── user-story/                ← SKILL.md + userstory-template.md
-    └── wireframe/ frd/ test-cases/   ← SKILL.md (khung)
+    ├── frd/                       ← SKILL.md + frd-template.md
+    └── wireframe/ test-cases/     ← SKILL.md (khung)
 ```
 
 | File / thư mục | Vai trò |
