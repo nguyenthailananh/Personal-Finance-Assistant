@@ -312,7 +312,7 @@ And người dùng vẫn chọn danh mục và lưu được bình thường
 | Chức năng | F1.02 — Xem danh sách giao dịch |
 | Yêu cầu | FR-09 |
 | Màn hình | SCR-01 |
-| Thông báo | MSG-29 (mới — xem mục 4) |
+| Thông báo | MSG-29 |
 | Ràng buộc | NFR-02 — danh sách hiện trong ≤ 2 giây; NFR-10 — số tiền dạng `1.000.000 đ` |
 | Phụ thuộc | US-01 |
 
@@ -683,7 +683,7 @@ When tìm cách xoá
 Then không có lựa chọn xoá, chỉ có đổi tên, đổi biểu tượng, ẩn / hiện
 ```
 
-**AC-4 [Lỗi] — MSG-07 [giả định: dùng chung quy tắc tên của FR-18]**
+**AC-4 [Lỗi] — FR-22, MSG-07 (BA chốt 2026-12-20)**
 
 ```gherkin
 Given người dùng đổi tên danh mục mặc định
@@ -1084,12 +1084,13 @@ Dòng lỗi SRS mục 3.1 không có AC: dòng 14 (MSG-25, bị đăng xuất do
 | Q-01 | Đăng nhập / đăng ký / quy tắc 1 thiết bị thuộc module nào? | Không chặn story nào (dòng lỗi 14 chưa có AC) | BA / PO |
 | Q-16 | Thế nào là "khoản chi lặp lại" để gợi ý tạo giao dịch định kỳ? | Chưa có story cho FR-32 | BA / PO |
 
-**Cần cập nhật SRS** (chốt khi viết user story 2026-12-20, cập nhật ở lần chạy `/srs` sau):
+**Đã cập nhật vào SRS** (BA chốt khi viết user story, đưa vào `pfa-srs.md` ngày 2026-12-20):
 
-| # | Nội dung | Story |
-|---|---|---|
-| 1 | Mở rộng dòng lỗi 5 (mất mạng → MSG-05, BR-06) cho thao tác danh mục, mẫu định kỳ và [Ghi nhận] | US-09, US-10, US-11, US-12, US-13, US-14, US-16 |
-| 2 | Thêm MSG-29 "Chưa có giao dịch nào. Bấm + để ghi khoản đầu tiên" vào mục 7 | US-04 |
-| 3 | Sửa định kỳ: "lần này" = lần đến hạn gần nhất chưa ghi (hoặc lần đang "Chờ xác nhận") | US-13 |
-| 4 | Ngày bắt đầu mẫu định kỳ: được ở tương lai; ở quá khứ thì bắt đầu từ kỳ kế tiếp, không ghi bù | US-12 |
-| 5 | Ảnh hoá đơn: chọn ảnh mới thay ảnh cũ, có nút gỡ ảnh | US-03 |
+| # | Nội dung | Chỗ trong SRS | Story |
+|---|---|---|---|
+| 1 | Mất mạng → MSG-05 (BR-06) áp dụng cả cho danh mục, mẫu định kỳ và [Ghi nhận] | Dòng lỗi 5, BR-06, MSG-05, ma trận F1.08 → F1.11 | US-09, US-10, US-11, US-12, US-13, US-14, US-16 |
+| 2 | MSG-29 "Chưa có giao dịch nào. Bấm + để ghi khoản đầu tiên" | FR-09, mục 7, ma trận F1.02 | US-04 |
+| 3 | Sửa định kỳ: "lần này" = lần đến hạn gần nhất chưa ghi (hoặc lần đang "Chờ xác nhận") | FR-26 | US-13 |
+| 4 | Ngày bắt đầu mẫu định kỳ: được ở tương lai; ở quá khứ thì bắt đầu từ kỳ kế tiếp, không ghi bù | FR-23 | US-12 |
+| 5 | Ảnh hoá đơn: chọn ảnh mới thay ảnh cũ, có nút gỡ ảnh | FR-14 | US-03 |
+| 6 | Đổi tên danh mục mặc định theo quy tắc tên của FR-18 (MSG-07) | FR-22, dòng lỗi 7, MSG-07 | US-11 |

@@ -314,7 +314,7 @@ And the user can still choose a category and save normally
 | Function | F1.02 — View transaction list |
 | Requirements | FR-09 |
 | Screens | SCR-01 |
-| Messages | MSG-29 (new — see section 4) |
+| Messages | MSG-29 |
 | Constraints | NFR-02 — list appears in ≤ 2 seconds; NFR-10 — amounts shown as `1.000.000 đ` |
 | Dependencies | US-01 |
 
@@ -685,7 +685,7 @@ When they look for a way to delete it
 Then there is no delete option, only rename, change icon, hide / show
 ```
 
-**AC-4 [Error] — MSG-07 [assumption: same name rule as FR-18]**
+**AC-4 [Error] — FR-22, MSG-07 (BA decided 2026-12-20)**
 
 ```gherkin
 Given the user renames a default category
@@ -779,7 +779,7 @@ And the template is not saved, the form data is kept
 | Messages | MSG-05 |
 | Dependencies | US-12 |
 
-"This one" = the nearest due occurrence not yet recorded; if there is an occurrence "Awaiting confirmation", it is that one (BA decided 2026-12-20).
+"This occurrence" = the nearest due occurrence not yet recorded; if there is an occurrence "Awaiting confirmation", it is that one (BA decided 2026-12-20).
 
 **Acceptance criteria**
 
@@ -787,7 +787,7 @@ And the template is not saved, the form data is kept
 
 ```gherkin
 Given template "Tiền nhà" (Rent) 5.000.000 đ, on the 5th of every month; the nearest unrecorded occurrence is 05/01/2027
-When the user changes the amount to 5.500.000 đ, saves, then chooses "Chỉ lần này" (This one only)
+When the user changes the amount to 5.500.000 đ, saves, then chooses "Chỉ lần này" (This occurrence only)
 Then only the 05/01/2027 occurrence uses 5.500.000 đ
 And occurrences from 05/02/2027 stay at 5.000.000 đ
 ```
@@ -796,7 +796,7 @@ And occurrences from 05/02/2027 stay at 5.000.000 đ
 
 ```gherkin
 Given the same template as AC-1
-When the user changes the amount to 5.500.000 đ, saves, then chooses "Lần này và các lần sau" (This and following)
+When the user changes the amount to 5.500.000 đ, saves, then chooses "Lần này và các lần sau" (This and following occurrences)
 Then the 05/01/2027 occurrence and all later ones use 5.500.000 đ
 ```
 
@@ -1066,7 +1066,7 @@ And the occurrence stays in the "Awaiting confirmation" list, no transaction is 
 | FR-23 | Create recurring template → MSG-13 | US-12 | |
 | FR-24 | 20 recurring templates → MSG-08 | US-12 | |
 | FR-25 | Day 29–31 missing → last day of month | US-15, US-16 | |
-| FR-26 | Edit recurring: this one / following | US-13 | |
+| FR-26 | Edit recurring: this occurrence / following | US-13 | |
 | FR-27 | Delete recurring template → MSG-26 | US-14 | |
 | FR-28 | Automatic: record at 8:00, send MSG-23 | US-15 | |
 | FR-29 | Confirm reminder: send MSG-22 at 8:00 | US-16 | |
@@ -1086,12 +1086,13 @@ SRS section 3.1 error rows without an AC: row 14 (MSG-25, logged out because of 
 | Q-01 | Which module owns sign-in / sign-up / the 1-device rule? | No story blocked (error row 14 has no AC yet) | BA / PO |
 | Q-16 | What counts as a "repeated expense" for suggesting a recurring transaction? | No story yet for FR-32 | BA / PO |
 
-**SRS updates needed** (decided while writing user stories 2026-12-20, to apply on the next `/srs` run):
+**Applied to the SRS** (decided by the BA while writing user stories, added to `pfa-srs.md` on 2026-12-20):
 
-| # | Content | Story |
-|---|---|---|
-| 1 | Extend error row 5 (offline → MSG-05, BR-06) to category actions, recurring templates and [Ghi nhận] (Record) | US-09, US-10, US-11, US-12, US-13, US-14, US-16 |
-| 2 | Add MSG-29 "Chưa có giao dịch nào. Bấm + để ghi khoản đầu tiên" (No transactions yet. Tap + to record your first one) to section 7 | US-04 |
-| 3 | Edit recurring: "this one" = nearest unrecorded due occurrence (or the one "Awaiting confirmation") | US-13 |
-| 4 | Recurring start date: may be in the future; if in the past, start from the next period, no back-fill | US-12 |
-| 5 | Receipt photo: a new photo replaces the old one, with a remove-photo button | US-03 |
+| # | Content | Place in SRS | Story |
+|---|---|---|---|
+| 1 | Offline → MSG-05 (BR-06) also applies to categories, recurring templates and [Ghi nhận] (Record) | Error row 5, BR-06, MSG-05, matrix F1.08 → F1.11 | US-09, US-10, US-11, US-12, US-13, US-14, US-16 |
+| 2 | MSG-29 "Chưa có giao dịch nào. Bấm + để ghi khoản đầu tiên" (No transactions yet. Tap + to record your first one) | FR-09, section 7, matrix F1.02 | US-04 |
+| 3 | Edit recurring: "this occurrence" = nearest unrecorded due occurrence (or the one "Awaiting confirmation") | FR-26 | US-13 |
+| 4 | Recurring start date: may be in the future; if in the past, start from the next period, no back-fill | FR-23 | US-12 |
+| 5 | Receipt photo: a new photo replaces the old one, with a remove-photo button | FR-14 | US-03 |
+| 6 | Renaming a default category follows the FR-18 name rule (MSG-07) | FR-22, error row 7, MSG-07 | US-11 |

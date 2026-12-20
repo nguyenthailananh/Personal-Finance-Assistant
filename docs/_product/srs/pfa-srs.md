@@ -13,6 +13,7 @@ sources:
   - docs/_product/diagrams/pfa-process.md
   - docs/_product/diagrams/pfa-usecase.md
   - docs/_product/diagrams/pfa-erd.md
+  - docs/expense-tracking/userstories/expense-tracking-userstories.md
 ---
 
 # Personal Finance Assistant — Software Requirements Specification
@@ -212,12 +213,12 @@ Luồng chi tiết, trạng thái và lần gọi dịch vụ ngoài của từn
 | FR-06 | Nếu mất mạng khi người dùng bấm "Lưu", thì hệ thống phải không lưu, giữ nguyên dữ liệu trên form và báo MSG-05. | F1.01 | Must | Kiểm thử | BR-06 |
 | FR-07 | Khi người dùng bấm "Lưu" nhiều lần liên tiếp, hệ thống phải chỉ tạo 1 giao dịch. | F1.01 | Must | Kiểm thử | BR-07 |
 | FR-08 | Nếu khi bấm "Lưu", tài khoản đã tạo 200 giao dịch trong ngày (đếm theo ngày tạo, không tính giao dịch do định kỳ ghi), thì hệ thống phải không lưu và báo MSG-08. | F1.01 | Must | Kiểm thử | BR-17, DEC-10, DEC-12; Q-13 |
-| FR-09 | Khi người dùng mở tab Giao dịch, hệ thống phải hiện giao dịch mới nhất lên đầu, nhóm theo ngày, kèm tổng thu và tổng chi của tháng đang xem. | F1.02 | Must | Kiểm thử | Discovery 5.2 |
+| FR-09 | Khi người dùng mở tab Giao dịch, hệ thống phải hiện giao dịch mới nhất lên đầu, nhóm theo ngày, kèm tổng thu và tổng chi của tháng đang xem. Chưa có giao dịch nào thì hiện MSG-29. | F1.02 | Must | Kiểm thử | Discovery 5.2; MSG-29: BA chốt khi viết user story (2026-12-20) |
 | FR-10 | Hệ thống phải cho lọc giao dịch theo tháng, theo loại Thu / Chi và theo danh mục; không có kết quả thì hiện MSG-27. | F1.03 | Should | Kiểm thử | Discovery 5.2; Q-15 |
 | FR-11 | Khi người dùng tìm theo ghi chú, hệ thống phải trả về giao dịch có ghi chú khớp một phần, không phân biệt hoa thường và có dấu / không dấu; không có kết quả thì hiện MSG-27. | F1.03 | Should | Kiểm thử | Discovery 5.2 |
 | FR-12 | Khi người dùng sửa và lưu một giao dịch, hệ thống phải kiểm tra như khi thêm (FR-03, FR-04, FR-06, FR-15, FR-16) và hiện MSG-11. Giao dịch do định kỳ tạo ra: chỉ sửa giao dịch đó, không đổi mẫu định kỳ. | F1.04 | Must | Kiểm thử | Discovery 5.2, BR-08, BR-19 |
 | FR-13 | Khi người dùng chọn "Xoá" một giao dịch, hệ thống phải hỏi xác nhận bằng MSG-20; người dùng chọn [Xoá] thì xoá hẳn (không có thùng rác) và hiện MSG-12. Giao dịch do định kỳ tạo ra: chỉ xoá giao dịch đó, không đổi mẫu định kỳ. | F1.05 | Must | Kiểm thử | BR-09, DEC-04, BR-19 |
-| FR-14 | Hệ thống phải cho đính kèm tối đa 1 ảnh hoá đơn JPG / PNG ≤ 5MB vào giao dịch; sai định dạng hoặc quá dung lượng thì báo MSG-06. Ảnh chỉ được lưu, không gửi cho dịch vụ AI. | F1.06 | Could | Kiểm thử | Discovery mục 3, 8 |
+| FR-14 | Hệ thống phải cho đính kèm tối đa 1 ảnh hoá đơn JPG / PNG ≤ 5MB vào giao dịch; sai định dạng hoặc quá dung lượng thì báo MSG-06. Ảnh chỉ được lưu, không gửi cho dịch vụ AI. Chọn ảnh mới thì thay ảnh cũ; người dùng gỡ được ảnh. | F1.06 | Could | Kiểm thử | Discovery mục 3, 8; thay / gỡ ảnh: BA chốt khi viết user story (2026-12-20) |
 | FR-15 | Nếu người dùng bấm "Lưu" khi chưa chọn danh mục, thì hệ thống phải báo MSG-03 và không lưu. Danh mục phải cùng loại với giao dịch. | F1.07 | Must | Kiểm thử | BR-02, DEC-02 |
 | FR-16 | Khi người dùng đổi loại Thu ↔ Chi sau khi đã chọn danh mục, hệ thống phải bỏ chọn danh mục để người dùng chọn lại. | F1.07 | Must | Kiểm thử | BR-08 |
 | FR-17 | Khi người dùng mở ô danh mục, hệ thống phải cho chọn một trong 3 cách: giữ đề xuất AI (nếu có), chọn danh mục có sẵn cùng loại, hoặc "+ Tạo danh mục mới" ngay trong form. | F1.07 | Must | Kiểm thử | Discovery 5.1 |
@@ -225,11 +226,11 @@ Luồng chi tiết, trạng thái và lần gọi dịch vụ ngoài của từn
 | FR-19 | Nếu tài khoản đã có 50 danh mục tự tạo, thì hệ thống phải chặn tạo thêm và báo MSG-08. | F1.08 | Should | Kiểm thử | BR-17 |
 | FR-20 | Khi người dùng xoá danh mục tự tạo, hệ thống phải hỏi trước khi xoá: chưa có giao dịch / mẫu định kỳ nào dùng → hỏi xác nhận bằng MSG-28; đang được dùng → hiện MSG-24 để chọn danh mục thay thế (mặc định "Khác") và chuyển cả giao dịch lẫn mẫu định kỳ sang danh mục đó. | F1.08 | Should | Kiểm thử | BR-16; Q-17 |
 | FR-21 | Hệ thống phải có sẵn bộ danh mục mặc định gồm 10 danh mục Chi và 5 danh mục Thu. | F1.09 | Must (cần cho F1.07) | Xem xét | DEC-09, Discovery mục 8 |
-| FR-22 | Hệ thống phải cho đổi tên, đổi biểu tượng, ẩn / hiện lại danh mục mặc định và không cho xoá. Danh mục bị ẩn không hiện khi chọn cho giao dịch mới, nhưng vẫn hiện ở giao dịch và mẫu định kỳ đã có. | F1.09 | Should | Kiểm thử | BR-15, DEC-07 |
-| FR-23 | Khi người dùng tạo giao dịch định kỳ (thông tin như giao dịch thường + chu kỳ ngày / tuần / tháng / năm + chế độ Tự động / Nhắc xác nhận, mặc định Nhắc xác nhận), hệ thống phải lưu mẫu và hiện MSG-13. | F1.10 | Should | Kiểm thử | BR-10, DEC-05 |
+| FR-22 | Hệ thống phải cho đổi tên, đổi biểu tượng, ẩn / hiện lại danh mục mặc định và không cho xoá. Danh mục bị ẩn không hiện khi chọn cho giao dịch mới, nhưng vẫn hiện ở giao dịch và mẫu định kỳ đã có. Tên mới theo quy tắc của FR-18. | F1.09 | Should | Kiểm thử | BR-15, DEC-07; quy tắc tên: BA chốt khi viết user story (2026-12-20) |
+| FR-23 | Khi người dùng tạo giao dịch định kỳ (thông tin như giao dịch thường + chu kỳ ngày / tuần / tháng / năm + chế độ Tự động / Nhắc xác nhận, mặc định Nhắc xác nhận), hệ thống phải lưu mẫu và hiện MSG-13. Ngày bắt đầu được ở tương lai; nếu ở quá khứ thì lần đầu là kỳ kế tiếp tính từ hôm nay, không ghi bù các kỳ đã qua. | F1.10 | Should | Kiểm thử | BR-10, DEC-05; ngày bắt đầu: BA chốt khi viết user story (2026-12-20) |
 | FR-24 | Nếu tài khoản đã có 20 giao dịch định kỳ, thì hệ thống phải chặn tạo thêm và báo MSG-08. | F1.10 | Should | Kiểm thử | BR-17 |
 | FR-25 | Khi ngày đến hạn là 29, 30 hoặc 31 mà tháng đó không có ngày này, hệ thống phải lấy ngày cuối tháng làm ngày đến hạn. | F1.10 | Should | Kiểm thử | BR-12 |
-| FR-26 | Khi người dùng sửa giao dịch định kỳ, hệ thống phải hỏi "Chỉ lần này / Lần này và các lần sau" và không thay đổi các lần đã ghi. | F1.10 | Should | Kiểm thử | BR-13, DEC-06 |
+| FR-26 | Khi người dùng sửa giao dịch định kỳ, hệ thống phải hỏi "Chỉ lần này / Lần này và các lần sau" và không thay đổi các lần đã ghi. "Lần này" là lần đến hạn gần nhất chưa ghi; nếu đang có lần "Chờ xác nhận" thì là lần đó. | F1.10 | Should | Kiểm thử | BR-13, DEC-06; "lần này": BA chốt khi viết user story (2026-12-20) |
 | FR-27 | Khi người dùng xoá mẫu giao dịch định kỳ, hệ thống phải hỏi xác nhận bằng MSG-26; người dùng xác nhận thì xoá mẫu, giữ nguyên các giao dịch đã ghi và huỷ lần đang "Chờ xác nhận". | F1.10 | Should | Kiểm thử | BR-18 |
 | FR-28 | Trong chế độ Tự động, lúc 8:00 sáng ngày đến hạn hệ thống phải ghi giao dịch và gửi thông báo đẩy MSG-23, kể cả khi người dùng không mở app. | F1.11 | Should | Kiểm thử | BR-11, Discovery 5.3 |
 | FR-29 | Trong chế độ Nhắc xác nhận, lúc 8:00 sáng ngày đến hạn hệ thống phải gửi thông báo đẩy MSG-22 và đưa lần đó vào danh sách "Chờ xác nhận". | F1.11 | Should | Kiểm thử | BR-11, Discovery 5.3 |
@@ -247,7 +248,7 @@ Không có FR cho F1.13, F1.14, F1.15 (mức Won't).
 | BR-02 | Danh mục bắt buộc, cùng loại với giao dịch | FR-15 | Discovery mục 6 |
 | BR-04 | Ghi nguồn danh mục của mỗi giao dịch | FR-05, FR-35 | Discovery mục 6 |
 | BR-05 | Ngày giao dịch không ở tương lai | FR-04, FR-12 | Discovery mục 6 |
-| BR-06 | Phải có mạng mới lưu được | FR-06, FR-12, FR-13 | Discovery mục 6 |
+| BR-06 | Phải có mạng mới lưu được | FR-06, FR-12, FR-13, FR-18, FR-20, FR-22, FR-23, FR-26, FR-27, FR-30 | Discovery mục 6; mở rộng cho danh mục, định kỳ: BA chốt khi viết user story (2026-12-20) |
 | BR-07 | Bấm "Lưu" nhiều lần chỉ tạo 1 giao dịch | FR-07 | Discovery mục 6 |
 | BR-08 | Đổi Thu ↔ Chi thì bỏ chọn danh mục | FR-16, FR-12 | Discovery mục 6 |
 | BR-09 | Xoá giao dịch là xoá hẳn, luôn hỏi xác nhận | FR-13 | Discovery mục 6 |
@@ -272,9 +273,9 @@ BR-03 áp dụng ở mục 3.2.
 | 2 | Số tiền ngoài 1.000 – 10.000.000.000 đ | Giữ form, báo tại ô | MSG-02 | FR-03 |
 | 3 | Chưa chọn danh mục | Không lưu | MSG-03 | FR-15 |
 | 4 | Ngày ở tương lai (thêm / sửa) | Không lưu | MSG-04 | FR-04, FR-12 |
-| 5 | Mất mạng khi lưu / sửa / xoá | Không thực hiện, giữ nguyên dữ liệu trên form | MSG-05 | FR-06, FR-12, FR-13 |
+| 5 | Mất mạng khi lưu / sửa / xoá giao dịch, danh mục, mẫu định kỳ, hoặc khi Ghi nhận một lần đang chờ | Không thực hiện, giữ nguyên dữ liệu trên form | MSG-05 | FR-06, FR-12, FR-13, FR-18, FR-20, FR-22, FR-23, FR-26, FR-27, FR-30 |
 | 6 | Ảnh sai định dạng hoặc quá 5MB | Không đính kèm | MSG-06 | FR-14 |
-| 7 | Tên danh mục trùng hoặc sai độ dài | Không tạo / không lưu | MSG-07 | FR-18 |
+| 7 | Tên danh mục trùng hoặc sai độ dài | Không tạo / không lưu | MSG-07 | FR-18, FR-22 |
 | 8 | Vượt 50 danh mục tự tạo / 20 định kỳ / 200 giao dịch trong ngày | Chặn tạo thêm | MSG-08 | FR-08, FR-19, FR-24 |
 | 9 | Dịch vụ AI quá 3 giây hoặc báo lỗi | Bỏ qua đề xuất, vẫn lưu được | MSG-21 | FR-34 |
 | 10 | Bấm "Lưu" nhiều lần liên tiếp | Chỉ tạo 1 giao dịch | — | FR-07 |
@@ -383,9 +384,9 @@ TAI_KHOAN — Tài khoản (Q-01)
 | MSG-02 | "Số tiền phải từ 1.000 đến 10.000.000.000 đ" | Số tiền ngoài giới hạn | FR-03 |
 | MSG-03 | "Vui lòng chọn danh mục" | Chưa chọn danh mục | FR-15 |
 | MSG-04 | "Không thể chọn ngày trong tương lai" | Chọn ngày tương lai | FR-04, FR-12 |
-| MSG-05 | "Không có kết nối mạng. Vui lòng thử lại" | Mất mạng khi lưu / sửa / xoá | FR-06, FR-12, FR-13 |
+| MSG-05 | "Không có kết nối mạng. Vui lòng thử lại" | Mất mạng khi lưu / sửa / xoá giao dịch, danh mục, mẫu định kỳ, hoặc khi Ghi nhận | FR-06, FR-12, FR-13, FR-18, FR-20, FR-22, FR-23, FR-26, FR-27, FR-30 |
 | MSG-06 | "Ảnh phải là JPG/PNG và không quá 5MB" | Ảnh sai định dạng hoặc quá 5MB | FR-14 |
-| MSG-07 | "Tên danh mục phải từ 2–30 ký tự và chưa tồn tại" | Tên danh mục trùng hoặc sai độ dài | FR-18 |
+| MSG-07 | "Tên danh mục phải từ 2–30 ký tự và chưa tồn tại" | Tên danh mục trùng hoặc sai độ dài | FR-18, FR-22 |
 | MSG-08 | "Bạn đã đạt giới hạn {số} {loại}" | Vượt giới hạn danh mục / định kỳ / giao dịch trong ngày | FR-08, FR-19, FR-24 |
 | MSG-09 | "Chưa trả lời được, vui lòng thử lại" | Chatbot không nhận được câu trả lời từ dịch vụ AI | FR-42 |
 | MSG-10 | "Đã lưu giao dịch thành công" + [Về danh sách] [Thêm khoản khác] | Lưu giao dịch | FR-05 |
@@ -401,8 +402,9 @@ TAI_KHOAN — Tài khoản (Q-01)
 | MSG-26 | "Xoá giao dịch định kỳ này? Các khoản đã ghi vẫn được giữ" [Huỷ] [Xoá] | Hỏi xác nhận khi xoá mẫu định kỳ | FR-27 |
 | MSG-27 | "Không tìm thấy giao dịch phù hợp" | Lọc hoặc tìm theo ghi chú không có kết quả | FR-10, FR-11 |
 | MSG-28 | "Xoá danh mục này?" [Huỷ] [Xoá] | Hỏi xác nhận khi xoá danh mục tự tạo chưa được dùng | FR-20 |
+| MSG-29 | "Chưa có giao dịch nào. Bấm + để ghi khoản đầu tiên" | Danh sách giao dịch trống (chưa có giao dịch nào) | FR-09 |
 
-MSG-01 → MSG-08, MSG-10 → MSG-25 lấy nguyên văn từ Discovery Expense Tracking mục 9; MSG-09, MSG-26 → MSG-28 do BA chốt khi viết SRS.
+MSG-01 → MSG-08, MSG-10 → MSG-25 lấy nguyên văn từ Discovery Expense Tracking mục 9; MSG-09, MSG-26 → MSG-28 do BA chốt khi viết SRS; MSG-29 do BA chốt khi viết user story (2026-12-20).
 
 ## 8. Tiêu chí thành công
 
@@ -419,16 +421,16 @@ F3, F4: chưa có — chờ Discovery Note.
 | Chức năng | FR | BR | MSG |
 |---|---|---|---|
 | F1.01 | FR-01 → FR-08 | BR-04, BR-05, BR-06, BR-07, BR-17 | MSG-01, MSG-02, MSG-04, MSG-05, MSG-08, MSG-10 |
-| F1.02 | FR-09 | — | — |
+| F1.02 | FR-09 | — | MSG-29 |
 | F1.03 | FR-10, FR-11 | — | MSG-27 |
 | F1.04 | FR-12 | BR-05, BR-06, BR-08, BR-19 | MSG-04, MSG-05, MSG-11 |
 | F1.05 | FR-13 | BR-06, BR-09, BR-19 | MSG-05, MSG-12, MSG-20 |
 | F1.06 | FR-14 | — | MSG-06 |
 | F1.07 | FR-15, FR-16, FR-17 | BR-02, BR-08 | MSG-03 |
-| F1.08 | FR-18, FR-19, FR-20 | BR-16, BR-17 | MSG-07, MSG-08, MSG-24, MSG-28 |
-| F1.09 | FR-21, FR-22 | BR-15 | — |
-| F1.10 | FR-23 → FR-27 | BR-10, BR-12, BR-13, BR-17, BR-18 | MSG-08, MSG-13, MSG-26 |
-| F1.11 | FR-28 → FR-31 | BR-11, BR-14 | MSG-22, MSG-23 |
+| F1.08 | FR-18, FR-19, FR-20 | BR-06, BR-16, BR-17 | MSG-05, MSG-07, MSG-08, MSG-24, MSG-28 |
+| F1.09 | FR-21, FR-22 | BR-06, BR-15 | MSG-05, MSG-07 |
+| F1.10 | FR-23 → FR-27 | BR-06, BR-10, BR-12, BR-13, BR-17, BR-18 | MSG-05, MSG-08, MSG-13, MSG-26 |
+| F1.11 | FR-28 → FR-31 | BR-06, BR-11, BR-14 | MSG-05, MSG-22, MSG-23 |
 | F1.12 | FR-32 | — | — |
 | F1.13 | — (Won't) | — | — |
 | F1.14 | — (Won't) | BR-06 | — |
