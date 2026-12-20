@@ -52,3 +52,7 @@
 | 2026-12-20 | Edit | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
 | 2026-12-20 | Edit | `docs/expense-tracking/userstories/expense-tracking-userstories.md` | @nguyenthailananh |  |
 | 2026-12-20 | Create / rewrite | `docs/cr/README.md` | @nguyenthailananh |  |
+| 2026-12-20 | Create / rewrite | `docs/expense-tracking/frd/expense-tracking-frd.md` | @nguyenthailananh |  |
+| 2026-12-20 | Edit | `docs/expense-tracking/userstories/expense-tracking-userstories.md` | @nguyenthailananh |  |
+| 2026-12-20 | Edit | `docs/_product/feature-list.md` | @nguyenthailananh |  |
+| 2026-12-20 | Edit | `docs/_product/project-profile.md` | @nguyenthailananh |  |

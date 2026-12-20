@@ -662,7 +662,7 @@ And the category and its transactions do not change
 **AC-1 [Happy] — FR-22**
 
 ```gherkin
-Given the user opens default category "Đi lại" (Transport) (SCR-04)
+Given the user opens default category "Di chuyển" (Transport) (SCR-04)
 When they rename it to "Xăng xe" (Fuel), change the icon and save
 Then the category shows the new name and icon in the list and in transactions using it
 ```

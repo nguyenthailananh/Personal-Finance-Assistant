@@ -94,22 +94,22 @@ Personal Finance Assistant
 
 | Mã | Discovery | SRS | Wireframe | User Story | FRD | Test case |
 |---|---|---|---|---|---|---|
-| F1.01 | ✅ | ✅ | | ✅ | | |
-| F1.02 | ✅ | ✅ | | ✅ | | |
-| F1.03 | ✅ | ✅ | | ✅ | | |
-| F1.04 | ✅ | ✅ | | ✅ | | |
-| F1.05 | ✅ | ✅ | | ✅ | | |
-| F1.06 | ✅ | ✅ | | ✅ | | |
-| F1.07 | ✅ | ✅ | | ✅ | | |
-| F1.08 | ✅ | ✅ | | ✅ | | |
-| F1.09 | ✅ | ✅ | | ✅ | | |
-| F1.10 | ✅ | ✅ | | ✅ | | |
-| F1.11 | ✅ | ✅ | | ✅ | | |
-| F1.12 | ✅ | ◐ | | ◐ | | |
+| F1.01 | ✅ | ✅ | | ✅ | ✅ | |
+| F1.02 | ✅ | ✅ | | ✅ | ◐ | |
+| F1.03 | ✅ | ✅ | | ✅ | ✅ | |
+| F1.04 | ✅ | ✅ | | ✅ | ✅ | |
+| F1.05 | ✅ | ✅ | | ✅ | ✅ | |
+| F1.06 | ✅ | ✅ | | ✅ | ✅ | |
+| F1.07 | ✅ | ✅ | | ✅ | ✅ | |
+| F1.08 | ✅ | ✅ | | ✅ | ✅ | |
+| F1.09 | ✅ | ✅ | | ✅ | ✅ | |
+| F1.10 | ✅ | ✅ | | ✅ | ◐ | |
+| F1.11 | ✅ | ✅ | | ✅ | ◐ | |
+| F1.12 | ✅ | ◐ | | ◐ | ◐ | |
 | F1.13 | ✅ | | | | | |
 | F1.14 | ✅ | | | | | |
 | F1.15 | ✅ | | | | | |
-| F2.01 | ✅ | ✅ | | ✅ | | |
+| F2.01 | ✅ | ✅ | | ✅ | ✅ | |
 | F2.02 | | ◐ | | | | |
 | F3.01 | | ◐ | | | | |
 | F3.02 | | ◐ | | | | |
@@ -120,6 +120,8 @@ Personal Finance Assistant
 | F4.03 | | | | | | |
 
 User Story: [expense-tracking-userstories.md](../expense-tracking/userstories/expense-tracking-userstories.md) (gồm cả F2.01). F1.12 ◐ vì FR-32 chưa có story (chờ Q-16).
+
+FRD: [expense-tracking-frd.md](../expense-tracking/frd/expense-tracking-frd.md) (gồm cả F2.01). ◐: F1.02 chờ Q-21, F1.10 chờ Q-20 / Q-22, F1.11 chờ Q-22, F1.12 chưa đặc tả (FR-32 chờ Q-16).
 
 ## 5. Hành trình người dùng
 

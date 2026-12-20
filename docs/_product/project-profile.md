@@ -2,7 +2,7 @@
 type: project-profile
 feature: _shared
 status: draft
-updated: 2026-12-17
+updated: 2026-12-20
 sources:
   - docs/_product/product-scope.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
@@ -112,3 +112,6 @@ Bảng theo dõi mọi câu hỏi mở của dự án (mã đánh số liên t�
 | Q-17 | Xoá danh mục tự tạo chưa có giao dịch / mẫu định kỳ có hỏi xác nhận không? (đề xuất: có, như MSG-20) | Đã đóng | [User flow Expense Tracking](../expense-tracking/diagrams/expense-tracking-userflow.md) | Có, hỏi bằng MSG-28 — FR-20 (BA chốt 2026-12-17) |
 | Q-18 | Chatbot không nhận được câu trả lời từ dịch vụ AI thì app làm gì? | Đã đóng | [SRS](srs/pfa-srs.md) (FR-42, MSG-09) | Báo "chưa trả lời được, vui lòng thử lại", giữ câu hỏi để gửi lại (BA chốt 2026-12-17) |
 | Q-19 | Chatbot có lưu lịch sử hỏi đáp không? | Đã đóng | [SRS](srs/pfa-srs.md) (FR-43) | Có, lưu theo tài khoản để xem lại; thời gian giữ theo Q-11 (BA chốt 2026-12-17) |
+| Q-20 | Sửa mẫu định kỳ mà đổi chu kỳ, chế độ hoặc ngày bắt đầu thì có hỏi "Chỉ lần này / Lần này và các lần sau" không? (đề xuất: không hỏi, áp dụng từ lần tới) | Mở | [FRD Expense Tracking](../expense-tracking/frd/expense-tracking-frd.md) (F1.10) | |
+| Q-21 | Tháng đang xem chưa có giao dịch nhưng tài khoản đã có giao dịch ở tháng khác thì danh sách hiện gì? (đề xuất: danh sách trống, tổng 0 đ, không thông báo) | Mở | [FRD Expense Tracking](../expense-tracking/frd/expense-tracking-frd.md) (F1.02) | |
+| Q-22 | Mẫu định kỳ có ngày bắt đầu là hôm nay nhưng tạo sau 8:00 thì lần đầu là hôm nay hay kỳ kế tiếp? | Mở | [FRD Expense Tracking](../expense-tracking/frd/expense-tracking-frd.md) (F1.10, F1.11) | |

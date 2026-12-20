@@ -660,7 +660,7 @@ And danh mục và các giao dịch không thay đổi
 **AC-1 [Chính] — FR-22**
 
 ```gherkin
-Given người dùng mở danh mục mặc định "Đi lại" (SCR-04)
+Given người dùng mở danh mục mặc định "Di chuyển" (SCR-04)
 When đổi tên thành "Xăng xe" và đổi biểu tượng rồi lưu
 Then danh mục hiện tên, biểu tượng mới ở danh sách và ở các giao dịch đang dùng nó
 ```
