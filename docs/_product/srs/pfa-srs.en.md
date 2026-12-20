@@ -1,7 +1,7 @@
 ---
 type: srs
 feature: _product
-status: draft
+status: in-review
 updated: 2026-12-20
 lang: en
 source: docs/_product/srs/pfa-srs.md

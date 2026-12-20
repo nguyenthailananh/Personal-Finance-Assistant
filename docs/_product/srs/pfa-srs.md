@@ -1,7 +1,7 @@
 ---
 type: srs
 feature: _product
-status: draft
+status: in-review
 updated: 2026-12-20
 sources:
   - docs/_product/project-profile.md
