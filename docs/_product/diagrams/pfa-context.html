@@ -80,10 +80,10 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 const els = document.querySelectorAll(".mermaid-src");
 if (els.length) {
   let mermaid;
-  try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs")).default; }
+  try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@13/dist/mermaid.esm.min.mjs")).default; }
   catch (e) { els.forEach(el => { el.className = "error"; el.textContent = "Không tải được thư viện Mermaid — cần kết nối Internet."; }); }
   if (mermaid) {
-    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default", flowchart: { htmlLabels: true, nodeSpacing: 60, rankSpacing: 110, padding: 12 } });
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default" });
     for (const el of els) {
       const src = el.textContent;
       try { const r = await mermaid.render("d" + el.dataset.i, src); el.className = "diagram"; el.innerHTML = r.svg; }
