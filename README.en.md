@@ -76,7 +76,7 @@ Each step is a skill; each skill reads the outputs of earlier steps as its sourc
 | 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Wireframe per screen, following the flows split in the user flow | User flow, SRS | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Skeleton |
 | 7 | [/user-story](.claude/skills/user-story/SKILL.md) | `/user-story <feature>` | User stories + acceptance criteria (Given/When/Then) | SRS, User flow, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Complete |
 | 8 | [/frd](.claude/skills/frd/SKILL.md) | `/frd <feature>` | Spec per function (main flow, branches / exceptions), data fields, messages, traceability; flow / state / sequence diagrams (4c–4f) | SRS, User Story, User flow, ERD | [{feature}/frd/](docs/expense-tracking/frd/) | Complete |
-| 9 | [/test-cases](.claude/skills/test-cases/SKILL.md) | `/test-cases <feature>` | Test cases + FR → US → TC traceability matrix | FRD, acceptance criteria, BR, MSG | [{feature}/test/testcases/](docs/expense-tracking/test/testcases/) | Skeleton |
+| 9 | [/test-cases](.claude/skills/test-cases/SKILL.md) | `/test-cases <feature>` | Test cases + FR → US → TC traceability matrix | FRD, acceptance criteria, BR, MSG | [{feature}/test/testcases/](docs/expense-tracking/test/testcases/) | Complete |
 
 - Type the command in Claude Code (VS Code). The AI drafts each round, the BA replies "agree" or corrects it; the AI asks for approval before writing files, and every document is written in Vietnamese + English.
 - Click a skill name to read its full spec (`SKILL.md`): steps, rules, document template.
@@ -118,7 +118,8 @@ Personal-Finance-Assistant/
     ├── srs/                       ← SKILL.md + srs-template.md
     ├── user-story/                ← SKILL.md + userstory-template.md
     ├── frd/                       ← SKILL.md + frd-template.md
-    └── wireframe/ test-cases/     ← SKILL.md (skeleton)
+    ├── test-cases/                ← SKILL.md + testcases-template.md
+    └── wireframe/                 ← SKILL.md (skeleton)
 ```
 
 | File / folder | Role |
