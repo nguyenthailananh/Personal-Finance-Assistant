@@ -77,6 +77,7 @@ Mỗi bước là một skill; skill sau đọc đầu ra của các bước tr�
 | 7 | [/user-story](.claude/skills/user-story/SKILL.md) | `/user-story <feature>` | Yêu cầu theo góc nhìn người dùng: "Là người dùng, tôi muốn… để…", kèm tiêu chí chấp nhận Given / When / Then — điều kiện để coi là làm đúng | SRS, User flow, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Hoàn thiện |
 | 8 | [/frd](.claude/skills/frd/SKILL.md) | `/frd <feature>` | Đặc tả từng chức năng thật chi tiết: bấm gì, app làm gì từng bước, lỗi ở bước nào rẽ đi đâu, trường dữ liệu, câu thông báo; viết xong hỏi muốn vẽ sơ đồ luồng nào (4c–4f) | SRS, User Story, User flow, ERD | [{feature}/frd/](docs/expense-tracking/frd/) | Hoàn thiện |
 | 9 | [/test-cases](.claude/skills/test-cases/SKILL.md) | `/test-cases <feature>` | Biến FRD + user story thành kịch bản kiểm thử cho QA: làm gì, dữ liệu nào, thấy gì thì đạt; phủ luồng chính, lỗi, giá trị biên, trạng thái. Chỗ thiếu căn cứ ghi "Cần BA cấp", không bịa. Kèm trang HTML để review | FRD, tiêu chí chấp nhận, BR, MSG | [{feature}/test/testcases/](docs/expense-tracking/test/testcases/) | Hoàn thiện |
+| 10 | [/preview](.claude/skills/preview/SKILL.md) | `/preview [feature]` | Gom tài liệu thành 1 trang HTML để đọc liền mạch: mục lục, trạng thái từng tài liệu, sơ đồ vẽ sẵn (bấm để phóng to), mã FR / BR / MSG / US / TC bấm được để nhảy tới chỗ định nghĩa. Không ghi feature → cả sản phẩm (SRS đầy đủ + mọi feature); ghi feature → chỉ feature đó kèm phần SRS của nó. Chạy lúc nào cũng được | Mọi tài liệu `.md` đã có | [_product/pfa-preview.html](docs/_product/pfa-preview.html) · [{feature}/{feature}-preview.html](docs/expense-tracking/expense-tracking-preview.html) | Hoàn thiện |
 
 - Gõ lệnh trong Claude Code (VS Code). AI đưa bản nháp từng vòng, BA trả lời "đồng ý" hoặc sửa; AI xin duyệt trước khi ghi file, mỗi tài liệu ghi 2 bản Việt + Anh.
 - Bấm tên skill để đọc mô tả đầy đủ (`SKILL.md`): các bước, quy tắc, khung tài liệu.
@@ -124,6 +125,7 @@ Personal-Finance-Assistant/
     ├── user-story/                ← SKILL.md + userstory-template.md
     ├── frd/                       ← SKILL.md + frd-template.md
     ├── test-cases/                ← SKILL.md + testcases-template.md
+    ├── preview/                   ← SKILL.md (trang xem tài liệu)
     └── wireframe/                 ← SKILL.md (khung)
 ```
 
@@ -179,6 +181,7 @@ docs/
 | [check-before-push.sh](_scripts/check-before-push.sh) | Quét trước khi push: không lộ nội dung bản quyền bên thứ ba hay email cá nhân |
 | [render-diagrams.js](_scripts/render-diagrams.js) | Kiểm tra sơ đồ Mermaid / PlantUML / BPMN trong file `.md` và sinh file `.html` để xem bằng trình duyệt: `node _scripts/render-diagrams.js <file.md \| thư mục>` |
 | [render-testcases.js](_scripts/render-testcases.js) | Kiểm tra test case (mã trùng, số bước, câu thông báo khớp SRS) và sinh trang `.html` để BA review: `node _scripts/render-testcases.js <thư mục testcases>` |
+| [render-preview.js](_scripts/render-preview.js) | Sinh trang xem tài liệu cho `/preview`: `node _scripts/render-preview.js [feature]` |
 
 ## 3. Kiểm soát chất lượng output của AI
 

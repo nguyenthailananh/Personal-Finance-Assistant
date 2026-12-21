@@ -77,6 +77,7 @@ Each step is a skill; each skill reads the outputs of earlier steps as its sourc
 | 7 | [/user-story](.claude/skills/user-story/SKILL.md) | `/user-story <feature>` | Requirements from the user's view: "As a user, I want… so that…", with acceptance criteria Given / When / Then — the conditions for "done right" | SRS, User flow, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Complete |
 | 8 | [/frd](.claude/skills/frd/SKILL.md) | `/frd <feature>` | Specifies each function in detail: what the user taps, what the app does step by step, where each error branches, data fields, messages; when done, asks which flow diagrams to draw (4c–4f) | SRS, User Story, User flow, ERD | [{feature}/frd/](docs/expense-tracking/frd/) | Complete |
 | 9 | [/test-cases](.claude/skills/test-cases/SKILL.md) | `/test-cases <feature>` | Turns the FRD + user stories into test scripts for QA: what to do, with which data, what counts as a pass; covers main flow, errors, boundary values, states. Gaps are marked "Need BA input", never invented. Comes with a review HTML page | FRD, acceptance criteria, BR, MSG | [{feature}/test/testcases/](docs/expense-tracking/test/testcases/) | Complete |
+| 10 | [/preview](.claude/skills/preview/SKILL.md) | `/preview [feature]` | Gathers documents into one HTML page for easy reading: contents, each document's status, rendered diagrams (click to enlarge), FR / BR / MSG / US / TC codes clickable to jump to their definition. No feature → whole product (full SRS + every feature); with a feature → that feature only, with its part of the SRS. Run any time | Any existing `.md` documents | [_product/pfa-preview.html](docs/_product/pfa-preview.html) · [{feature}/{feature}-preview.html](docs/expense-tracking/expense-tracking-preview.html) | Complete |
 
 - Type the command in Claude Code (VS Code). The AI drafts each round, the BA replies "agree" or corrects it; the AI asks for approval before writing files, and every document is written in Vietnamese + English.
 - Click a skill name to read its full spec (`SKILL.md`): steps, rules, document template.
@@ -124,6 +125,7 @@ Personal-Finance-Assistant/
     ├── user-story/                ← SKILL.md + userstory-template.md
     ├── frd/                       ← SKILL.md + frd-template.md
     ├── test-cases/                ← SKILL.md + testcases-template.md
+    ├── preview/                   ← SKILL.md (document viewer page)
     └── wireframe/                 ← SKILL.md (skeleton)
 ```
 
@@ -179,6 +181,7 @@ docs/
 | [check-before-push.sh](_scripts/check-before-push.sh) | Pre-push scan: no third-party copyrighted content or personal email leaks |
 | [render-diagrams.js](_scripts/render-diagrams.js) | Checks Mermaid / PlantUML / BPMN diagrams in a `.md` file and generates an `.html` file to view in a browser: `node _scripts/render-diagrams.js <file.md \| folder>` |
 | [render-testcases.js](_scripts/render-testcases.js) | Checks test cases (duplicate codes, step count, messages matching the SRS) and generates an `.html` page for BA review: `node _scripts/render-testcases.js <testcases folder>` |
+| [render-preview.js](_scripts/render-preview.js) | Generates the document viewer page for `/preview`: `node _scripts/render-preview.js [feature]` |
 
 ## 3. Controlling AI output quality
 
