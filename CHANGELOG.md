@@ -12,6 +12,8 @@
 
 ## [Unreleased]
 
+## [1.0.0] — 2026-12-21 — Baseline expense-tracking đã duyệt
+
 ### Added
 - Skill tự thiết kế `/feature-discovery` + khung Discovery Note: 6 vòng "đề xuất trước, hỏi sau", vòng tham khảo thị trường, MoSCoW, mã BR / MSG / Q / DEC, nhật ký quyết định.
 - Rule `working-agreement`: BA quyết – AI đề xuất, xin phép trước khi ghi, không bịa, bắt mâu thuẫn.
@@ -28,6 +30,14 @@
 - Skill `/feature-list` (hoàn thiện) + khung tài liệu; glossary thêm mã chức năng `F{m}.{nn}`.
 - Feature List (VI/EN): 24 chức năng F1.01–F4.03, ưu tiên, phụ thuộc, tiến độ tài liệu, hành trình người dùng.
 - Script `_scripts/sync-to-starter.sh`: đồng bộ skill, rule, hook sang repo mẫu `ba-ai-workspace-starter`.
+- Skill sơ đồ riêng cho từng loại: `/diagram-context`, `/diagram-usecase`, `/diagram-bpmn`, `/diagram-erd`, `/diagram-activity`, `/diagram-swimlane`, `/diagram-sequence`, `/diagram-state`, `/diagram-userflow`; rule `diagram-selection`, `diagram-correctness`; script `render-diagrams.js` sinh HTML (Mermaid 13).
+- Hoàn thiện skill `/srs`, `/user-story`, `/frd`, `/test-cases`; script `render-testcases.js` kiểm test case và sinh HTML review.
+- Rule Change Request + hook `approved-guard.js` chặn sửa tài liệu `approved` khi chưa có CR.
+- Working agreement: thêm "Dò lan sau khi sửa" — dò tài liệu liên quan theo mã truy vết.
+- SRS `pfa` (F1 chi tiết, F2–F4 tổng quan) + 4 sơ đồ tổng: context, BPMN, use case, ERD.
+- Expense-tracking: user flow (9 màn, 6 flow), user story US-01 → US-17, FRD F1.01 → F1.11 + F2.01 kèm sơ đồ luồng / trạng thái / sequence, test case TC-001 → TC-149.
+- Chốt Q-20 (sửa chu kỳ / chế độ / ngày bắt đầu mẫu định kỳ), Q-21 (tháng trống), Q-22 (mẫu định kỳ tạo sau 8:00), lần đầu của mẫu định kỳ bắt đầu ở quá khứ là kỳ sau hôm nay (TC-117).
+- Cấu hình MCP Figma cho `/wireframe` (skill đang tạm dừng).
 
 ### Changed
 - README: thêm link sang repo mẫu `ba-ai-workspace-starter`.
@@ -40,9 +50,15 @@
 - SRS chuyển thành một bản chung cho cả sản phẩm tại `docs/_product/srs/` (bỏ `srs/` trong từng feature).
 - Thay toàn bộ skill / rule / template / hook lấy từ AI4BA BA-Kit bằng thiết kế riêng.
 - Đổi thư mục `brainstorms/` → `discovery/`, `ascii-wireframe/` → `wireframes/`; log `changelog.md` → `history.md`.
+- **Baseline:** SRS và toàn bộ tài liệu expense-tracking (user flow, user story, FRD, sơ đồ, test case) chuyển `approved`; từ mốc này sửa phải qua Change Request.
+- Bỏ skill `/diagrams`, thay bằng các skill sơ đồ riêng.
 
 ### Removed
 - Skill `brainstorm`, 8 rule, 2 template và hook `auto-changelog` của BA-Kit.
+
+### Còn mở
+- 7 TC chưa sẵn sàng: TC-019, TC-030, TC-061, TC-062, TC-063, TC-078, TC-086.
+- Q-01 (đăng nhập), Q-23 (môi trường test).
 
 ## [0.1.0] — 2026-12-13
 
