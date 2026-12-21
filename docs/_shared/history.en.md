@@ -98,3 +98,5 @@
 | 2026-12-21 | Edit | `docs/expense-tracking/userstories/expense-tracking-userstories.md` | @nguyenthailananh |  |
 | 2026-12-21 | Edit | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-10.md` | @nguyenthailananh |  |
 | 2026-12-21 | Edit | `docs/expense-tracking/discovery/expense-tracking-discovery.md` | @nguyenthailananh |  |
+| 2026-12-21 | Create / rewrite | `docs/cr/CR-20261221-001.md` | @nguyenthailananh |  |
+| 2026-12-21 | Edit | `docs/_product/product-scope.md` | @nguyenthailananh |  |

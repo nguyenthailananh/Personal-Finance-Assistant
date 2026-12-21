@@ -59,6 +59,8 @@ Personal Finance Assistant là app mobile giúp người dùng cá nhân ghi l�
 └──────────────────────────────────────────────┘
 ```
 
+> Xem dạng hình: [pfa-context.html](diagrams/pfa-context.html) — mục 2 (Luồng module)
+
 ## 4. Giả định
 
 - AI Categorization học từ những lần người dùng không giữ đề xuất mà chọn danh mục khác (**giả định**).

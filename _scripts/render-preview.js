@@ -193,6 +193,38 @@ function inlineAscii(body, src) {
   });
 }
 
+// Cây ASCII (├── / └──) → Mermaid flowchart LR, để trang không còn sơ đồ dạng chữ.
+function treeAscii(body) {
+  return body.replace(/^```[ \t]*(?:text)?[ \t]*\n([\s\S]*?)^```[ \t]*$/gm, function (all, inner) {
+    const lines = inner.split('\n').filter(function (l) { return l.trim(); });
+    if (lines.length < 3 || /[├└]/.test(lines[0])) return all;
+    if (!lines.slice(1).every(function (l) { return /^[│ \t]*[├└]── /.test(l); })) return all;
+    const lab = function (s) { return s.trim().replace(/"/g, "'").split(/\s{2,}/).join('<br/>'); };
+    const out = ['```mermaid', 'flowchart LR', '    n0["' + lab(lines[0]) + '"]'];
+    const stack = ['n0'];
+    lines.slice(1).forEach(function (l, i) {
+      const k = l.search(/[├└]── /);
+      const depth = Math.round(k / 4) + 1;
+      const id = 'n' + (i + 1);
+      out.push('    ' + id + '["' + lab(l.slice(k + 4)) + '"]');
+      out.push('    ' + stack[depth - 1] + ' --> ' + id);
+      stack[depth] = id; stack.length = depth + 1;
+    });
+    out.push('```');
+    return out.join('\n');
+  });
+}
+
+// Khối ``` không ngôn ngữ còn ký tự vẽ khung → sơ đồ ASCII chưa có bản vẽ thật.
+function asciiLeft(body) {
+  const left = [];
+  body.replace(/^```[ \t]*(?:text)?[ \t]*\n([\s\S]*?)^```[ \t]*$/gm, function (all, inner, off) {
+    if (/[─│┌┐└┘├┤▼►◄▲]/.test(inner)) left.push(inner.split('\n')[0].trim().slice(0, 40));
+    return all;
+  });
+  return left;
+}
+
 function buildPage(opts) {
   const t = opts.en ? UI.en : UI.vi;
   const outDir = path.dirname(opts.out);
@@ -202,6 +234,7 @@ function buildPage(opts) {
   const diagrams = [];
   const sections = [];
   const toc = [];
+  const ascii = [];
   let lastGroup = null;
 
   opts.docs.forEach(function (d, i) {
@@ -210,12 +243,15 @@ function buildPage(opts) {
     let body = d.body || '';
     if (src) { const s = splitFm(readRaw(src)); fm = s.fm; body = s.body; }
     if (d.transform) body = d.transform(body);
-    if (src) body = inlineAscii(body, src);
-    if (src) {
-      const htmlFile = src.replace(/\.md$/, '.html');
+    const base = src || d.base;
+    if (base) body = inlineAscii(body, base);
+    body = treeAscii(body);
+    asciiLeft(body).forEach(function (h) { ascii.push(path.relative(ROOT, base || '').replace(/\\/g, '/') + ' — "' + h + '"'); });
+    if (base) {
+      const htmlFile = base.replace(/\.md$/, '.html');
       const htmlRel = fs.existsSync(htmlFile) ? encodeURI(path.relative(outDir, htmlFile).replace(/\\/g, '/')) : '';
       body = takeDiagrams(body, diagrams, htmlRel, t);
-      body = body.replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, relLink(src, outDir, docMap, opts.en));
+      body = body.replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, relLink(base, outDir, docMap, opts.en));
     }
     (body.match(CODE_RE) || []).forEach(function (c) { used.add(c); });
     const h1 = body.match(/^# (.+)$/m);
@@ -231,7 +267,7 @@ function buildPage(opts) {
     sections.push({ id: slugId(i), title: title, meta: meta.join(' · '), md: body, empty: d.empty, pri: !!d.pri || /-srs\.md$/.test(src || '') });
   });
 
-  return { t: t, sections: sections, toc: toc, diagrams: diagrams, used: used };
+  return { t: t, sections: sections, toc: toc, diagrams: diagrams, used: used, ascii: ascii };
 }
 
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -347,7 +383,7 @@ function featureEntries(feature, t, en, srs, outFile) {
     const body = srsPart(splitFm(readRaw(srsFile)).body, used, Array.from(modules));
     const link = '<a href="' + encodeURI(path.relative(path.dirname(outFile), srsFile).replace(/\\/g, '/')) + '">' + path.basename(srsFile) + '</a>';
     const st = splitFm(readRaw(srsFile)).fm.status || '';
-    const e = { title: t.srsPart, group: feature, pri: true, status: st, body: '> ' + t.srsNote + link + '\n\n' + body, note: st ? '<span class="st st-' + st + '">' + st + '</span>' : '' };
+    const e = { title: t.srsPart, base: srsFile, group: feature, pri: true, status: st, body: '> ' + t.srsNote + link + '\n\n' + body, note: st ? '<span class="st st-' + st + '">' + st + '</span>' : '' };
     entries.splice(entries.srsSlot !== undefined ? entries.srsSlot : 0, 0, e);
   }
   return entries;
@@ -356,6 +392,9 @@ function featureEntries(feature, t, en, srs, outFile) {
 function write(outFile, page, title, otherHref, en) {
   fs.writeFileSync(outFile, renderHtml(page, title, otherHref, en), 'utf8');
   console.log('  → ' + path.relative(ROOT, outFile).replace(/\\/g, '/') + ' · ' + page.sections.length + ' mục · ' + page.diagrams.length + ' sơ đồ');
+  page.ascii.forEach(function (a) {
+    console.log('    ⚠️ Còn sơ đồ ASCII: ' + a + '\n       → sửa: thêm dòng "> Xem dạng hình: [x.html](…/x.html) — mục N" ngay dưới khối, trỏ tới sơ đồ thật');
+  });
 }
 
 function main() {

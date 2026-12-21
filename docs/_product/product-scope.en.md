@@ -62,6 +62,8 @@ Login / Account does not yet belong to any module (Q-01) — it is the app's com
 └──────────────────────────────────────────────┘
 ```
 
+> View as diagram: [pfa-context.en.html](diagrams/pfa-context.en.html) — section 2 (Module flow)
+
 ## 4. Assumptions
 
 - AI Categorization learns from cases where the user does not keep the suggestion and picks another category (**assumption**).
