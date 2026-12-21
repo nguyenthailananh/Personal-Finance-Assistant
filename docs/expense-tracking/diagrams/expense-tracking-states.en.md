@@ -2,7 +2,7 @@
 type: diagram-states
 feature: expense-tracking
 status: draft
-updated: 2026-12-20
+updated: 2026-12-21
 lang: en
 source: docs/expense-tracking/diagrams/expense-tracking-states.md
 sources:
@@ -29,8 +29,8 @@ stateDiagram-v2
     state "Skipped" as BoQua
     state "Cancelled" as DaHuy
     [*] --> ChuaDenHan : Next occurrence calculated (FR-25)
-    ChuaDenHan --> DaGhi : 8:00, Automatic mode (FR-28)
-    ChuaDenHan --> ChoXacNhan : 8:00, Confirm reminder (FR-29)
+    ChuaDenHan --> DaGhi : 8:00 or on saving template, Automatic (FR-28)
+    ChuaDenHan --> ChoXacNhan : 8:00 or on saving template, Confirm reminder (FR-29)
     ChuaDenHan --> [*] : Template deleted (BR-18)
     ChoXacNhan --> DaGhi : Record or edit then record (FR-30)
     ChoXacNhan --> BoQua : Skip (FR-30)
@@ -43,8 +43,8 @@ stateDiagram-v2
 | # | Step / element | Description | Related codes |
 |---|---|---|---|
 | 1 | → Not yet due | The System (scheduler) calculates the due date from the cycle when the template is created and after each due date; days 29–31 that don't exist → last day of the month | FRD 3.10 A6, 3.11 A3 / B2; FR-25, BR-12 |
-| 2 | Not yet due → Recorded | System (scheduler), 8:00 on the due date, Automatic template: creates a transaction dated the due date | FRD 3.11 A; FR-28 |
-| 3 | Not yet due → Awaiting confirmation | System (scheduler), 8:00 on the due date, Confirm reminder template; sends MSG-22 | FRD 3.11 B; FR-29 |
+| 2 | Not yet due → Recorded | System (scheduler), 8:00 on the due date, Automatic template: creates a transaction dated the due date. Template starting today but created after 8:00: recorded as soon as the template is saved, MSG-23 not sent | FRD 3.11 A, A1b; FR-28 (BA decided 2026-12-21, Q-22) |
+| 3 | Not yet due → Awaiting confirmation | System (scheduler), 8:00 on the due date, Confirm reminder template; sends MSG-22. Template starting today but created after 8:00: moved as soon as the template is saved, MSG-22 not sent | FRD 3.11 B, B1b; FR-29 (BA decided 2026-12-21, Q-22) |
 | 4 | Not yet due → end | The user deletes the template: no further occurrences | FRD 3.10 C4; FR-27, BR-18 |
 | 5 | Awaiting confirmation → Recorded | The user taps [Record] or edits then records, with network; transaction dated the due date | FRD 3.11 C, C2b; FR-30, BR-14 |
 | 6 | Awaiting confirmation → Skipped | The user taps [Skip]; no transaction created | FRD 3.11 C2a; FR-30 |
@@ -61,4 +61,4 @@ stateDiagram-v2
 | 4 | Skipped → Recorded | `[assumption]` The FRD has no undo-skip function; the user can add a transaction manually (F1.01) | — |
 
 ## Open questions
-- [ ] Q-22: A template whose start date is today but created after 8:00 — is the first occurrence today or the next period? (affects the "Not yet due" → "Recorded" / "Awaiting confirmation" transitions)
+- None. Q-22 decided 2026-12-21 (rows 2, 3).

@@ -2,7 +2,7 @@
 type: diagram-flows
 feature: expense-tracking
 status: draft
-updated: 2026-12-20
+updated: 2026-12-21
 sources:
   - docs/expense-tracking/frd/expense-tracking-frd.md
   - docs/_product/srs/pfa-srs.md
@@ -138,6 +138,11 @@ skinparam ArrowColor #555555
 |Hệ thống (lịch tự động)|
 start
 :8:00 ngày đến hạn, lấy các lần đến hạn hôm nay;
+note right
+  Mẫu bắt đầu hôm nay, tạo sau 8:00:
+  xử lý ngay lúc lưu mẫu,
+  không gửi thông báo đẩy (Q-22)
+end note
 if (Chế độ của mẫu?) then (Tự động)
   :Tạo giao dịch, ngày = ngày đến hạn (FR-28);
   note right
@@ -193,7 +198,7 @@ endif
 
 | # | Bước / thành phần | Mô tả | Mã liên quan |
 |---|---|---|---|
-| 1 | 8:00 lấy các lần đến hạn | Ngày đến hạn tính theo chu kỳ; ngày 29–31 không có → ngày cuối tháng. Máy người dùng tắt / mất mạng lúc 8:00 vẫn chạy | FRD 3.11 A1, B1, A1a; FR-25, BR-12; SRS dòng lỗi 12 |
+| 1 | 8:00 lấy các lần đến hạn | Ngày đến hạn tính theo chu kỳ; ngày 29–31 không có → ngày cuối tháng. Máy người dùng tắt / mất mạng lúc 8:00 vẫn chạy. Mẫu bắt đầu hôm nay nhưng tạo sau 8:00: lần hôm nay xử lý ngay lúc lưu mẫu (ghi / vào "Chờ xác nhận"), không gửi MSG-23 / MSG-22 | FRD 3.11 A1, B1, A1a, A1b, B1b; FR-25, BR-12; SRS dòng lỗi 12; FR-28, FR-29 (BA chốt 2026-12-21, Q-22) |
 | 2 | Tự động: tạo giao dịch | Theo thông tin riêng của lần (nếu có) hoặc của mẫu; không tính vào giới hạn 200 / ngày; danh mục đã ẩn vẫn ghi | FRD 3.11 A2, A2a, A2b; FR-28, BR-17; dòng lỗi 20, 21 |
 | 3 | Gửi MSG-23 / MSG-22 | Qua Dịch vụ thông báo đẩy trong 8:00 – 8:15; `{tên}` = ghi chú, trống thì tên danh mục. Dịch vụ lỗi → không có thông báo, người dùng thấy khi mở app | FRD 3.11 A4, B3, A4a; BR-11, NFR-05; dòng lỗi 13 |
 | 4 | Dải "Có n khoản chờ xác nhận" | Trên SCR-01, bấm vào mở SCR-09 | FRD 3.11 B4–B5; FR-31 |
@@ -204,4 +209,4 @@ endif
 Không vẽ: người dùng chưa xử lý — lần ở "Chờ xác nhận" mãi, không tự huỷ (FRD 3.11 C2c, BR-14); mẫu bị xoá khi có lần chờ — xem sơ đồ trạng thái [expense-tracking-states.md](expense-tracking-states.md).
 
 ## Câu hỏi mở
-- [ ] Q-22: Mẫu có ngày bắt đầu là hôm nay nhưng tạo sau 8:00 thì lần đầu là hôm nay hay kỳ kế tiếp? (ảnh hưởng mục 3, bước 1)
+- Không có. Q-22 đã chốt 2026-12-21 (mục 3, dòng 1).

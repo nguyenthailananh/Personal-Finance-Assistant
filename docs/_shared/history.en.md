@@ -71,3 +71,10 @@
 | 2026-12-21 | Edit | `docs/expense-tracking/userstories/expense-tracking-userstories.md` | @nguyenthailananh |  |
 | 2026-12-21 | Edit | `docs/_product/feature-list.md` | @nguyenthailananh |  |
 | 2026-12-21 | Edit | `docs/_product/project-profile.md` | @nguyenthailananh |  |
+| 2026-12-21 | Edit | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
+| 2026-12-21 | Edit | `docs/expense-tracking/frd/expense-tracking-frd.md` | @nguyenthailananh |  |
+| 2026-12-21 | Edit | `docs/expense-tracking/userstories/expense-tracking-userstories.md` | @nguyenthailananh |  |
+| 2026-12-21 | Edit | `docs/expense-tracking/diagrams/expense-tracking-states.md` | @nguyenthailananh |  |
+| 2026-12-21 | Edit | `docs/expense-tracking/diagrams/expense-tracking-flows.md` | @nguyenthailananh |  |
+| 2026-12-21 | Edit | `docs/_product/feature-list.md` | @nguyenthailananh |  |
+| 2026-12-21 | Edit | `docs/_product/project-profile.md` | @nguyenthailananh |  |

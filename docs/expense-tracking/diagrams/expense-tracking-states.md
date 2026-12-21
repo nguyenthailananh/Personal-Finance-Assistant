@@ -2,7 +2,7 @@
 type: diagram-states
 feature: expense-tracking
 status: draft
-updated: 2026-12-20
+updated: 2026-12-21
 sources:
   - docs/expense-tracking/frd/expense-tracking-frd.md
   - docs/_product/srs/pfa-srs.md
@@ -27,8 +27,8 @@ stateDiagram-v2
     state "Bỏ qua" as BoQua
     state "Đã huỷ" as DaHuy
     [*] --> ChuaDenHan : Tính lần kế tiếp (FR-25)
-    ChuaDenHan --> DaGhi : 8:00, chế độ Tự động (FR-28)
-    ChuaDenHan --> ChoXacNhan : 8:00, Nhắc xác nhận (FR-29)
+    ChuaDenHan --> DaGhi : 8:00 hoặc lúc lưu mẫu, Tự động (FR-28)
+    ChuaDenHan --> ChoXacNhan : 8:00 hoặc lúc lưu mẫu, Nhắc xác nhận (FR-29)
     ChuaDenHan --> [*] : Mẫu bị xoá (BR-18)
     ChoXacNhan --> DaGhi : Ghi nhận hoặc sửa rồi ghi (FR-30)
     ChoXacNhan --> BoQua : Bỏ qua (FR-30)
@@ -41,8 +41,8 @@ stateDiagram-v2
 | # | Bước / thành phần | Mô tả | Mã liên quan |
 |---|---|---|---|
 | 1 | → Chưa đến hạn | Hệ thống (lịch tự động) tính ngày đến hạn theo chu kỳ khi tạo mẫu và sau mỗi lần đến hạn; ngày 29–31 không có → ngày cuối tháng | FRD 3.10 A6, 3.11 A3 / B2; FR-25, BR-12 |
-| 2 | Chưa đến hạn → Đã ghi | Hệ thống (lịch tự động), 8:00 ngày đến hạn, mẫu chế độ Tự động: tạo giao dịch ngày = ngày đến hạn | FRD 3.11 A; FR-28 |
-| 3 | Chưa đến hạn → Chờ xác nhận | Hệ thống (lịch tự động), 8:00 ngày đến hạn, mẫu chế độ Nhắc xác nhận; gửi MSG-22 | FRD 3.11 B; FR-29 |
+| 2 | Chưa đến hạn → Đã ghi | Hệ thống (lịch tự động), 8:00 ngày đến hạn, mẫu chế độ Tự động: tạo giao dịch ngày = ngày đến hạn. Mẫu bắt đầu hôm nay nhưng tạo sau 8:00: ghi ngay lúc lưu mẫu, không gửi MSG-23 | FRD 3.11 A, A1b; FR-28 (BA chốt 2026-12-21, Q-22) |
+| 3 | Chưa đến hạn → Chờ xác nhận | Hệ thống (lịch tự động), 8:00 ngày đến hạn, mẫu chế độ Nhắc xác nhận; gửi MSG-22. Mẫu bắt đầu hôm nay nhưng tạo sau 8:00: chuyển ngay lúc lưu mẫu, không gửi MSG-22 | FRD 3.11 B, B1b; FR-29 (BA chốt 2026-12-21, Q-22) |
 | 4 | Chưa đến hạn → kết thúc | Người dùng xoá mẫu: không còn lần nào sau đó | FRD 3.10 C4; FR-27, BR-18 |
 | 5 | Chờ xác nhận → Đã ghi | Người dùng bấm [Ghi nhận] hoặc sửa rồi ghi, có mạng; giao dịch ngày = ngày đến hạn | FRD 3.11 C, C2b; FR-30, BR-14 |
 | 6 | Chờ xác nhận → Bỏ qua | Người dùng bấm [Bỏ qua]; không tạo giao dịch | FRD 3.11 C2a; FR-30 |
@@ -59,4 +59,4 @@ stateDiagram-v2
 | 4 | Bỏ qua → Đã ghi | `[giả định]` FRD không có chức năng hoàn tác bỏ qua; người dùng có thể thêm giao dịch tay (F1.01) | — |
 
 ## Câu hỏi mở
-- [ ] Q-22: Mẫu có ngày bắt đầu là hôm nay nhưng tạo sau 8:00 thì lần đầu là hôm nay hay kỳ kế tiếp? (ảnh hưởng chuyển "Chưa đến hạn" → "Đã ghi" / "Chờ xác nhận")
+- Không có. Q-22 đã chốt 2026-12-21 (dòng 2, 3).

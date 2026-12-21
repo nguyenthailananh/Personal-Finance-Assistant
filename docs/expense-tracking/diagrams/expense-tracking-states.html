@@ -22,7 +22,7 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 </style>
 </head>
 <body>
-<header><h1>Expense Tracking — States</h1><div class="meta"><span>Nguồn: <a href="expense-tracking-states.md">expense-tracking-states.md</a></span><span>Trạng thái: draft</span><span>Cập nhật: 2026-12-20</span><span><a href="expense-tracking-states.en.html">English</a></span></div></header>
+<header><h1>Expense Tracking — States</h1><div class="meta"><span>Nguồn: <a href="expense-tracking-states.md">expense-tracking-states.md</a></span><span>Trạng thái: draft</span><span>Cập nhật: 2026-12-21</span><span><a href="expense-tracking-states.en.html">English</a></span></div></header>
 <main>
 <section>
 <h2>1. Lần định kỳ</h2>
@@ -33,8 +33,8 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     state &quot;Bỏ qua&quot; as BoQua
     state &quot;Đã huỷ&quot; as DaHuy
     [*] --&gt; ChuaDenHan : Tính lần kế tiếp (FR-25)
-    ChuaDenHan --&gt; DaGhi : 8:00, chế độ Tự động (FR-28)
-    ChuaDenHan --&gt; ChoXacNhan : 8:00, Nhắc xác nhận (FR-29)
+    ChuaDenHan --&gt; DaGhi : 8:00 hoặc lúc lưu mẫu, Tự động (FR-28)
+    ChuaDenHan --&gt; ChoXacNhan : 8:00 hoặc lúc lưu mẫu, Nhắc xác nhận (FR-29)
     ChuaDenHan --&gt; [*] : Mẫu bị xoá (BR-18)
     ChoXacNhan --&gt; DaGhi : Ghi nhận hoặc sửa rồi ghi (FR-30)
     ChoXacNhan --&gt; BoQua : Bỏ qua (FR-30)
@@ -49,8 +49,8 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     state &quot;Bỏ qua&quot; as BoQua
     state &quot;Đã huỷ&quot; as DaHuy
     [*] --&gt; ChuaDenHan : Tính lần kế tiếp (FR-25)
-    ChuaDenHan --&gt; DaGhi : 8:00, chế độ Tự động (FR-28)
-    ChuaDenHan --&gt; ChoXacNhan : 8:00, Nhắc xác nhận (FR-29)
+    ChuaDenHan --&gt; DaGhi : 8:00 hoặc lúc lưu mẫu, Tự động (FR-28)
+    ChuaDenHan --&gt; ChoXacNhan : 8:00 hoặc lúc lưu mẫu, Nhắc xác nhận (FR-29)
     ChuaDenHan --&gt; [*] : Mẫu bị xoá (BR-18)
     ChoXacNhan --&gt; DaGhi : Ghi nhận hoặc sửa rồi ghi (FR-30)
     ChoXacNhan --&gt; BoQua : Bỏ qua (FR-30)

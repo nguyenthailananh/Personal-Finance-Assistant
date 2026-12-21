@@ -141,8 +141,9 @@ sources:
 - **3a. Tài khoản chưa có giao dịch nào (BA chốt 2026-12-20):**
   - 3a1. App hiện MSG-29 ở màn trống; tổng thu, tổng chi = 0 đ.
   - 3a2. Kết thúc.
-- **3b. Tháng đang xem chưa có giao dịch nhưng tài khoản đã có giao dịch ở tháng khác (Q-21):**
-  - 3b1. `[giả định]` App hiện danh sách trống, tổng = 0 đ, không có thông báo.
+- **3b. Tháng đang xem chưa có giao dịch nhưng tài khoản đã có giao dịch ở tháng khác (FR-09; BA chốt 2026-12-21, Q-21):**
+  - 3b1. App hiện danh sách trống, tổng thu, tổng chi = 0 đ, không hiện thông báo (không dùng MSG-29).
+  - 3b2. Người dùng vẫn chuyển tháng hoặc bấm "+" như bình thường.
 
 **Quy tắc:** BR-06 — phải có mạng (áp cho cả xem — BA chốt 2026-12-20)
 
@@ -157,7 +158,7 @@ sources:
 | Bước 5 | FR-12 | US-04 AC-2 |
 | 2a | FR-09 (BR-06, SRS dòng lỗi 22) | US-04 AC-4 |
 | 3a | FR-09 | US-04 AC-3 |
-| 3b | — (Q-21) | — |
+| 3b | FR-09 | US-04 AC-5 |
 
 ### 3.3 F1.03 — Lọc, tìm giao dịch
 
@@ -507,7 +508,7 @@ Cách so trùng tên: không phân biệt chữ hoa / thường, bỏ khoảng t
 3. Người dùng nhập loại, số tiền, danh mục (F1.07 / F2.01), ghi chú, chu kỳ, ngày bắt đầu và chế độ Tự động / Nhắc xác nhận.
 4. Người dùng bấm "Lưu".
 5. App kiểm tra số tiền và danh mục như F1.01 bước 6 — không kiểm ngày tương lai — và kết nối mạng.
-6. App lưu mẫu và tính ngày đến hạn đầu tiên: là ngày bắt đầu nếu ngày đó là hôm nay hoặc ở tương lai; nếu ngày bắt đầu ở quá khứ thì là kỳ kế tiếp tính từ hôm nay, không ghi bù các kỳ đã qua (FR-23; BA chốt 2026-12-20). Mẫu bắt đầu hôm nay nhưng tạo sau 8:00: Q-22.
+6. App lưu mẫu và tính ngày đến hạn đầu tiên: là ngày bắt đầu nếu ngày đó là hôm nay hoặc ở tương lai; nếu ngày bắt đầu ở quá khứ thì là kỳ kế tiếp tính từ hôm nay, không ghi bù các kỳ đã qua (FR-23; BA chốt 2026-12-20). Mẫu bắt đầu hôm nay nhưng tạo sau 8:00: lần hôm nay xử lý ngay lúc lưu — xem F1.11 nhánh A1b, B1b (BA chốt 2026-12-21, Q-22).
 7. App hiện MSG-13 và mở SCR-07, mẫu mới có ngày đến hạn tiếp theo.
 
 Chu kỳ chỉ có kiểu **mỗi 1** ngày / tuần / tháng / năm; không có ngày kết thúc — mẫu chạy tới khi xoá. Tuần: lặp đúng thứ của ngày bắt đầu. Tháng: lặp đúng ngày trong tháng (ngày 29–31 không có thì lấy ngày cuối tháng — FR-25). Năm: lặp đúng ngày và tháng (29/02 năm không nhuận → 28/02). Mẫu không có ảnh (BA chốt 2026-12-20).
@@ -576,7 +577,7 @@ Chu kỳ chỉ có kiểu **mỗi 1** ngày / tuần / tháng / năm; không có
 |---|---|
 | Mô tả | Đến ngày đến hạn, hệ thống tự ghi (chế độ Tự động) hoặc nhắc người dùng xác nhận (chế độ Nhắc xác nhận). |
 | Tác nhân | Hệ thống (lịch tự động), Dịch vụ thông báo đẩy, Người dùng |
-| Kích hoạt | A, B: 8:00 sáng ngày đến hạn · C: người dùng bấm thông báo MSG-22 hoặc dải "Có n khoản chờ xác nhận" |
+| Kích hoạt | A, B: 8:00 sáng ngày đến hạn (hoặc lúc lưu mẫu bắt đầu hôm nay, tạo sau 8:00 — A1b, B1b) · C: người dùng bấm thông báo MSG-22 hoặc dải "Có n khoản chờ xác nhận" |
 | Điều kiện trước | Có mẫu định kỳ với lần đến hạn hôm nay |
 | Kết quả khi thành công | A: giao dịch được ghi, lần "Đã ghi", đã gửi MSG-23 · B: lần "Chờ xác nhận", đã gửi MSG-22 · C: lần "Đã ghi" (có giao dịch) hoặc "Bỏ qua" |
 | Bảo đảm khi thất bại | Không lần nào bị mất: Tự động vẫn ghi đúng ngày đến hạn; Nhắc xác nhận vẫn ở "Chờ xác nhận" |
@@ -609,6 +610,10 @@ Chỗ `{tên}` trong MSG-22 / MSG-23 là ghi chú của mẫu (hoặc của lầ
 **Rẽ nhánh & ngoại lệ**
 
 - **A1a, B1a. Lúc 8:00 máy người dùng tắt hoặc mất mạng:** Hệ thống vẫn ghi (A) / vẫn chuyển "Chờ xác nhận" (B); người dùng thấy kết quả khi mở app (SRS dòng lỗi 12).
+- **A1b, B1b. Mẫu có ngày bắt đầu là hôm nay nhưng tạo sau 8:00 (FR-23, FR-28, FR-29; BA chốt 2026-12-21, Q-22):**
+  - A1b1. Chế độ Tự động: ngay lúc lưu mẫu, App ghi giao dịch của lần hôm nay như bước A2–A3; không gửi MSG-23 (người dùng đã thấy MSG-13).
+  - B1b1. Chế độ Nhắc xác nhận: ngay lúc lưu mẫu, App chuyển lần hôm nay sang "Chờ xác nhận" như bước B2, hiện ở SCR-09 và dải trên SCR-01; không gửi MSG-22.
+  - A1b2, B1b2. Các lần sau chạy lúc 8:00 như luồng chính.
 - **A2a. Mẫu dùng danh mục mặc định đã bị ẩn:** vẫn ghi với danh mục đó (dòng lỗi 21).
 - **A2b. Hôm nay người dùng đã tạo 200 giao dịch:** vẫn ghi (dòng lỗi 20).
 - **A4a, B3a. Dịch vụ thông báo đẩy lỗi:** không gửi được thông báo; giao dịch / lần chờ vẫn có, người dùng thấy khi mở app (dòng lỗi 13).
@@ -636,6 +641,7 @@ Chỗ `{tên}` trong MSG-22 / MSG-23 là ghi chú của mẫu (hoặc của lầ
 | A. Tự động | FR-28 | US-15 AC-1, AC-2 |
 | Ngày đến hạn 29–31 | FR-25 | US-15 AC-3, US-16 AC-5 |
 | A1a, A4a | FR-28 | US-15 AC-4 |
+| A1b, B1b | FR-23, FR-28, FR-29 | US-12 AC-6 |
 | A2a | FR-22, FR-28 | US-15 AC-6 |
 | A2b | FR-28 | US-15 AC-5 |
 | B. Nhắc xác nhận | FR-29 | US-16 AC-1 |
@@ -748,8 +754,8 @@ Mẫu không có ảnh, không có ngày kết thúc; tối đa 20 mẫu / tài 
 
 | Trạng thái từ | Sang | Khi nào |
 |---|---|---|
-| Chưa đến hạn | Đã ghi | 8:00 ngày đến hạn, chế độ Tự động (F1.11 A) |
-| Chưa đến hạn | Chờ xác nhận | 8:00 ngày đến hạn, chế độ Nhắc xác nhận (F1.11 B) |
+| Chưa đến hạn | Đã ghi | 8:00 ngày đến hạn, chế độ Tự động (F1.11 A); hoặc lúc lưu mẫu bắt đầu hôm nay, tạo sau 8:00 (A1b) |
+| Chưa đến hạn | Chờ xác nhận | 8:00 ngày đến hạn, chế độ Nhắc xác nhận (F1.11 B); hoặc lúc lưu mẫu bắt đầu hôm nay, tạo sau 8:00 (B1b) |
 | Chờ xác nhận | Đã ghi | Người dùng [Ghi nhận] hoặc sửa rồi ghi (F1.11 C, C2b) |
 | Chờ xác nhận | Bỏ qua | Người dùng [Bỏ qua] (F1.11 C2a) |
 | Chờ xác nhận | Đã huỷ | Mẫu bị xoá (F1.10 C4) |
@@ -794,7 +800,7 @@ MSG-09 thuộc AI Chatbot; MSG-25 chờ Q-01 — không dùng trong FRD này.
 | FR-06 | F1.01 7b · F1.04 5b | US-01 AC-5, US-07 AC-3 | SCR-02 | |
 | FR-07 | F1.01 5a | US-01 AC-6 | SCR-02 | |
 | FR-08 | F1.01 7a · F1.11 A2, A2b, C3 | US-01 AC-7, US-15 AC-5, US-16 AC-7 | SCR-02 | |
-| FR-09 | F1.02 | US-04 AC-1, AC-3, AC-4 | SCR-01 | |
+| FR-09 | F1.02 | US-04 AC-1, AC-3 → AC-5 | SCR-01 | |
 | FR-10 | F1.03 A | US-05 AC-1 → AC-3 | SCR-01, SCR-05 | |
 | FR-11 | F1.03 B | US-06 AC-1 → AC-4 | SCR-01 | |
 | FR-12 | F1.04 · F1.02 bước 5 | US-07 AC-1 → AC-3, US-04 AC-2 | SCR-01, SCR-02, SCR-03 | |
@@ -808,13 +814,13 @@ MSG-09 thuộc AI Chatbot; MSG-25 chờ Q-01 — không dùng trong FRD này.
 | FR-20 | F1.08 B | US-10 AC-1 → AC-4 | SCR-06 | |
 | FR-21 | F1.09 A | US-02 AC-1 | SCR-03 | |
 | FR-22 | F1.09 B, C · F1.07 bước 2 · F1.11 A2a | US-11 AC-1 → AC-5, US-15 AC-6, US-16 AC-8 | SCR-04, SCR-06, SCR-03 | |
-| FR-23 | F1.10 A | US-12 AC-1, AC-2, AC-4, AC-5 | SCR-07, SCR-08 | |
+| FR-23 | F1.10 A · F1.11 A1b, B1b | US-12 AC-1, AC-2, AC-4 → AC-6 | SCR-07, SCR-08 | |
 | FR-24 | F1.10 A2a | US-12 AC-3 | SCR-07 | |
 | FR-25 | F1.10 A6 · F1.11 | US-15 AC-3, US-16 AC-5 | — | |
 | FR-26 | F1.10 B, B5a | US-13 AC-1 → AC-6 | SCR-07, SCR-08 | |
 | FR-27 | F1.10 C | US-14 AC-1 → AC-3 | SCR-08, SCR-07 | |
-| FR-28 | F1.11 A | US-15 AC-1 → AC-6 | SCR-01 | |
-| FR-29 | F1.11 B | US-16 AC-1, AC-6 | SCR-01, SCR-09 | |
+| FR-28 | F1.11 A, A1b | US-15 AC-1 → AC-6, US-12 AC-6 | SCR-01 | |
+| FR-29 | F1.11 B, B1b | US-16 AC-1, AC-6, US-12 AC-6 | SCR-01, SCR-09 | |
 | FR-30 | F1.11 C | US-16 AC-2, AC-3, AC-7 → AC-9 | SCR-09 | |
 | FR-31 | F1.11 C2c · F1.02 bước 4 | US-16 AC-4 | SCR-01, SCR-09 | |
 | FR-32 | — | — | — | `[chi tiết hoá sau]` — chờ Q-16 |
@@ -831,10 +837,8 @@ Mọi SCR của user flow (SCR-01 → SCR-09) xuất hiện ở ≥ 1 bước. S
 |---|---|---|---|
 | Q-01 | Đăng nhập / đăng ký / quy tắc 1 thiết bị thuộc module nào? | F1.09 A (tạo bộ danh mục khi tạo tài khoản); dòng lỗi 14 | BA / PO |
 | Q-16 | Thế nào là "khoản chi lặp lại" để gợi ý tạo giao dịch định kỳ? | F1.12 (chưa đặc tả) | BA / PO |
-| Q-21 | Tháng đang xem chưa có giao dịch nhưng tài khoản đã có giao dịch ở tháng khác thì SCR-01 hiện gì? Đề xuất: danh sách trống, tổng 0 đ, không thông báo. | F1.02 3b | BA |
-| Q-22 | Mẫu có ngày bắt đầu là hôm nay nhưng được tạo sau 8:00 thì lần đầu là hôm nay (ghi / nhắc ngay) hay kỳ kế tiếp? | F1.10 A6, F1.11 | BA |
 
-Đã chốt: Q-20 (BA chốt 2026-12-21) — xem F1.10 bước B5a.
+Đã chốt (BA chốt 2026-12-21): Q-20 — xem F1.10 bước B5a · Q-21 — F1.02 bước 3b · Q-22 — F1.11 nhánh A1b, B1b.
 
 **Cần cập nhật tài liệu khác** (BA chốt khi viết FRD 2026-12-20; cập nhật ở lần chạy skill tương ứng):
 
@@ -849,3 +853,4 @@ Mọi SCR của user flow (SCR-01 → SCR-09) xuất hiện ở ≥ 1 bước. S
 | 7 | Ở SCR-09 có cách sửa thông tin rồi mới ghi (ngày giữ = ngày đến hạn) | SRS FR-44; user flow dòng 54, 55; US-16 AC-10, AC-11 | — | F1.11 |
 | 8 | Chu kỳ chỉ "mỗi 1" ngày / tuần / tháng / năm, không có ngày kết thúc; tuần theo thứ, tháng theo ngày của ngày bắt đầu; mẫu không có ảnh | SRS FR-23, BR-10, mục 5; ERD; US-12 AC-1, AC-5 | — | F1.10 |
 | 9 | Q-20: đổi chu kỳ, chế độ hoặc ngày bắt đầu thì không hỏi, áp dụng cho các lần chưa đến hạn; lần đang chờ giữ nguyên; lần tới tính lại (BA chốt 2026-12-21) | SRS FR-26, BR-13; US-13 AC-5, AC-6 | — | F1.10 |
+| 10 | Q-21: tháng đang xem trống → danh sách trống, 0 đ, không thông báo. Q-22: mẫu bắt đầu hôm nay, tạo sau 8:00 → xử lý lần hôm nay ngay lúc lưu, không gửi thông báo đẩy (BA chốt 2026-12-21) | SRS FR-09, FR-23, FR-28, FR-29; US-04 AC-5, US-12 AC-6; sơ đồ trạng thái, swimlane F1.11 | — | F1.02, F1.10, F1.11 |

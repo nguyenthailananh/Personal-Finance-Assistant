@@ -2,7 +2,7 @@
 type: diagram-flows
 feature: expense-tracking
 status: draft
-updated: 2026-12-20
+updated: 2026-12-21
 lang: en
 source: docs/expense-tracking/diagrams/expense-tracking-flows.md
 sources:
@@ -140,6 +140,11 @@ skinparam ArrowColor #555555
 |System (scheduler)|
 start
 :8:00 on the due date, pick occurrences due today;
+note right
+  Template starting today, created after 8:00:
+  handled as soon as it is saved,
+  no push notification (Q-22)
+end note
 if (Template mode?) then (Automatic)
   :Create transaction, date = due date (FR-28);
   note right
@@ -195,7 +200,7 @@ endif
 
 | # | Step / element | Description | Related codes |
 |---|---|---|---|
-| 1 | 8:00 pick occurrences due | Due dates follow the cycle; days 29–31 that don't exist → last day of the month. Runs even if the user's phone is off / offline at 8:00 | FRD 3.11 A1, B1, A1a; FR-25, BR-12; SRS error row 12 |
+| 1 | 8:00 pick occurrences due | Due dates follow the cycle; days 29–31 that don't exist → last day of the month. Runs even if the user's phone is off / offline at 8:00. Template starting today but created after 8:00: today's occurrence is handled as soon as the template is saved (recorded / "Awaiting confirmation"), MSG-23 / MSG-22 not sent | FRD 3.11 A1, B1, A1a, A1b, B1b; FR-25, BR-12; SRS error row 12; FR-28, FR-29 (BA decided 2026-12-21, Q-22) |
 | 2 | Automatic: create transaction | From the occurrence's own details (if any) or the template's; not counted toward the 200 / day limit; still records with a hidden category | FRD 3.11 A2, A2a, A2b; FR-28, BR-17; error rows 20, 21 |
 | 3 | Send MSG-23 / MSG-22 | Via the Push notification service between 8:00 – 8:15; `{tên}` ({name}) = note, else category name. Service failure → no notification, the user sees it when opening the app | FRD 3.11 A4, B3, A4a; BR-11, NFR-05; error row 13 |
 | 4 | Bar "Có n khoản chờ xác nhận" | On SCR-01, tapping it opens SCR-09 | FRD 3.11 B4–B5; FR-31 |
@@ -206,4 +211,4 @@ endif
 Not drawn: the user does not handle it — the occurrence stays "Awaiting confirmation" indefinitely, never auto-cancelled (FRD 3.11 C2c, BR-14); template deleted while an occurrence is pending — see the state diagram [expense-tracking-states.en.md](expense-tracking-states.en.md).
 
 ## Open questions
-- [ ] Q-22: A template whose start date is today but created after 8:00 — is the first occurrence today or the next period? (affects section 3, step 1)
+- None. Q-22 decided 2026-12-21 (section 3, row 1).

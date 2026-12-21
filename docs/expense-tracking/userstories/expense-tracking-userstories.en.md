@@ -34,13 +34,13 @@ source: expense-tracking-userstories.md
 | US-09 | Create / edit a custom category | FR-17, FR-18, FR-19 | SCR-03, SCR-04, SCR-06 | Should | Flow 4 | Yes |
 | US-10 | Delete a custom category | FR-20 | SCR-06 | Should | Flow 4 | Yes |
 | US-11 | Customise default categories | FR-22 | SCR-06, SCR-04 | Should | Flow 4 | Yes |
-| US-12 | Create a recurring transaction | FR-23, FR-24 | SCR-07, SCR-08, SCR-03 | Should | Flow 5 | Yes |
+| US-12 | Create a recurring transaction | FR-23, FR-24, FR-28, FR-29 | SCR-07, SCR-08, SCR-03 | Should | Flow 5 | Yes |
 | US-13 | Edit a recurring transaction | FR-26 | SCR-07, SCR-08 | Should | Flow 5 | Yes |
 | US-14 | Delete a recurring template | FR-27 | SCR-08 | Should | Flow 5 | Yes |
 | US-15 | Have recurring items recorded automatically | FR-25, FR-28 | SCR-01 | Should | Flow 6 | Yes |
 | US-16 | Get reminded and confirm recurring items | FR-25, FR-29, FR-30, FR-31, FR-44 | SCR-09, SCR-01, SCR-02 | Should | Flow 6 | Yes |
 
-Total: 17 stories · 83 ACs (46 `[Happy]`, 37 `[Error]`) · all stories ready. US-17 belongs to function F2.01 (AI Categorization module) but is written here because screen SCR-03 is in the Expense Tracking user flow (BA decided 2026-12-20); `/user-story ai-categorization` points back to this story instead of rewriting it.
+Total: 17 stories · 85 ACs (48 `[Happy]`, 37 `[Error]`) · all stories ready. US-17 belongs to function F2.01 (AI Categorization module) but is written here because screen SCR-03 is in the Expense Tracking user flow (BA decided 2026-12-20); `/user-story ai-categorization` points back to this story instead of rewriting it.
 
 ## 2. Stories by flow
 
@@ -365,7 +365,16 @@ Then MSG-05 "Không có kết nối mạng. Vui lòng thử lại" (No network c
 And once back online, tapping "Thử lại" (Retry) shows the list as in AC-1
 ```
 
-**Open questions:** Q-21 — what to show when the viewed month is empty but the account has transactions in other months (does not block the story)
+**AC-5 [Happy] — FR-09 (BA decided 2026-12-21, Q-21)**
+
+```gherkin
+Given the account has transactions in 11/2026 and none in 12/2026
+When the user views 12/2026 on the Transactions tab
+Then the list is empty, total income and total expense = 0 đ, and no message is shown (MSG-29 is not shown)
+And the user can still switch to another month or tap "+"
+```
+
+**Open questions:** None
 
 #### US-05 — Filter transactions
 
@@ -770,7 +779,7 @@ And the category does not change
 | Item | Content |
 |---|---|
 | Function | F1.10 — Recurring transactions |
-| Requirements | FR-23, FR-24 |
+| Requirements | FR-23, FR-24, FR-28, FR-29 |
 | Screens | SCR-07, SCR-08, SCR-03 |
 | Rules | BR-06, BR-10, BR-17 |
 | Messages | MSG-01, MSG-02, MSG-03, MSG-05, MSG-08, MSG-13 |
@@ -834,7 +843,21 @@ Then the next due occurrence is <next>
 | Every 1 week | Wednesday 23/12/2026 (same weekday) |
 | Every 1 month | 16/01/2027 (same day of month) |
 
-**Open questions:** Q-22 — how today's occurrence is handled when the start date is today but the template is created after 8:00 (does not block the story)
+**AC-6 [Happy] — FR-23, FR-28, FR-29 (BA decided 2026-12-21, Q-22)**
+
+```gherkin
+Given today is 21/12/2026, after 8:00
+When the user creates template "Tiền nhà" (Rent) with start date 21/12/2026, mode <mode>, and saves
+Then <result> as soon as it is saved
+And no push notification is sent for today's occurrence
+```
+
+| mode | result |
+|---|---|
+| Automatic | Transaction "Tiền nhà" (Rent) dated 21/12/2026 is recorded and appears in the transaction list |
+| Confirm reminder | Occurrence 21/12/2026 goes into the "Awaiting confirmation" list (SCR-09) and the pending bar on SCR-01 |
+
+**Open questions:** None
 
 #### US-13 — Edit a recurring transaction
 
@@ -1027,7 +1050,7 @@ When the template is due
 Then the transaction is still recorded with that category and MSG-23 is sent
 ```
 
-**Open questions:** Q-22 — how today's occurrence is handled when the start date is today but the template is created after 8:00 (does not block the story)
+**Open questions:** None
 
 #### US-16 — Get reminded and confirm recurring items
 
@@ -1147,7 +1170,7 @@ And the occurrence stays in the "Awaiting confirmation" list
 
 Other form checks as in US-01 AC-3 and US-02 AC-3.
 
-**Open questions:** Q-22 — how today's occurrence is handled when the start date is today but the template is created after 8:00 (does not block the story)
+**Open questions:** None
 
 ---
 
@@ -1182,8 +1205,8 @@ Other form checks as in US-01 AC-3 and US-02 AC-3.
 | FR-25 | Day 29–31 missing → last day of month | US-15, US-16 | |
 | FR-26 | Edit recurring: this occurrence / following | US-13 | |
 | FR-27 | Delete recurring template → MSG-26 | US-14 | |
-| FR-28 | Automatic: record at 8:00, send MSG-23 | US-15 | |
-| FR-29 | Confirm reminder: send MSG-22 at 8:00 | US-16 | |
+| FR-28 | Automatic: record at 8:00, send MSG-23 | US-15, US-12 | US-12 AC-6: created after 8:00 |
+| FR-29 | Confirm reminder: send MSG-22 at 8:00 | US-16, US-12 | US-12 AC-6: created after 8:00 |
 | FR-30 | Record / Skip | US-16 | |
 | FR-31 | Pending occurrences never auto-cancelled | US-16 | |
 | FR-32 | Suggest recurring from repeated items | — | `[detail later]` — awaits Q-16, no story yet |
@@ -1200,8 +1223,6 @@ SRS section 3.1 error rows without an AC: row 14 (MSG-25, logged out because of 
 |---|---|---|---|
 | Q-01 | Which module owns sign-in / sign-up / the 1-device rule? | No story blocked (error row 14 has no AC yet) | BA / PO |
 | Q-16 | What counts as a "repeated expense" for suggesting a recurring transaction? | No story yet for FR-32 | BA / PO |
-| Q-21 | What does the list show when the viewed month is empty but the account has transactions in other months? | Does not block (US-04) | BA / PO |
-| Q-22 | How is today's occurrence handled when the template's start date is today but it is created after 8:00? | Does not block (US-12, US-15, US-16) | BA / PO |
 
 **Applied to the SRS** (decided by the BA while writing user stories, added to `pfa-srs.md` on 2026-12-20):
 
@@ -1214,3 +1235,4 @@ SRS section 3.1 error rows without an AC: row 14 (MSG-25, logged out because of 
 | 5 | Receipt photo: a new photo replaces the old one, with a remove-photo button | FR-14 | US-03 |
 | 6 | Renaming a default category follows the FR-18 name rule (MSG-07) | FR-22, error row 7, MSG-07 | US-11 |
 | 7 | Q-20: changing the cycle, mode or start date does not ask and applies to occurrences not yet due; the pending occurrence stays; the next one is recalculated (BA decided 2026-12-21) | FR-26, BR-13 | US-13 |
+| 8 | Q-21: empty viewed month → empty list, 0 đ, no message. Q-22: template starting today, created after 8:00 → today's occurrence handled as soon as it is saved, no push notification (BA decided 2026-12-21) | FR-09, FR-23, FR-28, FR-29 | US-04, US-12 |

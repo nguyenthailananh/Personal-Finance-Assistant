@@ -143,8 +143,9 @@ sources:
 - **3a. The account has no transactions at all (BA decided 2026-12-20):**
   - 3a1. The App shows MSG-29 on an empty screen; total income and total expense = 0 đ.
   - 3a2. End.
-- **3b. The month being viewed has no transactions but the account has transactions in other months (Q-21):**
-  - 3b1. `[assumption]` The App shows an empty list, totals = 0 đ, no message.
+- **3b. The month being viewed has no transactions but the account has transactions in other months (FR-09; BA decided 2026-12-21, Q-21):**
+  - 3b1. The App shows an empty list, total income and total expense = 0 đ, no message (MSG-29 is not used).
+  - 3b2. The user can still switch months or tap "+" as usual.
 
 **Rules:** BR-06 — network required (also for viewing — BA decided 2026-12-20)
 
@@ -159,7 +160,7 @@ sources:
 | Step 5 | FR-12 | US-04 AC-2 |
 | 2a | FR-09 (BR-06, SRS error row 22) | US-04 AC-4 |
 | 3a | FR-09 | US-04 AC-3 |
-| 3b | — (Q-21) | — |
+| 3b | FR-09 | US-04 AC-5 |
 
 ### 3.3 F1.03 — Filter, search transactions
 
@@ -509,7 +510,7 @@ Duplicate name check: case-insensitive, leading and trailing spaces ignored, **a
 3. The user enters type, amount, category (F1.07 / F2.01), note, cycle, start date and mode Automatic / Confirm reminder.
 4. The user taps "Lưu" (Save).
 5. The App checks amount and category as in F1.01 step 6 — no future-date check — and the network connection.
-6. The App saves the template and calculates the first due date: the start date if it is today or in the future; if the start date is in the past, the next period counted from today, with no back-filling of past periods (FR-23; BA decided 2026-12-20). Template starting today but created after 8:00: Q-22.
+6. The App saves the template and calculates the first due date: the start date if it is today or in the future; if the start date is in the past, the next period counted from today, with no back-filling of past periods (FR-23; BA decided 2026-12-20). Template starting today but created after 8:00: today's occurrence is handled as soon as it is saved — see F1.11 branches A1b, B1b (BA decided 2026-12-21, Q-22).
 7. The App shows MSG-13 and opens SCR-07; the new template shows its next due date.
 
 The cycle is only **every 1** day / week / month / year; there is no end date — the template runs until deleted. Weekly: repeats on the weekday of the start date. Monthly: repeats on the same day of the month (days 29–31 that don't exist → last day of the month — FR-25). Yearly: same day and month (29/02 in a non-leap year → 28/02). Templates have no photo (BA decided 2026-12-20).
@@ -578,7 +579,7 @@ The cycle is only **every 1** day / week / month / year; there is no end date �
 |---|---|
 | Description | On the due date, the system records automatically (Automatic mode) or reminds the user to confirm (Confirm reminder mode). |
 | Actor | System (scheduler), Push notification service, User |
-| Trigger | A, B: 8:00 a.m. on the due date · C: the user taps the MSG-22 notification or the bar "Có n khoản chờ xác nhận" |
+| Trigger | A, B: 8:00 a.m. on the due date (or when a template starting today is saved after 8:00 — A1b, B1b) · C: the user taps the MSG-22 notification or the bar "Có n khoản chờ xác nhận" |
 | Preconditions | A recurring template has an occurrence due today |
 | Success outcome | A: the transaction is recorded, occurrence "Recorded", MSG-23 sent · B: occurrence "Awaiting confirmation", MSG-22 sent · C: occurrence "Recorded" (with a transaction) or "Skipped" |
 | Failure guarantee | No occurrence is lost: Automatic still records on the due date; Confirm reminder stays "Awaiting confirmation" |
@@ -611,6 +612,10 @@ The cycle is only **every 1** day / week / month / year; there is no end date �
 **Branches & exceptions**
 
 - **A1a, B1a. At 8:00 the user's phone is off or offline:** the System still records (A) / still moves to "Awaiting confirmation" (B); the user sees the result when opening the app (SRS error row 12).
+- **A1b, B1b. The template's start date is today but it is created after 8:00 (FR-23, FR-28, FR-29; BA decided 2026-12-21, Q-22):**
+  - A1b1. Automatic mode: as soon as the template is saved, the App records today's occurrence as in steps A2–A3; MSG-23 is not sent (the user has already seen MSG-13).
+  - B1b1. Confirm reminder mode: as soon as the template is saved, the App moves today's occurrence to "Awaiting confirmation" as in step B2, shown in SCR-09 and the bar on SCR-01; MSG-22 is not sent.
+  - A1b2, B1b2. Later occurrences run at 8:00 as in the main flow.
 - **A2a. The template uses a default category that has been hidden:** still records with that category (error row 21).
 - **A2b. The user has already created 200 transactions today:** still records (error row 20).
 - **A4a, B3a. The Push notification service fails:** no notification is sent; the transaction / pending occurrence still exists, and the user sees it when opening the app (error row 13).
@@ -638,6 +643,7 @@ The cycle is only **every 1** day / week / month / year; there is no end date �
 | A. Automatic | FR-28 | US-15 AC-1, AC-2 |
 | Due days 29–31 | FR-25 | US-15 AC-3, US-16 AC-5 |
 | A1a, A4a | FR-28 | US-15 AC-4 |
+| A1b, B1b | FR-23, FR-28, FR-29 | US-12 AC-6 |
 | A2a | FR-22, FR-28 | US-15 AC-6 |
 | A2b | FR-28 | US-15 AC-5 |
 | B. Confirm reminder | FR-29 | US-16 AC-1 |
@@ -750,8 +756,8 @@ Templates have no photo and no end date; at most 20 templates per account (BR-17
 
 | From state | To | When |
 |---|---|---|
-| Not yet due | Recorded | 8:00 on the due date, Automatic mode (F1.11 A) |
-| Not yet due | Awaiting confirmation | 8:00 on the due date, Confirm reminder mode (F1.11 B) |
+| Not yet due | Recorded | 8:00 on the due date, Automatic mode (F1.11 A); or when a template starting today is saved after 8:00 (A1b) |
+| Not yet due | Awaiting confirmation | 8:00 on the due date, Confirm reminder mode (F1.11 B); or when a template starting today is saved after 8:00 (B1b) |
 | Awaiting confirmation | Recorded | User [Record] or edit then record (F1.11 C, C2b) |
 | Awaiting confirmation | Skipped | User [Skip] (F1.11 C2a) |
 | Awaiting confirmation | Cancelled | Template deleted (F1.10 C4) |
@@ -796,7 +802,7 @@ MSG-09 belongs to AI Chatbot; MSG-25 waits for Q-01 — not used in this FRD.
 | FR-06 | F1.01 7b · F1.04 5b | US-01 AC-5, US-07 AC-3 | SCR-02 | |
 | FR-07 | F1.01 5a | US-01 AC-6 | SCR-02 | |
 | FR-08 | F1.01 7a · F1.11 A2, A2b, C3 | US-01 AC-7, US-15 AC-5, US-16 AC-7 | SCR-02 | |
-| FR-09 | F1.02 | US-04 AC-1, AC-3, AC-4 | SCR-01 | |
+| FR-09 | F1.02 | US-04 AC-1, AC-3 → AC-5 | SCR-01 | |
 | FR-10 | F1.03 A | US-05 AC-1 → AC-3 | SCR-01, SCR-05 | |
 | FR-11 | F1.03 B | US-06 AC-1 → AC-4 | SCR-01 | |
 | FR-12 | F1.04 · F1.02 step 5 | US-07 AC-1 → AC-3, US-04 AC-2 | SCR-01, SCR-02, SCR-03 | |
@@ -810,13 +816,13 @@ MSG-09 belongs to AI Chatbot; MSG-25 waits for Q-01 — not used in this FRD.
 | FR-20 | F1.08 B | US-10 AC-1 → AC-4 | SCR-06 | |
 | FR-21 | F1.09 A | US-02 AC-1 | SCR-03 | |
 | FR-22 | F1.09 B, C · F1.07 step 2 · F1.11 A2a | US-11 AC-1 → AC-5, US-15 AC-6, US-16 AC-8 | SCR-04, SCR-06, SCR-03 | |
-| FR-23 | F1.10 A | US-12 AC-1, AC-2, AC-4, AC-5 | SCR-07, SCR-08 | |
+| FR-23 | F1.10 A · F1.11 A1b, B1b | US-12 AC-1, AC-2, AC-4 → AC-6 | SCR-07, SCR-08 | |
 | FR-24 | F1.10 A2a | US-12 AC-3 | SCR-07 | |
 | FR-25 | F1.10 A6 · F1.11 | US-15 AC-3, US-16 AC-5 | — | |
 | FR-26 | F1.10 B, B5a | US-13 AC-1 → AC-6 | SCR-07, SCR-08 | |
 | FR-27 | F1.10 C | US-14 AC-1 → AC-3 | SCR-08, SCR-07 | |
-| FR-28 | F1.11 A | US-15 AC-1 → AC-6 | SCR-01 | |
-| FR-29 | F1.11 B | US-16 AC-1, AC-6 | SCR-01, SCR-09 | |
+| FR-28 | F1.11 A, A1b | US-15 AC-1 → AC-6, US-12 AC-6 | SCR-01 | |
+| FR-29 | F1.11 B, B1b | US-16 AC-1, AC-6, US-12 AC-6 | SCR-01, SCR-09 | |
 | FR-30 | F1.11 C | US-16 AC-2, AC-3, AC-7 → AC-9 | SCR-09 | |
 | FR-31 | F1.11 C2c · F1.02 step 4 | US-16 AC-4 | SCR-01, SCR-09 | |
 | FR-32 | — | — | — | `[detail later]` — waits for Q-16 |
@@ -833,10 +839,8 @@ Every SCR of the user flow (SCR-01 → SCR-09) appears in ≥ 1 step. SRS sectio
 |---|---|---|---|
 | Q-01 | Which module owns sign-in / sign-up / the 1-device rule? | F1.09 A (create the category set when the account is created); error row 14 | BA / PO |
 | Q-16 | What counts as a "repeating expense" for suggesting a recurring transaction? | F1.12 (not specified) | BA / PO |
-| Q-21 | The month being viewed has no transactions but the account has transactions in other months — what does SCR-01 show? Proposal: empty list, totals 0 đ, no message. | F1.02 3b | BA |
-| Q-22 | A template whose start date is today but created after 8:00 — is the first occurrence today (record / remind right away) or the next period? | F1.10 A6, F1.11 | BA |
 
-Closed: Q-20 (BA decided 2026-12-21) — see F1.10 step B5a.
+Closed (BA decided 2026-12-21): Q-20 — see F1.10 step B5a · Q-21 — F1.02 step 3b · Q-22 — F1.11 branches A1b, B1b.
 
 **Updates needed in other documents** (decided by the BA while writing the FRD 2026-12-20; to be applied when running the matching skill):
 
@@ -851,3 +855,4 @@ Closed: Q-20 (BA decided 2026-12-21) — see F1.10 step B5a.
 | 7 | SCR-09 offers editing the details before recording (date stays = due date) | SRS FR-44; user flow rows 54, 55; US-16 AC-10, AC-11 | — | F1.11 |
 | 8 | Cycle is only "every 1" day / week / month / year, no end date; weekly by weekday, monthly by day of the start date; templates have no photo | SRS FR-23, BR-10, section 5; ERD; US-12 AC-1, AC-5 | — | F1.10 |
 | 9 | Q-20: changing the cycle, mode or start date does not ask and applies to occurrences not yet due; the pending occurrence stays; the next one is recalculated (BA decided 2026-12-21) | SRS FR-26, BR-13; US-13 AC-5, AC-6 | — | F1.10 |
+| 10 | Q-21: empty viewed month → empty list, 0 đ, no message. Q-22: template starting today, created after 8:00 → today's occurrence handled as soon as it is saved, no push notification (BA decided 2026-12-21) | SRS FR-09, FR-23, FR-28, FR-29; US-04 AC-5, US-12 AC-6; state diagram, F1.11 swimlane | — | F1.02, F1.10, F1.11 |

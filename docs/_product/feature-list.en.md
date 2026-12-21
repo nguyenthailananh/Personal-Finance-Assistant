@@ -97,7 +97,7 @@ Personal Finance Assistant
 | Code | Discovery | SRS | Wireframe | User Story | FRD | Test case |
 |---|---|---|---|---|---|---|
 | F1.01 | ✅ | ✅ | | ✅ | ✅ | |
-| F1.02 | ✅ | ✅ | | ✅ | ◐ | |
+| F1.02 | ✅ | ✅ | | ✅ | ✅ | |
 | F1.03 | ✅ | ✅ | | ✅ | ✅ | |
 | F1.04 | ✅ | ✅ | | ✅ | ✅ | |
 | F1.05 | ✅ | ✅ | | ✅ | ✅ | |
@@ -105,8 +105,8 @@ Personal Finance Assistant
 | F1.07 | ✅ | ✅ | | ✅ | ✅ | |
 | F1.08 | ✅ | ✅ | | ✅ | ✅ | |
 | F1.09 | ✅ | ✅ | | ✅ | ✅ | |
-| F1.10 | ✅ | ✅ | | ✅ | ◐ | |
-| F1.11 | ✅ | ✅ | | ✅ | ◐ | |
+| F1.10 | ✅ | ✅ | | ✅ | ✅ | |
+| F1.11 | ✅ | ✅ | | ✅ | ✅ | |
 | F1.12 | ✅ | ◐ | | ◐ | ◐ | |
 | F1.13 | ✅ | | | | | |
 | F1.14 | ✅ | | | | | |
@@ -123,7 +123,7 @@ Personal Finance Assistant
 
 User Story: [expense-tracking-userstories.en.md](../expense-tracking/userstories/expense-tracking-userstories.en.md) (includes F2.01). F1.12 ◐ because FR-32 has no story yet (awaits Q-16).
 
-FRD: [expense-tracking-frd.en.md](../expense-tracking/frd/expense-tracking-frd.en.md) (includes F2.01). ◐: F1.02 awaits Q-21, F1.10 awaits Q-22, F1.11 awaits Q-22, F1.12 not specified (FR-32 awaits Q-16).
+FRD: [expense-tracking-frd.en.md](../expense-tracking/frd/expense-tracking-frd.en.md) (includes F2.01). F1.12 ◐ because it is not specified (FR-32 awaits Q-16).
 
 ## 5. User journey
 
