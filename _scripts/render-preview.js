@@ -174,6 +174,18 @@ function takeDiagrams(body, diagrams, htmlRel, t) {
   });
 }
 
+// Khối ASCII (```…```) ngay trên dòng "> …: [x.html](…/x.html)" → thay bằng sơ đồ thật trong x.md (file nguồn không đổi)
+function inlineAscii(body, src) {
+  return body.replace(/^```[ \t]*(?:text)?[ \t]*\n[\s\S]*?^```[ \t]*\n(\s*\n)*(>[^\n]*\]\(([^)\s]+\.html)\)[^\n]*)/gm, function (all, blank, linkLine, href) {
+    const md = path.resolve(path.dirname(src), decodeURI(href)).replace(/\.html$/, '.md');
+    if (!fs.existsSync(md)) return all;
+    const blocks = [];
+    readRaw(md).replace(/^```(mermaid|plantuml|puml|bpmn)[ \t]*\n[\s\S]*?^```[ \t]*$/gm, function (b) { blocks.push(b); return b; });
+    if (!blocks.length) return all;
+    return blocks.join('\n\n') + '\n\n' + linkLine;
+  });
+}
+
 function buildPage(opts) {
   const t = opts.en ? UI.en : UI.vi;
   const outDir = path.dirname(opts.out);
@@ -191,6 +203,7 @@ function buildPage(opts) {
     let body = d.body || '';
     if (src) { const s = splitFm(readRaw(src)); fm = s.fm; body = s.body; }
     if (d.transform) body = d.transform(body);
+    if (src) body = inlineAscii(body, src);
     if (src) {
       const htmlFile = src.replace(/\.md$/, '.html');
       const htmlRel = fs.existsSync(htmlFile) ? encodeURI(path.relative(outDir, htmlFile).replace(/\\/g, '/')) : '';
@@ -242,7 +255,7 @@ function renderHtml(page, title, otherHref, en) {
     '.md pre{background:#f6f8fa;padding:10px;overflow:auto;border-radius:6px;font-size:12px}.md code{font-size:12px}.md blockquote{color:#57606a;border-left:3px solid #d0d7de;margin:8px 0;padding:0 12px}\n' +
     '.md h2{font-size:18px;border-bottom:1px solid #eaeef2;padding-bottom:4px}.md h3{font-size:16px}.md h4{font-size:14px}\n' +
     'a.code{color:#0969da;text-decoration:none;border-bottom:1px dotted #0969da}.target{background:#fff8c5 !important;transition:background 2s}\n' +
-    '.dg{overflow:auto;text-align:center;cursor:zoom-in;margin:8px 0}.dg svg,.dg img{max-width:100%;height:auto}.dg.bp{height:520px;cursor:default;border:1px solid #eaeef2}\n' +
+    '.dg{overflow:auto;text-align:center;cursor:zoom-in;margin:8px 0}.dg:not(.bp) svg,.dg img{max-width:100%;height:auto}.dg.bp{height:420px;cursor:default;border:1px solid #eaeef2}\n' +
     '.error{color:#cf222e;background:#ffebe9;border:1px solid #ff8182;border-radius:6px;padding:10px;white-space:pre-wrap;font-family:monospace;text-align:left}\n' +
     '.hint{font-size:12px;color:#57606a}#zoom{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9;overflow:auto;padding:24px;box-sizing:border-box}#zoom div{background:#fff;padding:16px;border-radius:8px;min-width:fit-content}#zoom svg,#zoom img{max-width:none;height:auto}\n' +
     'footer{font-size:12px;color:#8c959f;margin-left:290px;padding:0 32px 24px}\n</style>\n' +
@@ -292,7 +305,7 @@ function renderHtml(page, title, otherHref, en) {
     '    el.classList.add("bp");\n' +
     '    const ok = window.BpmnJS || await new Promise(r => { const s = document.createElement("script"); s.src = "' + D.BPMN_CDN + '/bpmn-navigated-viewer.production.min.js"; s.onload = () => r(true); s.onerror = () => r(false); document.head.appendChild(s); });\n' +
     '    if (!ok || !window.BpmnJS || !d.xml) { el.className = "error"; el.textContent = ' + JSON.stringify(t.offline) + '; continue; }\n' +
-    '    try { const v = new BpmnJS({ container: el }); await v.importXML(d.xml); v.get("canvas").zoom("fit-viewport"); } catch (e) { el.className = "error"; el.textContent = ' + JSON.stringify(t.err) + '; }\n' +
+    '    try { const v = new BpmnJS({ container: el }); await v.importXML(d.xml); const c = v.get("canvas"); const bb = c.getActiveLayer().getBBox(); const sc = Math.max(0.6, Math.min(1, (el.clientWidth - 40) / bb.width)); el.style.height = Math.ceil(bb.height * sc + 40) + "px"; c.resized(); c.viewbox({ x: bb.x - 20 / sc, y: bb.y - 20 / sc, width: el.clientWidth / sc, height: el.clientHeight / sc }); } catch (e) { el.className = "error"; el.textContent = ' + JSON.stringify(t.err) + '; }\n' +
     '  }\n' +
     '}\n' +
     'if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }\n' +

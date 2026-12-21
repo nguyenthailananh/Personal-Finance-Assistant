@@ -17,7 +17,7 @@ h1.doc{font-size:22px;margin:0 0 4px}.meta{font-size:12px;color:#57606a;margin-b
 .md pre{background:#f6f8fa;padding:10px;overflow:auto;border-radius:6px;font-size:12px}.md code{font-size:12px}.md blockquote{color:#57606a;border-left:3px solid #d0d7de;margin:8px 0;padding:0 12px}
 .md h2{font-size:18px;border-bottom:1px solid #eaeef2;padding-bottom:4px}.md h3{font-size:16px}.md h4{font-size:14px}
 a.code{color:#0969da;text-decoration:none;border-bottom:1px dotted #0969da}.target{background:#fff8c5 !important;transition:background 2s}
-.dg{overflow:auto;text-align:center;cursor:zoom-in;margin:8px 0}.dg svg,.dg img{max-width:100%;height:auto}.dg.bp{height:520px;cursor:default;border:1px solid #eaeef2}
+.dg{overflow:auto;text-align:center;cursor:zoom-in;margin:8px 0}.dg:not(.bp) svg,.dg img{max-width:100%;height:auto}.dg.bp{height:420px;cursor:default;border:1px solid #eaeef2}
 .error{color:#cf222e;background:#ffebe9;border:1px solid #ff8182;border-radius:6px;padding:10px;white-space:pre-wrap;font-family:monospace;text-align:left}
 .hint{font-size:12px;color:#57606a}#zoom{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9;overflow:auto;padding:24px;box-sizing:border-box}#zoom div{background:#fff;padding:16px;border-radius:8px;min-width:fit-content}#zoom svg,#zoom img{max-width:none;height:auto}
 footer{font-size:12px;color:#8c959f;margin-left:290px;padding:0 32px 24px}
@@ -90,7 +90,7 @@ for (const el of dgs) {
     el.classList.add("bp");
     const ok = window.BpmnJS || await new Promise(r => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/bpmn-js@17.11.1/dist/bpmn-navigated-viewer.production.min.js"; s.onload = () => r(true); s.onerror = () => r(false); document.head.appendChild(s); });
     if (!ok || !window.BpmnJS || !d.xml) { el.className = "error"; el.textContent = "Could not load the library — an Internet connection is needed."; continue; }
-    try { const v = new BpmnJS({ container: el }); await v.importXML(d.xml); v.get("canvas").zoom("fit-viewport"); } catch (e) { el.className = "error"; el.textContent = "Diagram syntax error"; }
+    try { const v = new BpmnJS({ container: el }); await v.importXML(d.xml); const c = v.get("canvas"); const bb = c.getActiveLayer().getBBox(); const sc = Math.max(0.6, Math.min(1, (el.clientWidth - 40) / bb.width)); el.style.height = Math.ceil(bb.height * sc + 40) + "px"; c.resized(); c.viewbox({ x: bb.x - 20 / sc, y: bb.y - 20 / sc, width: el.clientWidth / sc, height: el.clientHeight / sc }); } catch (e) { el.className = "error"; el.textContent = "Diagram syntax error"; }
   }
 }
 if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
