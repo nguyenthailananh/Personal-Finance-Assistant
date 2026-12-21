@@ -53,12 +53,15 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
     DN["Login / Account<br/>(Q-01)"]
     M1["F1 Expense Tracking"]
     M2["F2 AI Categorization<br/>Learns from choices [assumption]"]
     M3["F3 Finance Analytics<br/>Budget? (Q-05)"]
     M4["F4 AI Chatbot<br/>Add via chat? (Q-06)"]
 
+    BD --> DN
     DN -->|"Logged in"| M1
     M1 <-->|"Transaction, category source<br/>1 suggestion within 3 s"| M2
     M1 -->|"Transactions, categories"| M3
@@ -68,7 +71,7 @@ flowchart LR
 
 | # | Component / arrow | Description | Related codes |
 |---|---|---|---|
-| 1 | Login / Account | Common entry point of the app; not yet in any module | Q-01, BR-01 |
+| 1 | Login / Account | Common entry point of the app (black dot ● = start point); not yet in any module. No common end point — the modules are used independently | Q-01, BR-01 |
 | 2 | F1 Expense Tracking | Record, view, filter, edit, delete transactions; recurring transactions; category management | F1.01 → F1.12; FR-01 → FR-32 |
 | 3 | F2 AI Categorization | Suggests 1 category; learns from category source `[assumption]` | F2.01, F2.02; FR-33 → FR-35 |
 | 4 | F3 Finance Analytics | Reports by period, by category; data export; budget feature pending Q-05 | F3.01 → F3.04; FR-36 → FR-39; DEC-08, Q-05 |

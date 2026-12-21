@@ -22,11 +22,13 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 </style>
 </head>
 <body>
-<header><h1>Expense Tracking — Flows</h1><div class="meta"><span>Nguồn: <a href="expense-tracking-flows.md">expense-tracking-flows.md</a></span><span>Trạng thái: draft</span><span>Cập nhật: 2026-12-21</span><span><a href="expense-tracking-flows.en.html">English</a></span></div></header>
+<header><h1>Expense Tracking — Flows</h1><div class="meta"><span>Nguồn: <a href="expense-tracking-flows.md">expense-tracking-flows.md</a></span><span>Trạng thái: in-review</span><span>Cập nhật: 2026-12-21</span><span><a href="expense-tracking-flows.en.html">English</a></span></div></header>
 <main>
 <section>
 <h2>1. F1.01 Thêm giao dịch</h2>
 <div class="diagram mermaid-src" data-i="0">flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
     S([&quot;Bấm + trên SCR-01&quot;])
     A[&quot;Mở SCR-02&lt;br/&gt;loại Chi, ngày hôm nay&quot;]
     B[&quot;Nhập loại, số tiền,&lt;br/&gt;ngày, ghi chú, ảnh&quot;]
@@ -44,7 +46,9 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     G[&quot;Hiện MSG-10&quot;]
     V5{&quot;Người dùng chọn?&quot;}
     H([&quot;Về SCR-01&lt;br/&gt;tổng tháng tính lại&quot;])
+    KT@{ shape: fr-circ }
 
+    BD --&gt; S
     S --&gt; A
     A --&gt; B
     B --&gt; C
@@ -64,8 +68,12 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     F --&gt; G
     G --&gt; V5
     V5 --&gt;|&quot;Thêm khoản khác&quot;| A
-    V5 --&gt;|&quot;Về danh sách&quot;| H</div>
+    V5 --&gt;|&quot;Về danh sách&quot;| H
+    H --&gt; KT
+    E3 --&gt; KT</div>
 <details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
     S([&quot;Bấm + trên SCR-01&quot;])
     A[&quot;Mở SCR-02&lt;br/&gt;loại Chi, ngày hôm nay&quot;]
     B[&quot;Nhập loại, số tiền,&lt;br/&gt;ngày, ghi chú, ảnh&quot;]
@@ -83,7 +91,9 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     G[&quot;Hiện MSG-10&quot;]
     V5{&quot;Người dùng chọn?&quot;}
     H([&quot;Về SCR-01&lt;br/&gt;tổng tháng tính lại&quot;])
+    KT@{ shape: fr-circ }
 
+    BD --&gt; S
     S --&gt; A
     A --&gt; B
     B --&gt; C
@@ -103,7 +113,9 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     F --&gt; G
     G --&gt; V5
     V5 --&gt;|&quot;Thêm khoản khác&quot;| A
-    V5 --&gt;|&quot;Về danh sách&quot;| H</code></pre></details>
+    V5 --&gt;|&quot;Về danh sách&quot;| H
+    H --&gt; KT
+    E3 --&gt; KT</code></pre></details>
 </section>
 <section>
 <h2>2. F2.01 Đề xuất danh mục</h2>

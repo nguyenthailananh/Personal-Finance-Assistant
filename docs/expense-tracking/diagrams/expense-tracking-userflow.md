@@ -1,8 +1,9 @@
 ---
 type: diagram-userflow
 feature: expense-tracking
-status: approved
-updated: 2026-12-20
+status: in-review
+change_request: CR-20261221-001
+updated: 2026-12-21
 sources:
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
   - docs/_product/srs/pfa-srs.md
@@ -22,6 +23,9 @@ sources:
 
 ```mermaid
 flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01["SCR-01 Danh sách giao dịch"]
     S02["SCR-02 Thêm / sửa giao dịch"]
     S03["SCR-03 Chọn danh mục"]
@@ -100,11 +104,15 @@ flowchart TD
     S09 -->|"Sửa rồi ghi"| S02
     S02 -->|"Lưu khi sửa rồi ghi"| S09
     S01 -->|"Mất mạng MSG-05<br/>Thử lại"| S01
+    BD --> S01
+    OBC --> KT
+    OAI --> KT
+    OLG --> KT
 ```
 
-Cách đọc: khung chữ nhật `SCR-xx` là màn hình; khung lục giác là hộp thông báo / hộp xác nhận hiện đè lên màn hình; khung bo tròn là điểm vào từ ngoài (thông báo đẩy, tab) hoặc điểm đi ra feature khác. Mũi tên quay về chính màn hình đó = ở lại màn hình, hiện thông báo hoặc cập nhật nội dung.
+Cách đọc: khung chữ nhật `SCR-xx` là màn hình; khung lục giác là hộp thông báo / hộp xác nhận hiện đè lên màn hình; khung bo tròn là điểm vào từ ngoài (thông báo đẩy, tab) hoặc điểm đi ra feature khác; chấm đen ● là điểm bắt đầu (người dùng mở feature); vòng tròn ◉ là kết thúc — ở hình tổng là rời feature, ở từng flow là mũi tên "Xong" từ màn cuối của flow (mục 3). Mũi tên quay về chính màn hình đó = ở lại màn hình, hiện thông báo hoặc cập nhật nội dung.
 
-Hình tổng ở trên có đủ 56 mũi tên nên khó đọc. Các hình nhỏ dưới đây tách theo 6 flow ở mục 3 — mỗi hình là phạm vi một phần của `/wireframe`. Mũi tên giữ nguyên nhãn và số dòng ở bảng chuyển màn (mục 4); một mũi tên dùng chung có thể xuất hiện ở nhiều flow. Dòng 51–53 (đi ra feature khác) chỉ có ở hình tổng.
+Hình tổng ở trên có đủ 56 mũi tên chuyển màn (chưa tính mũi tên từ ● và tới ◉) nên khó đọc. Các hình nhỏ dưới đây tách theo 6 flow ở mục 3 — mỗi hình là phạm vi một phần của `/wireframe`. Mũi tên giữ nguyên nhãn và số dòng ở bảng chuyển màn (mục 4); một mũi tên dùng chung có thể xuất hiện ở nhiều flow. Dòng 51–53 (đi ra feature khác) chỉ có ở hình tổng.
 
 ### 1.1 Flow 1 — Thêm giao dịch
 
@@ -112,6 +120,9 @@ Hình tổng ở trên có đủ 56 mũi tên nên khó đọc. Các hình nhỏ
 
 ```mermaid
 flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01["SCR-01 Danh sách giao dịch"]
     S02["SCR-02 Thêm / sửa giao dịch"]
     S03["SCR-03 Chọn danh mục"]
@@ -129,6 +140,8 @@ flowchart TD
     S02 -->|"Lưu khi thêm"| D10
     D10 -->|"Về danh sách"| S01
     D10 -->|"Thêm khoản khác"| S02
+    BD --> S01
+    S01 -->|"Xong"| KT
 ```
 
 ### 1.2 Flow 2 — Xem, lọc, tìm
@@ -137,6 +150,9 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01["SCR-01 Danh sách giao dịch"]
     S05["SCR-05 Bộ lọc"]
 
@@ -144,6 +160,8 @@ flowchart TD
     S05 -->|"Áp dụng hoặc đóng"| S01
     S01 -->|"Tìm / lọc không có<br/>kết quả MSG-27"| S01
     S01 -->|"Mất mạng MSG-05<br/>Thử lại"| S01
+    BD --> S01
+    S01 -->|"Xong"| KT
 ```
 
 ### 1.3 Flow 3 — Sửa, xoá giao dịch
@@ -152,6 +170,9 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01["SCR-01 Danh sách giao dịch"]
     S02["SCR-02 Thêm / sửa giao dịch"]
     S03["SCR-03 Chọn danh mục"]
@@ -167,6 +188,8 @@ flowchart TD
     D20 -->|"Xoá, MSG-12"| S01
     D20 -->|"Huỷ"| S02
     D20 -->|"Mất mạng MSG-05"| S02
+    BD --> S01
+    S01 -->|"Xong"| KT
 ```
 
 ### 1.4 Flow 4 — Quản lý danh mục
@@ -175,6 +198,9 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01["SCR-01 Danh sách giao dịch"]
     KHAC(["Tab Khác"])
     S06["SCR-06 Quản lý danh mục"]
@@ -193,6 +219,8 @@ flowchart TD
     D28 -->|"Xoá hoặc Huỷ"| S06
     S04 -->|"Lưu, mở từ quản lý"| S06
     S04 -->|"Tên sai MSG-07<br/>đủ 50 MSG-08"| S04
+    BD --> S01
+    S06 -->|"Xong"| KT
 ```
 
 ### 1.5 Flow 5 — Giao dịch định kỳ
@@ -201,6 +229,9 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01["SCR-01 Danh sách giao dịch"]
     KHAC(["Tab Khác"])
     S07["SCR-07 Danh sách định kỳ"]
@@ -229,6 +260,8 @@ flowchart TD
     D26 -->|"Xoá"| S07
     D26 -->|"Huỷ"| S08
     S01 -->|"Bấm dải gợi ý<br/>(Q-16)"| S08
+    BD --> S01
+    S07 -->|"Xong"| KT
 ```
 
 ### 1.6 Flow 6 — Xử lý lần định kỳ đến hạn
@@ -237,6 +270,9 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01["SCR-01 Danh sách giao dịch"]
     S09["SCR-09 Chờ xác nhận"]
     S02["SCR-02 Thêm / sửa giao dịch"]
@@ -250,6 +286,11 @@ flowchart TD
     S02 -->|"Lỗi MSG-01 đến 06<br/>đủ 200 MSG-08"| S02
     S02 -->|"Lưu khi sửa rồi ghi"| S09
     P23 -->|"Bấm thông báo"| S01
+    BD --> S01
+    BD --> P22
+    BD --> P23
+    S09 -->|"Xong"| KT
+    S01 -->|"Xong"| KT
 ```
 
 ## 2. Danh sách màn hình

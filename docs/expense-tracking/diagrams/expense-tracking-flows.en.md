@@ -1,7 +1,8 @@
 ---
 type: diagram-flows
 feature: expense-tracking
-status: approved
+status: in-review
+change_request: CR-20261221-001
 updated: 2026-12-21
 lang: en
 source: docs/expense-tracking/diagrams/expense-tracking-flows.md
@@ -22,6 +23,8 @@ sources:
 
 ```mermaid
 flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
     S(["Tap + on SCR-01"])
     A["Open SCR-02<br/>type Expense, date today"]
     B["Enter type, amount,<br/>date, note, photo"]
@@ -39,7 +42,9 @@ flowchart TD
     G["Show MSG-10"]
     V5{"User chooses?"}
     H(["Back to SCR-01<br/>monthly totals updated"])
+    KT@{ shape: fr-circ }
 
+    BD --> S
     S --> A
     A --> B
     B --> C
@@ -60,7 +65,11 @@ flowchart TD
     G --> V5
     V5 -->|"Add another"| A
     V5 -->|"Back to list"| H
+    H --> KT
+    E3 --> KT
 ```
+
+Legend: black dot ● = start; circle ◉ = end.
 
 | # | Step / element | Description | Related codes |
 |---|---|---|---|

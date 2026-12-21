@@ -22,11 +22,14 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 </style>
 </head>
 <body>
-<header><h1>Expense Tracking — User flow</h1><div class="meta"><span>Source: <a href="expense-tracking-userflow.en.md">expense-tracking-userflow.en.md</a></span><span>Status: draft</span><span>Updated: 2026-12-20</span><span><a href="expense-tracking-userflow.html">Tiếng Việt</a></span></div></header>
+<header><h1>Expense Tracking — User flow</h1><div class="meta"><span>Source: <a href="expense-tracking-userflow.en.md">expense-tracking-userflow.en.md</a></span><span>Status: in-review</span><span>Updated: 2026-12-21</span><span><a href="expense-tracking-userflow.html">Tiếng Việt</a></span></div></header>
 <main>
 <section>
 <h2>1. Overall user flow</h2>
 <div class="diagram mermaid-src" data-i="0">flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Transaction list&quot;]
     S02[&quot;SCR-02 Add / edit transaction&quot;]
     S03[&quot;SCR-03 Choose category&quot;]
@@ -104,8 +107,15 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S01 --&gt;|&quot;Login on another device&lt;br/&gt;MSG-25&quot;| OLG
     S09 --&gt;|&quot;Edit then record&quot;| S02
     S02 --&gt;|&quot;Save when editing&lt;br/&gt;then recording&quot;| S09
-    S01 --&gt;|&quot;Offline MSG-05&lt;br/&gt;Retry&quot;| S01</div>
+    S01 --&gt;|&quot;Offline MSG-05&lt;br/&gt;Retry&quot;| S01
+    BD --&gt; S01
+    OBC --&gt; KT
+    OAI --&gt; KT
+    OLG --&gt; KT</div>
 <details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Transaction list&quot;]
     S02[&quot;SCR-02 Add / edit transaction&quot;]
     S03[&quot;SCR-03 Choose category&quot;]
@@ -183,11 +193,18 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S01 --&gt;|&quot;Login on another device&lt;br/&gt;MSG-25&quot;| OLG
     S09 --&gt;|&quot;Edit then record&quot;| S02
     S02 --&gt;|&quot;Save when editing&lt;br/&gt;then recording&quot;| S09
-    S01 --&gt;|&quot;Offline MSG-05&lt;br/&gt;Retry&quot;| S01</code></pre></details>
+    S01 --&gt;|&quot;Offline MSG-05&lt;br/&gt;Retry&quot;| S01
+    BD --&gt; S01
+    OBC --&gt; KT
+    OAI --&gt; KT
+    OLG --&gt; KT</code></pre></details>
 </section>
 <section>
 <h2>1.1 Flow 1 — Add a transaction</h2>
 <div class="diagram mermaid-src" data-i="1">flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Transaction list&quot;]
     S02[&quot;SCR-02 Add / edit transaction&quot;]
     S03[&quot;SCR-03 Choose category&quot;]
@@ -204,8 +221,13 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
     S02 --&gt;|&quot;Save when adding&quot;| D10
     D10 --&gt;|&quot;Back to list&quot;| S01
-    D10 --&gt;|&quot;Add another&quot;| S02</div>
+    D10 --&gt;|&quot;Add another&quot;| S02
+    BD --&gt; S01
+    S01 --&gt;|&quot;Done&quot;| KT</div>
 <details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Transaction list&quot;]
     S02[&quot;SCR-02 Add / edit transaction&quot;]
     S03[&quot;SCR-03 Choose category&quot;]
@@ -222,30 +244,45 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
     S02 --&gt;|&quot;Save when adding&quot;| D10
     D10 --&gt;|&quot;Back to list&quot;| S01
-    D10 --&gt;|&quot;Add another&quot;| S02</code></pre></details>
+    D10 --&gt;|&quot;Add another&quot;| S02
+    BD --&gt; S01
+    S01 --&gt;|&quot;Done&quot;| KT</code></pre></details>
 </section>
 <section>
 <h2>1.2 Flow 2 — View, filter, search</h2>
 <div class="diagram mermaid-src" data-i="2">flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Transaction list&quot;]
     S05[&quot;SCR-05 Filter&quot;]
 
     S01 --&gt;|&quot;Tap filter&quot;| S05
     S05 --&gt;|&quot;Apply or close&quot;| S01
     S01 --&gt;|&quot;Search / filter&lt;br/&gt;no results MSG-27&quot;| S01
-    S01 --&gt;|&quot;Offline MSG-05&lt;br/&gt;Retry&quot;| S01</div>
+    S01 --&gt;|&quot;Offline MSG-05&lt;br/&gt;Retry&quot;| S01
+    BD --&gt; S01
+    S01 --&gt;|&quot;Done&quot;| KT</div>
 <details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Transaction list&quot;]
     S05[&quot;SCR-05 Filter&quot;]
 
     S01 --&gt;|&quot;Tap filter&quot;| S05
     S05 --&gt;|&quot;Apply or close&quot;| S01
     S01 --&gt;|&quot;Search / filter&lt;br/&gt;no results MSG-27&quot;| S01
-    S01 --&gt;|&quot;Offline MSG-05&lt;br/&gt;Retry&quot;| S01</code></pre></details>
+    S01 --&gt;|&quot;Offline MSG-05&lt;br/&gt;Retry&quot;| S01
+    BD --&gt; S01
+    S01 --&gt;|&quot;Done&quot;| KT</code></pre></details>
 </section>
 <section>
 <h2>1.3 Flow 3 — Edit, delete a transaction</h2>
 <div class="diagram mermaid-src" data-i="3">flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Transaction list&quot;]
     S02[&quot;SCR-02 Add / edit transaction&quot;]
     S03[&quot;SCR-03 Choose category&quot;]
@@ -260,8 +297,13 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S02 --&gt;|&quot;Tap Delete&quot;| D20
     D20 --&gt;|&quot;Delete, MSG-12&quot;| S01
     D20 --&gt;|&quot;Cancel&quot;| S02
-    D20 --&gt;|&quot;Offline MSG-05&quot;| S02</div>
+    D20 --&gt;|&quot;Offline MSG-05&quot;| S02
+    BD --&gt; S01
+    S01 --&gt;|&quot;Done&quot;| KT</div>
 <details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Transaction list&quot;]
     S02[&quot;SCR-02 Add / edit transaction&quot;]
     S03[&quot;SCR-03 Choose category&quot;]
@@ -276,11 +318,16 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S02 --&gt;|&quot;Tap Delete&quot;| D20
     D20 --&gt;|&quot;Delete, MSG-12&quot;| S01
     D20 --&gt;|&quot;Cancel&quot;| S02
-    D20 --&gt;|&quot;Offline MSG-05&quot;| S02</code></pre></details>
+    D20 --&gt;|&quot;Offline MSG-05&quot;| S02
+    BD --&gt; S01
+    S01 --&gt;|&quot;Done&quot;| KT</code></pre></details>
 </section>
 <section>
 <h2>1.4 Flow 4 — Manage categories</h2>
 <div class="diagram mermaid-src" data-i="4">flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Transaction list&quot;]
     KHAC([&quot;More tab&quot;])
     S06[&quot;SCR-06 Manage categories&quot;]
@@ -298,8 +345,13 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S06 --&gt;|&quot;Delete unused category&quot;| D28
     D28 --&gt;|&quot;Delete or Cancel&quot;| S06
     S04 --&gt;|&quot;Save, opened from management&quot;| S06
-    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04</div>
+    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
+    BD --&gt; S01
+    S06 --&gt;|&quot;Done&quot;| KT</div>
 <details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Transaction list&quot;]
     KHAC([&quot;More tab&quot;])
     S06[&quot;SCR-06 Manage categories&quot;]
@@ -317,11 +369,16 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S06 --&gt;|&quot;Delete unused category&quot;| D28
     D28 --&gt;|&quot;Delete or Cancel&quot;| S06
     S04 --&gt;|&quot;Save, opened from management&quot;| S06
-    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04</code></pre></details>
+    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
+    BD --&gt; S01
+    S06 --&gt;|&quot;Done&quot;| KT</code></pre></details>
 </section>
 <section>
 <h2>1.5 Flow 5 — Recurring transactions</h2>
 <div class="diagram mermaid-src" data-i="5">flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Transaction list&quot;]
     KHAC([&quot;More tab&quot;])
     S07[&quot;SCR-07 Recurring list&quot;]
@@ -349,8 +406,13 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S08 --&gt;|&quot;Delete template&quot;| D26
     D26 --&gt;|&quot;Delete&quot;| S07
     D26 --&gt;|&quot;Cancel&quot;| S08
-    S01 --&gt;|&quot;Tap suggestion bar&lt;br/&gt;(Q-16)&quot;| S08</div>
+    S01 --&gt;|&quot;Tap suggestion bar&lt;br/&gt;(Q-16)&quot;| S08
+    BD --&gt; S01
+    S07 --&gt;|&quot;Done&quot;| KT</div>
 <details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Transaction list&quot;]
     KHAC([&quot;More tab&quot;])
     S07[&quot;SCR-07 Recurring list&quot;]
@@ -378,11 +440,16 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S08 --&gt;|&quot;Delete template&quot;| D26
     D26 --&gt;|&quot;Delete&quot;| S07
     D26 --&gt;|&quot;Cancel&quot;| S08
-    S01 --&gt;|&quot;Tap suggestion bar&lt;br/&gt;(Q-16)&quot;| S08</code></pre></details>
+    S01 --&gt;|&quot;Tap suggestion bar&lt;br/&gt;(Q-16)&quot;| S08
+    BD --&gt; S01
+    S07 --&gt;|&quot;Done&quot;| KT</code></pre></details>
 </section>
 <section>
 <h2>1.6 Flow 6 — Handle a due recurring occurrence</h2>
 <div class="diagram mermaid-src" data-i="6">flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Transaction list&quot;]
     S09[&quot;SCR-09 Awaiting confirmation&quot;]
     S02[&quot;SCR-02 Add / edit transaction&quot;]
@@ -395,8 +462,16 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S09 --&gt;|&quot;Edit then record&quot;| S02
     S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
     S02 --&gt;|&quot;Save when editing&lt;br/&gt;then recording&quot;| S09
-    P23 --&gt;|&quot;Tap notification&quot;| S01</div>
+    P23 --&gt;|&quot;Tap notification&quot;| S01
+    BD --&gt; S01
+    BD --&gt; P22
+    BD --&gt; P23
+    S09 --&gt;|&quot;Done&quot;| KT
+    S01 --&gt;|&quot;Done&quot;| KT</div>
 <details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Transaction list&quot;]
     S09[&quot;SCR-09 Awaiting confirmation&quot;]
     S02[&quot;SCR-02 Add / edit transaction&quot;]
@@ -409,7 +484,12 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S09 --&gt;|&quot;Edit then record&quot;| S02
     S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
     S02 --&gt;|&quot;Save when editing&lt;br/&gt;then recording&quot;| S09
-    P23 --&gt;|&quot;Tap notification&quot;| S01</code></pre></details>
+    P23 --&gt;|&quot;Tap notification&quot;| S01
+    BD --&gt; S01
+    BD --&gt; P22
+    BD --&gt; P23
+    S09 --&gt;|&quot;Done&quot;| KT
+    S01 --&gt;|&quot;Done&quot;| KT</code></pre></details>
 </section>
 </main>
 <footer>Generated from the .md file — do not edit by hand. Regenerate: node _scripts/render-diagrams.js</footer>

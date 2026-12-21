@@ -1,8 +1,9 @@
 ---
 type: diagram-userflow
 feature: expense-tracking
-status: approved
-updated: 2026-12-20
+status: in-review
+change_request: CR-20261221-001
+updated: 2026-12-21
 lang: en
 source: docs/expense-tracking/diagrams/expense-tracking-userflow.md
 sources:
@@ -24,6 +25,9 @@ sources:
 
 ```mermaid
 flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01["SCR-01 Transaction list"]
     S02["SCR-02 Add / edit transaction"]
     S03["SCR-03 Choose category"]
@@ -102,11 +106,15 @@ flowchart TD
     S09 -->|"Edit then record"| S02
     S02 -->|"Save when editing<br/>then recording"| S09
     S01 -->|"Offline MSG-05<br/>Retry"| S01
+    BD --> S01
+    OBC --> KT
+    OAI --> KT
+    OLG --> KT
 ```
 
-How to read: `SCR-xx` rectangles are screens; hexagons are message / confirmation boxes shown over a screen; rounded boxes are entry points from outside (push notifications, tabs) or exits to other features. An arrow back to the same screen = stay on the screen, show a message or refresh its content.
+How to read: `SCR-xx` rectangles are screens; hexagons are message / confirmation boxes shown over a screen; rounded boxes are entry points from outside (push notifications, tabs) or exits to other features; the black dot ● is the start (user opens the feature); the circle ◉ is the end — in the overview it means leaving the feature, in each flow it is the "Done" arrow from the flow's last screen (section 3). An arrow back to the same screen = stay on the screen, show a message or refresh its content.
 
-The overall diagram above has all 56 arrows and is hard to read. The small diagrams below split it by the 6 flows in section 3 — each is the scope of one `/wireframe` part. Arrows keep their labels and row numbers in the transition table (section 4); a shared arrow may appear in several flows. Rows 51–53 (exits to other features) appear only in the overall diagram.
+The overall diagram above has all 56 screen-transition arrows (not counting arrows from ● and to ◉) and is hard to read. The small diagrams below split it by the 6 flows in section 3 — each is the scope of one `/wireframe` part. Arrows keep their labels and row numbers in the transition table (section 4); a shared arrow may appear in several flows. Rows 51–53 (exits to other features) appear only in the overall diagram.
 
 ### 1.1 Flow 1 — Add a transaction
 
@@ -114,6 +122,9 @@ The overall diagram above has all 56 arrows and is hard to read. The small diagr
 
 ```mermaid
 flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01["SCR-01 Transaction list"]
     S02["SCR-02 Add / edit transaction"]
     S03["SCR-03 Choose category"]
@@ -131,6 +142,8 @@ flowchart TD
     S02 -->|"Save when adding"| D10
     D10 -->|"Back to list"| S01
     D10 -->|"Add another"| S02
+    BD --> S01
+    S01 -->|"Done"| KT
 ```
 
 ### 1.2 Flow 2 — View, filter, search
@@ -139,6 +152,9 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01["SCR-01 Transaction list"]
     S05["SCR-05 Filter"]
 
@@ -146,6 +162,8 @@ flowchart TD
     S05 -->|"Apply or close"| S01
     S01 -->|"Search / filter<br/>no results MSG-27"| S01
     S01 -->|"Offline MSG-05<br/>Retry"| S01
+    BD --> S01
+    S01 -->|"Done"| KT
 ```
 
 ### 1.3 Flow 3 — Edit, delete a transaction
@@ -154,6 +172,9 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01["SCR-01 Transaction list"]
     S02["SCR-02 Add / edit transaction"]
     S03["SCR-03 Choose category"]
@@ -169,6 +190,8 @@ flowchart TD
     D20 -->|"Delete, MSG-12"| S01
     D20 -->|"Cancel"| S02
     D20 -->|"Offline MSG-05"| S02
+    BD --> S01
+    S01 -->|"Done"| KT
 ```
 
 ### 1.4 Flow 4 — Manage categories
@@ -177,6 +200,9 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01["SCR-01 Transaction list"]
     KHAC(["More tab"])
     S06["SCR-06 Manage categories"]
@@ -195,6 +221,8 @@ flowchart TD
     D28 -->|"Delete or Cancel"| S06
     S04 -->|"Save, opened from management"| S06
     S04 -->|"Invalid name MSG-07<br/>50 reached MSG-08"| S04
+    BD --> S01
+    S06 -->|"Done"| KT
 ```
 
 ### 1.5 Flow 5 — Recurring transactions
@@ -203,6 +231,9 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01["SCR-01 Transaction list"]
     KHAC(["More tab"])
     S07["SCR-07 Recurring list"]
@@ -231,6 +262,8 @@ flowchart TD
     D26 -->|"Delete"| S07
     D26 -->|"Cancel"| S08
     S01 -->|"Tap suggestion bar<br/>(Q-16)"| S08
+    BD --> S01
+    S07 -->|"Done"| KT
 ```
 
 ### 1.6 Flow 6 — Handle a due recurring occurrence
@@ -239,6 +272,9 @@ flowchart TD
 
 ```mermaid
 flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01["SCR-01 Transaction list"]
     S09["SCR-09 Awaiting confirmation"]
     S02["SCR-02 Add / edit transaction"]
@@ -252,6 +288,11 @@ flowchart TD
     S02 -->|"Error MSG-01 to 06<br/>200 reached MSG-08"| S02
     S02 -->|"Save when editing<br/>then recording"| S09
     P23 -->|"Tap notification"| S01
+    BD --> S01
+    BD --> P22
+    BD --> P23
+    S09 -->|"Done"| KT
+    S01 -->|"Done"| KT
 ```
 
 ## 2. Screen list

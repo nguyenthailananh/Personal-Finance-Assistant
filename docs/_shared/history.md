@@ -100,3 +100,6 @@
 | 2026-12-21 | Sửa | `docs/expense-tracking/discovery/expense-tracking-discovery.md` | @nguyenthailananh |  |
 | 2026-12-21 | Tạo / ghi lại | `docs/cr/CR-20261221-001.md` | @nguyenthailananh |  |
 | 2026-12-21 | Sửa | `docs/_product/product-scope.md` | @nguyenthailananh |  |
+| 2026-12-21 | Sửa | `docs/_product/diagrams/pfa-context.md` | @nguyenthailananh |  |
+| 2026-12-21 | Sửa | `docs/expense-tracking/diagrams/expense-tracking-flows.md` | @nguyenthailananh |  |
+| 2026-12-21 | Sửa | `docs/expense-tracking/diagrams/expense-tracking-userflow.md` | @nguyenthailananh |  |

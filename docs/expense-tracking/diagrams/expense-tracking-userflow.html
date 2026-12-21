@@ -22,11 +22,14 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 </style>
 </head>
 <body>
-<header><h1>Expense Tracking — User flow</h1><div class="meta"><span>Nguồn: <a href="expense-tracking-userflow.md">expense-tracking-userflow.md</a></span><span>Trạng thái: draft</span><span>Cập nhật: 2026-12-20</span><span><a href="expense-tracking-userflow.en.html">English</a></span></div></header>
+<header><h1>Expense Tracking — User flow</h1><div class="meta"><span>Nguồn: <a href="expense-tracking-userflow.md">expense-tracking-userflow.md</a></span><span>Trạng thái: in-review</span><span>Cập nhật: 2026-12-21</span><span><a href="expense-tracking-userflow.en.html">English</a></span></div></header>
 <main>
 <section>
 <h2>1. User flow tổng</h2>
 <div class="diagram mermaid-src" data-i="0">flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     S02[&quot;SCR-02 Thêm / sửa giao dịch&quot;]
     S03[&quot;SCR-03 Chọn danh mục&quot;]
@@ -104,8 +107,15 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S01 --&gt;|&quot;Đăng nhập máy khác&lt;br/&gt;MSG-25&quot;| OLG
     S09 --&gt;|&quot;Sửa rồi ghi&quot;| S02
     S02 --&gt;|&quot;Lưu khi sửa rồi ghi&quot;| S09
-    S01 --&gt;|&quot;Mất mạng MSG-05&lt;br/&gt;Thử lại&quot;| S01</div>
+    S01 --&gt;|&quot;Mất mạng MSG-05&lt;br/&gt;Thử lại&quot;| S01
+    BD --&gt; S01
+    OBC --&gt; KT
+    OAI --&gt; KT
+    OLG --&gt; KT</div>
 <details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     S02[&quot;SCR-02 Thêm / sửa giao dịch&quot;]
     S03[&quot;SCR-03 Chọn danh mục&quot;]
@@ -183,11 +193,18 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S01 --&gt;|&quot;Đăng nhập máy khác&lt;br/&gt;MSG-25&quot;| OLG
     S09 --&gt;|&quot;Sửa rồi ghi&quot;| S02
     S02 --&gt;|&quot;Lưu khi sửa rồi ghi&quot;| S09
-    S01 --&gt;|&quot;Mất mạng MSG-05&lt;br/&gt;Thử lại&quot;| S01</code></pre></details>
+    S01 --&gt;|&quot;Mất mạng MSG-05&lt;br/&gt;Thử lại&quot;| S01
+    BD --&gt; S01
+    OBC --&gt; KT
+    OAI --&gt; KT
+    OLG --&gt; KT</code></pre></details>
 </section>
 <section>
 <h2>1.1 Flow 1 — Thêm giao dịch</h2>
 <div class="diagram mermaid-src" data-i="1">flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     S02[&quot;SCR-02 Thêm / sửa giao dịch&quot;]
     S03[&quot;SCR-03 Chọn danh mục&quot;]
@@ -204,8 +221,13 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S02 --&gt;|&quot;Lỗi MSG-01 đến 06&lt;br/&gt;đủ 200 MSG-08&quot;| S02
     S02 --&gt;|&quot;Lưu khi thêm&quot;| D10
     D10 --&gt;|&quot;Về danh sách&quot;| S01
-    D10 --&gt;|&quot;Thêm khoản khác&quot;| S02</div>
+    D10 --&gt;|&quot;Thêm khoản khác&quot;| S02
+    BD --&gt; S01
+    S01 --&gt;|&quot;Xong&quot;| KT</div>
 <details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     S02[&quot;SCR-02 Thêm / sửa giao dịch&quot;]
     S03[&quot;SCR-03 Chọn danh mục&quot;]
@@ -222,30 +244,45 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S02 --&gt;|&quot;Lỗi MSG-01 đến 06&lt;br/&gt;đủ 200 MSG-08&quot;| S02
     S02 --&gt;|&quot;Lưu khi thêm&quot;| D10
     D10 --&gt;|&quot;Về danh sách&quot;| S01
-    D10 --&gt;|&quot;Thêm khoản khác&quot;| S02</code></pre></details>
+    D10 --&gt;|&quot;Thêm khoản khác&quot;| S02
+    BD --&gt; S01
+    S01 --&gt;|&quot;Xong&quot;| KT</code></pre></details>
 </section>
 <section>
 <h2>1.2 Flow 2 — Xem, lọc, tìm</h2>
 <div class="diagram mermaid-src" data-i="2">flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     S05[&quot;SCR-05 Bộ lọc&quot;]
 
     S01 --&gt;|&quot;Bấm lọc&quot;| S05
     S05 --&gt;|&quot;Áp dụng hoặc đóng&quot;| S01
     S01 --&gt;|&quot;Tìm / lọc không có&lt;br/&gt;kết quả MSG-27&quot;| S01
-    S01 --&gt;|&quot;Mất mạng MSG-05&lt;br/&gt;Thử lại&quot;| S01</div>
+    S01 --&gt;|&quot;Mất mạng MSG-05&lt;br/&gt;Thử lại&quot;| S01
+    BD --&gt; S01
+    S01 --&gt;|&quot;Xong&quot;| KT</div>
 <details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     S05[&quot;SCR-05 Bộ lọc&quot;]
 
     S01 --&gt;|&quot;Bấm lọc&quot;| S05
     S05 --&gt;|&quot;Áp dụng hoặc đóng&quot;| S01
     S01 --&gt;|&quot;Tìm / lọc không có&lt;br/&gt;kết quả MSG-27&quot;| S01
-    S01 --&gt;|&quot;Mất mạng MSG-05&lt;br/&gt;Thử lại&quot;| S01</code></pre></details>
+    S01 --&gt;|&quot;Mất mạng MSG-05&lt;br/&gt;Thử lại&quot;| S01
+    BD --&gt; S01
+    S01 --&gt;|&quot;Xong&quot;| KT</code></pre></details>
 </section>
 <section>
 <h2>1.3 Flow 3 — Sửa, xoá giao dịch</h2>
 <div class="diagram mermaid-src" data-i="3">flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     S02[&quot;SCR-02 Thêm / sửa giao dịch&quot;]
     S03[&quot;SCR-03 Chọn danh mục&quot;]
@@ -260,8 +297,13 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S02 --&gt;|&quot;Bấm Xoá&quot;| D20
     D20 --&gt;|&quot;Xoá, MSG-12&quot;| S01
     D20 --&gt;|&quot;Huỷ&quot;| S02
-    D20 --&gt;|&quot;Mất mạng MSG-05&quot;| S02</div>
+    D20 --&gt;|&quot;Mất mạng MSG-05&quot;| S02
+    BD --&gt; S01
+    S01 --&gt;|&quot;Xong&quot;| KT</div>
 <details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     S02[&quot;SCR-02 Thêm / sửa giao dịch&quot;]
     S03[&quot;SCR-03 Chọn danh mục&quot;]
@@ -276,11 +318,16 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S02 --&gt;|&quot;Bấm Xoá&quot;| D20
     D20 --&gt;|&quot;Xoá, MSG-12&quot;| S01
     D20 --&gt;|&quot;Huỷ&quot;| S02
-    D20 --&gt;|&quot;Mất mạng MSG-05&quot;| S02</code></pre></details>
+    D20 --&gt;|&quot;Mất mạng MSG-05&quot;| S02
+    BD --&gt; S01
+    S01 --&gt;|&quot;Xong&quot;| KT</code></pre></details>
 </section>
 <section>
 <h2>1.4 Flow 4 — Quản lý danh mục</h2>
 <div class="diagram mermaid-src" data-i="4">flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     KHAC([&quot;Tab Khác&quot;])
     S06[&quot;SCR-06 Quản lý danh mục&quot;]
@@ -298,8 +345,13 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S06 --&gt;|&quot;Xoá danh mục chưa dùng&quot;| D28
     D28 --&gt;|&quot;Xoá hoặc Huỷ&quot;| S06
     S04 --&gt;|&quot;Lưu, mở từ quản lý&quot;| S06
-    S04 --&gt;|&quot;Tên sai MSG-07&lt;br/&gt;đủ 50 MSG-08&quot;| S04</div>
+    S04 --&gt;|&quot;Tên sai MSG-07&lt;br/&gt;đủ 50 MSG-08&quot;| S04
+    BD --&gt; S01
+    S06 --&gt;|&quot;Xong&quot;| KT</div>
 <details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     KHAC([&quot;Tab Khác&quot;])
     S06[&quot;SCR-06 Quản lý danh mục&quot;]
@@ -317,11 +369,16 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S06 --&gt;|&quot;Xoá danh mục chưa dùng&quot;| D28
     D28 --&gt;|&quot;Xoá hoặc Huỷ&quot;| S06
     S04 --&gt;|&quot;Lưu, mở từ quản lý&quot;| S06
-    S04 --&gt;|&quot;Tên sai MSG-07&lt;br/&gt;đủ 50 MSG-08&quot;| S04</code></pre></details>
+    S04 --&gt;|&quot;Tên sai MSG-07&lt;br/&gt;đủ 50 MSG-08&quot;| S04
+    BD --&gt; S01
+    S06 --&gt;|&quot;Xong&quot;| KT</code></pre></details>
 </section>
 <section>
 <h2>1.5 Flow 5 — Giao dịch định kỳ</h2>
 <div class="diagram mermaid-src" data-i="5">flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     KHAC([&quot;Tab Khác&quot;])
     S07[&quot;SCR-07 Danh sách định kỳ&quot;]
@@ -349,8 +406,13 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S08 --&gt;|&quot;Xoá mẫu&quot;| D26
     D26 --&gt;|&quot;Xoá&quot;| S07
     D26 --&gt;|&quot;Huỷ&quot;| S08
-    S01 --&gt;|&quot;Bấm dải gợi ý&lt;br/&gt;(Q-16)&quot;| S08</div>
+    S01 --&gt;|&quot;Bấm dải gợi ý&lt;br/&gt;(Q-16)&quot;| S08
+    BD --&gt; S01
+    S07 --&gt;|&quot;Xong&quot;| KT</div>
 <details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     KHAC([&quot;Tab Khác&quot;])
     S07[&quot;SCR-07 Danh sách định kỳ&quot;]
@@ -378,11 +440,16 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S08 --&gt;|&quot;Xoá mẫu&quot;| D26
     D26 --&gt;|&quot;Xoá&quot;| S07
     D26 --&gt;|&quot;Huỷ&quot;| S08
-    S01 --&gt;|&quot;Bấm dải gợi ý&lt;br/&gt;(Q-16)&quot;| S08</code></pre></details>
+    S01 --&gt;|&quot;Bấm dải gợi ý&lt;br/&gt;(Q-16)&quot;| S08
+    BD --&gt; S01
+    S07 --&gt;|&quot;Xong&quot;| KT</code></pre></details>
 </section>
 <section>
 <h2>1.6 Flow 6 — Xử lý lần định kỳ đến hạn</h2>
 <div class="diagram mermaid-src" data-i="6">flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     S09[&quot;SCR-09 Chờ xác nhận&quot;]
     S02[&quot;SCR-02 Thêm / sửa giao dịch&quot;]
@@ -395,8 +462,16 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S09 --&gt;|&quot;Sửa rồi ghi&quot;| S02
     S02 --&gt;|&quot;Lỗi MSG-01 đến 06&lt;br/&gt;đủ 200 MSG-08&quot;| S02
     S02 --&gt;|&quot;Lưu khi sửa rồi ghi&quot;| S09
-    P23 --&gt;|&quot;Bấm thông báo&quot;| S01</div>
+    P23 --&gt;|&quot;Bấm thông báo&quot;| S01
+    BD --&gt; S01
+    BD --&gt; P22
+    BD --&gt; P23
+    S09 --&gt;|&quot;Xong&quot;| KT
+    S01 --&gt;|&quot;Xong&quot;| KT</div>
 <details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
+    KT@{ shape: fr-circ }
     S01[&quot;SCR-01 Danh sách giao dịch&quot;]
     S09[&quot;SCR-09 Chờ xác nhận&quot;]
     S02[&quot;SCR-02 Thêm / sửa giao dịch&quot;]
@@ -409,7 +484,12 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S09 --&gt;|&quot;Sửa rồi ghi&quot;| S02
     S02 --&gt;|&quot;Lỗi MSG-01 đến 06&lt;br/&gt;đủ 200 MSG-08&quot;| S02
     S02 --&gt;|&quot;Lưu khi sửa rồi ghi&quot;| S09
-    P23 --&gt;|&quot;Bấm thông báo&quot;| S01</code></pre></details>
+    P23 --&gt;|&quot;Bấm thông báo&quot;| S01
+    BD --&gt; S01
+    BD --&gt; P22
+    BD --&gt; P23
+    S09 --&gt;|&quot;Xong&quot;| KT
+    S01 --&gt;|&quot;Xong&quot;| KT</code></pre></details>
 </section>
 </main>
 <footer>Tự sinh từ file .md — không sửa tay. Sinh lại: node _scripts/render-diagrams.js</footer>

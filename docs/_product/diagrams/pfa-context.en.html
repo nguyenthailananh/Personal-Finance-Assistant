@@ -50,24 +50,30 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 <section>
 <h2>2. Module flow</h2>
 <div class="diagram mermaid-src" data-i="1">flowchart LR
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
     DN[&quot;Login / Account&lt;br/&gt;(Q-01)&quot;]
     M1[&quot;F1 Expense Tracking&quot;]
     M2[&quot;F2 AI Categorization&lt;br/&gt;Learns from choices [assumption]&quot;]
     M3[&quot;F3 Finance Analytics&lt;br/&gt;Budget? (Q-05)&quot;]
     M4[&quot;F4 AI Chatbot&lt;br/&gt;Add via chat? (Q-06)&quot;]
 
+    BD --&gt; DN
     DN --&gt;|&quot;Logged in&quot;| M1
     M1 &lt;--&gt;|&quot;Transaction, category source&lt;br/&gt;1 suggestion within 3 s&quot;| M2
     M1 --&gt;|&quot;Transactions, categories&quot;| M3
     M1 --&gt;|&quot;Transactions&quot;| M4
     M3 --&gt;|&quot;Report results&quot;| M4</div>
 <details><summary>Diagram source (mermaid)</summary><pre><code>flowchart LR
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
     DN[&quot;Login / Account&lt;br/&gt;(Q-01)&quot;]
     M1[&quot;F1 Expense Tracking&quot;]
     M2[&quot;F2 AI Categorization&lt;br/&gt;Learns from choices [assumption]&quot;]
     M3[&quot;F3 Finance Analytics&lt;br/&gt;Budget? (Q-05)&quot;]
     M4[&quot;F4 AI Chatbot&lt;br/&gt;Add via chat? (Q-06)&quot;]
 
+    BD --&gt; DN
     DN --&gt;|&quot;Logged in&quot;| M1
     M1 &lt;--&gt;|&quot;Transaction, category source&lt;br/&gt;1 suggestion within 3 s&quot;| M2
     M1 --&gt;|&quot;Transactions, categories&quot;| M3

@@ -22,11 +22,13 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 </style>
 </head>
 <body>
-<header><h1>Expense Tracking — Flows</h1><div class="meta"><span>Source: <a href="expense-tracking-flows.en.md">expense-tracking-flows.en.md</a></span><span>Status: draft</span><span>Updated: 2026-12-21</span><span><a href="expense-tracking-flows.html">Tiếng Việt</a></span></div></header>
+<header><h1>Expense Tracking — Flows</h1><div class="meta"><span>Source: <a href="expense-tracking-flows.en.md">expense-tracking-flows.en.md</a></span><span>Status: in-review</span><span>Updated: 2026-12-21</span><span><a href="expense-tracking-flows.html">Tiếng Việt</a></span></div></header>
 <main>
 <section>
 <h2>1. F1.01 Add a transaction</h2>
 <div class="diagram mermaid-src" data-i="0">flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
     S([&quot;Tap + on SCR-01&quot;])
     A[&quot;Open SCR-02&lt;br/&gt;type Expense, date today&quot;]
     B[&quot;Enter type, amount,&lt;br/&gt;date, note, photo&quot;]
@@ -44,7 +46,9 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     G[&quot;Show MSG-10&quot;]
     V5{&quot;User chooses?&quot;}
     H([&quot;Back to SCR-01&lt;br/&gt;monthly totals updated&quot;])
+    KT@{ shape: fr-circ }
 
+    BD --&gt; S
     S --&gt; A
     A --&gt; B
     B --&gt; C
@@ -64,8 +68,12 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     F --&gt; G
     G --&gt; V5
     V5 --&gt;|&quot;Add another&quot;| A
-    V5 --&gt;|&quot;Back to list&quot;| H</div>
+    V5 --&gt;|&quot;Back to list&quot;| H
+    H --&gt; KT
+    E3 --&gt; KT</div>
 <details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
     S([&quot;Tap + on SCR-01&quot;])
     A[&quot;Open SCR-02&lt;br/&gt;type Expense, date today&quot;]
     B[&quot;Enter type, amount,&lt;br/&gt;date, note, photo&quot;]
@@ -83,7 +91,9 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     G[&quot;Show MSG-10&quot;]
     V5{&quot;User chooses?&quot;}
     H([&quot;Back to SCR-01&lt;br/&gt;monthly totals updated&quot;])
+    KT@{ shape: fr-circ }
 
+    BD --&gt; S
     S --&gt; A
     A --&gt; B
     B --&gt; C
@@ -103,7 +113,9 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     F --&gt; G
     G --&gt; V5
     V5 --&gt;|&quot;Add another&quot;| A
-    V5 --&gt;|&quot;Back to list&quot;| H</code></pre></details>
+    V5 --&gt;|&quot;Back to list&quot;| H
+    H --&gt; KT
+    E3 --&gt; KT</code></pre></details>
 </section>
 <section>
 <h2>2. F2.01 Category suggestion</h2>

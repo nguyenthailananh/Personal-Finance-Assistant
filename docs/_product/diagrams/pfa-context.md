@@ -51,12 +51,15 @@ flowchart LR
 
 ```mermaid
 flowchart LR
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
     DN["Đăng nhập / Tài khoản<br/>(Q-01)"]
     M1["F1 Expense Tracking"]
     M2["F2 AI Categorization<br/>Học từ lựa chọn [giả định]"]
     M3["F3 Finance Analytics<br/>Ngân sách? (Q-05)"]
     M4["F4 AI Chatbot<br/>Thêm qua chat? (Q-06)"]
 
+    BD --> DN
     DN -->|"Đã đăng nhập"| M1
     M1 <-->|"Giao dịch, nguồn danh mục<br/>1 đề xuất trong 3 giây"| M2
     M1 -->|"Giao dịch, danh mục"| M3
@@ -66,7 +69,7 @@ flowchart LR
 
 | # | Thành phần / mũi tên | Mô tả | Mã liên quan |
 |---|---|---|---|
-| 1 | Đăng nhập / Tài khoản | Điểm vào chung của app; chưa thuộc module nào | Q-01, BR-01 |
+| 1 | Đăng nhập / Tài khoản | Điểm vào chung của app (chấm đen ● = điểm bắt đầu); chưa thuộc module nào. Không có điểm kết thúc chung — các module dùng độc lập | Q-01, BR-01 |
 | 2 | F1 Expense Tracking | Ghi, xem, lọc, sửa, xoá giao dịch; giao dịch định kỳ; quản lý danh mục | F1.01 → F1.12; FR-01 → FR-32 |
 | 3 | F2 AI Categorization | Đề xuất 1 danh mục; học từ nguồn danh mục `[giả định]` | F2.01, F2.02; FR-33 → FR-35 |
 | 4 | F3 Finance Analytics | Báo cáo theo kỳ, theo danh mục; xuất dữ liệu; có ngân sách hay không chờ Q-05 | F3.01 → F3.04; FR-36 → FR-39; DEC-08, Q-05 |

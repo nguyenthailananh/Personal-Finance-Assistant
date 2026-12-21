@@ -1,7 +1,8 @@
 ---
 type: diagram-flows
 feature: expense-tracking
-status: approved
+status: in-review
+change_request: CR-20261221-001
 updated: 2026-12-21
 sources:
   - docs/expense-tracking/frd/expense-tracking-frd.md
@@ -20,6 +21,8 @@ sources:
 
 ```mermaid
 flowchart TD
+    BD@{ shape: sm-circ }
+    style BD fill:#222,stroke:#222
     S(["Bấm + trên SCR-01"])
     A["Mở SCR-02<br/>loại Chi, ngày hôm nay"]
     B["Nhập loại, số tiền,<br/>ngày, ghi chú, ảnh"]
@@ -37,7 +40,9 @@ flowchart TD
     G["Hiện MSG-10"]
     V5{"Người dùng chọn?"}
     H(["Về SCR-01<br/>tổng tháng tính lại"])
+    KT@{ shape: fr-circ }
 
+    BD --> S
     S --> A
     A --> B
     B --> C
@@ -58,7 +63,11 @@ flowchart TD
     G --> V5
     V5 -->|"Thêm khoản khác"| A
     V5 -->|"Về danh sách"| H
+    H --> KT
+    E3 --> KT
 ```
+
+Ký hiệu: chấm đen ● = bắt đầu; vòng tròn ◉ = kết thúc.
 
 | # | Bước / thành phần | Mô tả | Mã liên quan |
 |---|---|---|---|
