@@ -2,7 +2,7 @@
 type: frd
 feature: expense-tracking
 status: draft
-updated: 2026-12-20
+updated: 2026-12-21
 lang: en
 source: expense-tracking-frd.md
 sources:
@@ -157,7 +157,7 @@ sources:
 | Main flow | FR-09 | US-04 AC-1 |
 | Step 4 | FR-31 | US-16 AC-1 |
 | Step 5 | FR-12 | US-04 AC-2 |
-| 2a | FR-09 (BR-06, SRS error row 22) | — (US-04 update pending) |
+| 2a | FR-09 (BR-06, SRS error row 22) | US-04 AC-4 |
 | 3a | FR-09 | US-04 AC-3 |
 | 3b | — (Q-21) | — |
 
@@ -203,9 +203,9 @@ sources:
 | Part | FR | AC |
 |---|---|---|
 | A. Filter | FR-10 | US-05 AC-1 |
-| B. Search | FR-11 | US-06 AC-1 |
+| B. Search | FR-11 | US-06 AC-1, AC-4 |
 | A4a, B3a | FR-10, FR-11 | US-05 AC-2, US-06 AC-2 |
-| A4b, B2a | FR-10, FR-11 (BR-06, SRS error row 22) | — (US-05, US-06 update pending) |
+| A4b, B2a | FR-10, FR-11 (BR-06, SRS error row 22) | US-05 AC-3, US-06 AC-3 |
 
 ### 3.4 F1.04 — Edit a transaction
 
@@ -430,7 +430,7 @@ Duplicate name check: case-insensitive, leading and trailing spaces ignored, **a
 
 | Part | FR | AC |
 |---|---|---|
-| A. Create / edit | FR-17, FR-18 | US-09 AC-1, AC-2 |
+| A. Create / edit | FR-17, FR-18 | US-09 AC-1, AC-2, AC-6 |
 | A5a | FR-18 | US-09 AC-3 |
 | A5b | FR-19 | US-09 AC-4 |
 | A5c | FR-18 | US-09 AC-5 |
@@ -558,7 +558,7 @@ The cycle is only **every 1** day / week / month / year; there is no end date �
 
 | Part | FR | AC |
 |---|---|---|
-| A. Create template | FR-23 | US-12 AC-1, AC-2 |
+| A. Create template | FR-23 | US-12 AC-1, AC-2, AC-5 |
 | A2a | FR-24 | US-12 AC-3 |
 | A5a, A5b | FR-23 | US-12 AC-2, AC-4 |
 | B. Edit template ("This and following occurrences") | FR-26 | US-13 AC-2, AC-3 |
@@ -641,7 +641,7 @@ The cycle is only **every 1** day / week / month / year; there is no end date �
 | B1a, B3a | FR-29, FR-31 | US-16 AC-6 |
 | C. Record | FR-30 | US-16 AC-2 |
 | C2a | FR-30 | US-16 AC-3 |
-| C2b | FR-44 | — (US-16 update pending) |
+| C2b | FR-44 | US-16 AC-10, AC-11 |
 | C2c | FR-31 | US-16 AC-4 |
 | C2d | FR-30 | US-16 AC-7, AC-8 |
 | C3a | FR-30 | US-16 AC-9 |
@@ -689,7 +689,7 @@ The cycle is only **every 1** day / week / month / year; there is no end date �
 | Main flow | FR-33 | US-17 AC-1, AC-2 |
 | 1a | FR-33 | US-17 AC-3 |
 | 4a | FR-34 | US-17 AC-4 |
-| 5a | FR-33, FR-34 | — (US-17 update pending) |
+| 5a | FR-33, FR-34 | US-17 AC-4 |
 | 6a, 6b | FR-33 | US-17 AC-2 |
 
 ## 4. Data
@@ -793,21 +793,21 @@ MSG-09 belongs to AI Chatbot; MSG-25 waits for Q-01 — not used in this FRD.
 | FR-06 | F1.01 7b · F1.04 5b | US-01 AC-5, US-07 AC-3 | SCR-02 | |
 | FR-07 | F1.01 5a | US-01 AC-6 | SCR-02 | |
 | FR-08 | F1.01 7a · F1.11 A2, A2b, C3 | US-01 AC-7, US-15 AC-5, US-16 AC-7 | SCR-02 | |
-| FR-09 | F1.02 | US-04 AC-1, AC-3 | SCR-01 | |
-| FR-10 | F1.03 A | US-05 AC-1, AC-2 | SCR-01, SCR-05 | |
-| FR-11 | F1.03 B | US-06 AC-1, AC-2 | SCR-01 | |
+| FR-09 | F1.02 | US-04 AC-1, AC-3, AC-4 | SCR-01 | |
+| FR-10 | F1.03 A | US-05 AC-1 → AC-3 | SCR-01, SCR-05 | |
+| FR-11 | F1.03 B | US-06 AC-1 → AC-4 | SCR-01 | |
 | FR-12 | F1.04 · F1.02 step 5 | US-07 AC-1 → AC-3, US-04 AC-2 | SCR-01, SCR-02, SCR-03 | |
 | FR-13 | F1.05 | US-08 AC-1 → AC-4 | SCR-02, SCR-01 | |
 | FR-14 | F1.06 | US-03 AC-1 → AC-3 | SCR-02 | |
 | FR-15 | F1.01 6d · F1.07 \*b | US-02 AC-3 | SCR-02 | |
 | FR-16 | F1.01 3a · F1.07 \*a | US-02 AC-4 | SCR-02 | |
 | FR-17 | F1.07 · F1.08 A | US-02 AC-1, AC-2, US-09 AC-2 | SCR-03, SCR-04 | |
-| FR-18 | F1.08 A, A5a, A5c | US-09 AC-1 → AC-3, AC-5 | SCR-04, SCR-06 | |
+| FR-18 | F1.08 A, A5a, A5c | US-09 AC-1 → AC-3, AC-5, AC-6 | SCR-04, SCR-06 | |
 | FR-19 | F1.08 A5b | US-09 AC-4 | SCR-04 | |
 | FR-20 | F1.08 B | US-10 AC-1 → AC-4 | SCR-06 | |
 | FR-21 | F1.09 A | US-02 AC-1 | SCR-03 | |
 | FR-22 | F1.09 B, C · F1.07 step 2 · F1.11 A2a | US-11 AC-1 → AC-5, US-15 AC-6, US-16 AC-8 | SCR-04, SCR-06, SCR-03 | |
-| FR-23 | F1.10 A | US-12 AC-1, AC-2, AC-4 | SCR-07, SCR-08 | |
+| FR-23 | F1.10 A | US-12 AC-1, AC-2, AC-4, AC-5 | SCR-07, SCR-08 | |
 | FR-24 | F1.10 A2a | US-12 AC-3 | SCR-07 | |
 | FR-25 | F1.10 A6 · F1.11 | US-15 AC-3, US-16 AC-5 | — | |
 | FR-26 | F1.10 B | US-13 AC-1 → AC-4 | SCR-07, SCR-08 | |
@@ -820,7 +820,7 @@ MSG-09 belongs to AI Chatbot; MSG-25 waits for Q-01 — not used in this FRD.
 | FR-33 | F2.01 | US-17 AC-1 → AC-3 | SCR-03 | |
 | FR-34 | F2.01 4a | US-17 AC-4 | SCR-03 | |
 | FR-35 | — | — | — | F2.02 `[detail later]` |
-| FR-44 | F1.11 C2b | — | SCR-09, SCR-02 | US-16 has no AC yet |
+| FR-44 | F1.11 C2b | US-16 AC-10, AC-11 | SCR-09, SCR-02 | |
 
 Every SCR of the user flow (SCR-01 → SCR-09) appears in ≥ 1 step. SRS section 3.1 error row 14 (MSG-25) has no branch — waits for Q-01.
 
@@ -838,11 +838,11 @@ Every SCR of the user flow (SCR-01 → SCR-09) appears in ≥ 1 step. SRS sectio
 
 | # | Content | Updated | Still to update | Function |
 |---|---|---|---|---|
-| 1 | No network when opening the list / filtering / searching → MSG-05 with "Thử lại" (Retry), no stale data shown | SRS BR-06, error row 22 | User stories US-04 → US-06 | F1.02, F1.03 |
-| 2 | Note search covers all months, keeping the active type / category filter | SRS FR-11 | US-06 | F1.03 |
-| 3 | A category's type is chosen only at creation; duplicate name check is case-insensitive, ignores leading / trailing spaces, accent-sensitive; icons come from the built-in set, default generic icon | SRS FR-18 | — | F1.08, F1.09 |
-| 4 | The AI suggestion must be a visible, same-type category; invalid → handled as an error (MSG-21) | SRS FR-33, FR-34, error row 9 | US-17 | F2.01 |
+| 1 | No network when opening the list / filtering / searching → MSG-05 with "Thử lại" (Retry), no stale data shown | SRS BR-06, error row 22; US-04 AC-4, US-05 AC-3, US-06 AC-3 | — | F1.02, F1.03 |
+| 2 | Note search covers all months, keeping the active type / category filter | SRS FR-11; US-06 AC-4 | — | F1.03 |
+| 3 | A category's type is chosen only at creation; duplicate name check is case-insensitive, ignores leading / trailing spaces, accent-sensitive; icons come from the built-in set, default generic icon | SRS FR-18; US-09 AC-1, AC-3, AC-6 | — | F1.08, F1.09 |
+| 4 | The AI suggestion must be a visible, same-type category; invalid → handled as an error (MSG-21) | SRS FR-33, FR-34, error row 9; US-17 AC-1, AC-4 | — | F2.01 |
 | 5 | Recurring occurrence gets a "Cancelled" state (BR-18) | ERD, SRS sections 1.4, 5, BR-18, FR-27 | — | F1.10, F1.11 |
 | 6 | `{tên}` in MSG-22 / MSG-23 = template note, else category name | SRS section 7 | — | F1.11 |
-| 7 | SCR-09 offers editing the details before recording (date stays = due date) | SRS FR-44 | User flow (new transition SCR-09 → SCR-02), US-16 | F1.11 |
-| 8 | Cycle is only "every 1" day / week / month / year, no end date; weekly by weekday, monthly by day of the start date; templates have no photo | SRS FR-23, BR-10, section 5; ERD | — | F1.10 |
+| 7 | SCR-09 offers editing the details before recording (date stays = due date) | SRS FR-44; user flow rows 54, 55; US-16 AC-10, AC-11 | — | F1.11 |
+| 8 | Cycle is only "every 1" day / week / month / year, no end date; weekly by weekday, monthly by day of the start date; templates have no photo | SRS FR-23, BR-10, section 5; ERD; US-12 AC-1, AC-5 | — | F1.10 |

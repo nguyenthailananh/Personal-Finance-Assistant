@@ -2,12 +2,13 @@
 type: userstories
 feature: expense-tracking
 status: draft
-updated: 2026-12-20
+updated: 2026-12-21
 sources:
   - docs/_product/srs/pfa-srs.md
   - docs/expense-tracking/diagrams/expense-tracking-userflow.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
   - docs/_product/feature-list.md
+  - docs/expense-tracking/frd/expense-tracking-frd.md
 lang: en
 source: expense-tracking-userstories.md
 ---
@@ -34,12 +35,12 @@ source: expense-tracking-userstories.md
 | US-10 | Delete a custom category | FR-20 | SCR-06 | Should | Flow 4 | Yes |
 | US-11 | Customise default categories | FR-22 | SCR-06, SCR-04 | Should | Flow 4 | Yes |
 | US-12 | Create a recurring transaction | FR-23, FR-24 | SCR-07, SCR-08, SCR-03 | Should | Flow 5 | Yes |
-| US-13 | Edit a recurring transaction | FR-26 | SCR-07, SCR-08 | Should | Flow 5 | Yes |
+| US-13 | Edit a recurring transaction | FR-26 | SCR-07, SCR-08 | Should | Flow 5 | No — Q-20 |
 | US-14 | Delete a recurring template | FR-27 | SCR-08 | Should | Flow 5 | Yes |
 | US-15 | Have recurring items recorded automatically | FR-25, FR-28 | SCR-01 | Should | Flow 6 | Yes |
-| US-16 | Get reminded and confirm recurring items | FR-25, FR-29, FR-30, FR-31 | SCR-09, SCR-01 | Should | Flow 6 | Yes |
+| US-16 | Get reminded and confirm recurring items | FR-25, FR-29, FR-30, FR-31, FR-44 | SCR-09, SCR-01, SCR-02 | Should | Flow 6 | Yes |
 
-Total: 17 stories · 73 ACs (40 `[Happy]`, 33 `[Error]`). US-17 belongs to function F2.01 (AI Categorization module) but is written here because screen SCR-03 is in the Expense Tracking user flow (BA decided 2026-12-20); `/user-story ai-categorization` points back to this story instead of rewriting it.
+Total: 17 stories · 81 ACs (44 `[Happy]`, 37 `[Error]`) · 1 story not ready (US-13 — Q-20). US-17 belongs to function F2.01 (AI Categorization module) but is written here because screen SCR-03 is in the Expense Tracking user flow (BA decided 2026-12-20); `/user-story ai-categorization` points back to this story instead of rewriting it.
 
 ## 2. Stories by flow
 
@@ -268,6 +269,7 @@ And the photo is not attached
 Given the transaction form has an empty category field (even with no note yet)
 When the user opens the category field
 Then within ≤ 3 seconds, 1 suggested category appears at the top of the list (SCR-03)
+And the suggested category is a visible category of the same type as the transaction
 ```
 
 **AC-2 [Happy] — BR-04**
@@ -292,14 +294,21 @@ When the user opens the category field to change it
 Then no AI suggestion is shown, only the category list
 ```
 
-**AC-4 [Error] — FR-34, MSG-21**
+**AC-4 [Error] — FR-33, FR-34, MSG-21 (SRS error row 9)**
 
 ```gherkin
-Given the category field is empty
-When the user opens the category field and the AI service does not answer within 3 seconds or returns an error
-Then the category list appears with MSG-21 "Chưa có gợi ý, vui lòng chọn danh mục" (No suggestion yet, please choose a category)
+Given an Expense transaction with an empty category field
+When the user opens the category field and <situation>
+Then no suggestion is shown; the category list appears with MSG-21 "Chưa có gợi ý, vui lòng chọn danh mục" (No suggestion yet, please choose a category)
 And the user can still choose a category and save normally
 ```
+
+| situation |
+|---|
+| The AI service does not answer within 3 seconds |
+| The AI service returns an error |
+| The AI service suggests a hidden default category |
+| The AI service suggests an Income category |
 
 **Open questions:** None
 
@@ -314,7 +323,8 @@ And the user can still choose a category and save normally
 | Function | F1.02 — View transaction list |
 | Requirements | FR-09 |
 | Screens | SCR-01 |
-| Messages | MSG-29 |
+| Rules | BR-06 |
+| Messages | MSG-05, MSG-29 |
 | Constraints | NFR-02 — list appears in ≤ 2 seconds; NFR-10 — amounts shown as `1.000.000 đ` |
 | Dependencies | US-01 |
 
@@ -346,7 +356,16 @@ Then MSG-29 "Chưa có giao dịch nào. Bấm + để ghi khoản đầu tiên"
 And the month's total income and total expense = 0 đ
 ```
 
-**Open questions:** None
+**AC-4 [Error] — FR-09, BR-06, MSG-05 (SRS error row 22)**
+
+```gherkin
+Given the device is offline
+When the user opens the Transactions tab
+Then MSG-05 "Không có kết nối mạng. Vui lòng thử lại" (No network connection. Please try again) appears with a "Thử lại" (Retry) button, and no old data is shown
+And once back online, tapping "Thử lại" (Retry) shows the list as in AC-1
+```
+
+**Open questions:** Q-21 — what to show when the viewed month is empty but the account has transactions in other months (does not block the story)
 
 #### US-05 — Filter transactions
 
@@ -357,7 +376,8 @@ And the month's total income and total expense = 0 đ
 | Function | F1.03 — Filter, search transactions |
 | Requirements | FR-10 |
 | Screens | SCR-01, SCR-05 |
-| Messages | MSG-27 |
+| Rules | BR-06 |
+| Messages | MSG-05, MSG-27 |
 | Constraints | NFR-02 — filter results appear in ≤ 2 seconds |
 | Dependencies | US-04 |
 
@@ -380,6 +400,14 @@ When no transaction matches
 Then MSG-27 "Không tìm thấy giao dịch phù hợp" (No matching transactions found) appears
 ```
 
+**AC-3 [Error] — FR-10, BR-06, MSG-05 (SRS error row 22)**
+
+```gherkin
+Given the device is offline
+When the user applies a filter
+Then MSG-05 "Không có kết nối mạng. Vui lòng thử lại" (No network connection. Please try again) appears with a "Thử lại" (Retry) button, and no old data is shown
+```
+
 **Open questions:** None
 
 #### US-06 — Search transactions by note
@@ -391,7 +419,8 @@ Then MSG-27 "Không tìm thấy giao dịch phù hợp" (No matching transaction
 | Function | F1.03 — Filter, search transactions |
 | Requirements | FR-11 |
 | Screens | SCR-01 |
-| Messages | MSG-27 |
+| Rules | BR-06 |
+| Messages | MSG-05, MSG-27 |
 | Constraints | NFR-02 — search results appear in ≤ 2 seconds |
 | Dependencies | US-04 |
 
@@ -417,6 +446,23 @@ Then that transaction is in the results
 Given the user types a keyword in the search box
 When no note matches
 Then MSG-27 "Không tìm thấy giao dịch phù hợp" (No matching transactions found) appears
+```
+
+**AC-3 [Error] — FR-11, BR-06, MSG-05 (SRS error row 22)**
+
+```gherkin
+Given the device is offline
+When the user types a keyword in the search box
+Then MSG-05 "Không có kết nối mạng. Vui lòng thử lại" (No network connection. Please try again) appears with a "Thử lại" (Retry) button, and no old data is shown
+```
+
+**AC-4 [Happy] — FR-11 (BA decided 2026-12-20, FRD)**
+
+```gherkin
+Given the list is filtered to 12/2026, type Expense
+And there is an Expense transaction with note "cà phê" in 10/2026 and an Income transaction with note "cà phê"
+When the user types "cà phê" in the search box
+Then the results include the Expense transaction from 10/2026, not the Income transaction
 ```
 
 **Open questions:** None
@@ -547,8 +593,9 @@ And the transaction is not deleted
 
 ```gherkin
 Given the user is on the manage-categories screen (SCR-06)
-When they create or edit a custom category (SCR-04) with a valid name, icon, type and save
+When they create or edit a custom category (SCR-04) with a valid name, icon (chosen from the built-in set), type (chosen only when creating) and save
 Then they return to SCR-06 and the category appears in that type's list with the new name and icon
+And if no icon is chosen, the category uses the generic icon
 ```
 
 **AC-2 [Happy] — FR-17, FR-18**
@@ -571,6 +618,8 @@ Then <result>
 |---|---|---|
 | Expense | (1 character) "A" | MSG-07 "Tên danh mục phải từ 2–30 ký tự và chưa tồn tại" (Category name must be 2–30 characters and not already exist) appears, not saved |
 | Expense | "Cà phê" | MSG-07 appears, not saved |
+| Expense | " cà phê " (different case, leading / trailing spaces) | MSG-07 appears, not saved |
+| Expense | "Ca phe" (no accents) | Saved (accents are distinguished) |
 | Income | "Cà phê" | Saved (different type) |
 
 **AC-4 [Error] — FR-19, BR-17, MSG-08**
@@ -589,6 +638,14 @@ Given the device is offline
 When the user saves a category
 Then MSG-05 "Không có kết nối mạng. Vui lòng thử lại" (No network connection. Please try again) appears
 And the category is not saved, the entered data is kept
+```
+
+**AC-6 [Happy] — FR-18 (BA decided 2026-12-20, FRD)**
+
+```gherkin
+Given custom category "Cà phê" (Coffee) of type Expense
+When the user opens it for editing (SCR-04)
+Then type Expense is shown but cannot be changed
 ```
 
 **Open questions:** None
@@ -725,7 +782,7 @@ And the category does not change
 
 ```gherkin
 Given the user opens the create-recurring form (SCR-08) from SCR-07
-When they enter type, amount, category, start date, cycle (day / week / month / year), keep the default mode "Confirm reminder" and save
+When they enter type, amount, category, start date, cycle (every 1 day / week / month / year), keep the default mode "Confirm reminder" and save (the form has no photo and no end date)
 Then the template is saved and MSG-13 "Đã tạo giao dịch định kỳ" (Recurring transaction created) appears
 And the template appears in the recurring transaction list (SCR-07)
 ```
@@ -764,7 +821,20 @@ Then MSG-05 "Không có kết nối mạng. Vui lòng thử lại" (No network c
 And the template is not saved, the form data is kept
 ```
 
-**Open questions:** None
+**AC-5 [Happy] — FR-23, BR-10 (BA decided 2026-12-20, FRD)**
+
+```gherkin
+Given a template with start date Wednesday 16/12/2026
+When the user chooses cycle <cycle> and saves
+Then the next due occurrence is <next>
+```
+
+| cycle | next |
+|---|---|
+| Every 1 week | Wednesday 23/12/2026 (same weekday) |
+| Every 1 month | 16/01/2027 (same day of month) |
+
+**Open questions:** Q-22 — how today's occurrence is handled when the start date is today but the template is created after 8:00 (does not block the story)
 
 #### US-13 — Edit a recurring transaction
 
@@ -817,7 +887,7 @@ Then MSG-05 "Không có kết nối mạng. Vui lòng thử lại" (No network c
 And the template does not change
 ```
 
-**Open questions:** None
+**Open questions:** Q-20 — whether changing the cycle, mode or start date asks "Chỉ lần này / Lần này và các lần sau" (Only this one / This and following) (blocks the story)
 
 #### US-14 — Delete a recurring template
 
@@ -841,7 +911,7 @@ Given a recurring template has recorded 3 transactions and has 1 occurrence "Awa
 When the user taps "Xoá mẫu" (Delete template) and chooses [Xoá] (Delete) in dialog MSG-26 "Xoá giao dịch định kỳ này? Các khoản đã ghi vẫn được giữ" (Delete this recurring transaction? Recorded items are kept)
 Then the template is removed from SCR-07
 And the 3 recorded transactions remain in the transaction list
-And the occurrence "Awaiting confirmation" is cancelled and no longer in SCR-09
+And the occurrence "Awaiting confirmation" moves to "Cancelled" and is no longer in SCR-09
 ```
 
 **AC-2 [Happy] — FR-27**
@@ -938,7 +1008,7 @@ When the template is due
 Then the transaction is still recorded with that category and MSG-23 is sent
 ```
 
-**Open questions:** None
+**Open questions:** Q-22 — how today's occurrence is handled when the start date is today but the template is created after 8:00 (does not block the story)
 
 #### US-16 — Get reminded and confirm recurring items
 
@@ -947,10 +1017,10 @@ Then the transaction is still recorded with that category and MSG-23 is sent
 | Item | Content |
 |---|---|
 | Function | F1.11 — Record / remind recurring transactions |
-| Requirements | FR-25, FR-29, FR-30, FR-31 |
-| Screens | SCR-09, SCR-01 |
+| Requirements | FR-25, FR-29, FR-30, FR-31, FR-44 |
+| Screens | SCR-09, SCR-01, SCR-02 |
 | Rules | BR-06, BR-11, BR-12, BR-14, BR-17 |
-| Messages | MSG-05, MSG-22 |
+| Messages | MSG-01, MSG-05, MSG-22 |
 | Constraints | NFR-05 — reminder sent between 8:00 and 8:15, even if the phone is off or offline |
 | Dependencies | US-12 |
 
@@ -1033,7 +1103,32 @@ Then MSG-05 "Không có kết nối mạng. Vui lòng thử lại" (No network c
 And the occurrence stays in the "Awaiting confirmation" list, no transaction is created
 ```
 
-**Open questions:** None
+**AC-10 [Happy] — FR-44, BR-14 (BA decided 2026-12-20, FRD)**
+
+```gherkin
+Given the occurrence "Tiền điện" (Electricity) 800.000 đ due 05/12/2026 is awaiting
+When in SCR-09 the user chooses "Sửa rồi ghi" (Edit then record), changes the amount to 850.000 đ and saves (SCR-02)
+Then a transaction of 850.000 đ dated 05/12/2026 is created (the date field cannot be changed)
+And the user returns to SCR-09 and the occurrence leaves the "Awaiting confirmation" list
+```
+
+**AC-11 [Error] — FR-44, FR-03, BR-06, MSG-01, MSG-05**
+
+```gherkin
+Given the user is on the "Sửa rồi ghi" (Edit then record) form of an awaiting occurrence
+When they <action> and save
+Then <message> appears, no transaction is created, the form data is kept
+And the occurrence stays in the "Awaiting confirmation" list
+```
+
+| action | message |
+|---|---|
+| Clear the amount | MSG-01 "Vui lòng nhập số tiền" (Please enter an amount) |
+| Save while the device is offline | MSG-05 "Không có kết nối mạng. Vui lòng thử lại" (No network connection. Please try again) |
+
+Other form checks as in US-01 AC-3 and US-02 AC-3.
+
+**Open questions:** Q-22 — how today's occurrence is handled when the start date is today but the template is created after 8:00 (does not block the story)
 
 ---
 
@@ -1074,8 +1169,9 @@ And the occurrence stays in the "Awaiting confirmation" list, no transaction is 
 | FR-31 | Pending occurrences never auto-cancelled | US-16 | |
 | FR-32 | Suggest recurring from repeated items | — | `[detail later]` — awaits Q-16, no story yet |
 | FR-33 | AI category suggestion in ≤ 3 seconds | US-17 | F2.01 |
-| FR-34 | AI over 3 seconds / error → MSG-21 | US-17 | F2.01 |
+| FR-34 | AI over 3 seconds / error / invalid suggestion → MSG-21 | US-17 | F2.01 |
 | FR-35 | Use category source to improve suggestions | — | F2.02 `[detail later]` — no story yet |
+| FR-44 | Edit then record an awaiting occurrence | US-16 | AC-10, AC-11 |
 
 SRS section 3.1 error rows without an AC: row 14 (MSG-25, logged out because of sign-in on another device) — awaits Q-01.
 
@@ -1085,6 +1181,9 @@ SRS section 3.1 error rows without an AC: row 14 (MSG-25, logged out because of 
 |---|---|---|---|
 | Q-01 | Which module owns sign-in / sign-up / the 1-device rule? | No story blocked (error row 14 has no AC yet) | BA / PO |
 | Q-16 | What counts as a "repeated expense" for suggesting a recurring transaction? | No story yet for FR-32 | BA / PO |
+| Q-20 | When editing a recurring template and changing the cycle, mode or start date, is "Only this one / This and following" asked? | US-13 | BA / PO |
+| Q-21 | What does the list show when the viewed month is empty but the account has transactions in other months? | Does not block (US-04) | BA / PO |
+| Q-22 | How is today's occurrence handled when the template's start date is today but it is created after 8:00? | Does not block (US-12, US-15, US-16) | BA / PO |
 
 **Applied to the SRS** (decided by the BA while writing user stories, added to `pfa-srs.md` on 2026-12-20):
 

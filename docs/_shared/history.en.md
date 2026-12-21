@@ -63,3 +63,6 @@
 | 2026-12-20 | Edit | `docs/_product/diagrams/pfa-erd.md` | @nguyenthailananh |  |
 | 2026-12-20 | Edit | `docs/expense-tracking/frd/expense-tracking-frd.md` | @nguyenthailananh |  |
 | 2026-12-20 | Edit | `docs/expense-tracking/diagrams/expense-tracking-userflow.md` | @nguyenthailananh |  |
+| 2026-12-20 | Edit | `docs/expense-tracking/userstories/expense-tracking-userstories.md` | @nguyenthailananh |  |
+| 2026-12-21 | Edit | `docs/expense-tracking/frd/expense-tracking-frd.md` | @nguyenthailananh |  |
+| 2026-12-21 | Edit | `docs/_product/feature-list.md` | @nguyenthailananh |  |
