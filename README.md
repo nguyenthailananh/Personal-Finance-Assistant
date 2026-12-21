@@ -173,6 +173,7 @@ docs/
 | [LICENSE](LICENSE) · [tóm tắt](LICENSE.vi.md) | Giấy phép CC BY-NC 4.0 |
 | [check-before-push.sh](_scripts/check-before-push.sh) | Quét trước khi push: không lộ nội dung bản quyền bên thứ ba hay email cá nhân |
 | [render-diagrams.js](_scripts/render-diagrams.js) | Kiểm tra sơ đồ Mermaid / PlantUML / BPMN trong file `.md` và sinh file `.html` để xem bằng trình duyệt: `node _scripts/render-diagrams.js <file.md \| thư mục>` |
+| [render-testcases.js](_scripts/render-testcases.js) | Kiểm tra test case (mã trùng, số bước, câu thông báo khớp SRS) và sinh trang `.html` để BA review: `node _scripts/render-testcases.js <thư mục testcases>` |
 
 ## 3. Kiểm soát chất lượng output của AI
 

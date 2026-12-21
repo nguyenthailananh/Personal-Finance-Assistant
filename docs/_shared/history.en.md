@@ -78,3 +78,18 @@
 | 2026-12-21 | Edit | `docs/expense-tracking/diagrams/expense-tracking-flows.md` | @nguyenthailananh |  |
 | 2026-12-21 | Edit | `docs/_product/feature-list.md` | @nguyenthailananh |  |
 | 2026-12-21 | Edit | `docs/_product/project-profile.md` | @nguyenthailananh |  |
+| 2026-12-21 | Create / rewrite | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-01.md` | @nguyenthailananh |  |
+| 2026-12-21 | Create / rewrite | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-02.md` | @nguyenthailananh |  |
+| 2026-12-21 | Create / rewrite | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-03.md` | @nguyenthailananh |  |
+| 2026-12-21 | Edit | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-03.md` | @nguyenthailananh |  |
+| 2026-12-21 | Create / rewrite | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-04.md` | @nguyenthailananh |  |
+| 2026-12-21 | Create / rewrite | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-05.md` | @nguyenthailananh |  |
+| 2026-12-21 | Create / rewrite | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-06.md` | @nguyenthailananh |  |
+| 2026-12-21 | Create / rewrite | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-07.md` | @nguyenthailananh |  |
+| 2026-12-21 | Create / rewrite | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f2-01.md` | @nguyenthailananh |  |
+| 2026-12-21 | Create / rewrite | `docs/expense-tracking/test/testcases/expense-tracking-testcases.md` | @nguyenthailananh |  |
+| 2026-12-21 | Create / rewrite | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-08.md` | @nguyenthailananh |  |
+| 2026-12-21 | Create / rewrite | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-09.md` | @nguyenthailananh |  |
+| 2026-12-21 | Create / rewrite | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-10.md` | @nguyenthailananh |  |
+| 2026-12-21 | Create / rewrite | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-11.md` | @nguyenthailananh |  |
+| 2026-12-21 | Edit | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-11.md` | @nguyenthailananh |  |

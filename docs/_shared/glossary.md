@@ -51,3 +51,4 @@ Mã giữ nguyên qua mọi tài liệu (Discovery, SRS, User Story, Test case, 
 | SCR-xx | Mã màn hình (Screen), cấp ở user flow (`/diagram-userflow`), đánh số theo feature; wireframe, FRD, test case dùng lại | SCR-02: Thêm / sửa giao dịch |
 | US-xx | User story (`/user-story`); đánh số liên tục toàn sản phẩm, mỗi story trỏ ≥ 1 FR | US-01: Ghi một khoản thu / chi |
 | AC-n | Tiêu chí chấp nhận của một story, đánh số trong từng story; nhắc ở tài liệu khác viết kèm story | US-01 AC-3: Số tiền trống / ngoài khoảng → MSG-01, MSG-02 |
+| TC-xxx | Test case (`/test-cases`); 3 chữ số, đánh số liên tục toàn sản phẩm, đã cấp không đánh lại / dùng lại | TC-005: Báo lỗi khi để trống số tiền |

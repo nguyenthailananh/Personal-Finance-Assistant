@@ -14,6 +14,7 @@ done
 cp .claude/settings.json "$DST/.claude/settings.json"
 cp _scripts/check-before-push.sh "$DST/_scripts/check-before-push.sh"
 cp _scripts/render-diagrams.js "$DST/_scripts/render-diagrams.js"
+cp _scripts/render-testcases.js "$DST/_scripts/render-testcases.js"
 
 echo "✅ Đã đồng bộ sang $DST. Thay đổi:"
 git -C "$DST" status --short .claude _scripts 2>/dev/null || true

@@ -53,3 +53,4 @@ Codes stay unchanged across all documents (Discovery, SRS, User Story, Test case
 | SCR-xx | Screen code, assigned in the user flow (`/diagram-userflow`), numbered per feature; reused by wireframe, FRD, test cases | SCR-02: Add / edit transaction |
 | US-xx | User story (`/user-story`); numbered continuously product-wide, each story points to ≥ 1 FR | US-01: Record an income / expense |
 | AC-n | Acceptance criterion of a story, numbered within each story; when cited elsewhere, write it with the story | US-01 AC-3: Empty / out-of-range amount → MSG-01, MSG-02 |
+| TC-xxx | Test case (`/test-cases`); 3 digits, numbered continuously product-wide, never renumbered or reused | TC-005: Error when the amount is empty |

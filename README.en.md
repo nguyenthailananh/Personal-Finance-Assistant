@@ -173,6 +173,7 @@ docs/
 | [LICENSE](LICENSE) · [summary](LICENSE.en.md) | CC BY-NC 4.0 license |
 | [check-before-push.sh](_scripts/check-before-push.sh) | Pre-push scan: no third-party copyrighted content or personal email leaks |
 | [render-diagrams.js](_scripts/render-diagrams.js) | Checks Mermaid / PlantUML / BPMN diagrams in a `.md` file and generates an `.html` file to view in a browser: `node _scripts/render-diagrams.js <file.md \| folder>` |
+| [render-testcases.js](_scripts/render-testcases.js) | Checks test cases (duplicate codes, step count, messages matching the SRS) and generates an `.html` page for BA review: `node _scripts/render-testcases.js <testcases folder>` |
 
 ## 3. Controlling AI output quality
 
