@@ -33,12 +33,12 @@ sources:
 | US-10 | Xoá danh mục tự tạo | FR-20 | SCR-06 | Should | Flow 4 | Có |
 | US-11 | Tuỳ chỉnh danh mục mặc định | FR-22 | SCR-06, SCR-04 | Should | Flow 4 | Có |
 | US-12 | Tạo giao dịch định kỳ | FR-23, FR-24 | SCR-07, SCR-08, SCR-03 | Should | Flow 5 | Có |
-| US-13 | Sửa giao dịch định kỳ | FR-26 | SCR-07, SCR-08 | Should | Flow 5 | Chưa — Q-20 |
+| US-13 | Sửa giao dịch định kỳ | FR-26 | SCR-07, SCR-08 | Should | Flow 5 | Có |
 | US-14 | Xoá mẫu giao dịch định kỳ | FR-27 | SCR-08 | Should | Flow 5 | Có |
 | US-15 | Được tự ghi khoản định kỳ | FR-25, FR-28 | SCR-01 | Should | Flow 6 | Có |
 | US-16 | Được nhắc và xác nhận khoản định kỳ | FR-25, FR-29, FR-30, FR-31, FR-44 | SCR-09, SCR-01, SCR-02 | Should | Flow 6 | Có |
 
-Tổng: 17 story · 81 AC (44 `[Chính]`, 37 `[Lỗi]`) · 1 story chưa sẵn sàng (US-13 — Q-20). US-17 thuộc chức năng F2.01 (module AI Categorization) nhưng viết ở đây vì màn SCR-03 nằm trong user flow của Expense Tracking (BA chốt 2026-12-20); `/user-story ai-categorization` trỏ về story này, không viết lại.
+Tổng: 17 story · 83 AC (46 `[Chính]`, 37 `[Lỗi]`) · mọi story sẵn sàng. US-17 thuộc chức năng F2.01 (module AI Categorization) nhưng viết ở đây vì màn SCR-03 nằm trong user flow của Expense Tracking (BA chốt 2026-12-20); `/user-story ai-categorization` trỏ về story này, không viết lại.
 
 ## 2. Story theo flow
 
@@ -843,7 +843,7 @@ Then lần đến hạn kế tiếp là <lần sau>
 | Chức năng | F1.10 — Giao dịch định kỳ |
 | Yêu cầu | FR-26 |
 | Màn hình | SCR-07, SCR-08 |
-| Quy tắc | BR-06, BR-13 |
+| Quy tắc | BR-06, BR-10, BR-13 |
 | Thông báo | MSG-05 |
 | Phụ thuộc | US-12 |
 
@@ -885,7 +885,26 @@ Then hiện MSG-05 "Không có kết nối mạng. Vui lòng thử lại"
 And mẫu không thay đổi
 ```
 
-**Câu hỏi mở:** Q-20 — đổi chu kỳ, chế độ hoặc ngày bắt đầu có hỏi "Chỉ lần này / Lần này và các lần sau" không (chặn story)
+**AC-5 [Chính] — FR-26, BR-13 (BA chốt 2026-12-21, Q-20)**
+
+```gherkin
+Given mẫu "Tiền nhà" 5.000.000 đ, chu kỳ mỗi 1 tháng, ngày bắt đầu Thứ Năm 05/11/2026, đã ghi lần 05/12/2026; hôm nay là 21/12/2026
+When người dùng đổi chu kỳ sang mỗi 1 tuần rồi lưu
+Then app không hỏi "Chỉ lần này / Lần này và các lần sau"
+And lần đến hạn tiếp theo là Thứ Năm 24/12/2026
+And giao dịch 05/12/2026 giữ nguyên
+```
+
+**AC-6 [Chính] — FR-26, BR-13 (BA chốt 2026-12-21, Q-20)**
+
+```gherkin
+Given mẫu "Tiền điện" chế độ Nhắc xác nhận, đang có lần 05/12/2026 "Chờ xác nhận"
+When người dùng đổi chế độ sang Tự động rồi lưu
+Then lần 05/12/2026 vẫn ở danh sách "Chờ xác nhận" (SCR-09), không tự ghi
+And từ lần đến hạn sau, giao dịch được ghi tự động
+```
+
+**Câu hỏi mở:** Không có
 
 #### US-14 — Xoá mẫu giao dịch định kỳ
 
@@ -1179,7 +1198,6 @@ Dòng lỗi SRS mục 3.1 không có AC: dòng 14 (MSG-25, bị đăng xuất do
 |---|---|---|---|
 | Q-01 | Đăng nhập / đăng ký / quy tắc 1 thiết bị thuộc module nào? | Không chặn story nào (dòng lỗi 14 chưa có AC) | BA / PO |
 | Q-16 | Thế nào là "khoản chi lặp lại" để gợi ý tạo giao dịch định kỳ? | Chưa có story cho FR-32 | BA / PO |
-| Q-20 | Sửa mẫu định kỳ mà đổi chu kỳ, chế độ hoặc ngày bắt đầu có hỏi "Chỉ lần này / Lần này và các lần sau" không? | US-13 | BA / PO |
 | Q-21 | Tháng đang xem trống nhưng tài khoản có giao dịch ở tháng khác thì danh sách hiện gì? | Không chặn (US-04) | BA / PO |
 | Q-22 | Ngày bắt đầu mẫu định kỳ là hôm nay nhưng tạo sau 8:00 thì lần hôm nay xử lý thế nào? | Không chặn (US-12, US-15, US-16) | BA / PO |
 
@@ -1193,3 +1211,4 @@ Dòng lỗi SRS mục 3.1 không có AC: dòng 14 (MSG-25, bị đăng xuất do
 | 4 | Ngày bắt đầu mẫu định kỳ: được ở tương lai; ở quá khứ thì bắt đầu từ kỳ kế tiếp, không ghi bù | FR-23 | US-12 |
 | 5 | Ảnh hoá đơn: chọn ảnh mới thay ảnh cũ, có nút gỡ ảnh | FR-14 | US-03 |
 | 6 | Đổi tên danh mục mặc định theo quy tắc tên của FR-18 (MSG-07) | FR-22, dòng lỗi 7, MSG-07 | US-11 |
+| 7 | Q-20: đổi chu kỳ, chế độ hoặc ngày bắt đầu thì không hỏi, áp dụng cho các lần chưa đến hạn; lần đang chờ giữ nguyên; lần tới tính lại (BA chốt 2026-12-21) | FR-26, BR-13 | US-13 |

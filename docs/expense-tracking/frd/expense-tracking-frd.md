@@ -538,8 +538,11 @@ Chu kỳ chỉ có kiểu **mỗi 1** ngày / tuần / tháng / năm; không có
   - A2a1. App hiện MSG-08 "Bạn đã đạt giới hạn 20 giao dịch định kỳ", không mở SCR-08; người dùng ở lại SCR-07.
 - **A5a, B4a. Dữ liệu không hợp lệ:** App hiện MSG-01 / MSG-02 / MSG-03 như F1.01 bước 6a, 6b, 6d; không lưu; quay về bước A3 / B3.
 - **A5b, B4b. Mất mạng:** App hiện MSG-05, không lưu, giữ dữ liệu trên form (BR-06); quay về bước A4 / B3.
-- **B5a. Người dùng sửa chu kỳ, chế độ hoặc ngày bắt đầu (Q-20):**
-  - B5a1. `[giả định]` App không hỏi BR-13; thay đổi áp dụng từ lần tới.
+- **B5a. Thay đổi có chu kỳ, chế độ hoặc ngày bắt đầu (FR-26, BR-13; BA chốt 2026-12-21, Q-20):**
+  - B5a1. App không hỏi "Chỉ lần này / Lần này và các lần sau"; cập nhật mẫu, mọi thay đổi (kể cả số tiền, danh mục sửa cùng lúc) áp dụng cho các lần chưa đến hạn.
+  - B5a2. Lần đang "Chờ xác nhận" (nếu có) giữ nguyên ngày đến hạn và thông tin, vẫn chờ người dùng xử lý — kể cả khi đổi sang Tự động.
+  - B5a3. App tính lại lần đến hạn tiếp theo từ ngày bắt đầu theo chu kỳ mới: ngày bắt đầu nếu ở tương lai, nếu không thì kỳ kế tiếp sau hôm nay; không ghi bù; trùng ngày lần đã ghi / đang chờ thì lấy kỳ sau.
+  - B5a4. Tiếp bước B7.
 - **B6a. Người dùng chọn "Chỉ lần này":**
   - B6a1. App lưu thông tin mới làm thông tin riêng của lần này; mẫu và các lần sau giữ nguyên.
   - B6a2. Tiếp bước B7.
@@ -562,7 +565,7 @@ Chu kỳ chỉ có kiểu **mỗi 1** ngày / tuần / tháng / năm; không có
 | B. Sửa mẫu ("Lần này và các lần sau") | FR-26 | US-13 AC-2, AC-3 |
 | B6a | FR-26 | US-13 AC-1 |
 | B4b | FR-26 | US-13 AC-4 |
-| B5a | — (Q-20) | — |
+| B5a | FR-26 | US-13 AC-5, AC-6 |
 | C. Xoá mẫu | FR-27 | US-14 AC-1 |
 | C3a | FR-27 | US-14 AC-2 |
 | C4a | FR-27 | US-14 AC-3 |
@@ -808,7 +811,7 @@ MSG-09 thuộc AI Chatbot; MSG-25 chờ Q-01 — không dùng trong FRD này.
 | FR-23 | F1.10 A | US-12 AC-1, AC-2, AC-4, AC-5 | SCR-07, SCR-08 | |
 | FR-24 | F1.10 A2a | US-12 AC-3 | SCR-07 | |
 | FR-25 | F1.10 A6 · F1.11 | US-15 AC-3, US-16 AC-5 | — | |
-| FR-26 | F1.10 B | US-13 AC-1 → AC-4 | SCR-07, SCR-08 | |
+| FR-26 | F1.10 B, B5a | US-13 AC-1 → AC-6 | SCR-07, SCR-08 | |
 | FR-27 | F1.10 C | US-14 AC-1 → AC-3 | SCR-08, SCR-07 | |
 | FR-28 | F1.11 A | US-15 AC-1 → AC-6 | SCR-01 | |
 | FR-29 | F1.11 B | US-16 AC-1, AC-6 | SCR-01, SCR-09 | |
@@ -828,9 +831,10 @@ Mọi SCR của user flow (SCR-01 → SCR-09) xuất hiện ở ≥ 1 bước. S
 |---|---|---|---|
 | Q-01 | Đăng nhập / đăng ký / quy tắc 1 thiết bị thuộc module nào? | F1.09 A (tạo bộ danh mục khi tạo tài khoản); dòng lỗi 14 | BA / PO |
 | Q-16 | Thế nào là "khoản chi lặp lại" để gợi ý tạo giao dịch định kỳ? | F1.12 (chưa đặc tả) | BA / PO |
-| Q-20 | Sửa mẫu mà đổi chu kỳ, chế độ hoặc ngày bắt đầu thì có hỏi "Chỉ lần này / Lần này và các lần sau" không? Đề xuất: không hỏi, áp dụng từ lần tới. | F1.10 B5a | BA |
 | Q-21 | Tháng đang xem chưa có giao dịch nhưng tài khoản đã có giao dịch ở tháng khác thì SCR-01 hiện gì? Đề xuất: danh sách trống, tổng 0 đ, không thông báo. | F1.02 3b | BA |
 | Q-22 | Mẫu có ngày bắt đầu là hôm nay nhưng được tạo sau 8:00 thì lần đầu là hôm nay (ghi / nhắc ngay) hay kỳ kế tiếp? | F1.10 A6, F1.11 | BA |
+
+Đã chốt: Q-20 (BA chốt 2026-12-21) — xem F1.10 bước B5a.
 
 **Cần cập nhật tài liệu khác** (BA chốt khi viết FRD 2026-12-20; cập nhật ở lần chạy skill tương ứng):
 
@@ -844,3 +848,4 @@ Mọi SCR của user flow (SCR-01 → SCR-09) xuất hiện ở ≥ 1 bước. S
 | 6 | `{tên}` trong MSG-22 / MSG-23 = ghi chú của mẫu, trống thì tên danh mục | SRS mục 7 | — | F1.11 |
 | 7 | Ở SCR-09 có cách sửa thông tin rồi mới ghi (ngày giữ = ngày đến hạn) | SRS FR-44; user flow dòng 54, 55; US-16 AC-10, AC-11 | — | F1.11 |
 | 8 | Chu kỳ chỉ "mỗi 1" ngày / tuần / tháng / năm, không có ngày kết thúc; tuần theo thứ, tháng theo ngày của ngày bắt đầu; mẫu không có ảnh | SRS FR-23, BR-10, mục 5; ERD; US-12 AC-1, AC-5 | — | F1.10 |
+| 9 | Q-20: đổi chu kỳ, chế độ hoặc ngày bắt đầu thì không hỏi, áp dụng cho các lần chưa đến hạn; lần đang chờ giữ nguyên; lần tới tính lại (BA chốt 2026-12-21) | SRS FR-26, BR-13; US-13 AC-5, AC-6 | — | F1.10 |

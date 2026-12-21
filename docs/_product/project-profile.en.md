@@ -2,7 +2,7 @@
 type: project-profile
 feature: _shared
 status: draft
-updated: 2026-12-20
+updated: 2026-12-21
 sources:
   - docs/_product/product-scope.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
@@ -114,6 +114,6 @@ Tracker of every open question in the project (numbered continuously). Details l
 | Q-17 | Does deleting a custom category with no transactions / recurring templates ask for confirmation? (proposed: yes, like MSG-20) | Closed | [Expense Tracking user flow](../expense-tracking/diagrams/expense-tracking-userflow.en.md) | Yes, confirm with MSG-28 — FR-20 (BA decided 2026-12-17) |
 | Q-18 | What does the app do when the chatbot gets no answer from the AI service? | Closed | [SRS](srs/pfa-srs.en.md) (FR-42, MSG-09) | Show "chưa trả lời được, vui lòng thử lại" (cannot answer yet, please try again), keep the question to resend (BA decided 2026-12-17) |
 | Q-19 | Does the chatbot store Q&A history? | Closed | [SRS](srs/pfa-srs.en.md) (FR-43) | Yes, stored per account for review; retention per Q-11 (BA decided 2026-12-17) |
-| Q-20 | When editing a recurring template changes the cycle, mode or start date, is "This occurrence only / This and following occurrences" asked? (proposed: don't ask, apply from the next occurrence) | Open | [Expense Tracking FRD](../expense-tracking/frd/expense-tracking-frd.en.md) (F1.10) | |
+| Q-20 | When editing a recurring template changes the cycle, mode or start date, is "This occurrence only / This and following occurrences" asked? (proposed: don't ask, apply from the next occurrence) | Closed | [Expense Tracking FRD](../expense-tracking/frd/expense-tracking-frd.en.md) (F1.10) | Don't ask; applies to occurrences not yet due, the pending occurrence stays, the next one is recalculated with the new cycle — FR-26, BR-13 (BA decided 2026-12-21) |
 | Q-21 | The month being viewed has no transactions but the account has transactions in other months — what does the list show? (proposed: empty list, totals 0 đ, no message) | Open | [Expense Tracking FRD](../expense-tracking/frd/expense-tracking-frd.en.md) (F1.02) | |
 | Q-22 | A recurring template whose start date is today but created after 8:00 — is the first occurrence today or the next period? | Open | [Expense Tracking FRD](../expense-tracking/frd/expense-tracking-frd.en.md) (F1.10, F1.11) | |

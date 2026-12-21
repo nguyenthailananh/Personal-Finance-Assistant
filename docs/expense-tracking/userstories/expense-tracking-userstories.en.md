@@ -35,12 +35,12 @@ source: expense-tracking-userstories.md
 | US-10 | Delete a custom category | FR-20 | SCR-06 | Should | Flow 4 | Yes |
 | US-11 | Customise default categories | FR-22 | SCR-06, SCR-04 | Should | Flow 4 | Yes |
 | US-12 | Create a recurring transaction | FR-23, FR-24 | SCR-07, SCR-08, SCR-03 | Should | Flow 5 | Yes |
-| US-13 | Edit a recurring transaction | FR-26 | SCR-07, SCR-08 | Should | Flow 5 | No — Q-20 |
+| US-13 | Edit a recurring transaction | FR-26 | SCR-07, SCR-08 | Should | Flow 5 | Yes |
 | US-14 | Delete a recurring template | FR-27 | SCR-08 | Should | Flow 5 | Yes |
 | US-15 | Have recurring items recorded automatically | FR-25, FR-28 | SCR-01 | Should | Flow 6 | Yes |
 | US-16 | Get reminded and confirm recurring items | FR-25, FR-29, FR-30, FR-31, FR-44 | SCR-09, SCR-01, SCR-02 | Should | Flow 6 | Yes |
 
-Total: 17 stories · 81 ACs (44 `[Happy]`, 37 `[Error]`) · 1 story not ready (US-13 — Q-20). US-17 belongs to function F2.01 (AI Categorization module) but is written here because screen SCR-03 is in the Expense Tracking user flow (BA decided 2026-12-20); `/user-story ai-categorization` points back to this story instead of rewriting it.
+Total: 17 stories · 83 ACs (46 `[Happy]`, 37 `[Error]`) · all stories ready. US-17 belongs to function F2.01 (AI Categorization module) but is written here because screen SCR-03 is in the Expense Tracking user flow (BA decided 2026-12-20); `/user-story ai-categorization` points back to this story instead of rewriting it.
 
 ## 2. Stories by flow
 
@@ -845,7 +845,7 @@ Then the next due occurrence is <next>
 | Function | F1.10 — Recurring transactions |
 | Requirements | FR-26 |
 | Screens | SCR-07, SCR-08 |
-| Rules | BR-06, BR-13 |
+| Rules | BR-06, BR-10, BR-13 |
 | Messages | MSG-05 |
 | Dependencies | US-12 |
 
@@ -887,7 +887,26 @@ Then MSG-05 "Không có kết nối mạng. Vui lòng thử lại" (No network c
 And the template does not change
 ```
 
-**Open questions:** Q-20 — whether changing the cycle, mode or start date asks "Chỉ lần này / Lần này và các lần sau" (Only this one / This and following) (blocks the story)
+**AC-5 [Happy] — FR-26, BR-13 (BA decided 2026-12-21, Q-20)**
+
+```gherkin
+Given template "Tiền nhà" (Rent) 5.000.000 đ, cycle every 1 month, start date Thursday 05/11/2026, occurrence 05/12/2026 already recorded; today is 21/12/2026
+When the user changes the cycle to every 1 week and saves
+Then the app does not ask "Chỉ lần này / Lần này và các lần sau" (Only this one / This and following)
+And the next due occurrence is Thursday 24/12/2026
+And the 05/12/2026 transaction stays unchanged
+```
+
+**AC-6 [Happy] — FR-26, BR-13 (BA decided 2026-12-21, Q-20)**
+
+```gherkin
+Given template "Tiền điện" (Electricity) in Confirm reminder mode, with occurrence 05/12/2026 "Awaiting confirmation"
+When the user changes the mode to Automatic and saves
+Then occurrence 05/12/2026 stays in the "Awaiting confirmation" list (SCR-09) and is not recorded automatically
+And from the next due occurrence on, transactions are recorded automatically
+```
+
+**Open questions:** None
 
 #### US-14 — Delete a recurring template
 
@@ -1181,7 +1200,6 @@ SRS section 3.1 error rows without an AC: row 14 (MSG-25, logged out because of 
 |---|---|---|---|
 | Q-01 | Which module owns sign-in / sign-up / the 1-device rule? | No story blocked (error row 14 has no AC yet) | BA / PO |
 | Q-16 | What counts as a "repeated expense" for suggesting a recurring transaction? | No story yet for FR-32 | BA / PO |
-| Q-20 | When editing a recurring template and changing the cycle, mode or start date, is "Only this one / This and following" asked? | US-13 | BA / PO |
 | Q-21 | What does the list show when the viewed month is empty but the account has transactions in other months? | Does not block (US-04) | BA / PO |
 | Q-22 | How is today's occurrence handled when the template's start date is today but it is created after 8:00? | Does not block (US-12, US-15, US-16) | BA / PO |
 
@@ -1195,3 +1213,4 @@ SRS section 3.1 error rows without an AC: row 14 (MSG-25, logged out because of 
 | 4 | Recurring start date: may be in the future; if in the past, start from the next period, no back-fill | FR-23 | US-12 |
 | 5 | Receipt photo: a new photo replaces the old one, with a remove-photo button | FR-14 | US-03 |
 | 6 | Renaming a default category follows the FR-18 name rule (MSG-07) | FR-22, error row 7, MSG-07 | US-11 |
+| 7 | Q-20: changing the cycle, mode or start date does not ask and applies to occurrences not yet due; the pending occurrence stays; the next one is recalculated (BA decided 2026-12-21) | FR-26, BR-13 | US-13 |

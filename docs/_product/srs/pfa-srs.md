@@ -2,7 +2,7 @@
 type: srs
 feature: _product
 status: in-review
-updated: 2026-12-20
+updated: 2026-12-21
 sources:
   - docs/_product/project-profile.md
   - docs/_product/product-scope.md
@@ -231,7 +231,7 @@ Luồng chi tiết, trạng thái và lần gọi dịch vụ ngoài của từn
 | FR-23 | Khi người dùng tạo giao dịch định kỳ (thông tin như giao dịch thường, không có ảnh + chu kỳ mỗi 1 ngày / tuần / tháng / năm, không có ngày kết thúc + chế độ Tự động / Nhắc xác nhận, mặc định Nhắc xác nhận), hệ thống phải lưu mẫu và hiện MSG-13. Chu kỳ tuần lặp đúng thứ, chu kỳ tháng lặp đúng ngày của ngày bắt đầu. Ngày bắt đầu được ở tương lai; nếu ở quá khứ thì lần đầu là kỳ kế tiếp tính từ hôm nay, không ghi bù các kỳ đã qua. Ngày bắt đầu là hôm nay nhưng tạo sau 8:00: chờ Q-22. | F1.10 | Should | Kiểm thử | BR-10, DEC-05; ngày bắt đầu: BA chốt khi viết user story (2026-12-20); chu kỳ, ảnh: BA chốt khi viết FRD (2026-12-20) |
 | FR-24 | Nếu tài khoản đã có 20 giao dịch định kỳ, thì hệ thống phải chặn tạo thêm và báo MSG-08. | F1.10 | Should | Kiểm thử | BR-17 |
 | FR-25 | Khi ngày đến hạn là 29, 30 hoặc 31 mà tháng đó không có ngày này, hệ thống phải lấy ngày cuối tháng làm ngày đến hạn. | F1.10 | Should | Kiểm thử | BR-12 |
-| FR-26 | Khi người dùng sửa giao dịch định kỳ, hệ thống phải hỏi "Chỉ lần này / Lần này và các lần sau" và không thay đổi các lần đã ghi. "Lần này" là lần đến hạn gần nhất chưa ghi; nếu đang có lần "Chờ xác nhận" thì là lần đó. Đổi chu kỳ, chế độ hoặc ngày bắt đầu có hỏi không: chờ Q-20. | F1.10 | Should | Kiểm thử | BR-13, DEC-06; "lần này": BA chốt khi viết user story (2026-12-20) |
+| FR-26 | Khi người dùng sửa giao dịch định kỳ, hệ thống phải hỏi "Chỉ lần này / Lần này và các lần sau" và không thay đổi các lần đã ghi. "Lần này" là lần đến hạn gần nhất chưa ghi; nếu đang có lần "Chờ xác nhận" thì là lần đó. Nếu thay đổi có chu kỳ, chế độ hoặc ngày bắt đầu thì hệ thống không hỏi mà áp dụng mọi thay đổi cho các lần chưa đến hạn; lần đang "Chờ xác nhận" giữ nguyên; lần đến hạn tiếp theo tính lại từ ngày bắt đầu theo chu kỳ mới: ngày bắt đầu nếu ở tương lai, nếu không thì kỳ kế tiếp sau hôm nay, không trùng ngày lần đã ghi / đang chờ, không ghi bù. | F1.10 | Should | Kiểm thử | BR-13, DEC-06; "lần này": BA chốt khi viết user story (2026-12-20); đổi chu kỳ / chế độ / ngày bắt đầu: BA chốt 2026-12-21 (Q-20) |
 | FR-27 | Khi người dùng xoá mẫu giao dịch định kỳ, hệ thống phải hỏi xác nhận bằng MSG-26; người dùng xác nhận thì xoá mẫu, giữ nguyên các giao dịch đã ghi và chuyển lần đang "Chờ xác nhận" sang "Đã huỷ". | F1.10 | Should | Kiểm thử | BR-18; trạng thái "Đã huỷ": BA chốt khi viết FRD (2026-12-20) |
 | FR-28 | Trong chế độ Tự động, lúc 8:00 sáng ngày đến hạn hệ thống phải ghi giao dịch và gửi thông báo đẩy MSG-23, kể cả khi người dùng không mở app. | F1.11 | Should | Kiểm thử | BR-11, Discovery 5.3 |
 | FR-29 | Trong chế độ Nhắc xác nhận, lúc 8:00 sáng ngày đến hạn hệ thống phải gửi thông báo đẩy MSG-22 và đưa lần đó vào danh sách "Chờ xác nhận". | F1.11 | Should | Kiểm thử | BR-11, Discovery 5.3 |
@@ -257,7 +257,7 @@ Không có FR cho F1.13, F1.14, F1.15 (mức Won't).
 | BR-10 | Định kỳ: chu kỳ mỗi 1 ngày / tuần / tháng / năm, không có ngày kết thúc; chế độ Tự động / Nhắc xác nhận | FR-23 | Discovery mục 6; "mỗi 1", không ngày kết thúc: BA chốt khi viết FRD (2026-12-20) |
 | BR-11 | Ghi hoặc nhắc lúc 8:00 ngày đến hạn qua thông báo đẩy | FR-28, FR-29 | Discovery mục 6 |
 | BR-12 | Ngày đến hạn 29–31 không có → ngày cuối tháng | FR-25 | Discovery mục 6 |
-| BR-13 | Sửa định kỳ: chỉ lần này / lần này và các lần sau; không sửa lần đã ghi | FR-26 | Discovery mục 6 |
+| BR-13 | Sửa định kỳ: chỉ lần này / lần này và các lần sau; không sửa lần đã ghi; đổi chu kỳ, chế độ hoặc ngày bắt đầu thì không hỏi, áp dụng cho các lần chưa đến hạn | FR-26 | Discovery mục 6; Q-20: BA chốt 2026-12-21 |
 | BR-14 | Lần "Chờ xác nhận" không tự huỷ; ghi muộn vẫn theo ngày đến hạn | FR-30, FR-31, FR-44 | Discovery mục 6 |
 | BR-15 | Danh mục mặc định chỉ đổi tên / biểu tượng / ẩn, không xoá | FR-22 | Discovery mục 6 |
 | BR-16 | Xoá danh mục tự tạo đang dùng → chuyển giao dịch và mẫu định kỳ sang danh mục khác | FR-20 | Discovery mục 6 |
@@ -459,8 +459,7 @@ Danh sách đầy đủ câu hỏi của dự án: [project-profile.md](../proje
 - [ ] Q-06: AI Chatbot có cho thêm giao dịch qua chat không? (ảnh hưởng: F4.03)
 - [ ] Q-11: Quy định bảo vệ dữ liệu cá nhân nào của Việt Nam áp dụng? Đã chốt: xoá tài khoản thì xoá hết dữ liệu trong ≤ 30 ngày. (ảnh hưởng: NFR-09; liên quan Q-01)
 - [ ] Q-16: Thế nào là "khoản chi lặp lại" để gợi ý tạo giao dịch định kỳ? (ảnh hưởng: FR-32)
-- [ ] Q-20: Sửa mẫu định kỳ mà đổi chu kỳ, chế độ hoặc ngày bắt đầu thì có hỏi "Chỉ lần này / Lần này và các lần sau" không? (ảnh hưởng: FR-26)
 - [ ] Q-21: Tháng đang xem chưa có giao dịch nhưng tài khoản đã có giao dịch ở tháng khác thì danh sách hiện gì? (ảnh hưởng: FR-09)
 - [ ] Q-22: Mẫu định kỳ có ngày bắt đầu là hôm nay nhưng tạo sau 8:00 thì lần đầu là hôm nay hay kỳ kế tiếp? (ảnh hưởng: FR-23, FR-28, FR-29)
 
-Đã đóng khi viết SRS: Q-08, Q-09, Q-10, Q-12, Q-13, Q-14, Q-15, Q-17 — kết quả ở [project-profile.md](../project-profile.md) mục 9.
+Đã đóng khi viết SRS: Q-08, Q-09, Q-10, Q-12, Q-13, Q-14, Q-15, Q-17 — kết quả ở [project-profile.md](../project-profile.md) mục 9. Đã đóng sau đó: Q-20 (FR-26, BR-13; BA chốt 2026-12-21).

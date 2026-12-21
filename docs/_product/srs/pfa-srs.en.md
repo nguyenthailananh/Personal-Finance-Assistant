@@ -2,7 +2,7 @@
 type: srs
 feature: _product
 status: in-review
-updated: 2026-12-20
+updated: 2026-12-21
 lang: en
 source: docs/_product/srs/pfa-srs.md
 sources:
@@ -234,7 +234,7 @@ Detailed flows, states and external-service calls of each function belong to the
 | FR-23 | When the user creates a recurring transaction (same details as a normal transaction, without a photo + cycle every 1 day / week / month / year, no end date + mode Automatic / Confirm reminder, default Confirm reminder), the system shall save the template and show MSG-13. A weekly cycle repeats on the weekday, a monthly cycle on the day of the month of the start date. The start date may be in the future; if it is in the past, the first occurrence is the next period from today, with no back-fill of past periods. Start date today but created after 8:00: awaits Q-22. | F1.10 | Should | Test | BR-10, DEC-05; start date: BA decided while writing user stories (2026-12-20); cycle, photo: BA decided while writing the FRD (2026-12-20) |
 | FR-24 | If the account already has 20 recurring transactions, then the system shall block creating more and show MSG-08. | F1.10 | Should | Test | BR-17 |
 | FR-25 | When the due day is 29, 30 or 31 and that month has no such day, the system shall use the last day of the month as the due date. | F1.10 | Should | Test | BR-12 |
-| FR-26 | When the user edits a recurring transaction, the system shall ask "This occurrence only / This and following occurrences" and not change occurrences already recorded. "This occurrence" is the nearest due occurrence not yet recorded; if an occurrence is "Awaiting confirmation", it is that one. Whether changing the cycle, mode or start date asks: awaits Q-20. | F1.10 | Should | Test | BR-13, DEC-06; "this occurrence": BA decided while writing user stories (2026-12-20) |
+| FR-26 | When the user edits a recurring transaction, the system shall ask "This occurrence only / This and following occurrences" and not change occurrences already recorded. "This occurrence" is the nearest due occurrence not yet recorded; if an occurrence is "Awaiting confirmation", it is that one. If the change includes the cycle, mode or start date, the system shall not ask and shall apply all changes to occurrences not yet due; an occurrence "Awaiting confirmation" stays unchanged; the next due occurrence is recalculated from the start date with the new cycle: the start date if in the future, otherwise the next period after today, never on the same date as a recorded / pending occurrence, no back-fill. | F1.10 | Should | Test | BR-13, DEC-06; "this occurrence": BA decided while writing user stories (2026-12-20); changing cycle / mode / start date: BA decided 2026-12-21 (Q-20) |
 | FR-27 | When the user deletes a recurring template, the system shall ask for confirmation with MSG-26; on confirmation, delete the template, keep transactions already recorded and move any occurrence "Awaiting confirmation" to "Cancelled". | F1.10 | Should | Test | BR-18; "Cancelled" state: BA decided while writing the FRD (2026-12-20) |
 | FR-28 | While in Automatic mode, at 8:00 a.m. on the due date the system shall record the transaction and send push notification MSG-23, even if the user does not open the app. | F1.11 | Should | Test | BR-11, Discovery 5.3 |
 | FR-29 | While in Confirm reminder mode, at 8:00 a.m. on the due date the system shall send push notification MSG-22 and put that occurrence into the "Awaiting confirmation" list. | F1.11 | Should | Test | BR-11, Discovery 5.3 |
@@ -260,7 +260,7 @@ No FR for F1.13, F1.14, F1.15 (Won't).
 | BR-10 | Recurring: cycle every 1 day / week / month / year, no end date; mode Automatic / Confirm reminder | FR-23 | Discovery section 6; "every 1", no end date: BA decided while writing the FRD (2026-12-20) |
 | BR-11 | Record or remind at 8:00 on the due date via push notification | FR-28, FR-29 | Discovery section 6 |
 | BR-12 | Due day 29–31 missing → last day of the month | FR-25 | Discovery section 6 |
-| BR-13 | Editing recurring: this only / this and following; never edit recorded occurrences | FR-26 | Discovery section 6 |
+| BR-13 | Editing recurring: this only / this and following; never edit recorded occurrences; changing the cycle, mode or start date does not ask and applies to occurrences not yet due | FR-26 | Discovery section 6; Q-20: BA decided 2026-12-21 |
 | BR-14 | "Awaiting confirmation" never auto-cancels; late recording still uses the due date | FR-30, FR-31, FR-44 | Discovery section 6 |
 | BR-15 | Default categories can only be renamed / re-iconed / hidden, not deleted | FR-22 | Discovery section 6 |
 | BR-16 | Deleting a custom category in use → move transactions and recurring templates to another category | FR-20 | Discovery section 6 |
@@ -462,8 +462,7 @@ Full project question list: [project-profile.en.md](../project-profile.en.md), s
 - [ ] Q-06: Can the AI Chatbot add transactions via chat? (affects: F4.03)
 - [ ] Q-11: Which Vietnamese personal data protection rules apply? Decided: deleting the account removes all data within ≤ 30 days. (affects: NFR-09; related to Q-01)
 - [ ] Q-16: What counts as a "repeated expense" for suggesting a recurring transaction? (affects: FR-32)
-- [ ] Q-20: When editing a recurring template changes the cycle, mode or start date, is "This occurrence only / This and following occurrences" asked? (affects: FR-26)
 - [ ] Q-21: The month being viewed has no transactions but the account has transactions in other months — what does the list show? (affects: FR-09)
 - [ ] Q-22: A recurring template whose start date is today but created after 8:00 — is the first occurrence today or the next period? (affects: FR-23, FR-28, FR-29)
 
-Closed while writing the SRS: Q-08, Q-09, Q-10, Q-12, Q-13, Q-14, Q-15, Q-17 — results in [project-profile.en.md](../project-profile.en.md) section 9.
+Closed while writing the SRS: Q-08, Q-09, Q-10, Q-12, Q-13, Q-14, Q-15, Q-17 — results in [project-profile.en.md](../project-profile.en.md) section 9. Closed later: Q-20 (FR-26, BR-13; BA decided 2026-12-21).

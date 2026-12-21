@@ -540,8 +540,11 @@ The cycle is only **every 1** day / week / month / year; there is no end date �
   - A2a1. The App shows MSG-08 "Bạn đã đạt giới hạn 20 giao dịch định kỳ", does not open SCR-08; the user stays on SCR-07.
 - **A5a, B4a. Invalid data:** the App shows MSG-01 / MSG-02 / MSG-03 as F1.01 steps 6a, 6b, 6d; does not save; back to step A3 / B3.
 - **A5b, B4b. No network:** the App shows MSG-05, does not save, keeps the form data (BR-06); back to step A4 / B3.
-- **B5a. The user changes the cycle, mode or start date (Q-20):**
-  - B5a1. `[assumption]` The App does not ask BR-13; the change applies from the next occurrence.
+- **B5a. The change includes the cycle, mode or start date (FR-26, BR-13; BA decided 2026-12-21, Q-20):**
+  - B5a1. The App does not ask "This occurrence only / This and following occurrences"; it updates the template, and all changes (including amount or category edited at the same time) apply to occurrences not yet due.
+  - B5a2. An occurrence "Awaiting confirmation" (if any) keeps its due date and details and still awaits the user — even when switching to Automatic.
+  - B5a3. The App recalculates the next due occurrence from the start date with the new cycle: the start date if in the future, otherwise the next period after today; no back-fill; if it falls on the date of a recorded / pending occurrence, take the following period.
+  - B5a4. Continue at step B7.
 - **B6a. The user chooses "This occurrence only":**
   - B6a1. The App stores the new details as this occurrence's own details; the template and later occurrences stay the same.
   - B6a2. Continue at step B7.
@@ -564,7 +567,7 @@ The cycle is only **every 1** day / week / month / year; there is no end date �
 | B. Edit template ("This and following occurrences") | FR-26 | US-13 AC-2, AC-3 |
 | B6a | FR-26 | US-13 AC-1 |
 | B4b | FR-26 | US-13 AC-4 |
-| B5a | — (Q-20) | — |
+| B5a | FR-26 | US-13 AC-5, AC-6 |
 | C. Delete template | FR-27 | US-14 AC-1 |
 | C3a | FR-27 | US-14 AC-2 |
 | C4a | FR-27 | US-14 AC-3 |
@@ -810,7 +813,7 @@ MSG-09 belongs to AI Chatbot; MSG-25 waits for Q-01 — not used in this FRD.
 | FR-23 | F1.10 A | US-12 AC-1, AC-2, AC-4, AC-5 | SCR-07, SCR-08 | |
 | FR-24 | F1.10 A2a | US-12 AC-3 | SCR-07 | |
 | FR-25 | F1.10 A6 · F1.11 | US-15 AC-3, US-16 AC-5 | — | |
-| FR-26 | F1.10 B | US-13 AC-1 → AC-4 | SCR-07, SCR-08 | |
+| FR-26 | F1.10 B, B5a | US-13 AC-1 → AC-6 | SCR-07, SCR-08 | |
 | FR-27 | F1.10 C | US-14 AC-1 → AC-3 | SCR-08, SCR-07 | |
 | FR-28 | F1.11 A | US-15 AC-1 → AC-6 | SCR-01 | |
 | FR-29 | F1.11 B | US-16 AC-1, AC-6 | SCR-01, SCR-09 | |
@@ -830,9 +833,10 @@ Every SCR of the user flow (SCR-01 → SCR-09) appears in ≥ 1 step. SRS sectio
 |---|---|---|---|
 | Q-01 | Which module owns sign-in / sign-up / the 1-device rule? | F1.09 A (create the category set when the account is created); error row 14 | BA / PO |
 | Q-16 | What counts as a "repeating expense" for suggesting a recurring transaction? | F1.12 (not specified) | BA / PO |
-| Q-20 | When editing a template changes the cycle, mode or start date, is "This occurrence only / This and following occurrences" asked? Proposal: don't ask, apply from the next occurrence. | F1.10 B5a | BA |
 | Q-21 | The month being viewed has no transactions but the account has transactions in other months — what does SCR-01 show? Proposal: empty list, totals 0 đ, no message. | F1.02 3b | BA |
 | Q-22 | A template whose start date is today but created after 8:00 — is the first occurrence today (record / remind right away) or the next period? | F1.10 A6, F1.11 | BA |
+
+Closed: Q-20 (BA decided 2026-12-21) — see F1.10 step B5a.
 
 **Updates needed in other documents** (decided by the BA while writing the FRD 2026-12-20; to be applied when running the matching skill):
 
@@ -846,3 +850,4 @@ Every SCR of the user flow (SCR-01 → SCR-09) appears in ≥ 1 step. SRS sectio
 | 6 | `{tên}` in MSG-22 / MSG-23 = template note, else category name | SRS section 7 | — | F1.11 |
 | 7 | SCR-09 offers editing the details before recording (date stays = due date) | SRS FR-44; user flow rows 54, 55; US-16 AC-10, AC-11 | — | F1.11 |
 | 8 | Cycle is only "every 1" day / week / month / year, no end date; weekly by weekday, monthly by day of the start date; templates have no photo | SRS FR-23, BR-10, section 5; ERD; US-12 AC-1, AC-5 | — | F1.10 |
+| 9 | Q-20: changing the cycle, mode or start date does not ask and applies to occurrences not yet due; the pending occurrence stays; the next one is recalculated (BA decided 2026-12-21) | SRS FR-26, BR-13; US-13 AC-5, AC-6 | — | F1.10 |
