@@ -510,7 +510,7 @@ Duplicate name check: case-insensitive, leading and trailing spaces ignored, **a
 3. The user enters type, amount, category (F1.07 / F2.01), note, cycle, start date and mode Automatic / Confirm reminder.
 4. The user taps "Lưu" (Save).
 5. The App checks amount and category as in F1.01 step 6 — no future-date check — and the network connection.
-6. The App saves the template and calculates the first due date: the start date if it is today or in the future; if the start date is in the past, the next period counted from today, with no back-filling of past periods (FR-23; BA decided 2026-12-20). Template starting today but created after 8:00: today's occurrence is handled as soon as it is saved — see F1.11 branches A1b, B1b (BA decided 2026-12-21, Q-22).
+6. The App saves the template and calculates the first due date: the start date if it is today or in the future; if the start date is in the past, the next period after today (a period falling exactly on today does not count; BA decided 2026-12-21), with no back-filling of past periods (FR-23; BA decided 2026-12-20). Template starting today but created after 8:00: today's occurrence is handled as soon as it is saved — see F1.11 branches A1b, B1b (BA decided 2026-12-21, Q-22).
 7. The App shows MSG-13 and opens SCR-07; the new template shows its next due date.
 
 The cycle is only **every 1** day / week / month / year; there is no end date — the template runs until deleted. Weekly: repeats on the weekday of the start date. Monthly: repeats on the same day of the month (days 29–31 that don't exist → last day of the month — FR-25). Yearly: same day and month (29/02 in a non-leap year → 28/02). Templates have no photo (BA decided 2026-12-20).
@@ -739,7 +739,7 @@ Details the information groups of the [ERD](../../_product/diagrams/pfa-erd.en.m
 | Category | Classification | Yes | As transaction | — | FR-23, BR-02 |
 | Note | Description; used as `{tên}` in MSG-22 / MSG-23 | No | Up to 200 characters | Empty | FR-23; BA decided 2026-12-20 |
 | Cycle | How often it repeats | Yes | Every 1 day / week / month / year | — | BR-10; BA decided 2026-12-20 |
-| Start date | Anchor for the periods | Yes | May be in the future; in the past → starts from the next period, no back-filling | Today | FR-23 |
+| Start date | Anchor for the periods | Yes | May be in the future; in the past → starts from the next period after today, no back-filling | Today | FR-23 |
 | Mode | Auto-record or confirm reminder | Yes | Automatic / Confirm reminder | Confirm reminder | BR-10, DEC-05 |
 | Next due date | When it next records / reminds | Calculated by App | Per cycle; days 29–31 that don't exist → last day of the month; 29/02 in a non-leap year → 28/02 | — | FR-25, BR-12 |
 

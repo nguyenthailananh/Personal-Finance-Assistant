@@ -93,3 +93,7 @@
 | 2026-12-21 | Tạo / ghi lại | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-10.md` | @nguyenthailananh |  |
 | 2026-12-21 | Tạo / ghi lại | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-11.md` | @nguyenthailananh |  |
 | 2026-12-21 | Sửa | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-11.md` | @nguyenthailananh |  |
+| 2026-12-21 | Sửa | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
+| 2026-12-21 | Sửa | `docs/expense-tracking/frd/expense-tracking-frd.md` | @nguyenthailananh |  |
+| 2026-12-21 | Sửa | `docs/expense-tracking/userstories/expense-tracking-userstories.md` | @nguyenthailananh |  |
+| 2026-12-21 | Sửa | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-10.md` | @nguyenthailananh |  |

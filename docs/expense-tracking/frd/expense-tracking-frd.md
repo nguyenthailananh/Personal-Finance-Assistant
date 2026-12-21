@@ -508,7 +508,7 @@ Cách so trùng tên: không phân biệt chữ hoa / thường, bỏ khoảng t
 3. Người dùng nhập loại, số tiền, danh mục (F1.07 / F2.01), ghi chú, chu kỳ, ngày bắt đầu và chế độ Tự động / Nhắc xác nhận.
 4. Người dùng bấm "Lưu".
 5. App kiểm tra số tiền và danh mục như F1.01 bước 6 — không kiểm ngày tương lai — và kết nối mạng.
-6. App lưu mẫu và tính ngày đến hạn đầu tiên: là ngày bắt đầu nếu ngày đó là hôm nay hoặc ở tương lai; nếu ngày bắt đầu ở quá khứ thì là kỳ kế tiếp tính từ hôm nay, không ghi bù các kỳ đã qua (FR-23; BA chốt 2026-12-20). Mẫu bắt đầu hôm nay nhưng tạo sau 8:00: lần hôm nay xử lý ngay lúc lưu — xem F1.11 nhánh A1b, B1b (BA chốt 2026-12-21, Q-22).
+6. App lưu mẫu và tính ngày đến hạn đầu tiên: là ngày bắt đầu nếu ngày đó là hôm nay hoặc ở tương lai; nếu ngày bắt đầu ở quá khứ thì là kỳ kế tiếp sau hôm nay (kỳ rơi đúng hôm nay không tính; BA chốt 2026-12-21), không ghi bù các kỳ đã qua (FR-23; BA chốt 2026-12-20). Mẫu bắt đầu hôm nay nhưng tạo sau 8:00: lần hôm nay xử lý ngay lúc lưu — xem F1.11 nhánh A1b, B1b (BA chốt 2026-12-21, Q-22).
 7. App hiện MSG-13 và mở SCR-07, mẫu mới có ngày đến hạn tiếp theo.
 
 Chu kỳ chỉ có kiểu **mỗi 1** ngày / tuần / tháng / năm; không có ngày kết thúc — mẫu chạy tới khi xoá. Tuần: lặp đúng thứ của ngày bắt đầu. Tháng: lặp đúng ngày trong tháng (ngày 29–31 không có thì lấy ngày cuối tháng — FR-25). Năm: lặp đúng ngày và tháng (29/02 năm không nhuận → 28/02). Mẫu không có ảnh (BA chốt 2026-12-20).
@@ -737,7 +737,7 @@ Chi tiết hoá các nhóm thông tin của [ERD](../../_product/diagrams/pfa-er
 | Danh mục | Phân loại | Có | Như giao dịch | — | FR-23, BR-02 |
 | Ghi chú | Mô tả; dùng làm `{tên}` trong MSG-22 / MSG-23 | Không | Tối đa 200 ký tự | Trống | FR-23; BA chốt 2026-12-20 |
 | Chu kỳ | Lặp bao lâu một lần | Có | Mỗi 1 ngày / tuần / tháng / năm | — | BR-10; BA chốt 2026-12-20 |
-| Ngày bắt đầu | Mốc tính các kỳ | Có | Được ở tương lai; ở quá khứ thì bắt đầu từ kỳ kế tiếp, không ghi bù | Hôm nay | FR-23 |
+| Ngày bắt đầu | Mốc tính các kỳ | Có | Được ở tương lai; ở quá khứ thì bắt đầu từ kỳ kế tiếp sau hôm nay, không ghi bù | Hôm nay | FR-23 |
 | Chế độ | Tự ghi hay nhắc xác nhận | Có | Tự động / Nhắc xác nhận | Nhắc xác nhận | BR-10, DEC-05 |
 | Ngày đến hạn tiếp theo | Lần tới sẽ ghi / nhắc | App tính | Theo chu kỳ; ngày 29–31 không có → ngày cuối tháng; 29/02 năm không nhuận → 28/02 | — | FR-25, BR-12 |
 

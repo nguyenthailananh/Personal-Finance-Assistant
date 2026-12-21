@@ -810,7 +810,7 @@ Then <result>
 | Amount outside 1,000 – 10,000,000,000 VND | MSG-02 appears, not saved |
 | No category chosen | MSG-03 appears, not saved |
 | Start date in the future | Saved (MSG-04 does not apply) |
-| Start date in the past | Saved; the first occurrence is the next period from today, past periods are not back-filled |
+| Start date in the past | Saved; the first occurrence is the next period after today (a period falling exactly on today does not count), past periods are not back-filled |
 
 **AC-3 [Error] — FR-24, BR-17, MSG-08**
 

@@ -808,7 +808,7 @@ Then <kết quả>
 | Số tiền ngoài 1.000 – 10.000.000.000 đ | Hiện MSG-02, không lưu |
 | Chưa chọn danh mục | Hiện MSG-03, không lưu |
 | Ngày bắt đầu ở tương lai | Lưu được (không áp MSG-04) |
-| Ngày bắt đầu ở quá khứ | Lưu được; lần đầu là kỳ kế tiếp tính từ hôm nay, không ghi bù các kỳ đã qua |
+| Ngày bắt đầu ở quá khứ | Lưu được; lần đầu là kỳ kế tiếp sau hôm nay (kỳ rơi đúng hôm nay không tính), không ghi bù các kỳ đã qua |
 
 **AC-3 [Lỗi] — FR-24, BR-17, MSG-08**
 

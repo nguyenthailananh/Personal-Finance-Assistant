@@ -32,10 +32,10 @@ sources:
 | F1.07 | Choose a category | [expense-tracking-testcases-f1-07.en.md](expense-tracking-testcases-f1-07.en.md) | 3 | 3 | 0 | 0 | 0 | 0 | 3 / 0 / 0 | 0 / 3 | 0 |
 | F1.08 | Custom categories | [expense-tracking-testcases-f1-08.en.md](expense-tracking-testcases-f1-08.en.md) | 18 | 11 | 4 | 3 | 0 | 0 | 1 / 15 / 2 | 2 / 16 | TC-078 |
 | F1.09 | Default categories | [expense-tracking-testcases-f1-09.en.md](expense-tracking-testcases-f1-09.en.md) | 9 | 5 | 4 | 0 | 0 | 0 | 1 / 8 / 0 | 2 / 7 | TC-086 |
-| F1.10 | Recurring transactions (create / edit / delete template) | [expense-tracking-testcases-f1-10.en.md](expense-tracking-testcases-f1-10.en.md) | 27 | 14 | 7 | 3 | 3 | 0 | 3 / 23 / 1 | 6 / 21 | TC-117 |
+| F1.10 | Recurring transactions (create / edit / delete template) | [expense-tracking-testcases-f1-10.en.md](expense-tracking-testcases-f1-10.en.md) | 27 | 14 | 7 | 3 | 3 | 0 | 3 / 23 / 1 | 6 / 21 | 0 |
 | F1.11 | Record / remind recurring transactions | [expense-tracking-testcases-f1-11.en.md](expense-tracking-testcases-f1-11.en.md) | 28 | 14 | 9 | 4 | 1 | 0 | 3 / 24 / 1 | 23 / 5 | 0 |
 | F2.01 | Category suggestion | [expense-tracking-testcases-f2-01.en.md](expense-tracking-testcases-f2-01.en.md) | 8 | 5 | 3 | 0 | 0 | 0 | 8 / 0 / 0 | 7 / 1 | TC-061, TC-062, TC-063 |
-| | **Total** | | **149** | **73** | **47** | **19** | **4** | **6** | **49 / 88 / 12** | **57 / 92** | **8** |
+| | **Total** | | **149** | **73** | **47** | **19** | **4** | **6** | **49 / 88 / 12** | **57 / 92** | **7** |
 
 ## 2. Coverage matrix
 
@@ -100,7 +100,7 @@ sources:
 | FR-22 | US-15 AC-6 | TC-139 |  |
 | FR-22 | US-16 AC-8 | TC-141 |  |
 | FR-23 | US-12 AC-1 | TC-095, TC-096 |  |
-| FR-23 | US-12 AC-2 | TC-097, TC-098, TC-109, TC-110, TC-111, TC-117 | TC-117 not ready |
+| FR-23 | US-12 AC-2 | TC-097, TC-098, TC-109, TC-110, TC-111, TC-117 | |
 | FR-23 | US-12 AC-4 | TC-113 |  |
 | FR-23 | US-12 AC-5 | TC-099, TC-100 |  |
 | FR-23 | US-12 AC-6 | TC-126, TC-129 |  |
@@ -303,7 +303,6 @@ sources:
 | TC-054, TC-055, TC-056 | Data | figure | 1MB = 1,000,000 or 1,048,576 bytes — TCs use 4.9MB / 5.1MB so they still run; needed to pick test files right at the limit | SRS FR-14 |
 | TC-078 | Step 1 | message | Deleting a category used only by a recurring template, with no transactions: show MSG-24 with transaction count = 0, or a different message saying a recurring template uses it | SRS FR-20, section 7 MSG-24 · FRD F1.08 step B3a |
 | TC-086 | Preconditions | state | How to create a new account to check the default category set — awaits Q-01 | Q-01 |
-| TC-117 | Step 2 | rule | Past start date with a period falling exactly on today: is the first occurrence today or the next period (FR-23 says "counted from today", FR-26 says "after today") | SRS FR-23, FR-26 · FRD F1.10 step A6 |
 
 ## 4. Open questions
 

@@ -416,12 +416,12 @@ sources:
 | Run | Automatable |
 | Preconditions | Today is 21/12/2026, before 8:00 |
 | Trace | F1.10 step A6 · US-12 AC-2 · FR-23, FR-26 · SCR-08, SCR-07 |
-| Ready | No — unclear whether the period falling on today counts as the first occurrence |
+| Ready | Yes |
 
 | Step | Action | Data | Expected result |
 |---|---|---|---|
 | 1 | Tap "Tạo mới" (Create new) on SCR-07, enter the template, tap "Lưu" (Save) | `5.000.000` · `"Nhà ở"` · `"Tiền nhà"` · every 1 month · start date `21/11/2026` | MSG-13 "Đã tạo giao dịch định kỳ" (Recurring transaction created) appears |
-| 2 | Look at the template on SCR-07 | — | Need BA input: is the next due date 21/12/2026 or 21/01/2027 (FR-23 says "next period counted from today", FR-26 says "next period after today") |
+| 2 | Look at the template on SCR-07 | — | Next due date 21/01/2027; no 21/12/2026 occurrence (FR-23: a period falling exactly on today does not count) |
 
 #### TC-118 — The 20th recurring template can be created
 

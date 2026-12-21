@@ -30,10 +30,10 @@ sources:
 | F1.07 | Chọn danh mục | [expense-tracking-testcases-f1-07.md](expense-tracking-testcases-f1-07.md) | 3 | 3 | 0 | 0 | 0 | 0 | 3 / 0 / 0 | 0 / 3 | 0 |
 | F1.08 | Danh mục tự tạo | [expense-tracking-testcases-f1-08.md](expense-tracking-testcases-f1-08.md) | 18 | 11 | 4 | 3 | 0 | 0 | 1 / 15 / 2 | 2 / 16 | TC-078 |
 | F1.09 | Danh mục mặc định | [expense-tracking-testcases-f1-09.md](expense-tracking-testcases-f1-09.md) | 9 | 5 | 4 | 0 | 0 | 0 | 1 / 8 / 0 | 2 / 7 | TC-086 |
-| F1.10 | Giao dịch định kỳ (tạo / sửa / xoá mẫu) | [expense-tracking-testcases-f1-10.md](expense-tracking-testcases-f1-10.md) | 27 | 14 | 7 | 3 | 3 | 0 | 3 / 23 / 1 | 6 / 21 | TC-117 |
+| F1.10 | Giao dịch định kỳ (tạo / sửa / xoá mẫu) | [expense-tracking-testcases-f1-10.md](expense-tracking-testcases-f1-10.md) | 27 | 14 | 7 | 3 | 3 | 0 | 3 / 23 / 1 | 6 / 21 | 0 |
 | F1.11 | Ghi / nhắc giao dịch định kỳ | [expense-tracking-testcases-f1-11.md](expense-tracking-testcases-f1-11.md) | 28 | 14 | 9 | 4 | 1 | 0 | 3 / 24 / 1 | 23 / 5 | 0 |
 | F2.01 | Đề xuất danh mục | [expense-tracking-testcases-f2-01.md](expense-tracking-testcases-f2-01.md) | 8 | 5 | 3 | 0 | 0 | 0 | 8 / 0 / 0 | 7 / 1 | TC-061, TC-062, TC-063 |
-| | **Tổng** | | **149** | **73** | **47** | **19** | **4** | **6** | **49 / 88 / 12** | **57 / 92** | **8** |
+| | **Tổng** | | **149** | **73** | **47** | **19** | **4** | **6** | **49 / 88 / 12** | **57 / 92** | **7** |
 
 ## 2. Ma trận phủ
 
@@ -98,7 +98,7 @@ sources:
 | FR-22 | US-15 AC-6 | TC-139 |  |
 | FR-22 | US-16 AC-8 | TC-141 |  |
 | FR-23 | US-12 AC-1 | TC-095, TC-096 |  |
-| FR-23 | US-12 AC-2 | TC-097, TC-098, TC-109, TC-110, TC-111, TC-117 | TC-117 chưa sẵn sàng |
+| FR-23 | US-12 AC-2 | TC-097, TC-098, TC-109, TC-110, TC-111, TC-117 | |
 | FR-23 | US-12 AC-4 | TC-113 |  |
 | FR-23 | US-12 AC-5 | TC-099, TC-100 |  |
 | FR-23 | US-12 AC-6 | TC-126, TC-129 |  |
@@ -301,7 +301,6 @@ sources:
 | TC-054, TC-055, TC-056 | Dữ liệu | con số | 1MB = 1.000.000 hay 1.048.576 byte — TC dùng 4,9MB / 5,1MB nên vẫn chạy được; cần để chọn file test sát ngưỡng | SRS FR-14 |
 | TC-078 | Bước 1 | câu thông báo | Xoá danh mục chỉ có mẫu định kỳ dùng, chưa có giao dịch: hiện MSG-24 với số giao dịch = 0, hay câu khác nói rõ có mẫu định kỳ đang dùng | SRS FR-20, mục 7 MSG-24 · FRD F1.08 bước B3a |
 | TC-086 | Điều kiện trước | trạng thái | Cách tạo tài khoản mới để kiểm bộ danh mục mặc định — chờ Q-01 | Q-01 |
-| TC-117 | Bước 2 | quy tắc | Ngày bắt đầu ở quá khứ mà một kỳ rơi đúng hôm nay: lần đầu là hôm nay hay kỳ sau (FR-23 ghi "tính từ hôm nay", FR-26 ghi "sau hôm nay") | SRS FR-23, FR-26 · FRD F1.10 bước A6 |
 
 ## 4. Câu hỏi mở
 

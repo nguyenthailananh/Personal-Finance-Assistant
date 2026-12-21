@@ -93,3 +93,7 @@
 | 2026-12-21 | Create / rewrite | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-10.md` | @nguyenthailananh |  |
 | 2026-12-21 | Create / rewrite | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-11.md` | @nguyenthailananh |  |
 | 2026-12-21 | Edit | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-11.md` | @nguyenthailananh |  |
+| 2026-12-21 | Edit | `docs/_product/srs/pfa-srs.md` | @nguyenthailananh |  |
+| 2026-12-21 | Edit | `docs/expense-tracking/frd/expense-tracking-frd.md` | @nguyenthailananh |  |
+| 2026-12-21 | Edit | `docs/expense-tracking/userstories/expense-tracking-userstories.md` | @nguyenthailananh |  |
+| 2026-12-21 | Edit | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-10.md` | @nguyenthailananh |  |

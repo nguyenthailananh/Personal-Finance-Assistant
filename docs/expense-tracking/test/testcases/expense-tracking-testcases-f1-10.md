@@ -414,12 +414,12 @@ sources:
 | Cách chạy | Tự động được |
 | Điều kiện trước | Hôm nay là 21/12/2026, trước 8:00 |
 | Truy vết | F1.10 bước A6 · US-12 AC-2 · FR-23, FR-26 · SCR-08, SCR-07 |
-| Sẵn sàng | Chưa — chưa rõ kỳ trùng hôm nay có được tính là lần đầu không |
+| Sẵn sàng | Có |
 
 | Bước | Thao tác | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|
 | 1 | Bấm "Tạo mới" ở SCR-07, nhập mẫu, bấm "Lưu" | `5.000.000` · `"Nhà ở"` · `"Tiền nhà"` · mỗi 1 tháng · ngày bắt đầu `21/11/2026` | Hiện MSG-13 "Đã tạo giao dịch định kỳ" |
-| 2 | Xem mẫu ở SCR-07 | — | Cần BA cấp: ngày đến hạn tiếp theo là 21/12/2026 hay 21/01/2027 (FR-23 ghi "kỳ kế tiếp tính từ hôm nay", FR-26 ghi "kỳ kế tiếp sau hôm nay") |
+| 2 | Xem mẫu ở SCR-07 | — | Ngày đến hạn tiếp theo 21/01/2027; không có lần 21/12/2026 (FR-23: kỳ rơi đúng hôm nay không tính) |
 
 #### TC-118 — Tạo được mẫu định kỳ thứ 20
 
