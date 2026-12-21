@@ -1,7 +1,7 @@
 ---
 type: diagram-userflow
 feature: expense-tracking
-status: draft
+status: approved
 updated: 2026-12-20
 sources:
   - docs/expense-tracking/discovery/expense-tracking-discovery.md

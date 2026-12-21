@@ -1,7 +1,7 @@
 ---
 type: diagram-states
 feature: expense-tracking
-status: draft
+status: approved
 updated: 2026-12-21
 lang: en
 source: docs/expense-tracking/diagrams/expense-tracking-states.md
