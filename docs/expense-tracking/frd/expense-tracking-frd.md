@@ -1,7 +1,7 @@
 ---
 type: frd
 feature: expense-tracking
-status: draft
+status: approved
 updated: 2026-12-21
 sources:
   - docs/_product/srs/pfa-srs.md
