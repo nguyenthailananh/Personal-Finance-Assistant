@@ -83,6 +83,61 @@ Mỗi bước là một skill; skill sau đọc đầu ra của các bước tr�
 - `{feature}` là thư mục của từng feature; link trong bảng dẫn tới thư mục Expense Tracking làm ví dụ.
 - **Khung**: đã định nghĩa đầu vào, đầu ra, mã định danh; nội dung lõi đang xây dựng.
 
+### Giải thích dễ hiểu từng skill
+
+Mỗi skill là một **lệnh**: gõ lệnh, AI làm theo một cách làm cố định cho bước đó — đọc tài liệu bước trước, đề xuất bản nháp, hỏi chỗ thiếu, xin duyệt rồi mới ghi.
+
+**Hiểu sản phẩm**
+
+| Lệnh | Làm gì | Ra file gì |
+|---|---|---|
+| `/feature-discovery` | Đào sâu ý tưởng một module trước khi viết yêu cầu: ai dùng, vấn đề gì, đối thủ làm sao, quy tắc nào, điều gì chưa rõ. AI đề xuất trước, BA sửa qua nhiều vòng | Discovery Note của module |
+| `/product-scope` | Nhìn cả sản phẩm: có mấy module, mỗi module làm gì / không làm gì, các module nối nhau thế nào | Phạm vi sản phẩm |
+| `/feature-list` | Chia từng module thành chức năng có mã (F1.01…), xếp ưu tiên Must / Should / Could, ghi phụ thuộc, theo dõi chức năng nào đã có tài liệu gì | Feature List |
+
+**Yêu cầu cấp sản phẩm**
+
+| Lệnh | Làm gì | Ra file gì |
+|---|---|---|
+| `/srs` | Đặc tả yêu cầu chung cho cả sản phẩm: hệ thống phải làm gì (FR), chạy tốt cỡ nào (NFR), quy tắc, lỗi, câu thông báo. Viết xong hỏi muốn vẽ sơ đồ tổng nào | SRS |
+| `/diagram-context` | Sản phẩm ở giữa, xung quanh là người dùng và dịch vụ ngoài; mũi tên ghi trao đổi gì | Sơ đồ bối cảnh |
+| `/diagram-usecase` | Ai làm được việc gì với sản phẩm | Sơ đồ use case |
+| `/diagram-bpmn` | Quy trình nghiệp vụ chuẩn BPMN: làn theo vai trò, bước, chỗ rẽ nhánh; mở được bằng Camunda / Bizagi | Sơ đồ quy trình |
+| `/diagram-erd` | Sản phẩm lưu những nhóm thông tin nào, liên quan nhau ra sao (1 người dùng có nhiều giao dịch…) | Sơ đồ dữ liệu |
+
+**Màn hình**
+
+| Lệnh | Làm gì | Ra file gì |
+|---|---|---|
+| `/diagram-userflow` | Các màn hình của một module và cách chuyển giữa chúng, kể cả khi lỗi; chia sẵn từng flow để vẽ wireframe | User flow |
+| `/wireframe` | Vẽ khung từng màn hình — **đang tạm dừng**, gọi chỉ báo chưa làm | Wireframe |
+
+**Yêu cầu chi tiết từng module**
+
+| Lệnh | Làm gì | Ra file gì |
+|---|---|---|
+| `/user-story` | Yêu cầu theo góc nhìn người dùng: "Là người dùng, tôi muốn… để…", kèm tiêu chí chấp nhận Given / When / Then — điều kiện để coi là làm đúng | User story |
+| `/frd` | Đặc tả từng chức năng thật chi tiết: bấm gì, app làm gì từng bước, lỗi ở bước nào rẽ đi đâu, trường dữ liệu, câu thông báo. Viết xong hỏi muốn vẽ sơ đồ luồng nào | FRD |
+| `/diagram-activity` | Luồng một chức năng có rẽ nhánh (1–2 vai trò) | Sơ đồ luồng |
+| `/diagram-swimlane` | Luồng chia làn khi có từ 3 bên tham gia (người dùng, app, dịch vụ ngoài, lịch tự động) | Sơ đồ luồng |
+| `/diagram-sequence` | Trao đổi theo thời gian giữa app và dịch vụ ngoài: gửi gì, chờ bao lâu, hết giờ / lỗi thì sao | Sơ đồ luồng |
+| `/diagram-state` | Các trạng thái của một đối tượng và chuyển nào được / bị cấm (vd lần định kỳ: Chờ xác nhận → Đã ghi / Bỏ qua / Đã huỷ) | Sơ đồ trạng thái |
+
+**Kiểm thử**
+
+| Lệnh | Làm gì | Ra file gì |
+|---|---|---|
+| `/test-cases` | Biến FRD + user story thành kịch bản kiểm thử cho QA: làm gì, dữ liệu nào, thấy gì thì đạt; phủ luồng chính, lỗi, giá trị biên, trạng thái. Chỗ thiếu căn cứ ghi "Cần BA cấp", không tự bịa | Test case + trang HTML để review |
+
+**Chạy ngầm, không phải lệnh**
+
+- **Change Request** — tài liệu đã `approved` không sửa thẳng; phải lập CR ghi đổi gì, vì sao, ảnh hưởng tới đâu. Máy tự chặn nếu sửa khi chưa có CR.
+- **Lịch sử tài liệu** — mỗi lần AI tạo / sửa tài liệu, máy tự ghi 1 dòng vào `docs/_shared/history.md`.
+- **Song ngữ** — mọi tài liệu luôn có bản Việt + Anh, ghi cùng lúc.
+- **Phiên bản** — chốt một bộ tài liệu thì ghi mốc vào `CHANGELOG.md` và gắn git tag `docs-vX.Y.Z` để giữ đúng bản đã chốt.
+
+Tóm lại: hiểu sản phẩm → SRS → màn hình → user story / FRD → test case. Mỗi lệnh đọc kết quả bước trước; các mã (FR, BR, MSG, US, TC…) giữ nguyên xuyên suốt để lần ngược từ test case về yêu cầu gốc.
+
 ## 2. Cấu trúc thư mục
 
 ### 2.1 Tổng quát

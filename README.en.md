@@ -83,6 +83,61 @@ Each step is a skill; each skill reads the outputs of earlier steps as its sourc
 - `{feature}` is each feature's folder; links in the table point to the Expense Tracking folder as an example.
 - **Skeleton**: inputs, outputs and identifier codes defined; core content in progress.
 
+### Each skill in plain words
+
+Each skill is a **command**: type it and the AI follows a fixed way of working for that step — read the previous step's documents, propose a draft, ask only about gaps, ask for approval before writing.
+
+**Understand the product**
+
+| Command | What it does | Output |
+|---|---|---|
+| `/feature-discovery` | Digs into a module's idea before writing requirements: who uses it, what problem, how competitors do it, which rules, what is still unclear. The AI proposes first, the BA corrects over several rounds | The module's Discovery Note |
+| `/product-scope` | Looks at the whole product: how many modules, what each does / does not do, how modules connect | Product scope |
+| `/feature-list` | Splits each module into coded functions (F1.01…), ranks them Must / Should / Could, records dependencies, tracks which documents each function has | Feature List |
+
+**Product-level requirements**
+
+| Command | What it does | Output |
+|---|---|---|
+| `/srs` | Requirements spec for the whole product: what the system must do (FR), how well (NFR), rules, errors, messages. When done, asks which product-level diagrams to draw | SRS |
+| `/diagram-context` | The product in the middle, users and external services around it; arrows say what is exchanged | Context diagram |
+| `/diagram-usecase` | Who can do what with the product | Use case diagram |
+| `/diagram-bpmn` | Business process in BPMN: lanes per role, steps, decision points; opens in Camunda / Bizagi | Process diagram |
+| `/diagram-erd` | Which groups of information the product stores and how they relate (one user has many transactions…) | Data diagram |
+
+**Screens**
+
+| Command | What it does | Output |
+|---|---|---|
+| `/diagram-userflow` | A module's screens and how users move between them, including on errors; pre-split into flows for wireframing | User flow |
+| `/wireframe` | Draws each screen's layout — **on hold**, calling it only says it is not ready | Wireframe |
+
+**Detailed requirements per module**
+
+| Command | What it does | Output |
+|---|---|---|
+| `/user-story` | Requirements from the user's view: "As a user, I want… so that…", with acceptance criteria Given / When / Then — the conditions for "done right" | User stories |
+| `/frd` | Specifies each function in detail: what the user taps, what the app does step by step, where each error branches, data fields, messages. When done, asks which flow diagrams to draw | FRD |
+| `/diagram-activity` | Flow of one function with branches (1–2 roles) | Flow diagram |
+| `/diagram-swimlane` | Flow split into lanes when 3 or more parties take part (user, app, external service, scheduler) | Flow diagram |
+| `/diagram-sequence` | Exchanges over time between the app and an external service: what is sent, how long to wait, what happens on timeout / error | Flow diagram |
+| `/diagram-state` | An object's states and which transitions are allowed / forbidden (e.g. a recurring occurrence: Awaiting confirmation → Recorded / Skipped / Cancelled) | State diagram |
+
+**Testing**
+
+| Command | What it does | Output |
+|---|---|---|
+| `/test-cases` | Turns the FRD + user stories into test scripts for QA: what to do, with which data, what counts as a pass; covers main flow, errors, boundary values, states. Gaps are marked "Need BA input", never invented | Test cases + a review HTML page |
+
+**Running in the background, not commands**
+
+- **Change Request** — `approved` documents are not edited directly; a CR records what changes, why and what it affects. Edits without a CR are blocked automatically.
+- **Document history** — each time the AI creates / edits a document, one line is logged to `docs/_shared/history.md` automatically.
+- **Bilingual** — every document always has a Vietnamese + English version, written together.
+- **Versions** — when a document set is finalised, a milestone goes into `CHANGELOG.md` with a git tag `docs-vX.Y.Z` that keeps the exact finalised version.
+
+In short: understand the product → SRS → screens → user stories / FRD → test cases. Each command reads the previous step's output; codes (FR, BR, MSG, US, TC…) stay the same throughout so a test case can be traced back to its original requirement.
+
 ## 2. Folder structure
 
 ### 2.1 Overview
