@@ -98,6 +98,8 @@ Not verified: which app shows a category suggestion while the user is entering a
  (6) See MSG-10 + 2 buttons: [Back to list] [Add another]
 ```
 
+> View as diagram: [expense-tracking-flows.en.html](../diagrams/expense-tracking-flows.en.html) — section 1 (F1.01)
+
 ### 5.2 View, filter, edit, delete transactions
 
 1. User opens the Transactions tab.
@@ -129,6 +131,8 @@ Not verified: which app shows a category suggestion while the user is entering a
   │                                                     └─ [Skip]   → not created
   │                     (no action → stays "Awaiting confirmation", never auto-cancelled — BR-14)
 ```
+
+> View as diagram: [expense-tracking-flows.en.html](../diagrams/expense-tracking-flows.en.html) — section 3 (F1.11)
 
 ### 5.4 Category management
 

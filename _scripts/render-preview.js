@@ -180,7 +180,14 @@ function inlineAscii(body, src) {
     const md = path.resolve(path.dirname(src), decodeURI(href)).replace(/\.html$/, '.md');
     if (!fs.existsSync(md)) return all;
     const blocks = [];
-    readRaw(md).replace(/^```(mermaid|plantuml|puml|bpmn)[ \t]*\n[\s\S]*?^```[ \t]*$/gm, function (b) { blocks.push(b); return b; });
+    let raw = readRaw(md);
+    const sec = linkLine.match(/(?:mục|section)\s+(\d+)/i);
+    if (sec) {
+      const m = raw.match(new RegExp('^## ' + sec[1] + '\\.[^\\n]*\\n[\\s\\S]*?(?=^## |(?![\\s\\S]))', 'm'));
+      if (!m) return all;
+      raw = m[0];
+    }
+    raw.replace(/^```(mermaid|plantuml|puml|bpmn)[ \t]*\n[\s\S]*?^```[ \t]*$/gm, function (b) { blocks.push(b); return b; });
     if (!blocks.length) return all;
     return blocks.join('\n\n') + '\n\n' + linkLine;
   });

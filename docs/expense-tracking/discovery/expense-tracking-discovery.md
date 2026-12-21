@@ -96,6 +96,8 @@ Chưa xác minh được: app nào hiện đề xuất danh mục ngay khi user 
  (6) Thấy MSG-10 + 2 nút: [Về danh sách] [Thêm khoản khác]
 ```
 
+> Xem dạng hình: [expense-tracking-flows.html](../diagrams/expense-tracking-flows.html) — mục 1 (F1.01)
+
 ### 5.2 Xem, lọc, sửa, xoá giao dịch
 
 1. User mở tab Giao dịch.
@@ -127,6 +129,8 @@ Chưa xác minh được: app nào hiện đề xuất danh mục ngay khi user 
   │                                                     └─ [Bỏ qua]   → không tạo
   │                     (không xử lý → giữ "Chờ xác nhận", không tự huỷ — BR-14)
 ```
+
+> Xem dạng hình: [expense-tracking-flows.html](../diagrams/expense-tracking-flows.html) — mục 3 (F1.11)
 
 ### 5.4 Quản lý danh mục
 
