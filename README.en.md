@@ -51,10 +51,10 @@ Detailed per-feature documents (Discovery Note, Wireframe, User Story, FRD, Test
  (per feature)                                         (per function)             │
        ┌──────────────────────────────────────────────────────────────────────────┘
        ▼
- CR ──► History / Versions
+ History / Versions
 ```
 
-`[overview diagrams]` = 4a context, 4b use case, 4i BPMN, 4g ERD — the product-level diagrams the SRS needs (IEEE 29148), run on their own or called by `/srs` (the BA picks which diagrams to draw). `4h` user flow is drawn after the SRS, before wireframes. `[flow diagrams]` = 4c–4f, drawn per function while writing the FRD. Chosen via [diagram-selection.md](.claude/rules/diagram-selection.md).
+`[overview diagrams]` = 4a use case, 4b BPMN, 4c ERD — the product-level diagrams the SRS needs (IEEE 29148), run on their own or called by `/srs` (the BA picks which diagrams to draw). `4g` user flow is drawn after the SRS, before wireframes. `[flow diagrams]` = 4d–4f, drawn per function while writing the FRD. Chosen via [diagram-selection.md](.claude/rules/diagram-selection.md).
 
 Each step is a skill; each skill reads the outputs of earlier steps as its source. `BR / MSG / Q / DEC / F / FR / SCR / US / TC` codes stay unchanged throughout for traceability.
 
@@ -63,21 +63,19 @@ Each step is a skill; each skill reads the outputs of earlier steps as its sourc
 | 1 | [/feature-discovery](.claude/skills/feature-discovery/SKILL.md) | `/feature-discovery <feature or idea>` | Digs into a module's idea before writing requirements: who uses it, what problem, how competitors do it, which rules, what is still unclear. The AI proposes first, the BA corrects over 6 rounds | Idea, project-profile, glossary | [{feature}/discovery/](docs/expense-tracking/discovery/) | Complete |
 | 2 | [/product-scope](.claude/skills/product-scope/SKILL.md) | `/product-scope` | Looks at the whole product: how many modules, what each does / does not do, how modules connect | Discovery Notes, project-profile | [_product/product-scope.md](docs/_product/product-scope.en.md) | Complete |
 | 3 | [/feature-list](.claude/skills/feature-list/SKILL.md) | `/feature-list` | Splits each module into coded functions (F1.01…), ranks them Must / Should / Could, records dependencies, tracks which documents each function has | Product Scope, MoSCoW in Discovery | [_product/feature-list.md](docs/_product/feature-list.en.md) | Complete |
-| 4a | [/diagram-context](.claude/skills/diagram-context/SKILL.md) | `/diagram-context` | The product in the middle, users and external services around it; arrows say what is exchanged, plus flows between modules | Product Scope, Feature List, Discovery flows | [_product/diagrams/](docs/_product/diagrams/) | Complete |
-| 4b | [/diagram-usecase](.claude/skills/diagram-usecase/SKILL.md) | `/diagram-usecase` | Who can do what with the product | Product Scope, Feature List, Discovery flows | [_product/diagrams/](docs/_product/diagrams/) | Complete |
-| 4c | [/diagram-activity](.claude/skills/diagram-activity/SKILL.md) | `/diagram-activity <feature>` | Flow of one function with branches (1–2 roles) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
-| 4d | [/diagram-swimlane](.claude/skills/diagram-swimlane/SKILL.md) | `/diagram-swimlane <feature>` | Flow split into lanes when 3 or more parties take part (user, app, external service, scheduler) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
+| 4a | [/diagram-usecase](.claude/skills/diagram-usecase/SKILL.md) | `/diagram-usecase` | Who can do what with the product | Product Scope, Feature List, Discovery flows | [_product/diagrams/](docs/_product/diagrams/) | Complete |
+| 4b | [/diagram-bpmn](.claude/skills/diagram-bpmn/SKILL.md) | `/diagram-bpmn` | Business process in BPMN 2.0: lanes per role, each external service its own pool linked by message flows, steps, decision points; downloadable .bpmn file opens in Camunda / Bizagi | Product Scope, project-profile, Discovery flows | [_product/diagrams/](docs/_product/diagrams/) | Complete |
+| 4c | [/diagram-erd](.claude/skills/diagram-erd/SKILL.md) | `/diagram-erd` | Which groups of information the product stores and how they relate (one user has many transactions…) — one shared diagram | SRS Data requirements section, all Discovery Notes, Product Scope | [_product/diagrams/](docs/_product/diagrams/) | Complete |
+| 4d | [/diagram-activity](.claude/skills/diagram-activity/SKILL.md) | `/diagram-activity <feature>` | Flow of one function with branches, UML notation (● start, ◉ end, diamonds for decision / merge); who does each step is in the table | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
 | 4e | [/diagram-sequence](.claude/skills/diagram-sequence/SKILL.md) | `/diagram-sequence <feature>` | Exchanges over time between the app and an external service: what is sent, how long to wait, what happens on timeout / error | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
 | 4f | [/diagram-state](.claude/skills/diagram-state/SKILL.md) | `/diagram-state <feature>` | An object's states and which transitions are allowed / forbidden (e.g. a recurring occurrence: Awaiting confirmation → Recorded / Skipped / Cancelled) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
-| 4g | [/diagram-erd](.claude/skills/diagram-erd/SKILL.md) | `/diagram-erd` | Which groups of information the product stores and how they relate (one user has many transactions…) — one shared diagram | SRS Data requirements section, all Discovery Notes, Product Scope | [_product/diagrams/](docs/_product/diagrams/) | Complete |
-| 4h | [/diagram-userflow](.claude/skills/diagram-userflow/SKILL.md) | `/diagram-userflow <feature>` | A module's screens and how users move between them, including on errors; pre-split into flows for wireframing | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
-| 4i | [/diagram-bpmn](.claude/skills/diagram-bpmn/SKILL.md) | `/diagram-bpmn` | Business process in BPMN: lanes per role, steps, decision points; downloadable .bpmn file opens in Camunda / Bizagi | Product Scope, project-profile, Discovery flows | [_product/diagrams/](docs/_product/diagrams/) | Complete |
+| 4g | [/diagram-userflow](.claude/skills/diagram-userflow/SKILL.md) | `/diagram-userflow <feature>` | A module's screens and how users move between them, including on errors; pre-split into flows for wireframing; start in green, end in red, numbered steps | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
 | 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs [module]` | Requirements spec for the whole product: what the system must do (FR), how well (NFR), rules, errors, messages. Asks first which module to detail; when done, asks which product-level diagrams to draw | Product Scope, Feature List, Discovery, diagrams, glossary | [_product/srs/](docs/_product/srs/) | Complete |
 | 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Draws each screen's layout following the user flow's flows — on hold | User flow, SRS | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Skeleton |
 | 7 | [/user-story](.claude/skills/user-story/SKILL.md) | `/user-story <feature>` | Requirements from the user's view: "As a user, I want… so that…", with acceptance criteria Given / When / Then — the conditions for "done right" | SRS, User flow, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Complete |
-| 8 | [/frd](.claude/skills/frd/SKILL.md) | `/frd <feature>` | Specifies each function in detail: what the user taps, what the app does step by step, where each error branches, data fields, messages; when done, asks which flow diagrams to draw (4c–4f) | SRS, User Story, User flow, ERD | [{feature}/frd/](docs/expense-tracking/frd/) | Complete |
+| 8 | [/frd](.claude/skills/frd/SKILL.md) | `/frd <feature>` | Specifies each function in detail: what the user taps, what the app does step by step, where each error branches, data fields, messages; when done, asks which flow diagrams to draw (4d–4f) | SRS, User Story, User flow, ERD | [{feature}/frd/](docs/expense-tracking/frd/) | Complete |
 | 9 | [/test-cases](.claude/skills/test-cases/SKILL.md) | `/test-cases <feature>` | Turns the FRD + user stories into test scripts for QA: what to do, with which data, what counts as a pass; covers main flow, errors, boundary values, states. Gaps are marked "Need BA input", never invented. Comes with a review HTML page | FRD, acceptance criteria, BR, MSG | [{feature}/test/testcases/](docs/expense-tracking/test/testcases/) | Complete |
-| 10 | [/preview](.claude/skills/preview/SKILL.md) | `/preview [feature]` | Gathers documents into one HTML page for easy reading: contents, each document's status, rendered diagrams (click to enlarge), FR / BR / MSG / US / TC codes clickable to jump to their definition. No feature → whole product (full SRS + every feature); with a feature → that feature only, with its part of the SRS. Run any time | Any existing `.md` documents | [_product/pfa-preview.html](docs/_product/pfa-preview.html) · [{feature}/{feature}-preview.html](docs/expense-tracking/expense-tracking-preview.html) | Complete |
+| 10 | [/preview](.claude/skills/preview/SKILL.md) | `/preview` · `/preview <feature>` | Gathers documents into one HTML page for easy reading: contents, each document's status, rendered diagrams (click to enlarge), FR / BR / MSG / US / TC codes clickable to jump to their definition. **`/preview`** (nothing after it) → **overall preview** of the whole product (full SRS + every feature); **`/preview <feature>`** (e.g. `/preview expense-tracking`; slug, module name or code F1–F4 all work) → **that feature only**, with its part of the SRS. Each run deletes that mode's old preview files and generates new ones. Run any time | Any existing `.md` documents | [_product/pfa-preview.html](docs/_product/pfa-preview.html) · [{feature}/{feature}-preview.html](docs/expense-tracking/expense-tracking-preview.html) | Complete |
 
 - Type the command in Claude Code (VS Code). The AI drafts each round, the BA replies "agree" or corrects it; the AI asks for approval before writing files, and every document is written in Vietnamese + English.
 - Click a skill name to read its full spec (`SKILL.md`): steps, rules, document template.
@@ -85,7 +83,6 @@ Each step is a skill; each skill reads the outputs of earlier steps as its sourc
 - **Skeleton**: inputs, outputs and identifier codes defined; core content in progress.
 
 **Running in the background, not commands:**
-- **Change Request** — `approved` documents are not edited directly; a CR records what changes, why and what it affects. Edits without a CR are blocked automatically.
 - **Document history** — each time the AI creates / edits a document, one line is logged to `docs/_shared/history.md` automatically.
 - **Versions** — when a document set is finalised, a milestone goes into `CHANGELOG.md` with a git tag `docs-vX.Y.Z` that keeps the exact finalised version.
 
@@ -110,17 +107,15 @@ Personal-Finance-Assistant/
 │   ├── working-agreement.md       ← how the AI works with the BA
 │   ├── bilingual-docs.md          ← bilingual rule
 │   ├── diagram-selection.md       ← which diagram → which skill
-│   ├── diagram-correctness.md     ← how to write + check diagrams
-│   └── change-request.md          ← changing approved documents via CR
+│   └── diagram-correctness.md     ← how to write + check diagrams
 ├── hooks/
-│   ├── doc-history.js             ← auto-logs document history
-│   └── approved-guard.js          ← blocks edits to approved documents without a CR
+│   └── doc-history.js             ← auto-logs document history
 └── skills/                        ← one folder per skill
     ├── feature-discovery/         ← SKILL.md + discovery-note.md (document template)
     ├── product-scope/             ← SKILL.md + product-scope-template.md
     ├── feature-list/              ← SKILL.md + feature-list-template.md
-    ├── context-diagram/ usecase-diagram/ activity/ activity-swimlane/
-    │   sequence/ state/ erd/ user-flow/ bpmn/ ← SKILL.md (one skill per diagram type)
+    ├── diagram-usecase/ diagram-bpmn/ diagram-erd/ diagram-activity/
+    │   diagram-sequence/ diagram-state/ diagram-userflow/ ← SKILL.md (one skill per diagram type)
     ├── srs/                       ← SKILL.md + srs-template.md
     ├── user-story/                ← SKILL.md + userstory-template.md
     ├── frd/                       ← SKILL.md + frd-template.md
@@ -137,7 +132,6 @@ Personal-Finance-Assistant/
 | [bilingual-docs.md](.claude/rules/bilingual-docs.md) | Every document in Vietnamese + English, same structure |
 | [diagram-selection.md](.claude/rules/diagram-selection.md) · [diagram-correctness.md](.claude/rules/diagram-correctness.md) | Which diagram type and skill; how to write Mermaid / PlantUML without errors, 4-level checks |
 | [doc-history.js](.claude/hooks/doc-history.js) | Each AI create/edit of a document in `docs/` → automatically logs 1 row in the history (both languages) |
-| [change-request.md](.claude/rules/change-request.md) · [approved-guard.js](.claude/hooks/approved-guard.js) | `approved` documents change only through a Change Request (`docs/cr/`); the hook blocks direct edits |
 | [skills/](.claude/skills/) | `SKILL.md` = the steps the AI follows; template file = shape of the output document |
 
 ### 2.3 `docs/` — BA documents
@@ -151,25 +145,23 @@ docs/
 │   ├── project-profile.md         ← context, users, competitors, open-question tracker
 │   ├── product-scope.md           ← modules, end-to-end flow
 │   ├── feature-list.md            ← function tree, F codes, documentation progress
-│   ├── diagrams/                  ← context + module flow, use case (.md + .html)
+│   ├── diagrams/                  ← usecase, bpmn, erd (.md + .html)
 │   └── srs/                       ← shared product SRS
 ├── {feature}/                     ← expense-tracking, ai-categorization, finance-analytics, ai-chatbot
 │   ├── discovery/                 ← {feature}-discovery.md
-│   ├── diagrams/                  ← flows, states, userflow (.md + .html)
+│   ├── diagrams/                  ← activity, sequence, state, userflow (.md + .html)
 │   ├── wireframes/
 │   ├── userstories/
 │   ├── frd/
 │   └── test/testcases/
-├── cr/                            ← Change Requests (CR-YYYYMMDD-NNN.md) + CR process
 └── meetings/                      ← meeting notes
 ```
 
 | Folder | Contains | Written by skill |
 |---|---|---|
 | [_shared/](docs/_shared/) | Shared glossary (read before running a skill) and document history | Glossary: updated when new terms appear; history: written by hook |
-| [_product/](docs/_product/) | Product-level documents covering all 4 modules: project-profile, product-scope, feature-list, diagrams, SRS | `/feature-discovery`, `/product-scope` (update project-profile), `/feature-list`, `/diagram-context`, `/diagram-usecase`, `/diagram-bpmn`, `/diagram-erd`, `/srs` |
-| `{feature}/` (e.g. [expense-tracking/](docs/expense-tracking/)) | Detailed documents for one feature, one subfolder per step | `/feature-discovery`, diagram skills (4c–4h), `/wireframe`, `/user-story`, `/frd`, `/test-cases` |
-| [cr/](docs/cr/) | Change requests after documents are baselined | Written by hand following [cr/README.en.md](docs/cr/README.en.md) |
+| [_product/](docs/_product/) | Product-level documents covering all 4 modules: project-profile, product-scope, feature-list, diagrams, SRS | `/feature-discovery`, `/product-scope` (update project-profile), `/feature-list`, `/diagram-usecase`, `/diagram-bpmn`, `/diagram-erd`, `/srs` |
+| `{feature}/` (e.g. [expense-tracking/](docs/expense-tracking/)) | Detailed documents for one feature, one subfolder per step | `/feature-discovery`, diagram skills (4d–4g), `/wireframe`, `/user-story`, `/frd`, `/test-cases` |
 | [meetings/](docs/meetings/) | Meeting notes | Written by hand |
 
 ### 2.4 Root files & `_scripts/`

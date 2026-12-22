@@ -2,7 +2,7 @@
 type: diagram-usecase
 feature: _product
 status: draft
-updated: 2026-12-20
+updated: 2026-12-22
 lang: en
 source: docs/_product/diagrams/pfa-usecase.md
 sources:
@@ -16,7 +16,9 @@ sources:
 
 > View as diagram: [pfa-usecase.en.html](pfa-usecase.en.html)
 
-Scope: the 20 Must / Should / Could functions in the Feature List, split into 4 sections by function group so each diagram stays readable (≤ 8 use cases per section). The 4 Won't functions (F1.13, F1.14, F1.15, F4.03) and Login (Q-01, not yet in any module) are not drawn. F4 reading F3's report results is shared data, not a user task — see [pfa-context.en.md](pfa-context.en.md) section 2. An ASCII summary sits at the start of section 3 of the [SRS](../srs/pfa-srs.en.md).
+Scope: the 20 Must / Should / Could functions in the Feature List, split into 4 sections by function group so each diagram stays readable (≤ 8 use cases per section). The 4 Won't functions (F1.13, F1.14, F1.15, F4.03) and Login (Q-01, not yet in any module) are not drawn. F4 reading F3's report results is shared data, not a user task — see the module flow in [product-scope.en.md](../product-scope.en.md) section 3. SRS section 3 links to this file.
+
+Notation (UML 2.5): stick figure = actor, outside the boundary; `<<system>>` = non-human actor; ellipse = use case; frame = product boundary; plain line without arrowhead = actor takes part in the use case; dashed «include» = always pulled in, «extend» = optional extension (arrow points to the base use case).
 
 | Actor | Kind | Description | In sections |
 |---|---|---|---|
@@ -35,7 +37,6 @@ Scope: the 20 Must / Should / Could functions in the Feature List, split into 4 
 @startuml
 left to right direction
 skinparam shadowing false
-skinparam actorStyle awesome
 skinparam ArrowColor #555555
 skinparam usecase {
   BackgroundColor #EEF2FF
@@ -84,7 +85,6 @@ UC0103 ..> UC0102 : <<extend>>
 @startuml
 left to right direction
 skinparam shadowing false
-skinparam actorStyle awesome
 skinparam ArrowColor #555555
 skinparam usecase {
   BackgroundColor #EEF2FF
@@ -104,7 +104,7 @@ rectangle "Personal Finance Assistant — Categories and AI suggestion" {
   usecase "F2.02 Learn from user\nchoices [assumption]" as UC0202
 }
 
-actor "AI service" as AI
+actor "AI service" as AI <<system>>
 
 U -- UC0107
 U -- UC0108
@@ -133,7 +133,6 @@ UC0107 ..> UC0202 : <<include>>
 @startuml
 left to right direction
 skinparam shadowing false
-skinparam actorStyle awesome
 skinparam ArrowColor #555555
 skinparam usecase {
   BackgroundColor #EEF2FF
@@ -144,7 +143,7 @@ skinparam rectangle {
 }
 
 actor "User" as U
-actor "System\n(scheduler)" as SYS
+actor "System\n(scheduler)" as SYS <<system>>
 
 rectangle "Personal Finance Assistant — Recurring transactions" {
   usecase "F1.10 Create / edit a recurring transaction" as UC0110
@@ -154,7 +153,7 @@ rectangle "Personal Finance Assistant — Recurring transactions" {
   usecase "F1.07 Choose a category" as UC0107
 }
 
-actor "Push notification\nservice" as PUSH
+actor "Push notification\nservice" as PUSH <<system>>
 
 U -- UC0110
 U -- UC0111
@@ -181,7 +180,6 @@ UC0112 ..> UC0110 : <<extend>>
 @startuml
 left to right direction
 skinparam shadowing false
-skinparam actorStyle awesome
 skinparam ArrowColor #555555
 skinparam usecase {
   BackgroundColor #EEF2FF
@@ -202,7 +200,7 @@ rectangle "Personal Finance Assistant — Reports and Chatbot" {
   usecase "F4.02 Ask about reports, trends" as UC0402
 }
 
-actor "AI service" as AI
+actor "AI service" as AI <<system>>
 
 U -- UC0301
 U -- UC0302

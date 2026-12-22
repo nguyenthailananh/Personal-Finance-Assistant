@@ -2,7 +2,7 @@
 type: discovery
 feature: expense-tracking
 status: draft
-updated: 2026-12-13
+updated: 2026-12-22
 sources:
   - docs/_product/project-profile.md
   - docs/_shared/glossary.md
@@ -65,40 +65,7 @@ Not verified: which app shows a category suggestion while the user is entering a
 6. User taps "Save" → system validates data (section 8) and connectivity (BR-06); if offline, shows MSG-05 and keeps the form.
 7. Valid → save the transaction with its category source (BR-04) → MSG-10 + [Back to list] [Add another].
 
-```
- USER                                   SYSTEM
- ────                                   ──────
- (1) Tap "+"
-        │
-        ▼
- (2) Enter: Income/Expense, amount ───► Amount valid? ──No──► Show error, keep form
-     date (default today),                       │Yes
-     note, photo (optional)                      ▼
-        │
-        ▼
- (3) Open Category field
-        │
-        ├── Field empty? ──Yes──────────► Call AI CATEGORIZATION
-        │                                 ┌─ Result within 3 s? ─┐
-        │                                 │Yes                   │No
-        │                                 ▼                      ▼
-        │                        Show 1 suggestion at     Show list only
-        │                        top of the list           + MSG-21
-        │                                 │                      │
-        ▼                                 └──────────┬───────────┘
- (4) Choose: keep AI suggestion / pick existing / create new category
-        │
-        ▼
- (5) Tap "Save" ──────────────────────► Online? ──No──► MSG-05, keep form
-                                                │Yes
-                                                ▼
-                                        Save transaction + category source (AI / user)
-                                                │
-                                                ▼
- (6) See MSG-10 + 2 buttons: [Back to list] [Add another]
-```
-
-> View as diagram: [expense-tracking-flows.en.html](../diagrams/expense-tracking-flows.en.html) — section 1 (F1.01)
+> Diagram: [expense-tracking-activity.en.html](../diagrams/expense-tracking-activity.en.html) — section 1
 
 ### 5.2 View, filter, edit, delete transactions
 
@@ -117,22 +84,9 @@ Not verified: which app shows a category suggestion while the user is entering a
 3. Due date 29–31 in a month without that day → last day of the month (BR-12).
 4. Editing a recurring transaction → ask "This occurrence only / This and future occurrences" (BR-13).
 
-```
- SYSTEM (8:00 on due date)                             USER
-  ├─ Compute due date (29–31 missing → month end)
-  │        ┌──────────────────┐
-  │        │ Automatic mode?  │
-  │        └──────────────────┘
-  │          │ Yes            │ No
-  │          ▼                ▼
-  │   Record transaction  Add to "Awaiting confirmation"
-  │   Push MSG-23 ───►  Push MSG-22 ────────────────► Open notification
-  │                                                     ├─ [Record] → create transaction (due date)
-  │                                                     └─ [Skip]   → not created
-  │                     (no action → stays "Awaiting confirmation", never auto-cancelled — BR-14)
-```
+> Diagram: [expense-tracking-activity.en.html](../diagrams/expense-tracking-activity.en.html) — section 2
 
-> View as diagram: [expense-tracking-flows.en.html](../diagrams/expense-tracking-flows.en.html) — section 3 (F1.11)
+> Diagram: [expense-tracking-activity.en.html](../diagrams/expense-tracking-activity.en.html) — section 3
 
 ### 5.4 Category management
 

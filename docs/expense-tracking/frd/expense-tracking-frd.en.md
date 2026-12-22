@@ -1,8 +1,8 @@
 ---
 type: frd
 feature: expense-tracking
-status: approved
-updated: 2026-12-21
+status: draft
+updated: 2026-12-22
 lang: en
 source: expense-tracking-frd.md
 sources:
@@ -26,7 +26,7 @@ sources:
 
 | F | Function | Actor | Trigger | FR | US | SCR | Diagram |
 |---|---|---|---|---|---|---|---|
-| F1.01 | Add a transaction | User | Tap "+" | FR-01 → FR-08 | US-01 | SCR-01, SCR-02 | [Activity](../diagrams/expense-tracking-flows.en.md#1-f101-add-a-transaction) |
+| F1.01 | Add a transaction | User | Tap "+" | FR-01 → FR-08 | US-01 | SCR-01, SCR-02 | [Activity](../diagrams/expense-tracking-activity.en.md#1-f101-add-a-transaction) |
 | F1.02 | View the transaction list | User | Open the Transactions tab | FR-09 | US-04 | SCR-01 | — |
 | F1.03 | Filter, search transactions | User | Tap the filter button / type in the search box | FR-10, FR-11 | US-05, US-06 | SCR-01, SCR-05 | — |
 | F1.04 | Edit a transaction | User | Tap a transaction | FR-12 | US-07, US-04 | SCR-01, SCR-02, SCR-03 | — |
@@ -35,9 +35,9 @@ sources:
 | F1.07 | Choose a category | User | Open the category field | FR-15, FR-16, FR-17 | US-02 | SCR-02, SCR-03, SCR-08 | — |
 | F1.08 | Custom categories | User | Create / edit / delete on SCR-06, quick create on SCR-03 | FR-18, FR-19, FR-20 | US-09, US-10 | SCR-03, SCR-04, SCR-06 | — |
 | F1.09 | Default categories | App, User | Account created / open a default category on SCR-06 | FR-21, FR-22 | US-02, US-11 | SCR-04, SCR-06 | — |
-| F1.10 | Recurring transactions (create / edit / delete template) | User | Tap "Create new" / tap a template on SCR-07 | FR-23 → FR-27 | US-12, US-13, US-14 | SCR-07, SCR-08, SCR-03 | [State](../diagrams/expense-tracking-states.en.md#1-recurring-occurrence) |
-| F1.11 | Record / remind recurring transactions | System (scheduler), Push notification service, User | 8:00 on the due date | FR-25, FR-28 → FR-31 | US-15, US-16 | SCR-01, SCR-09, SCR-02 | [Swimlane](../diagrams/expense-tracking-flows.en.md#3-f111-record--remind-recurring-transactions) · [State](../diagrams/expense-tracking-states.en.md#1-recurring-occurrence) |
-| F2.01 | Category suggestion *(AI Categorization module)* | User, App, AI service | Open an empty category field | FR-33, FR-34 | US-17 | SCR-03 | [Sequence](../diagrams/expense-tracking-flows.en.md#2-f201-category-suggestion) |
+| F1.10 | Recurring transactions (create / edit / delete template) | User | Tap "Create new" / tap a template on SCR-07 | FR-23 → FR-27 | US-12, US-13, US-14 | SCR-07, SCR-08, SCR-03 | [State](../diagrams/expense-tracking-state.en.md#1-recurring-occurrence) |
+| F1.11 | Record / remind recurring transactions | System (scheduler), Push notification service, User | 8:00 on the due date | FR-25, FR-28 → FR-31 | US-15, US-16 | SCR-01, SCR-09, SCR-02 | [Activity](../diagrams/expense-tracking-activity.en.md#2-f111-record--remind-recurring-transactions-at-800) · [Activity](../diagrams/expense-tracking-activity.en.md#3-f111-handle-an-awaiting-occurrence) · [State](../diagrams/expense-tracking-state.en.md#1-recurring-occurrence) |
+| F2.01 | Category suggestion *(AI Categorization module)* | User, App, AI service | Open an empty category field | FR-33, FR-34 | US-17 | SCR-03 | [Sequence](../diagrams/expense-tracking-sequence.en.md#1-f201-category-suggestion) |
 
 ## 3. Function specifications
 
@@ -99,7 +99,7 @@ sources:
 
 **Rules:** BR-02 — category mandatory, same type · BR-04 — record the category source · BR-05 — date not in the future · BR-06 — network required to save · BR-07 — multiple Save taps create only 1 · BR-08 — switching type clears the category · BR-17 — 200 transactions / day
 
-**Diagram:** [Activity — F1.01 Add a transaction](../diagrams/expense-tracking-flows.en.md#1-f101-add-a-transaction) ([HTML](../diagrams/expense-tracking-flows.en.html))
+> Diagram: [expense-tracking-activity.en.html](../diagrams/expense-tracking-activity.en.html) — section 1
 
 **Traceability**
 
@@ -556,7 +556,7 @@ The cycle is only **every 1** day / week / month / year; there is no end date �
 
 **Rules:** BR-06 · BR-10 — cycle, mode · BR-12 — days 29–31 · BR-13 — edit this occurrence only / following, never recorded occurrences · BR-17 — 20 templates · BR-18 — deleting a template keeps recorded transactions, cancels the pending occurrence
 
-**Diagram:** [State — Recurring occurrence](../diagrams/expense-tracking-states.en.md#1-recurring-occurrence) ([HTML](../diagrams/expense-tracking-states.en.html))
+> Diagram: [expense-tracking-state.en.html](../diagrams/expense-tracking-state.en.html) — section 1
 
 **Traceability**
 
@@ -634,7 +634,11 @@ The cycle is only **every 1** day / week / month / year; there is no end date �
 
 **Rules:** BR-06 · BR-11 — 8:00 via push notification · BR-12 · BR-14 — pending occurrences never auto-cancel, late recording still uses the due date · BR-17 — recurring-recorded transactions don't count toward the 200 limit · BR-18
 
-**Diagram:** [Swimlane — F1.11 Record / remind recurring transactions](../diagrams/expense-tracking-flows.en.md#3-f111-record--remind-recurring-transactions) · [State — Recurring occurrence](../diagrams/expense-tracking-states.en.md#1-recurring-occurrence) ([HTML](../diagrams/expense-tracking-flows.en.html))
+> Diagram: [expense-tracking-activity.en.html](../diagrams/expense-tracking-activity.en.html) — section 2
+
+> Diagram: [expense-tracking-activity.en.html](../diagrams/expense-tracking-activity.en.html) — section 3
+
+> Diagram: [expense-tracking-state.en.html](../diagrams/expense-tracking-state.en.html) — section 1
 
 **Traceability**
 
@@ -689,7 +693,7 @@ The cycle is only **every 1** day / week / month / year; there is no end date �
 
 **Rules:** BR-03 — suggest when the field is empty, 1 suggestion, wait at most 3 seconds · BR-04 — category source
 
-**Diagram:** [Sequence — F2.01 Category suggestion](../diagrams/expense-tracking-flows.en.md#2-f201-category-suggestion) ([HTML](../diagrams/expense-tracking-flows.en.html))
+> Diagram: [expense-tracking-sequence.en.html](../diagrams/expense-tracking-sequence.en.html) — section 1
 
 **Traceability**
 

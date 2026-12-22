@@ -2,7 +2,7 @@
 type: diagram-usecase
 feature: _product
 status: draft
-updated: 2026-12-20
+updated: 2026-12-22
 sources:
   - docs/_product/feature-list.md
   - docs/_product/product-scope.md
@@ -14,7 +14,9 @@ sources:
 
 > Xem dạng hình: [pfa-usecase.html](pfa-usecase.html)
 
-Phạm vi: 20 chức năng Must / Should / Could trong Feature List, chia 4 mục theo nhóm chức năng để hình dễ đọc (mỗi mục ≤ 8 use case). Không vẽ 4 chức năng mức Won't (F1.13, F1.14, F1.15, F4.03) và Đăng nhập (Q-01, chưa thuộc module nào). F4 đọc kết quả báo cáo của F3 là dữ liệu dùng chung, không phải việc của người dùng — xem [pfa-context.md](pfa-context.md) mục 2. Bản ASCII tóm tắt đặt ở đầu mục 3 của [SRS](../srs/pfa-srs.md).
+Phạm vi: 20 chức năng Must / Should / Could trong Feature List, chia 4 mục theo nhóm chức năng để hình dễ đọc (mỗi mục ≤ 8 use case). Không vẽ 4 chức năng mức Won't (F1.13, F1.14, F1.15, F4.03) và Đăng nhập (Q-01, chưa thuộc module nào). F4 đọc kết quả báo cáo của F3 là dữ liệu dùng chung, không phải việc của người dùng — xem luồng module ở [product-scope.md](../product-scope.md) mục 3. SRS mục 3 trỏ tới file này.
+
+Ký hiệu (UML 2.5): hình người que = vai trò (actor), nằm ngoài khung; `<<system>>` = vai trò không phải người; hình elip = use case; khung = ranh giới sản phẩm; đường thẳng không mũi tên = vai trò tham gia use case; nét đứt «include» = luôn kéo theo, «extend» = tuỳ chọn mở rộng (mũi tên chỉ về use case gốc).
 
 | Vai trò | Loại | Mô tả | Có ở mục |
 |---|---|---|---|
@@ -33,7 +35,6 @@ Phạm vi: 20 chức năng Must / Should / Could trong Feature List, chia 4 mụ
 @startuml
 left to right direction
 skinparam shadowing false
-skinparam actorStyle awesome
 skinparam ArrowColor #555555
 skinparam usecase {
   BackgroundColor #EEF2FF
@@ -82,7 +83,6 @@ UC0103 ..> UC0102 : <<extend>>
 @startuml
 left to right direction
 skinparam shadowing false
-skinparam actorStyle awesome
 skinparam ArrowColor #555555
 skinparam usecase {
   BackgroundColor #EEF2FF
@@ -102,7 +102,7 @@ rectangle "Personal Finance Assistant — Danh mục và AI đề xuất" {
   usecase "F2.02 Học từ lựa chọn\ncủa người dùng [giả định]" as UC0202
 }
 
-actor "Dịch vụ AI" as AI
+actor "Dịch vụ AI" as AI <<system>>
 
 U -- UC0107
 U -- UC0108
@@ -131,7 +131,6 @@ UC0107 ..> UC0202 : <<include>>
 @startuml
 left to right direction
 skinparam shadowing false
-skinparam actorStyle awesome
 skinparam ArrowColor #555555
 skinparam usecase {
   BackgroundColor #EEF2FF
@@ -142,7 +141,7 @@ skinparam rectangle {
 }
 
 actor "Người dùng" as U
-actor "Hệ thống\n(lịch tự động)" as SYS
+actor "Hệ thống\n(lịch tự động)" as SYS <<system>>
 
 rectangle "Personal Finance Assistant — Giao dịch định kỳ" {
   usecase "F1.10 Tạo / sửa giao dịch định kỳ" as UC0110
@@ -152,7 +151,7 @@ rectangle "Personal Finance Assistant — Giao dịch định kỳ" {
   usecase "F1.07 Chọn danh mục" as UC0107
 }
 
-actor "Dịch vụ\nthông báo đẩy" as PUSH
+actor "Dịch vụ\nthông báo đẩy" as PUSH <<system>>
 
 U -- UC0110
 U -- UC0111
@@ -179,7 +178,6 @@ UC0112 ..> UC0110 : <<extend>>
 @startuml
 left to right direction
 skinparam shadowing false
-skinparam actorStyle awesome
 skinparam ArrowColor #555555
 skinparam usecase {
   BackgroundColor #EEF2FF
@@ -200,7 +198,7 @@ rectangle "Personal Finance Assistant — Báo cáo và Chatbot" {
   usecase "F4.02 Hỏi về báo cáo, xu hướng" as UC0402
 }
 
-actor "Dịch vụ AI" as AI
+actor "Dịch vụ AI" as AI <<system>>
 
 U -- UC0301
 U -- UC0302

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Personal Finance Assistant — Overall business processes</title>
+<title>Personal Finance Assistant — BPMN</title>
 <style>
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}
 header{background:#fff;border-bottom:1px solid #d0d7de;padding:16px 32px}
@@ -25,13 +25,19 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bpmn-js@17.11.1/dist/assets/bpmn-font/css/bpmn-embedded.css">
 </head>
 <body>
-<header><h1>Personal Finance Assistant — Overall business processes</h1><div class="meta"><span>Source: <a href="pfa-process.en.md">pfa-process.en.md</a></span><span>Status: draft</span><span>Updated: 2026-12-20</span><span><a href="pfa-process.html">Tiếng Việt</a></span></div></header>
+<header><h1>Personal Finance Assistant — BPMN</h1><div class="meta"><span>Source: <a href="pfa-bpmn.en.md">pfa-bpmn.en.md</a></span><span>Status: draft</span><span>Updated: 2026-12-22</span><span><a href="pfa-bpmn.html">Tiếng Việt</a></span></div></header>
 <main>
 <section>
 <h2>1. Record a transaction with AI suggestion</h2>
-<div class="bpmn-c" data-i="0" style="height:540px"></div><textarea class="bpmn-xml" data-i="0" hidden>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+<div class="bpmn-c" data-i="0" style="height:530px"></div><textarea class="bpmn-xml" data-i="0" hidden>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;bpmn:definitions xmlns:bpmn=&quot;http://www.omg.org/spec/BPMN/20100524/MODEL&quot; xmlns:bpmndi=&quot;http://www.omg.org/spec/BPMN/20100524/DI&quot; xmlns:dc=&quot;http://www.omg.org/spec/DD/20100524/DC&quot; xmlns:di=&quot;http://www.omg.org/spec/DD/20100524/DI&quot; id=&quot;Definitions_1&quot; targetNamespace=&quot;http://bpmn.io/schema/bpmn&quot;&gt;
-  &lt;bpmn:collaboration id=&quot;Collaboration_1&quot;&gt;&lt;bpmn:participant id=&quot;Participant_1&quot; name=&quot;Personal Finance Assistant&quot; processRef=&quot;Process_1&quot; /&gt;&lt;/bpmn:collaboration&gt;
+  &lt;bpmn:collaboration id=&quot;Collaboration_1&quot;&gt;
+    &lt;bpmn:participant id=&quot;Participant_1&quot; name=&quot;Personal Finance Assistant&quot; processRef=&quot;Process_1&quot; /&gt;
+    &lt;bpmn:participant id=&quot;Participant_AI&quot; name=&quot;AI service&quot; /&gt;
+    &lt;bpmn:messageFlow id=&quot;Msg_1&quot; name=&quot;Type, amount, note&quot; sourceRef=&quot;T3&quot; targetRef=&quot;Participant_AI&quot; /&gt;
+    &lt;bpmn:messageFlow id=&quot;Msg_2&quot; name=&quot;1 category&quot; sourceRef=&quot;Participant_AI&quot; targetRef=&quot;M1&quot; /&gt;
+    &lt;bpmn:messageFlow id=&quot;Msg_3&quot; name=&quot;Category source&quot; sourceRef=&quot;T9&quot; targetRef=&quot;Participant_AI&quot; /&gt;
+  &lt;/bpmn:collaboration&gt;
   &lt;bpmn:process id=&quot;Process_1&quot; isExecutable=&quot;false&quot;&gt;
     &lt;bpmn:laneSet id=&quot;LaneSet_1&quot;&gt;
       &lt;bpmn:lane id=&quot;Lane_U&quot; name=&quot;User&quot;&gt;
@@ -44,6 +50,8 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
         &lt;bpmn:flowNodeRef&gt;G1&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;T3&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;G2&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;M1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;M2&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;T5&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;T6&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;G3&lt;/bpmn:flowNodeRef&gt;
@@ -52,9 +60,6 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
         &lt;bpmn:flowNodeRef&gt;T8&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;P1&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;E1&lt;/bpmn:flowNodeRef&gt;
-      &lt;/bpmn:lane&gt;
-      &lt;bpmn:lane id=&quot;Lane_AI&quot; name=&quot;AI service&quot;&gt;
-        &lt;bpmn:flowNodeRef&gt;T4&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;T9&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;E2&lt;/bpmn:flowNodeRef&gt;
       &lt;/bpmn:lane&gt;
@@ -75,96 +80,104 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
       &lt;bpmn:outgoing&gt;Flow_4&lt;/bpmn:outgoing&gt;
       &lt;bpmn:outgoing&gt;Flow_5&lt;/bpmn:outgoing&gt;
     &lt;/bpmn:exclusiveGateway&gt;
-    &lt;bpmn:serviceTask id=&quot;T3&quot; name=&quot;Send type, amount, note&quot;&gt;
+    &lt;bpmn:sendTask id=&quot;T3&quot; name=&quot;Send type, amount, note&quot;&gt;
       &lt;bpmn:incoming&gt;Flow_4&lt;/bpmn:incoming&gt;
       &lt;bpmn:outgoing&gt;Flow_6&lt;/bpmn:outgoing&gt;
-    &lt;/bpmn:serviceTask&gt;
-    &lt;bpmn:serviceTask id=&quot;T4&quot; name=&quot;Suggest 1 category (F2.01)&quot;&gt;
+    &lt;/bpmn:sendTask&gt;
+    &lt;bpmn:eventBasedGateway id=&quot;G2&quot; name=&quot;Wait for suggestion&quot;&gt;
       &lt;bpmn:incoming&gt;Flow_6&lt;/bpmn:incoming&gt;
       &lt;bpmn:outgoing&gt;Flow_7&lt;/bpmn:outgoing&gt;
-    &lt;/bpmn:serviceTask&gt;
-    &lt;bpmn:exclusiveGateway id=&quot;G2&quot; name=&quot;Answer within 3 seconds?&quot;&gt;
-      &lt;bpmn:incoming&gt;Flow_7&lt;/bpmn:incoming&gt;
       &lt;bpmn:outgoing&gt;Flow_8&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:eventBasedGateway&gt;
+    &lt;bpmn:intermediateCatchEvent id=&quot;M1&quot; name=&quot;Receive 1 category (F2.01)&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_7&lt;/bpmn:incoming&gt;
       &lt;bpmn:outgoing&gt;Flow_9&lt;/bpmn:outgoing&gt;
-    &lt;/bpmn:exclusiveGateway&gt;
-    &lt;bpmn:serviceTask id=&quot;T5&quot; name=&quot;Show suggestion at top&quot;&gt;
+      &lt;bpmn:messageEventDefinition id=&quot;M1_def&quot; /&gt;
+    &lt;/bpmn:intermediateCatchEvent&gt;
+    &lt;bpmn:intermediateCatchEvent id=&quot;M2&quot; name=&quot;3 seconds elapsed&quot;&gt;
       &lt;bpmn:incoming&gt;Flow_8&lt;/bpmn:incoming&gt;
       &lt;bpmn:outgoing&gt;Flow_10&lt;/bpmn:outgoing&gt;
-    &lt;/bpmn:serviceTask&gt;
-    &lt;bpmn:serviceTask id=&quot;T6&quot; name=&quot;Show list with MSG-21&quot;&gt;
+      &lt;bpmn:timerEventDefinition id=&quot;M2_def&quot; /&gt;
+    &lt;/bpmn:intermediateCatchEvent&gt;
+    &lt;bpmn:serviceTask id=&quot;T5&quot; name=&quot;Show suggestion at top&quot;&gt;
       &lt;bpmn:incoming&gt;Flow_9&lt;/bpmn:incoming&gt;
       &lt;bpmn:outgoing&gt;Flow_11&lt;/bpmn:outgoing&gt;
     &lt;/bpmn:serviceTask&gt;
+    &lt;bpmn:serviceTask id=&quot;T6&quot; name=&quot;Show list with MSG-21&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_10&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_12&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:serviceTask&gt;
     &lt;bpmn:exclusiveGateway id=&quot;G3&quot;&gt;
       &lt;bpmn:incoming&gt;Flow_5&lt;/bpmn:incoming&gt;
-      &lt;bpmn:incoming&gt;Flow_10&lt;/bpmn:incoming&gt;
       &lt;bpmn:incoming&gt;Flow_11&lt;/bpmn:incoming&gt;
-      &lt;bpmn:outgoing&gt;Flow_12&lt;/bpmn:outgoing&gt;
-    &lt;/bpmn:exclusiveGateway&gt;
-    &lt;bpmn:userTask id=&quot;T7&quot; name=&quot;Pick category, tap Save&quot;&gt;
       &lt;bpmn:incoming&gt;Flow_12&lt;/bpmn:incoming&gt;
       &lt;bpmn:outgoing&gt;Flow_13&lt;/bpmn:outgoing&gt;
-    &lt;/bpmn:userTask&gt;
-    &lt;bpmn:exclusiveGateway id=&quot;G4&quot; name=&quot;Online?&quot;&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:userTask id=&quot;T7&quot; name=&quot;Pick category, tap Save&quot;&gt;
       &lt;bpmn:incoming&gt;Flow_13&lt;/bpmn:incoming&gt;
       &lt;bpmn:outgoing&gt;Flow_14&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:userTask&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;G4&quot; name=&quot;Online?&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_14&lt;/bpmn:incoming&gt;
       &lt;bpmn:outgoing&gt;Flow_15&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;Flow_16&lt;/bpmn:outgoing&gt;
     &lt;/bpmn:exclusiveGateway&gt;
-    &lt;bpmn:endEvent id=&quot;E3&quot; name=&quot;Not saved, show MSG-05&quot;&gt;
-      &lt;bpmn:incoming&gt;Flow_15&lt;/bpmn:incoming&gt;
+    &lt;bpmn:endEvent id=&quot;E3&quot; name=&quot;Not saved (MSG-05)&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_16&lt;/bpmn:incoming&gt;
     &lt;/bpmn:endEvent&gt;
     &lt;bpmn:serviceTask id=&quot;T8&quot; name=&quot;Save transaction and source&quot;&gt;
-      &lt;bpmn:incoming&gt;Flow_14&lt;/bpmn:incoming&gt;
-      &lt;bpmn:outgoing&gt;Flow_16&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:incoming&gt;Flow_15&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_17&lt;/bpmn:outgoing&gt;
     &lt;/bpmn:serviceTask&gt;
     &lt;bpmn:parallelGateway id=&quot;P1&quot;&gt;
-      &lt;bpmn:incoming&gt;Flow_16&lt;/bpmn:incoming&gt;
-      &lt;bpmn:outgoing&gt;Flow_17&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:incoming&gt;Flow_17&lt;/bpmn:incoming&gt;
       &lt;bpmn:outgoing&gt;Flow_18&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;Flow_19&lt;/bpmn:outgoing&gt;
     &lt;/bpmn:parallelGateway&gt;
     &lt;bpmn:endEvent id=&quot;E1&quot; name=&quot;Saved (MSG-10)&quot;&gt;
-      &lt;bpmn:incoming&gt;Flow_17&lt;/bpmn:incoming&gt;
-    &lt;/bpmn:endEvent&gt;
-    &lt;bpmn:serviceTask id=&quot;T9&quot; name=&quot;Learn from source [assumption]&quot;&gt;
       &lt;bpmn:incoming&gt;Flow_18&lt;/bpmn:incoming&gt;
-      &lt;bpmn:outgoing&gt;Flow_19&lt;/bpmn:outgoing&gt;
-    &lt;/bpmn:serviceTask&gt;
-    &lt;bpmn:endEvent id=&quot;E2&quot; name=&quot;Suggestion model updated&quot;&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:sendTask id=&quot;T9&quot; name=&quot;Send category source [assumption]&quot;&gt;
       &lt;bpmn:incoming&gt;Flow_19&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_20&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:sendTask&gt;
+    &lt;bpmn:endEvent id=&quot;E2&quot; name=&quot;Sent for AI learning&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_20&lt;/bpmn:incoming&gt;
     &lt;/bpmn:endEvent&gt;
     &lt;bpmn:sequenceFlow id=&quot;Flow_1&quot; sourceRef=&quot;S&quot; targetRef=&quot;T1&quot; /&gt;
     &lt;bpmn:sequenceFlow id=&quot;Flow_2&quot; sourceRef=&quot;T1&quot; targetRef=&quot;T2&quot; /&gt;
     &lt;bpmn:sequenceFlow id=&quot;Flow_3&quot; sourceRef=&quot;T2&quot; targetRef=&quot;G1&quot; /&gt;
     &lt;bpmn:sequenceFlow id=&quot;Flow_4&quot; name=&quot;Yes&quot; sourceRef=&quot;G1&quot; targetRef=&quot;T3&quot; /&gt;
     &lt;bpmn:sequenceFlow id=&quot;Flow_5&quot; name=&quot;No&quot; sourceRef=&quot;G1&quot; targetRef=&quot;G3&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_6&quot; sourceRef=&quot;T3&quot; targetRef=&quot;T4&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_7&quot; sourceRef=&quot;T4&quot; targetRef=&quot;G2&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_8&quot; name=&quot;Yes&quot; sourceRef=&quot;G2&quot; targetRef=&quot;T5&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_9&quot; name=&quot;No&quot; sourceRef=&quot;G2&quot; targetRef=&quot;T6&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_10&quot; sourceRef=&quot;T5&quot; targetRef=&quot;G3&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_11&quot; sourceRef=&quot;T6&quot; targetRef=&quot;G3&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_12&quot; sourceRef=&quot;G3&quot; targetRef=&quot;T7&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_13&quot; sourceRef=&quot;T7&quot; targetRef=&quot;G4&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_14&quot; name=&quot;Yes&quot; sourceRef=&quot;G4&quot; targetRef=&quot;T8&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_15&quot; name=&quot;No&quot; sourceRef=&quot;G4&quot; targetRef=&quot;E3&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_16&quot; sourceRef=&quot;T8&quot; targetRef=&quot;P1&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_17&quot; sourceRef=&quot;P1&quot; targetRef=&quot;E1&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_18&quot; sourceRef=&quot;P1&quot; targetRef=&quot;T9&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_19&quot; sourceRef=&quot;T9&quot; targetRef=&quot;E2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_6&quot; sourceRef=&quot;T3&quot; targetRef=&quot;G2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_7&quot; sourceRef=&quot;G2&quot; targetRef=&quot;M1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_8&quot; sourceRef=&quot;G2&quot; targetRef=&quot;M2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_9&quot; sourceRef=&quot;M1&quot; targetRef=&quot;T5&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_10&quot; sourceRef=&quot;M2&quot; targetRef=&quot;T6&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_11&quot; sourceRef=&quot;T5&quot; targetRef=&quot;G3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_12&quot; sourceRef=&quot;T6&quot; targetRef=&quot;G3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_13&quot; sourceRef=&quot;G3&quot; targetRef=&quot;T7&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_14&quot; sourceRef=&quot;T7&quot; targetRef=&quot;G4&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_15&quot; name=&quot;Yes&quot; sourceRef=&quot;G4&quot; targetRef=&quot;T8&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_16&quot; name=&quot;No&quot; sourceRef=&quot;G4&quot; targetRef=&quot;E3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_17&quot; sourceRef=&quot;T8&quot; targetRef=&quot;P1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_18&quot; sourceRef=&quot;P1&quot; targetRef=&quot;E1&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_19&quot; sourceRef=&quot;P1&quot; targetRef=&quot;T9&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_20&quot; sourceRef=&quot;T9&quot; targetRef=&quot;E2&quot; /&gt;
   &lt;/bpmn:process&gt;
   &lt;bpmndi:BPMNDiagram id=&quot;BPMNDiagram_1&quot;&gt;&lt;bpmndi:BPMNPlane id=&quot;BPMNPlane_1&quot; bpmnElement=&quot;Collaboration_1&quot;&gt;
-    &lt;bpmndi:BPMNShape id=&quot;Participant_1_di&quot; bpmnElement=&quot;Participant_1&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;0&quot; y=&quot;0&quot; width=&quot;2380&quot; height=&quot;480&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Participant_1_di&quot; bpmnElement=&quot;Participant_1&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;0&quot; y=&quot;0&quot; width=&quot;2380&quot; height=&quot;360&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Participant_AI_di&quot; bpmnElement=&quot;Participant_AI&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;0&quot; y=&quot;410&quot; width=&quot;2380&quot; height=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;Lane_U_di&quot; bpmnElement=&quot;Lane_U&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;0&quot; width=&quot;2350&quot; height=&quot;120&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;Lane_A_di&quot; bpmnElement=&quot;Lane_A&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;120&quot; width=&quot;2350&quot; height=&quot;240&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;Lane_AI_di&quot; bpmnElement=&quot;Lane_AI&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;360&quot; width=&quot;2350&quot; height=&quot;120&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;S_di&quot; bpmnElement=&quot;S&quot;&gt;&lt;dc:Bounds x=&quot;147&quot; y=&quot;42&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;105&quot; y=&quot;82&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;T1_di&quot; bpmnElement=&quot;T1&quot;&gt;&lt;dc:Bounds x=&quot;260&quot; y=&quot;25&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;T2_di&quot; bpmnElement=&quot;T2&quot;&gt;&lt;dc:Bounds x=&quot;410&quot; y=&quot;25&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;G1_di&quot; bpmnElement=&quot;G1&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;590&quot; y=&quot;155&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;555&quot; y=&quot;123&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;T3_di&quot; bpmnElement=&quot;T3&quot;&gt;&lt;dc:Bounds x=&quot;710&quot; y=&quot;145&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;T4_di&quot; bpmnElement=&quot;T4&quot;&gt;&lt;dc:Bounds x=&quot;860&quot; y=&quot;385&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;G2_di&quot; bpmnElement=&quot;G2&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;1040&quot; y=&quot;155&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1005&quot; y=&quot;123&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;G2_di&quot; bpmnElement=&quot;G2&quot;&gt;&lt;dc:Bounds x=&quot;890&quot; y=&quot;155&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;855&quot; y=&quot;123&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;M1_di&quot; bpmnElement=&quot;M1&quot;&gt;&lt;dc:Bounds x=&quot;1047&quot; y=&quot;162&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1005&quot; y=&quot;130&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;M2_di&quot; bpmnElement=&quot;M2&quot;&gt;&lt;dc:Bounds x=&quot;1047&quot; y=&quot;282&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1005&quot; y=&quot;322&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;T5_di&quot; bpmnElement=&quot;T5&quot;&gt;&lt;dc:Bounds x=&quot;1160&quot; y=&quot;145&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;T6_di&quot; bpmnElement=&quot;T6&quot;&gt;&lt;dc:Bounds x=&quot;1160&quot; y=&quot;265&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;G3_di&quot; bpmnElement=&quot;G3&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;1340&quot; y=&quot;155&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
@@ -174,62 +187,68 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     &lt;bpmndi:BPMNShape id=&quot;T8_di&quot; bpmnElement=&quot;T8&quot;&gt;&lt;dc:Bounds x=&quot;1760&quot; y=&quot;265&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;P1_di&quot; bpmnElement=&quot;P1&quot;&gt;&lt;dc:Bounds x=&quot;1940&quot; y=&quot;155&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;E1_di&quot; bpmnElement=&quot;E1&quot;&gt;&lt;dc:Bounds x=&quot;2097&quot; y=&quot;162&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;2055&quot; y=&quot;202&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;T9_di&quot; bpmnElement=&quot;T9&quot;&gt;&lt;dc:Bounds x=&quot;2060&quot; y=&quot;385&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;E2_di&quot; bpmnElement=&quot;E2&quot;&gt;&lt;dc:Bounds x=&quot;2247&quot; y=&quot;402&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;2205&quot; y=&quot;442&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T9_di&quot; bpmnElement=&quot;T9&quot;&gt;&lt;dc:Bounds x=&quot;2060&quot; y=&quot;265&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;E2_di&quot; bpmnElement=&quot;E2&quot;&gt;&lt;dc:Bounds x=&quot;2247&quot; y=&quot;162&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;2205&quot; y=&quot;202&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNEdge id=&quot;Flow_1_di&quot; bpmnElement=&quot;Flow_1&quot;&gt;&lt;di:waypoint x=&quot;183&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;260&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
     &lt;bpmndi:BPMNEdge id=&quot;Flow_2_di&quot; bpmnElement=&quot;Flow_2&quot;&gt;&lt;di:waypoint x=&quot;370&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;410&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
     &lt;bpmndi:BPMNEdge id=&quot;Flow_3_di&quot; bpmnElement=&quot;Flow_3&quot;&gt;&lt;di:waypoint x=&quot;520&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;574&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;574&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;590&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
     &lt;bpmndi:BPMNEdge id=&quot;Flow_4_di&quot; bpmnElement=&quot;Flow_4&quot;&gt;&lt;di:waypoint x=&quot;640&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;710&quot; y=&quot;180&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;646&quot; y=&quot;162&quot; width=&quot;24&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
     &lt;bpmndi:BPMNEdge id=&quot;Flow_5_di&quot; bpmnElement=&quot;Flow_5&quot;&gt;&lt;di:waypoint x=&quot;615&quot; y=&quot;205&quot; /&gt;&lt;di:waypoint x=&quot;615&quot; y=&quot;230&quot; /&gt;&lt;di:waypoint x=&quot;1365&quot; y=&quot;230&quot; /&gt;&lt;di:waypoint x=&quot;1365&quot; y=&quot;205&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;621&quot; y=&quot;214&quot; width=&quot;24&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_6_di&quot; bpmnElement=&quot;Flow_6&quot;&gt;&lt;di:waypoint x=&quot;820&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;844&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;844&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;860&quot; y=&quot;420&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_7_di&quot; bpmnElement=&quot;Flow_7&quot;&gt;&lt;di:waypoint x=&quot;970&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;1024&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;1024&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1040&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_8_di&quot; bpmnElement=&quot;Flow_8&quot;&gt;&lt;di:waypoint x=&quot;1090&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1160&quot; y=&quot;180&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1096&quot; y=&quot;162&quot; width=&quot;24&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_9_di&quot; bpmnElement=&quot;Flow_9&quot;&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;205&quot; /&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1160&quot; y=&quot;300&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1130&quot; y=&quot;282&quot; width=&quot;24&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_10_di&quot; bpmnElement=&quot;Flow_10&quot;&gt;&lt;di:waypoint x=&quot;1270&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1340&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_11_di&quot; bpmnElement=&quot;Flow_11&quot;&gt;&lt;di:waypoint x=&quot;1270&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1324&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1324&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1340&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_12_di&quot; bpmnElement=&quot;Flow_12&quot;&gt;&lt;di:waypoint x=&quot;1365&quot; y=&quot;155&quot; /&gt;&lt;di:waypoint x=&quot;1365&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;1460&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_13_di&quot; bpmnElement=&quot;Flow_13&quot;&gt;&lt;di:waypoint x=&quot;1570&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;1624&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;1624&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1640&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_14_di&quot; bpmnElement=&quot;Flow_14&quot;&gt;&lt;di:waypoint x=&quot;1665&quot; y=&quot;205&quot; /&gt;&lt;di:waypoint x=&quot;1665&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1760&quot; y=&quot;300&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1730&quot; y=&quot;282&quot; width=&quot;24&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_15_di&quot; bpmnElement=&quot;Flow_15&quot;&gt;&lt;di:waypoint x=&quot;1690&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1797&quot; y=&quot;180&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1696&quot; y=&quot;162&quot; width=&quot;24&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_16_di&quot; bpmnElement=&quot;Flow_16&quot;&gt;&lt;di:waypoint x=&quot;1870&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1924&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1924&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1940&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_17_di&quot; bpmnElement=&quot;Flow_17&quot;&gt;&lt;di:waypoint x=&quot;1990&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;2097&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_18_di&quot; bpmnElement=&quot;Flow_18&quot;&gt;&lt;di:waypoint x=&quot;1965&quot; y=&quot;205&quot; /&gt;&lt;di:waypoint x=&quot;1965&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;2060&quot; y=&quot;420&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_19_di&quot; bpmnElement=&quot;Flow_19&quot;&gt;&lt;di:waypoint x=&quot;2170&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;2247&quot; y=&quot;420&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_6_di&quot; bpmnElement=&quot;Flow_6&quot;&gt;&lt;di:waypoint x=&quot;820&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;890&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_7_di&quot; bpmnElement=&quot;Flow_7&quot;&gt;&lt;di:waypoint x=&quot;940&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1047&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_8_di&quot; bpmnElement=&quot;Flow_8&quot;&gt;&lt;di:waypoint x=&quot;915&quot; y=&quot;205&quot; /&gt;&lt;di:waypoint x=&quot;915&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1047&quot; y=&quot;300&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_9_di&quot; bpmnElement=&quot;Flow_9&quot;&gt;&lt;di:waypoint x=&quot;1083&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1160&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_10_di&quot; bpmnElement=&quot;Flow_10&quot;&gt;&lt;di:waypoint x=&quot;1083&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1160&quot; y=&quot;300&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_11_di&quot; bpmnElement=&quot;Flow_11&quot;&gt;&lt;di:waypoint x=&quot;1270&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1340&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_12_di&quot; bpmnElement=&quot;Flow_12&quot;&gt;&lt;di:waypoint x=&quot;1270&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1324&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1324&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1340&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_13_di&quot; bpmnElement=&quot;Flow_13&quot;&gt;&lt;di:waypoint x=&quot;1365&quot; y=&quot;155&quot; /&gt;&lt;di:waypoint x=&quot;1365&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;1460&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_14_di&quot; bpmnElement=&quot;Flow_14&quot;&gt;&lt;di:waypoint x=&quot;1570&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;1624&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;1624&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1640&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_15_di&quot; bpmnElement=&quot;Flow_15&quot;&gt;&lt;di:waypoint x=&quot;1665&quot; y=&quot;205&quot; /&gt;&lt;di:waypoint x=&quot;1665&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1760&quot; y=&quot;300&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1730&quot; y=&quot;282&quot; width=&quot;24&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_16_di&quot; bpmnElement=&quot;Flow_16&quot;&gt;&lt;di:waypoint x=&quot;1690&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1797&quot; y=&quot;180&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1696&quot; y=&quot;162&quot; width=&quot;24&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_17_di&quot; bpmnElement=&quot;Flow_17&quot;&gt;&lt;di:waypoint x=&quot;1870&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1924&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1924&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1940&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_18_di&quot; bpmnElement=&quot;Flow_18&quot;&gt;&lt;di:waypoint x=&quot;1990&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;2097&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_19_di&quot; bpmnElement=&quot;Flow_19&quot;&gt;&lt;di:waypoint x=&quot;1965&quot; y=&quot;205&quot; /&gt;&lt;di:waypoint x=&quot;1965&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;2060&quot; y=&quot;300&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_20_di&quot; bpmnElement=&quot;Flow_20&quot;&gt;&lt;di:waypoint x=&quot;2170&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;2231&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;2231&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;2247&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Msg_1_di&quot; bpmnElement=&quot;Msg_1&quot;&gt;&lt;di:waypoint x=&quot;765&quot; y=&quot;215&quot; /&gt;&lt;di:waypoint x=&quot;765&quot; y=&quot;410&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;769&quot; y=&quot;392&quot; width=&quot;117&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Msg_2_di&quot; bpmnElement=&quot;Msg_2&quot;&gt;&lt;di:waypoint x=&quot;1134&quot; y=&quot;410&quot; /&gt;&lt;di:waypoint x=&quot;1134&quot; y=&quot;210&quot; /&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;210&quot; /&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;198&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1138&quot; y=&quot;392&quot; width=&quot;65&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Msg_3_di&quot; bpmnElement=&quot;Msg_3&quot;&gt;&lt;di:waypoint x=&quot;2115&quot; y=&quot;335&quot; /&gt;&lt;di:waypoint x=&quot;2115&quot; y=&quot;410&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;2119&quot; y=&quot;376&quot; width=&quot;98&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
   &lt;/bpmndi:BPMNPlane&gt;&lt;/bpmndi:BPMNDiagram&gt;
-&lt;/bpmn:definitions&gt;</textarea><p class="hint">BPMN 2.0 — drag steps / arrows to rearrange, drag the background to move, Ctrl + scroll to zoom. Changes here are not saved to the .md file — download the .bpmn file to keep your layout. Needs Internet to load the library.</p><p><button type="button" class="bpmn-dl" data-i="0" data-name="pfa-process.en-1.bpmn">Download .bpmn file (as shown, open in Camunda Modeler / Bizagi / bpmn.io)</button></p>
+&lt;/bpmn:definitions&gt;</textarea><p class="hint">BPMN 2.0 — drag steps / arrows to rearrange, drag the background to move, Ctrl + scroll to zoom. Changes here are not saved to the .md file — download the .bpmn file to keep your layout. Needs Internet to load the library.</p><p><button type="button" class="bpmn-dl" data-i="0" data-name="pfa-bpmn.en-1.bpmn">Download .bpmn file (as shown, open in Camunda Modeler / Bizagi / bpmn.io)</button></p>
 <details><summary>Diagram source (bpmn)</summary><pre><code>pool &quot;Personal Finance Assistant&quot;
 lane U &quot;User&quot;
 lane A &quot;App&quot;
-lane AI &quot;AI service&quot;
+external AI &quot;AI service&quot;
 
 U: start S &quot;Has an income / expense&quot;
 U: user T1 &quot;Log in (Q-01)&quot;
 U: user T2 &quot;Enter transaction (F1.01)&quot;
 A: xor G1 &quot;Category field empty?&quot;
-A: service T3 &quot;Send type, amount, note&quot;
-AI: service T4 &quot;Suggest 1 category (F2.01)&quot;
-A: xor G2 &quot;Answer within 3 seconds?&quot;
+A: send T3 &quot;Send type, amount, note&quot;
+A: event G2 &quot;Wait for suggestion&quot;
+A: message M1 &quot;Receive 1 category (F2.01)&quot;
+A: timer M2 &quot;3 seconds elapsed&quot;
 A: service T5 &quot;Show suggestion at top&quot;
 A: service T6 &quot;Show list with MSG-21&quot;
 A: xor G3
 U: user T7 &quot;Pick category, tap Save&quot;
 A: xor G4 &quot;Online?&quot;
-A: end E3 &quot;Not saved, show MSG-05&quot;
+A: end E3 &quot;Not saved (MSG-05)&quot;
 A: service T8 &quot;Save transaction and source&quot;
 A: and P1
 A: end E1 &quot;Saved (MSG-10)&quot;
-AI: service T9 &quot;Learn from source [assumption]&quot;
-AI: end E2 &quot;Suggestion model updated&quot;
+A: send T9 &quot;Send category source [assumption]&quot;
+A: end E2 &quot;Sent for AI learning&quot;
 
 S -&gt; T1
 T1 -&gt; T2
 T2 -&gt; G1
 G1 -&gt; T3 &quot;Yes&quot;
 G1 -&gt; G3 &quot;No&quot;
-T3 -&gt; T4
-T4 -&gt; G2
-G2 -&gt; T5 &quot;Yes&quot;
-G2 -&gt; T6 &quot;No&quot;
+T3 -&gt; G2
+G2 -&gt; M1
+G2 -&gt; M2
+M1 -&gt; T5
+M2 -&gt; T6
 T5 -&gt; G3
 T6 -&gt; G3
 G3 -&gt; T7
@@ -239,13 +258,22 @@ G4 -&gt; E3 &quot;No&quot;
 T8 -&gt; P1
 P1 -&gt; E1
 P1 -&gt; T9
-T9 -&gt; E2</code></pre></details>
+T9 -&gt; E2
+T3 ~&gt; AI &quot;Type, amount, note&quot;
+AI ~&gt; M1 &quot;1 category&quot;
+T9 ~&gt; AI &quot;Category source&quot;</code></pre></details>
 </section>
 <section>
 <h2>2. Recurring transactions at 8:00</h2>
-<div class="bpmn-c" data-i="1" style="height:820px"></div><textarea class="bpmn-xml" data-i="1" hidden>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+<div class="bpmn-c" data-i="1" style="height:770px"></div><textarea class="bpmn-xml" data-i="1" hidden>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;bpmn:definitions xmlns:bpmn=&quot;http://www.omg.org/spec/BPMN/20100524/MODEL&quot; xmlns:bpmndi=&quot;http://www.omg.org/spec/BPMN/20100524/DI&quot; xmlns:dc=&quot;http://www.omg.org/spec/DD/20100524/DC&quot; xmlns:di=&quot;http://www.omg.org/spec/DD/20100524/DI&quot; id=&quot;Definitions_1&quot; targetNamespace=&quot;http://bpmn.io/schema/bpmn&quot;&gt;
-  &lt;bpmn:collaboration id=&quot;Collaboration_1&quot;&gt;&lt;bpmn:participant id=&quot;Participant_1&quot; name=&quot;Personal Finance Assistant&quot; processRef=&quot;Process_1&quot; /&gt;&lt;/bpmn:collaboration&gt;
+  &lt;bpmn:collaboration id=&quot;Collaboration_1&quot;&gt;
+    &lt;bpmn:participant id=&quot;Participant_1&quot; name=&quot;Personal Finance Assistant&quot; processRef=&quot;Process_1&quot; /&gt;
+    &lt;bpmn:participant id=&quot;Participant_PUSH&quot; name=&quot;Push notification service&quot; /&gt;
+    &lt;bpmn:messageFlow id=&quot;Msg_1&quot; name=&quot;MSG-23&quot; sourceRef=&quot;T3&quot; targetRef=&quot;Participant_PUSH&quot; /&gt;
+    &lt;bpmn:messageFlow id=&quot;Msg_2&quot; name=&quot;MSG-22&quot; sourceRef=&quot;T5&quot; targetRef=&quot;Participant_PUSH&quot; /&gt;
+    &lt;bpmn:messageFlow id=&quot;Msg_3&quot; name=&quot;Push notification&quot; sourceRef=&quot;Participant_PUSH&quot; targetRef=&quot;T6&quot; /&gt;
+  &lt;/bpmn:collaboration&gt;
   &lt;bpmn:process id=&quot;Process_1&quot; isExecutable=&quot;false&quot;&gt;
     &lt;bpmn:laneSet id=&quot;LaneSet_1&quot;&gt;
       &lt;bpmn:lane id=&quot;Lane_SYS&quot; name=&quot;System (scheduler)&quot;&gt;
@@ -255,14 +283,12 @@ T9 -&gt; E2</code></pre></details>
       &lt;/bpmn:lane&gt;
       &lt;bpmn:lane id=&quot;Lane_A&quot; name=&quot;App&quot;&gt;
         &lt;bpmn:flowNodeRef&gt;T2&lt;/bpmn:flowNodeRef&gt;
-        &lt;bpmn:flowNodeRef&gt;T4&lt;/bpmn:flowNodeRef&gt;
-        &lt;bpmn:flowNodeRef&gt;T7&lt;/bpmn:flowNodeRef&gt;
-        &lt;bpmn:flowNodeRef&gt;E2&lt;/bpmn:flowNodeRef&gt;
-      &lt;/bpmn:lane&gt;
-      &lt;bpmn:lane id=&quot;Lane_PUSH&quot; name=&quot;Push notification service&quot;&gt;
         &lt;bpmn:flowNodeRef&gt;T3&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;E1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T4&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;T5&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T7&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;E2&lt;/bpmn:flowNodeRef&gt;
       &lt;/bpmn:lane&gt;
       &lt;bpmn:lane id=&quot;Lane_U&quot; name=&quot;User&quot;&gt;
         &lt;bpmn:flowNodeRef&gt;T6&lt;/bpmn:flowNodeRef&gt;
@@ -323,7 +349,7 @@ T9 -&gt; E2</code></pre></details>
     &lt;bpmn:endEvent id=&quot;E3&quot; name=&quot;Not created&quot;&gt;
       &lt;bpmn:incoming&gt;Flow_11&lt;/bpmn:incoming&gt;
     &lt;/bpmn:endEvent&gt;
-    &lt;bpmn:endEvent id=&quot;E4&quot; name=&quot;Stays awaiting (BR-14)&quot;&gt;
+    &lt;bpmn:endEvent id=&quot;E4&quot; name=&quot;Still awaiting (BR-14)&quot;&gt;
       &lt;bpmn:incoming&gt;Flow_12&lt;/bpmn:incoming&gt;
     &lt;/bpmn:endEvent&gt;
     &lt;bpmn:sequenceFlow id=&quot;Flow_1&quot; sourceRef=&quot;S&quot; targetRef=&quot;T1&quot; /&gt;
@@ -341,60 +367,63 @@ T9 -&gt; E2</code></pre></details>
     &lt;bpmn:sequenceFlow id=&quot;Flow_13&quot; sourceRef=&quot;T7&quot; targetRef=&quot;E2&quot; /&gt;
   &lt;/bpmn:process&gt;
   &lt;bpmndi:BPMNDiagram id=&quot;BPMNDiagram_1&quot;&gt;&lt;bpmndi:BPMNPlane id=&quot;BPMNPlane_1&quot; bpmnElement=&quot;Collaboration_1&quot;&gt;
-    &lt;bpmndi:BPMNShape id=&quot;Participant_1_di&quot; bpmnElement=&quot;Participant_1&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;0&quot; y=&quot;0&quot; width=&quot;1480&quot; height=&quot;840&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Participant_1_di&quot; bpmnElement=&quot;Participant_1&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;0&quot; y=&quot;0&quot; width=&quot;1480&quot; height=&quot;600&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Participant_PUSH_di&quot; bpmnElement=&quot;Participant_PUSH&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;0&quot; y=&quot;650&quot; width=&quot;1480&quot; height=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;Lane_SYS_di&quot; bpmnElement=&quot;Lane_SYS&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;0&quot; width=&quot;1450&quot; height=&quot;120&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;Lane_A_di&quot; bpmnElement=&quot;Lane_A&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;120&quot; width=&quot;1450&quot; height=&quot;240&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;Lane_PUSH_di&quot; bpmnElement=&quot;Lane_PUSH&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;360&quot; width=&quot;1450&quot; height=&quot;240&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;Lane_U_di&quot; bpmnElement=&quot;Lane_U&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;600&quot; width=&quot;1450&quot; height=&quot;240&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Lane_U_di&quot; bpmnElement=&quot;Lane_U&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;360&quot; width=&quot;1450&quot; height=&quot;240&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;S_di&quot; bpmnElement=&quot;S&quot;&gt;&lt;dc:Bounds x=&quot;147&quot; y=&quot;42&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;105&quot; y=&quot;82&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;T1_di&quot; bpmnElement=&quot;T1&quot;&gt;&lt;dc:Bounds x=&quot;260&quot; y=&quot;25&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;G1_di&quot; bpmnElement=&quot;G1&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;440&quot; y=&quot;35&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;405&quot; y=&quot;3&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;T2_di&quot; bpmnElement=&quot;T2&quot;&gt;&lt;dc:Bounds x=&quot;560&quot; y=&quot;145&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;T3_di&quot; bpmnElement=&quot;T3&quot;&gt;&lt;dc:Bounds x=&quot;710&quot; y=&quot;385&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;E1_di&quot; bpmnElement=&quot;E1&quot;&gt;&lt;dc:Bounds x=&quot;897&quot; y=&quot;402&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;855&quot; y=&quot;442&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T3_di&quot; bpmnElement=&quot;T3&quot;&gt;&lt;dc:Bounds x=&quot;710&quot; y=&quot;145&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;E1_di&quot; bpmnElement=&quot;E1&quot;&gt;&lt;dc:Bounds x=&quot;897&quot; y=&quot;162&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;855&quot; y=&quot;202&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;T4_di&quot; bpmnElement=&quot;T4&quot;&gt;&lt;dc:Bounds x=&quot;560&quot; y=&quot;265&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;T5_di&quot; bpmnElement=&quot;T5&quot;&gt;&lt;dc:Bounds x=&quot;710&quot; y=&quot;505&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;T6_di&quot; bpmnElement=&quot;T6&quot;&gt;&lt;dc:Bounds x=&quot;860&quot; y=&quot;625&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;G2_di&quot; bpmnElement=&quot;G2&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;1040&quot; y=&quot;635&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1073&quot; y=&quot;605&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T5_di&quot; bpmnElement=&quot;T5&quot;&gt;&lt;dc:Bounds x=&quot;710&quot; y=&quot;265&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T6_di&quot; bpmnElement=&quot;T6&quot;&gt;&lt;dc:Bounds x=&quot;860&quot; y=&quot;385&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;G2_di&quot; bpmnElement=&quot;G2&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;1040&quot; y=&quot;395&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1073&quot; y=&quot;365&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;T7_di&quot; bpmnElement=&quot;T7&quot;&gt;&lt;dc:Bounds x=&quot;1160&quot; y=&quot;145&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;E2_di&quot; bpmnElement=&quot;E2&quot;&gt;&lt;dc:Bounds x=&quot;1347&quot; y=&quot;162&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1305&quot; y=&quot;202&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;E3_di&quot; bpmnElement=&quot;E3&quot;&gt;&lt;dc:Bounds x=&quot;1197&quot; y=&quot;642&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1155&quot; y=&quot;682&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;E4_di&quot; bpmnElement=&quot;E4&quot;&gt;&lt;dc:Bounds x=&quot;1197&quot; y=&quot;762&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1155&quot; y=&quot;802&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;E3_di&quot; bpmnElement=&quot;E3&quot;&gt;&lt;dc:Bounds x=&quot;1197&quot; y=&quot;402&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1155&quot; y=&quot;442&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;E4_di&quot; bpmnElement=&quot;E4&quot;&gt;&lt;dc:Bounds x=&quot;1197&quot; y=&quot;522&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1155&quot; y=&quot;562&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNEdge id=&quot;Flow_1_di&quot; bpmnElement=&quot;Flow_1&quot;&gt;&lt;di:waypoint x=&quot;183&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;260&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
     &lt;bpmndi:BPMNEdge id=&quot;Flow_2_di&quot; bpmnElement=&quot;Flow_2&quot;&gt;&lt;di:waypoint x=&quot;370&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;440&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
     &lt;bpmndi:BPMNEdge id=&quot;Flow_3_di&quot; bpmnElement=&quot;Flow_3&quot;&gt;&lt;di:waypoint x=&quot;465&quot; y=&quot;85&quot; /&gt;&lt;di:waypoint x=&quot;465&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;560&quot; y=&quot;180&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;530&quot; y=&quot;162&quot; width=&quot;24&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
     &lt;bpmndi:BPMNEdge id=&quot;Flow_4_di&quot; bpmnElement=&quot;Flow_4&quot;&gt;&lt;di:waypoint x=&quot;465&quot; y=&quot;85&quot; /&gt;&lt;di:waypoint x=&quot;465&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;560&quot; y=&quot;300&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;530&quot; y=&quot;282&quot; width=&quot;24&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_5_di&quot; bpmnElement=&quot;Flow_5&quot;&gt;&lt;di:waypoint x=&quot;670&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;694&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;694&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;710&quot; y=&quot;420&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_6_di&quot; bpmnElement=&quot;Flow_6&quot;&gt;&lt;di:waypoint x=&quot;820&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;897&quot; y=&quot;420&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_7_di&quot; bpmnElement=&quot;Flow_7&quot;&gt;&lt;di:waypoint x=&quot;670&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;680&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;680&quot; y=&quot;540&quot; /&gt;&lt;di:waypoint x=&quot;710&quot; y=&quot;540&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_8_di&quot; bpmnElement=&quot;Flow_8&quot;&gt;&lt;di:waypoint x=&quot;820&quot; y=&quot;540&quot; /&gt;&lt;di:waypoint x=&quot;844&quot; y=&quot;540&quot; /&gt;&lt;di:waypoint x=&quot;844&quot; y=&quot;660&quot; /&gt;&lt;di:waypoint x=&quot;860&quot; y=&quot;660&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_9_di&quot; bpmnElement=&quot;Flow_9&quot;&gt;&lt;di:waypoint x=&quot;970&quot; y=&quot;660&quot; /&gt;&lt;di:waypoint x=&quot;1040&quot; y=&quot;660&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_10_di&quot; bpmnElement=&quot;Flow_10&quot;&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;635&quot; /&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1160&quot; y=&quot;180&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1115&quot; y=&quot;162&quot; width=&quot;39&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_11_di&quot; bpmnElement=&quot;Flow_11&quot;&gt;&lt;di:waypoint x=&quot;1090&quot; y=&quot;660&quot; /&gt;&lt;di:waypoint x=&quot;1197&quot; y=&quot;660&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1096&quot; y=&quot;642&quot; width=&quot;26&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_12_di&quot; bpmnElement=&quot;Flow_12&quot;&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;685&quot; /&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;780&quot; /&gt;&lt;di:waypoint x=&quot;1197&quot; y=&quot;780&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1119&quot; y=&quot;762&quot; width=&quot;72&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_5_di&quot; bpmnElement=&quot;Flow_5&quot;&gt;&lt;di:waypoint x=&quot;670&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;710&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_6_di&quot; bpmnElement=&quot;Flow_6&quot;&gt;&lt;di:waypoint x=&quot;820&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;897&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_7_di&quot; bpmnElement=&quot;Flow_7&quot;&gt;&lt;di:waypoint x=&quot;670&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;710&quot; y=&quot;300&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_8_di&quot; bpmnElement=&quot;Flow_8&quot;&gt;&lt;di:waypoint x=&quot;820&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;844&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;844&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;860&quot; y=&quot;420&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_9_di&quot; bpmnElement=&quot;Flow_9&quot;&gt;&lt;di:waypoint x=&quot;970&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;1040&quot; y=&quot;420&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_10_di&quot; bpmnElement=&quot;Flow_10&quot;&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;395&quot; /&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1160&quot; y=&quot;180&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1115&quot; y=&quot;162&quot; width=&quot;39&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_11_di&quot; bpmnElement=&quot;Flow_11&quot;&gt;&lt;di:waypoint x=&quot;1090&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;1197&quot; y=&quot;420&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1096&quot; y=&quot;402&quot; width=&quot;26&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_12_di&quot; bpmnElement=&quot;Flow_12&quot;&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;445&quot; /&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;540&quot; /&gt;&lt;di:waypoint x=&quot;1197&quot; y=&quot;540&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1119&quot; y=&quot;522&quot; width=&quot;72&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
     &lt;bpmndi:BPMNEdge id=&quot;Flow_13_di&quot; bpmnElement=&quot;Flow_13&quot;&gt;&lt;di:waypoint x=&quot;1270&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;1347&quot; y=&quot;180&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Msg_1_di&quot; bpmnElement=&quot;Msg_1&quot;&gt;&lt;di:waypoint x=&quot;765&quot; y=&quot;215&quot; /&gt;&lt;di:waypoint x=&quot;765&quot; y=&quot;227&quot; /&gt;&lt;di:waypoint x=&quot;834&quot; y=&quot;227&quot; /&gt;&lt;di:waypoint x=&quot;834&quot; y=&quot;650&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;838&quot; y=&quot;632&quot; width=&quot;39&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Msg_2_di&quot; bpmnElement=&quot;Msg_2&quot;&gt;&lt;di:waypoint x=&quot;765&quot; y=&quot;335&quot; /&gt;&lt;di:waypoint x=&quot;765&quot; y=&quot;650&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;769&quot; y=&quot;632&quot; width=&quot;39&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Msg_3_di&quot; bpmnElement=&quot;Msg_3&quot;&gt;&lt;di:waypoint x=&quot;915&quot; y=&quot;650&quot; /&gt;&lt;di:waypoint x=&quot;915&quot; y=&quot;455&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;919&quot; y=&quot;616&quot; width=&quot;111&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
   &lt;/bpmndi:BPMNPlane&gt;&lt;/bpmndi:BPMNDiagram&gt;
-&lt;/bpmn:definitions&gt;</textarea><p class="hint">BPMN 2.0 — drag steps / arrows to rearrange, drag the background to move, Ctrl + scroll to zoom. Changes here are not saved to the .md file — download the .bpmn file to keep your layout. Needs Internet to load the library.</p><p><button type="button" class="bpmn-dl" data-i="1" data-name="pfa-process.en-2.bpmn">Download .bpmn file (as shown, open in Camunda Modeler / Bizagi / bpmn.io)</button></p>
+&lt;/bpmn:definitions&gt;</textarea><p class="hint">BPMN 2.0 — drag steps / arrows to rearrange, drag the background to move, Ctrl + scroll to zoom. Changes here are not saved to the .md file — download the .bpmn file to keep your layout. Needs Internet to load the library.</p><p><button type="button" class="bpmn-dl" data-i="1" data-name="pfa-bpmn.en-2.bpmn">Download .bpmn file (as shown, open in Camunda Modeler / Bizagi / bpmn.io)</button></p>
 <details><summary>Diagram source (bpmn)</summary><pre><code>pool &quot;Personal Finance Assistant&quot;
 lane SYS &quot;System (scheduler)&quot;
 lane A &quot;App&quot;
-lane PUSH &quot;Push notification service&quot;
 lane U &quot;User&quot;
+external PUSH &quot;Push notification service&quot;
 
 SYS: start-timer S &quot;8:00 on due date&quot;
 SYS: service T1 &quot;Get due templates (BR-12)&quot;
 SYS: xor G1 &quot;Automatic mode?&quot;
 A: service T2 &quot;Record transaction&quot;
-PUSH: send T3 &quot;Send MSG-23&quot;
-PUSH: end E1 &quot;Recorded and notified&quot;
+A: send T3 &quot;Send MSG-23&quot;
+A: end E1 &quot;Recorded and notified&quot;
 A: service T4 &quot;Add to Awaiting confirmation&quot;
-PUSH: send T5 &quot;Send MSG-22&quot;
+A: send T5 &quot;Send MSG-22&quot;
 U: user T6 &quot;Open Awaiting confirmation list&quot;
 U: xor G2 &quot;User chooses?&quot;
 A: service T7 &quot;Create transaction on due date&quot;
 A: end E2 &quot;Recorded&quot;
 U: end E3 &quot;Not created&quot;
-U: end E4 &quot;Stays awaiting (BR-14)&quot;
+U: end E4 &quot;Still awaiting (BR-14)&quot;
 
 S -&gt; T1
 T1 -&gt; G1
@@ -408,13 +437,21 @@ T6 -&gt; G2
 G2 -&gt; T7 &quot;Record&quot;
 G2 -&gt; E3 &quot;Skip&quot;
 G2 -&gt; E4 &quot;Not handled&quot;
-T7 -&gt; E2</code></pre></details>
+T7 -&gt; E2
+T3 ~&gt; PUSH &quot;MSG-23&quot;
+T5 ~&gt; PUSH &quot;MSG-22&quot;
+PUSH ~&gt; T6 &quot;Push notification&quot;</code></pre></details>
 </section>
 <section>
 <h2>3. View reports and ask the chatbot</h2>
-<div class="bpmn-c" data-i="2" style="height:660px"></div><textarea class="bpmn-xml" data-i="2" hidden>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+<div class="bpmn-c" data-i="2" style="height:650px"></div><textarea class="bpmn-xml" data-i="2" hidden>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
 &lt;bpmn:definitions xmlns:bpmn=&quot;http://www.omg.org/spec/BPMN/20100524/MODEL&quot; xmlns:bpmndi=&quot;http://www.omg.org/spec/BPMN/20100524/DI&quot; xmlns:dc=&quot;http://www.omg.org/spec/DD/20100524/DC&quot; xmlns:di=&quot;http://www.omg.org/spec/DD/20100524/DI&quot; id=&quot;Definitions_1&quot; targetNamespace=&quot;http://bpmn.io/schema/bpmn&quot;&gt;
-  &lt;bpmn:collaboration id=&quot;Collaboration_1&quot;&gt;&lt;bpmn:participant id=&quot;Participant_1&quot; name=&quot;Personal Finance Assistant&quot; processRef=&quot;Process_1&quot; /&gt;&lt;/bpmn:collaboration&gt;
+  &lt;bpmn:collaboration id=&quot;Collaboration_1&quot;&gt;
+    &lt;bpmn:participant id=&quot;Participant_1&quot; name=&quot;Personal Finance Assistant&quot; processRef=&quot;Process_1&quot; /&gt;
+    &lt;bpmn:participant id=&quot;Participant_AI&quot; name=&quot;AI service&quot; /&gt;
+    &lt;bpmn:messageFlow id=&quot;Msg_1&quot; name=&quot;Question, figures&quot; sourceRef=&quot;T4&quot; targetRef=&quot;Participant_AI&quot; /&gt;
+    &lt;bpmn:messageFlow id=&quot;Msg_2&quot; name=&quot;Answer / error&quot; sourceRef=&quot;Participant_AI&quot; targetRef=&quot;T5&quot; /&gt;
+  &lt;/bpmn:collaboration&gt;
   &lt;bpmn:process id=&quot;Process_1&quot; isExecutable=&quot;false&quot;&gt;
     &lt;bpmn:laneSet id=&quot;LaneSet_1&quot;&gt;
       &lt;bpmn:lane id=&quot;Lane_U&quot; name=&quot;User&quot;&gt;
@@ -422,18 +459,17 @@ T7 -&gt; E2</code></pre></details>
         &lt;bpmn:flowNodeRef&gt;T1&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;G1&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;E1&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;G0&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;T3&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;E2&lt;/bpmn:flowNodeRef&gt;
       &lt;/bpmn:lane&gt;
       &lt;bpmn:lane id=&quot;Lane_A&quot; name=&quot;App&quot;&gt;
         &lt;bpmn:flowNodeRef&gt;T2&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;T4&lt;/bpmn:flowNodeRef&gt;
+        &lt;bpmn:flowNodeRef&gt;T5&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;G2&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;T6&lt;/bpmn:flowNodeRef&gt;
         &lt;bpmn:flowNodeRef&gt;T7&lt;/bpmn:flowNodeRef&gt;
-      &lt;/bpmn:lane&gt;
-      &lt;bpmn:lane id=&quot;Lane_AI&quot; name=&quot;AI service&quot;&gt;
-        &lt;bpmn:flowNodeRef&gt;T5&lt;/bpmn:flowNodeRef&gt;
       &lt;/bpmn:lane&gt;
     &lt;/bpmn:laneSet&gt;
     &lt;bpmn:startEvent id=&quot;S&quot; name=&quot;Wants to see finances&quot;&gt;
@@ -455,92 +491,102 @@ T7 -&gt; E2</code></pre></details>
     &lt;bpmn:endEvent id=&quot;E1&quot; name=&quot;Report viewed&quot;&gt;
       &lt;bpmn:incoming&gt;Flow_4&lt;/bpmn:incoming&gt;
     &lt;/bpmn:endEvent&gt;
-    &lt;bpmn:userTask id=&quot;T3&quot; name=&quot;Ask chatbot (F4.01, F4.02)&quot;&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;G0&quot;&gt;
       &lt;bpmn:incoming&gt;Flow_5&lt;/bpmn:incoming&gt;
-      &lt;bpmn:incoming&gt;Flow_12&lt;/bpmn:incoming&gt;
+      &lt;bpmn:incoming&gt;Flow_13&lt;/bpmn:incoming&gt;
       &lt;bpmn:outgoing&gt;Flow_6&lt;/bpmn:outgoing&gt;
-    &lt;/bpmn:userTask&gt;
-    &lt;bpmn:serviceTask id=&quot;T4&quot; name=&quot;Send question and figures&quot;&gt;
+    &lt;/bpmn:exclusiveGateway&gt;
+    &lt;bpmn:userTask id=&quot;T3&quot; name=&quot;Ask chatbot (F4.01, F4.02)&quot;&gt;
       &lt;bpmn:incoming&gt;Flow_6&lt;/bpmn:incoming&gt;
       &lt;bpmn:outgoing&gt;Flow_7&lt;/bpmn:outgoing&gt;
-    &lt;/bpmn:serviceTask&gt;
-    &lt;bpmn:serviceTask id=&quot;T5&quot; name=&quot;Answer question&quot;&gt;
+    &lt;/bpmn:userTask&gt;
+    &lt;bpmn:sendTask id=&quot;T4&quot; name=&quot;Send question and figures&quot;&gt;
       &lt;bpmn:incoming&gt;Flow_7&lt;/bpmn:incoming&gt;
       &lt;bpmn:outgoing&gt;Flow_8&lt;/bpmn:outgoing&gt;
-    &lt;/bpmn:serviceTask&gt;
-    &lt;bpmn:exclusiveGateway id=&quot;G2&quot; name=&quot;Answer received?&quot;&gt;
+    &lt;/bpmn:sendTask&gt;
+    &lt;bpmn:receiveTask id=&quot;T5&quot; name=&quot;Receive answer result&quot;&gt;
       &lt;bpmn:incoming&gt;Flow_8&lt;/bpmn:incoming&gt;
       &lt;bpmn:outgoing&gt;Flow_9&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:receiveTask&gt;
+    &lt;bpmn:exclusiveGateway id=&quot;G2&quot; name=&quot;Answer received?&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_9&lt;/bpmn:incoming&gt;
       &lt;bpmn:outgoing&gt;Flow_10&lt;/bpmn:outgoing&gt;
+      &lt;bpmn:outgoing&gt;Flow_11&lt;/bpmn:outgoing&gt;
     &lt;/bpmn:exclusiveGateway&gt;
     &lt;bpmn:serviceTask id=&quot;T6&quot; name=&quot;Show and save answer&quot;&gt;
-      &lt;bpmn:incoming&gt;Flow_9&lt;/bpmn:incoming&gt;
-      &lt;bpmn:outgoing&gt;Flow_11&lt;/bpmn:outgoing&gt;
-    &lt;/bpmn:serviceTask&gt;
-    &lt;bpmn:endEvent id=&quot;E2&quot; name=&quot;Answer received&quot;&gt;
-      &lt;bpmn:incoming&gt;Flow_11&lt;/bpmn:incoming&gt;
-    &lt;/bpmn:endEvent&gt;
-    &lt;bpmn:serviceTask id=&quot;T7&quot; name=&quot;Show MSG-09, keep question&quot;&gt;
       &lt;bpmn:incoming&gt;Flow_10&lt;/bpmn:incoming&gt;
       &lt;bpmn:outgoing&gt;Flow_12&lt;/bpmn:outgoing&gt;
+    &lt;/bpmn:serviceTask&gt;
+    &lt;bpmn:endEvent id=&quot;E2&quot; name=&quot;Answer received&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_12&lt;/bpmn:incoming&gt;
+    &lt;/bpmn:endEvent&gt;
+    &lt;bpmn:serviceTask id=&quot;T7&quot; name=&quot;Show MSG-09, keep question&quot;&gt;
+      &lt;bpmn:incoming&gt;Flow_11&lt;/bpmn:incoming&gt;
+      &lt;bpmn:outgoing&gt;Flow_13&lt;/bpmn:outgoing&gt;
     &lt;/bpmn:serviceTask&gt;
     &lt;bpmn:sequenceFlow id=&quot;Flow_1&quot; sourceRef=&quot;S&quot; targetRef=&quot;T1&quot; /&gt;
     &lt;bpmn:sequenceFlow id=&quot;Flow_2&quot; sourceRef=&quot;T1&quot; targetRef=&quot;T2&quot; /&gt;
     &lt;bpmn:sequenceFlow id=&quot;Flow_3&quot; sourceRef=&quot;T2&quot; targetRef=&quot;G1&quot; /&gt;
     &lt;bpmn:sequenceFlow id=&quot;Flow_4&quot; name=&quot;No&quot; sourceRef=&quot;G1&quot; targetRef=&quot;E1&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_5&quot; name=&quot;Yes&quot; sourceRef=&quot;G1&quot; targetRef=&quot;T3&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_6&quot; sourceRef=&quot;T3&quot; targetRef=&quot;T4&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_7&quot; sourceRef=&quot;T4&quot; targetRef=&quot;T5&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_8&quot; sourceRef=&quot;T5&quot; targetRef=&quot;G2&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_9&quot; name=&quot;Yes&quot; sourceRef=&quot;G2&quot; targetRef=&quot;T6&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_10&quot; name=&quot;No&quot; sourceRef=&quot;G2&quot; targetRef=&quot;T7&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_11&quot; sourceRef=&quot;T6&quot; targetRef=&quot;E2&quot; /&gt;
-    &lt;bpmn:sequenceFlow id=&quot;Flow_12&quot; sourceRef=&quot;T7&quot; targetRef=&quot;T3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_5&quot; name=&quot;Yes&quot; sourceRef=&quot;G1&quot; targetRef=&quot;G0&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_6&quot; sourceRef=&quot;G0&quot; targetRef=&quot;T3&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_7&quot; sourceRef=&quot;T3&quot; targetRef=&quot;T4&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_8&quot; sourceRef=&quot;T4&quot; targetRef=&quot;T5&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_9&quot; sourceRef=&quot;T5&quot; targetRef=&quot;G2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_10&quot; name=&quot;Yes&quot; sourceRef=&quot;G2&quot; targetRef=&quot;T6&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_11&quot; name=&quot;No&quot; sourceRef=&quot;G2&quot; targetRef=&quot;T7&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_12&quot; sourceRef=&quot;T6&quot; targetRef=&quot;E2&quot; /&gt;
+    &lt;bpmn:sequenceFlow id=&quot;Flow_13&quot; sourceRef=&quot;T7&quot; targetRef=&quot;G0&quot; /&gt;
   &lt;/bpmn:process&gt;
   &lt;bpmndi:BPMNDiagram id=&quot;BPMNDiagram_1&quot;&gt;&lt;bpmndi:BPMNPlane id=&quot;BPMNPlane_1&quot; bpmnElement=&quot;Collaboration_1&quot;&gt;
-    &lt;bpmndi:BPMNShape id=&quot;Participant_1_di&quot; bpmnElement=&quot;Participant_1&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;0&quot; y=&quot;0&quot; width=&quot;1630&quot; height=&quot;600&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;Lane_U_di&quot; bpmnElement=&quot;Lane_U&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;0&quot; width=&quot;1600&quot; height=&quot;240&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;Lane_A_di&quot; bpmnElement=&quot;Lane_A&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;240&quot; width=&quot;1600&quot; height=&quot;240&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;Lane_AI_di&quot; bpmnElement=&quot;Lane_AI&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;480&quot; width=&quot;1600&quot; height=&quot;120&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Participant_1_di&quot; bpmnElement=&quot;Participant_1&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;0&quot; y=&quot;0&quot; width=&quot;1780&quot; height=&quot;480&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Participant_AI_di&quot; bpmnElement=&quot;Participant_AI&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;0&quot; y=&quot;530&quot; width=&quot;1780&quot; height=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Lane_U_di&quot; bpmnElement=&quot;Lane_U&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;0&quot; width=&quot;1750&quot; height=&quot;240&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;Lane_A_di&quot; bpmnElement=&quot;Lane_A&quot; isHorizontal=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;30&quot; y=&quot;240&quot; width=&quot;1750&quot; height=&quot;240&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;S_di&quot; bpmnElement=&quot;S&quot;&gt;&lt;dc:Bounds x=&quot;147&quot; y=&quot;42&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;105&quot; y=&quot;82&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;T1_di&quot; bpmnElement=&quot;T1&quot;&gt;&lt;dc:Bounds x=&quot;260&quot; y=&quot;25&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;T2_di&quot; bpmnElement=&quot;T2&quot;&gt;&lt;dc:Bounds x=&quot;410&quot; y=&quot;265&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;G1_di&quot; bpmnElement=&quot;G1&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;590&quot; y=&quot;35&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;555&quot; y=&quot;3&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNShape id=&quot;E1_di&quot; bpmnElement=&quot;E1&quot;&gt;&lt;dc:Bounds x=&quot;747&quot; y=&quot;42&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;705&quot; y=&quot;82&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;T3_di&quot; bpmnElement=&quot;T3&quot;&gt;&lt;dc:Bounds x=&quot;710&quot; y=&quot;145&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;T4_di&quot; bpmnElement=&quot;T4&quot;&gt;&lt;dc:Bounds x=&quot;860&quot; y=&quot;265&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;T5_di&quot; bpmnElement=&quot;T5&quot;&gt;&lt;dc:Bounds x=&quot;1010&quot; y=&quot;505&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;G2_di&quot; bpmnElement=&quot;G2&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;1190&quot; y=&quot;275&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1155&quot; y=&quot;243&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;T6_di&quot; bpmnElement=&quot;T6&quot;&gt;&lt;dc:Bounds x=&quot;1310&quot; y=&quot;265&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;E2_di&quot; bpmnElement=&quot;E2&quot;&gt;&lt;dc:Bounds x=&quot;1497&quot; y=&quot;42&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1455&quot; y=&quot;82&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
-    &lt;bpmndi:BPMNShape id=&quot;T7_di&quot; bpmnElement=&quot;T7&quot;&gt;&lt;dc:Bounds x=&quot;1310&quot; y=&quot;385&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;G0_di&quot; bpmnElement=&quot;G0&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;740&quot; y=&quot;155&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T3_di&quot; bpmnElement=&quot;T3&quot;&gt;&lt;dc:Bounds x=&quot;860&quot; y=&quot;25&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T4_di&quot; bpmnElement=&quot;T4&quot;&gt;&lt;dc:Bounds x=&quot;1010&quot; y=&quot;265&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T5_di&quot; bpmnElement=&quot;T5&quot;&gt;&lt;dc:Bounds x=&quot;1160&quot; y=&quot;265&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;G2_di&quot; bpmnElement=&quot;G2&quot; isMarkerVisible=&quot;true&quot;&gt;&lt;dc:Bounds x=&quot;1340&quot; y=&quot;275&quot; width=&quot;50&quot; height=&quot;50&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1305&quot; y=&quot;243&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T6_di&quot; bpmnElement=&quot;T6&quot;&gt;&lt;dc:Bounds x=&quot;1460&quot; y=&quot;265&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;E2_di&quot; bpmnElement=&quot;E2&quot;&gt;&lt;dc:Bounds x=&quot;1647&quot; y=&quot;42&quot; width=&quot;36&quot; height=&quot;36&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1605&quot; y=&quot;82&quot; width=&quot;120&quot; height=&quot;28&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNShape&gt;
+    &lt;bpmndi:BPMNShape id=&quot;T7_di&quot; bpmnElement=&quot;T7&quot;&gt;&lt;dc:Bounds x=&quot;1460&quot; y=&quot;385&quot; width=&quot;110&quot; height=&quot;70&quot; /&gt;&lt;/bpmndi:BPMNShape&gt;
     &lt;bpmndi:BPMNEdge id=&quot;Flow_1_di&quot; bpmnElement=&quot;Flow_1&quot;&gt;&lt;di:waypoint x=&quot;183&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;260&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
     &lt;bpmndi:BPMNEdge id=&quot;Flow_2_di&quot; bpmnElement=&quot;Flow_2&quot;&gt;&lt;di:waypoint x=&quot;370&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;394&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;394&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;410&quot; y=&quot;300&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
     &lt;bpmndi:BPMNEdge id=&quot;Flow_3_di&quot; bpmnElement=&quot;Flow_3&quot;&gt;&lt;di:waypoint x=&quot;520&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;574&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;574&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;590&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
     &lt;bpmndi:BPMNEdge id=&quot;Flow_4_di&quot; bpmnElement=&quot;Flow_4&quot;&gt;&lt;di:waypoint x=&quot;640&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;747&quot; y=&quot;60&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;646&quot; y=&quot;42&quot; width=&quot;24&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_5_di&quot; bpmnElement=&quot;Flow_5&quot;&gt;&lt;di:waypoint x=&quot;615&quot; y=&quot;85&quot; /&gt;&lt;di:waypoint x=&quot;615&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;710&quot; y=&quot;180&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;680&quot; y=&quot;162&quot; width=&quot;24&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_6_di&quot; bpmnElement=&quot;Flow_6&quot;&gt;&lt;di:waypoint x=&quot;820&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;844&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;844&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;860&quot; y=&quot;300&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_7_di&quot; bpmnElement=&quot;Flow_7&quot;&gt;&lt;di:waypoint x=&quot;970&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;994&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;994&quot; y=&quot;540&quot; /&gt;&lt;di:waypoint x=&quot;1010&quot; y=&quot;540&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_8_di&quot; bpmnElement=&quot;Flow_8&quot;&gt;&lt;di:waypoint x=&quot;1120&quot; y=&quot;540&quot; /&gt;&lt;di:waypoint x=&quot;1174&quot; y=&quot;540&quot; /&gt;&lt;di:waypoint x=&quot;1174&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1190&quot; y=&quot;300&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_9_di&quot; bpmnElement=&quot;Flow_9&quot;&gt;&lt;di:waypoint x=&quot;1240&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1310&quot; y=&quot;300&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1246&quot; y=&quot;282&quot; width=&quot;24&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_10_di&quot; bpmnElement=&quot;Flow_10&quot;&gt;&lt;di:waypoint x=&quot;1215&quot; y=&quot;325&quot; /&gt;&lt;di:waypoint x=&quot;1215&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;1310&quot; y=&quot;420&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1280&quot; y=&quot;402&quot; width=&quot;24&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_11_di&quot; bpmnElement=&quot;Flow_11&quot;&gt;&lt;di:waypoint x=&quot;1420&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1481&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1481&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;1497&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
-    &lt;bpmndi:BPMNEdge id=&quot;Flow_12_di&quot; bpmnElement=&quot;Flow_12&quot;&gt;&lt;di:waypoint x=&quot;1365&quot; y=&quot;455&quot; /&gt;&lt;di:waypoint x=&quot;1365&quot; y=&quot;473&quot; /&gt;&lt;di:waypoint x=&quot;765&quot; y=&quot;473&quot; /&gt;&lt;di:waypoint x=&quot;765&quot; y=&quot;215&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_5_di&quot; bpmnElement=&quot;Flow_5&quot;&gt;&lt;di:waypoint x=&quot;615&quot; y=&quot;85&quot; /&gt;&lt;di:waypoint x=&quot;615&quot; y=&quot;180&quot; /&gt;&lt;di:waypoint x=&quot;740&quot; y=&quot;180&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;710&quot; y=&quot;162&quot; width=&quot;24&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_6_di&quot; bpmnElement=&quot;Flow_6&quot;&gt;&lt;di:waypoint x=&quot;765&quot; y=&quot;155&quot; /&gt;&lt;di:waypoint x=&quot;765&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;860&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_7_di&quot; bpmnElement=&quot;Flow_7&quot;&gt;&lt;di:waypoint x=&quot;970&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;994&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;994&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1010&quot; y=&quot;300&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_8_di&quot; bpmnElement=&quot;Flow_8&quot;&gt;&lt;di:waypoint x=&quot;1120&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1160&quot; y=&quot;300&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_9_di&quot; bpmnElement=&quot;Flow_9&quot;&gt;&lt;di:waypoint x=&quot;1270&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1340&quot; y=&quot;300&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_10_di&quot; bpmnElement=&quot;Flow_10&quot;&gt;&lt;di:waypoint x=&quot;1390&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1460&quot; y=&quot;300&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1396&quot; y=&quot;282&quot; width=&quot;24&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_11_di&quot; bpmnElement=&quot;Flow_11&quot;&gt;&lt;di:waypoint x=&quot;1365&quot; y=&quot;325&quot; /&gt;&lt;di:waypoint x=&quot;1365&quot; y=&quot;420&quot; /&gt;&lt;di:waypoint x=&quot;1460&quot; y=&quot;420&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1430&quot; y=&quot;402&quot; width=&quot;24&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_12_di&quot; bpmnElement=&quot;Flow_12&quot;&gt;&lt;di:waypoint x=&quot;1570&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1631&quot; y=&quot;300&quot; /&gt;&lt;di:waypoint x=&quot;1631&quot; y=&quot;60&quot; /&gt;&lt;di:waypoint x=&quot;1647&quot; y=&quot;60&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Flow_13_di&quot; bpmnElement=&quot;Flow_13&quot;&gt;&lt;di:waypoint x=&quot;1515&quot; y=&quot;455&quot; /&gt;&lt;di:waypoint x=&quot;1515&quot; y=&quot;473&quot; /&gt;&lt;di:waypoint x=&quot;765&quot; y=&quot;473&quot; /&gt;&lt;di:waypoint x=&quot;765&quot; y=&quot;205&quot; /&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Msg_1_di&quot; bpmnElement=&quot;Msg_1&quot;&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;335&quot; /&gt;&lt;di:waypoint x=&quot;1065&quot; y=&quot;530&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1069&quot; y=&quot;512&quot; width=&quot;111&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
+    &lt;bpmndi:BPMNEdge id=&quot;Msg_2_di&quot; bpmnElement=&quot;Msg_2&quot;&gt;&lt;di:waypoint x=&quot;1215&quot; y=&quot;530&quot; /&gt;&lt;di:waypoint x=&quot;1215&quot; y=&quot;335&quot; /&gt;&lt;bpmndi:BPMNLabel&gt;&lt;dc:Bounds x=&quot;1219&quot; y=&quot;496&quot; width=&quot;91&quot; height=&quot;14&quot; /&gt;&lt;/bpmndi:BPMNLabel&gt;&lt;/bpmndi:BPMNEdge&gt;
   &lt;/bpmndi:BPMNPlane&gt;&lt;/bpmndi:BPMNDiagram&gt;
-&lt;/bpmn:definitions&gt;</textarea><p class="hint">BPMN 2.0 — drag steps / arrows to rearrange, drag the background to move, Ctrl + scroll to zoom. Changes here are not saved to the .md file — download the .bpmn file to keep your layout. Needs Internet to load the library.</p><p><button type="button" class="bpmn-dl" data-i="2" data-name="pfa-process.en-3.bpmn">Download .bpmn file (as shown, open in Camunda Modeler / Bizagi / bpmn.io)</button></p>
+&lt;/bpmn:definitions&gt;</textarea><p class="hint">BPMN 2.0 — drag steps / arrows to rearrange, drag the background to move, Ctrl + scroll to zoom. Changes here are not saved to the .md file — download the .bpmn file to keep your layout. Needs Internet to load the library.</p><p><button type="button" class="bpmn-dl" data-i="2" data-name="pfa-bpmn.en-3.bpmn">Download .bpmn file (as shown, open in Camunda Modeler / Bizagi / bpmn.io)</button></p>
 <details><summary>Diagram source (bpmn)</summary><pre><code>pool &quot;Personal Finance Assistant&quot;
 lane U &quot;User&quot;
 lane A &quot;App&quot;
-lane AI &quot;AI service&quot;
+external AI &quot;AI service&quot;
 
 U: start S &quot;Wants to see finances&quot;
 U: user T1 &quot;Open report (F3.01, F3.02)&quot;
 A: service T2 &quot;Compute report; budget? (Q-05)&quot;
 U: xor G1 &quot;Wants to ask more?&quot;
 U: end E1 &quot;Report viewed&quot;
+U: xor G0
 U: user T3 &quot;Ask chatbot (F4.01, F4.02)&quot;
-A: service T4 &quot;Send question and figures&quot;
-AI: service T5 &quot;Answer question&quot;
+A: send T4 &quot;Send question and figures&quot;
+A: receive T5 &quot;Receive answer result&quot;
 A: xor G2 &quot;Answer received?&quot;
 A: service T6 &quot;Show and save answer&quot;
 U: end E2 &quot;Answer received&quot;
@@ -550,14 +596,17 @@ S -&gt; T1
 T1 -&gt; T2
 T2 -&gt; G1
 G1 -&gt; E1 &quot;No&quot;
-G1 -&gt; T3 &quot;Yes&quot;
+G1 -&gt; G0 &quot;Yes&quot;
+G0 -&gt; T3
 T3 -&gt; T4
 T4 -&gt; T5
 T5 -&gt; G2
 G2 -&gt; T6 &quot;Yes&quot;
 G2 -&gt; T7 &quot;No&quot;
 T6 -&gt; E2
-T7 -&gt; T3</code></pre></details>
+T7 -&gt; G0
+T4 ~&gt; AI &quot;Question, figures&quot;
+AI ~&gt; T5 &quot;Answer / error&quot;</code></pre></details>
 </section>
 </main>
 <footer>Generated from the .md file — do not edit by hand. Regenerate: node _scripts/render-diagrams.js</footer>

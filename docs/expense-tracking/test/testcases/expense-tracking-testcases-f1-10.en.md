@@ -1,14 +1,14 @@
 ---
 type: testcases
 feature: expense-tracking
-status: approved
+status: draft
 updated: 2026-12-21
 lang: en
 source: expense-tracking-testcases-f1-10.md
 sources:
   - docs/expense-tracking/frd/expense-tracking-frd.md
   - docs/expense-tracking/userstories/expense-tracking-userstories.md
-  - docs/expense-tracking/diagrams/expense-tracking-states.md
+  - docs/expense-tracking/diagrams/expense-tracking-state.md
 ---
 
 # F1.10 — Recurring transactions (create / edit / delete template) — Test Cases

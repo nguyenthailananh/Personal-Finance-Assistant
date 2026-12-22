@@ -2,7 +2,7 @@
 type: diagram-erd
 feature: _product
 status: draft
-updated: 2026-12-20
+updated: 2026-12-22
 sources:
   - docs/_product/srs/pfa-srs.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
@@ -10,7 +10,7 @@ sources:
   - docs/_product/feature-list.md
 ---
 
-# Personal Finance Assistant — Data model nghiệp vụ
+# Personal Finance Assistant — ERD
 
 > Xem dạng hình: [pfa-erd.html](pfa-erd.html)
 
@@ -22,6 +22,7 @@ Không vẽ, kèm lý do:
 - **File xuất dữ liệu (F3.03):** không lưu.
 - **Đề xuất của AI (F2.01):** không lưu riêng; chỉ lưu "nguồn danh mục" trên giao dịch — đủ cho F2.02 học.
 - **Hình riêng theo module:** chưa cần — ERD tổng đủ chỗ cho thông tin chính của mọi nhóm.
+Ký hiệu (crow's foot): `‖` đúng 1 · `o|` 0 hoặc 1 · `o<` 0 hoặc nhiều · nét liền = quan hệ phụ thuộc (bên con không tồn tại riêng được, chỉ có Mẫu định kỳ — Lần định kỳ) · nét đứt = quan hệ độc lập.
 
 ## 1. ERD tổng
 
@@ -31,16 +32,16 @@ Không vẽ, kèm lý do:
 
 ```mermaid
 erDiagram
-    TAI_KHOAN ||--o{ GIAO_DICH : "ghi"
-    TAI_KHOAN ||--o{ DANH_MUC : "có bộ riêng"
-    TAI_KHOAN ||--o{ MAU_DINH_KY : "tạo"
-    TAI_KHOAN ||--o{ NGAN_SACH : "đặt (Q-05)"
-    TAI_KHOAN ||--o{ TIN_NHAN_CHAT : "hỏi đáp"
-    DANH_MUC ||--o{ GIAO_DICH : "phân loại"
-    DANH_MUC ||--o{ MAU_DINH_KY : "dùng cho"
-    DANH_MUC ||--o{ NGAN_SACH : "giới hạn (Q-05)"
+    TAI_KHOAN ||..o{ GIAO_DICH : "ghi"
+    TAI_KHOAN ||..o{ DANH_MUC : "có bộ riêng"
+    TAI_KHOAN ||..o{ MAU_DINH_KY : "tạo"
+    TAI_KHOAN ||..o{ NGAN_SACH : "đặt (Q-05)"
+    TAI_KHOAN ||..o{ TIN_NHAN_CHAT : "hỏi đáp"
+    DANH_MUC ||..o{ GIAO_DICH : "phân loại"
+    DANH_MUC ||..o{ MAU_DINH_KY : "dùng cho"
+    DANH_MUC ||..o{ NGAN_SACH : "giới hạn (Q-05)"
     MAU_DINH_KY ||--o{ LAN_DINH_KY : "sinh ra"
-    LAN_DINH_KY |o--o| GIAO_DICH : "ghi thành"
+    LAN_DINH_KY |o..o| GIAO_DICH : "ghi thành"
 
     TAI_KHOAN {
         string thiet_bi "1 thiết bị / tài khoản (BR-01)"

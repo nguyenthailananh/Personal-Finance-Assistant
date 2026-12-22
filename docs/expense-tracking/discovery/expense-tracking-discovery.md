@@ -2,7 +2,7 @@
 type: discovery
 feature: expense-tracking
 status: draft
-updated: 2026-12-13
+updated: 2026-12-22
 sources:
   - docs/_product/project-profile.md
   - docs/_shared/glossary.md
@@ -63,40 +63,7 @@ Chưa xác minh được: app nào hiện đề xuất danh mục ngay khi user 
 6. User bấm "Lưu" → hệ thống kiểm tra dữ liệu (mục 8) và kết nối mạng (BR-06); mất mạng thì báo MSG-05, giữ form.
 7. Hợp lệ → lưu giao dịch kèm nguồn danh mục (BR-04) → MSG-10 + [Về danh sách] [Thêm khoản khác].
 
-```
- USER                                   HỆ THỐNG
- ────                                   ────────
- (1) Bấm "+"
-        │
-        ▼
- (2) Nhập: Thu/Chi, số tiền ──────────► Kiểm tra số tiền hợp lệ? ──Không──► Báo lỗi, giữ form
-     ngày (mặc định hôm nay),                    │Có
-     ghi chú, ảnh (tuỳ chọn)                     ▼
-        │
-        ▼
- (3) Mở ô Danh mục
-        │
-        ├── Ô đang trống? ──Có──────────► Gọi AI CATEGORIZATION
-        │                                 ┌─ Có kết quả ≤3 giây? ─┐
-        │                                 │Có                     │Không
-        │                                 ▼                       ▼
-        │                        Hiện 1 đề xuất ở đầu     Chỉ hiện danh sách
-        │                        danh sách                 + MSG-21
-        │                                 │                       │
-        ▼                                 └───────────┬───────────┘
- (4) Chọn: giữ đề xuất AI / chọn danh mục có sẵn / tạo danh mục mới
-        │
-        ▼
- (5) Bấm "Lưu" ───────────────────────► Có mạng? ──Không──► MSG-05, giữ form
-                                                │Có
-                                                ▼
-                                        Lưu giao dịch + nguồn danh mục (AI / user)
-                                                │
-                                                ▼
- (6) Thấy MSG-10 + 2 nút: [Về danh sách] [Thêm khoản khác]
-```
-
-> Xem dạng hình: [expense-tracking-flows.html](../diagrams/expense-tracking-flows.html) — mục 1 (F1.01)
+> Sơ đồ: [expense-tracking-activity.html](../diagrams/expense-tracking-activity.html) — mục 1
 
 ### 5.2 Xem, lọc, sửa, xoá giao dịch
 
@@ -115,22 +82,9 @@ Chưa xác minh được: app nào hiện đề xuất danh mục ngay khi user 
 3. Ngày đến hạn 29–31 mà tháng không có → ngày cuối tháng (BR-12).
 4. Sửa giao dịch định kỳ → hỏi "Chỉ lần này / Lần này và các lần sau" (BR-13).
 
-```
- HỆ THỐNG (8:00 ngày đến hạn)                          USER
-  ├─ Tính ngày đến hạn (29–31 không có → cuối tháng)
-  │        ┌──────────────────┐
-  │        │ Chế độ Tự động?  │
-  │        └──────────────────┘
-  │          │ Có             │ Không
-  │          ▼                ▼
-  │   Ghi giao dịch     Đưa vào "Chờ xác nhận"
-  │   Push MSG-23 ───►  Push MSG-22 ────────────────► Mở thông báo
-  │                                                     ├─ [Ghi nhận] → tạo giao dịch (ngày đến hạn)
-  │                                                     └─ [Bỏ qua]   → không tạo
-  │                     (không xử lý → giữ "Chờ xác nhận", không tự huỷ — BR-14)
-```
+> Sơ đồ: [expense-tracking-activity.html](../diagrams/expense-tracking-activity.html) — mục 2
 
-> Xem dạng hình: [expense-tracking-flows.html](../diagrams/expense-tracking-flows.html) — mục 3 (F1.11)
+> Sơ đồ: [expense-tracking-activity.html](../diagrams/expense-tracking-activity.html) — mục 3
 
 ### 5.4 Quản lý danh mục
 

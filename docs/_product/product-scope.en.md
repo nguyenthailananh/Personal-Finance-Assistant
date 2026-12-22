@@ -2,7 +2,7 @@
 type: product-scope
 feature: _product
 status: draft
-updated: 2026-12-13
+updated: 2026-12-22
 sources:
   - docs/_product/project-profile.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
@@ -62,7 +62,7 @@ Login / Account does not yet belong to any module (Q-01) — it is the app's com
 └──────────────────────────────────────────────┘
 ```
 
-> View as diagram: [pfa-context.en.html](diagrams/pfa-context.en.html) — section 2 (Module flow)
+Overall process of each flow (BPMN 2.0): [pfa-bpmn.en.html](diagrams/pfa-bpmn.en.html).
 
 ## 4. Assumptions
 

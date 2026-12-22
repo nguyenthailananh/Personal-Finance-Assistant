@@ -1,16 +1,15 @@
 ---
 type: srs
 feature: _product
-status: approved
-updated: 2026-12-21
+status: draft
+updated: 2026-12-22
 sources:
   - docs/_product/project-profile.md
   - docs/_product/product-scope.md
   - docs/_product/feature-list.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
   - docs/_shared/glossary.md
-  - docs/_product/diagrams/pfa-context.md
-  - docs/_product/diagrams/pfa-process.md
+  - docs/_product/diagrams/pfa-bpmn.md
   - docs/_product/diagrams/pfa-usecase.md
   - docs/_product/diagrams/pfa-erd.md
   - docs/expense-tracking/userstories/expense-tracking-userstories.md
@@ -64,71 +63,11 @@ Xem [glossary.md](../../_shared/glossary.md). Thuật ngữ riêng của tài li
 
 Người dùng nhập giao dịch trên app (Expense Tracking). Khi ô danh mục trống, app hỏi dịch vụ AI để đề xuất danh mục (AI Categorization). Dữ liệu giao dịch là nguồn cho báo cáo (Finance Analytics) và chatbot (AI Chatbot). Giao dịch định kỳ được hệ thống tự ghi hoặc nhắc qua dịch vụ thông báo đẩy lúc 8:00. Luồng tổng: [product-scope.md](../product-scope.md) mục 3.
 
-**Bối cảnh và luồng module** (nguồn: [pfa-context.md](../diagrams/pfa-context.md))
+Vai trò và dịch vụ ngoài: xem sơ đồ use case ở mục 3. Luồng giữa các module: `product-scope` mục 3.
 
-```
-                                    ┌──────────────────────┐
-                                    │    Dịch vụ AI        │
-                                    └──────────────────────┘
-                                          ▲          │
-                       Giao dịch, câu hỏi │          │ Đề xuất, câu trả lời
-                                          │          ▼
-┌──────────────┐ Đăng nhập,     ┌──────────────────────────────┐              ┌──────────────────┐
-│ Người dùng   │ ─────────────► │ Personal Finance Assistant   │ Nhắc định kỳ │ Dịch vụ thông báo│
-│              │ giao dịch, hỏi │ app mobile, chỉ online       │ ────────────►│ đẩy              │
-│              │ ◄───────────── │                              │ 8:00         │                  │
-└──────────────┘ Báo cáo,       └──────────────────────────────┘              └──────────────────┘
-       ▲         đề xuất, trả lời                                                      │
-       └──────────────────────────────── MSG-22, MSG-23 ───────────────────────────────┘
+**Quy trình nghiệp vụ tổng (BPMN 2.0)**
 
-Luồng module:
-  Đăng nhập / Tài khoản (Q-01) ──Đã đăng nhập──► F1 Expense Tracking
-  F1 ◄──► F2 AI Categorization — học từ lựa chọn [giả định]
-         (F1 gửi giao dịch, nguồn danh mục · F2 trả 1 đề xuất trong 3 giây)
-  F1 ──Giao dịch, danh mục──► F3 Finance Analytics — ngân sách? (Q-05)
-  F1 ──Giao dịch──► F4 AI Chatbot — thêm qua chat? (Q-06)
-  F3 ──Kết quả báo cáo──► F4
-```
-
-> Xem chi tiết: [pfa-context.html](../diagrams/pfa-context.html)
-
-**Quy trình nghiệp vụ tổng** (nguồn: [pfa-process.md](../diagrams/pfa-process.md))
-
-```
-■ = kết thúc · ∥ = chạy song song
-
-1. Ghi giao dịch có AI đề xuất (F1.01, F1.07, F2.01, F2.02)
-   Người dùng : Có khoản thu / chi → Đăng nhập (Q-01) → Nhập giao dịch
-   App        : Ô danh mục trống?
-                ├ Có    → gửi loại, số tiền, ghi chú → Dịch vụ AI: đề xuất 1 danh mục
-                │         → Trả lời trong 3 giây? ├ Có    → hiện đề xuất đầu danh sách
-                │                                 └ Không → hiện danh sách kèm MSG-21
-                └ Không → đi thẳng tới bước chọn
-   Người dùng : Chọn danh mục, bấm Lưu
-   App        : Có mạng?
-                ├ Không → không lưu, báo MSG-05 ■
-                └ Có    → lưu giao dịch và nguồn danh mục → Đã lưu (MSG-10) ■
-                          ∥ Dịch vụ AI: học từ nguồn danh mục [giả định] ■
-
-2. Giao dịch định kỳ lúc 8:00 (F1.10, F1.11)
-   Hệ thống (lịch tự động) : [8:00 ngày đến hạn] → lấy mẫu đến hạn (BR-12) → Chế độ Tự động?
-     ├ Có    → App: ghi giao dịch → Dịch vụ thông báo đẩy: gửi MSG-23 ■
-     └ Không → App: đưa vào Chờ xác nhận → Dịch vụ thông báo đẩy: gửi MSG-22
-               → Người dùng: mở danh sách Chờ xác nhận → Người dùng chọn?
-                 ├ Ghi nhận   → App: tạo giao dịch ngày đến hạn ■
-                 ├ Bỏ qua     → không tạo ■
-                 └ Chưa xử lý → giữ Chờ xác nhận (BR-14) ■
-
-3. Xem báo cáo và hỏi chatbot (F3.01, F3.02, F4.01, F4.02)
-   Người dùng : Mở báo cáo → App: tính báo cáo; ngân sách? (Q-05) → Muốn hỏi thêm?
-     ├ Không → đã xem báo cáo ■
-     └ Có    → Người dùng: hỏi chatbot → App: gửi câu hỏi và số liệu cần
-               → Dịch vụ AI: trả lời → App: Có câu trả lời?
-                 ├ Có    → hiện và lưu câu trả lời ■
-                 └ Không → báo MSG-09, giữ câu hỏi → quay lại hỏi chatbot
-```
-
-> Xem chi tiết: [pfa-process.html](../diagrams/pfa-process.html)
+> Sơ đồ: [pfa-bpmn.html](../diagrams/pfa-bpmn.html)
 
 ### 2.2 Tác nhân
 
@@ -165,38 +104,9 @@ Không có vai trò quản trị trong phạm vi hiện tại.
 
 ## 3. Yêu cầu chức năng
 
-**Ai làm được việc gì (cả sản phẩm)** (nguồn: [pfa-usecase.md](../diagrams/pfa-usecase.md))
+**Ai làm được việc gì (cả sản phẩm) — use case (UML 2.5)**
 
-```
-              ┌────────────── Personal Finance Assistant ──────────────┐
-              │ [1. Giao dịch]                                         │
-Người dùng ───┤ F1.01 Thêm giao dịch ──include──► F1.07 Chọn danh mục  │
-              │ F1.06 Đính kèm ảnh hoá đơn ──extend──► F1.01           │
-Người dùng ───┤ F1.02 Xem danh sách ◄──extend── F1.03 Lọc / tìm        │
-Người dùng ───┤ F1.04 Sửa giao dịch · F1.05 Xoá giao dịch              │
-              │                                                        │
-              │ [2. Danh mục và AI đề xuất]                            │
-Người dùng ───┤ F1.07 Chọn danh mục                                    │
-Người dùng ───┤ F1.09 Tuỳ chỉnh danh mục mặc định                      │
-Người dùng ───┤ F1.08 Quản lý danh mục tự tạo ──extend──► F1.07        │
-              │ F2.01 Đề xuất danh mục ──extend──► F1.07               ├── Dịch vụ AI
-              │ F1.07 ──include──► F2.02 Học từ lựa chọn [giả định]    │
-              │                                                        │
-              │ [3. Giao dịch định kỳ]                                 │
-Người dùng ───┤ F1.10 Tạo / sửa định kỳ ──include──► F1.07             │
-              │ F1.12 Gợi ý tạo định kỳ (Q-16) ──extend──► F1.10       │
-Người dùng ───┤ F1.11 Xác nhận / bỏ qua lần định kỳ                    │
-Lịch tự động ─┤ F1.11 Ghi / nhắc định kỳ lúc 8:00                      ├── Dịch vụ thông báo đẩy
-              │                                                        │
-              │ [4. Báo cáo và Chatbot]                                │
-Người dùng ───┤ F3.01 Xem báo cáo theo kỳ · F3.02 theo danh mục        │
-Người dùng ───┤ F3.03 Xuất dữ liệu · F3.04 Đặt ngân sách (Q-05)        │
-Người dùng ───┤ F4.01 Hỏi về giao dịch, chi tiêu                       ├── Dịch vụ AI
-Người dùng ───┤ F4.02 Hỏi về báo cáo, xu hướng                         ├── Dịch vụ AI
-              └────────────────────────────────────────────────────────┘
-```
-
-> Xem chi tiết: [pfa-usecase.html](../diagrams/pfa-usecase.html)
+> Sơ đồ: [pfa-usecase.html](../diagrams/pfa-usecase.html)
 
 Luồng chi tiết, trạng thái và lần gọi dịch vụ ngoài của từng chức năng thuộc FRD, không đưa vào SRS.
 
@@ -353,23 +263,9 @@ Không có FR cho F4.03 (mức Won't, chờ Q-06).
 
 F2, F3, F4 đọc các nhóm thông tin trên (**giả định**). Tài khoản (Q-01) và Ngân sách (Q-05) chưa ghi vào bảng vì còn chờ câu hỏi mở; sơ đồ dữ liệu dưới đây vẫn vẽ 2 nhóm này, có gắn mã câu hỏi.
 
-**Sơ đồ dữ liệu cả sản phẩm** (nguồn: [pfa-erd.md](../diagrams/pfa-erd.md))
+**Sơ đồ dữ liệu cả sản phẩm — ERD (crow's foot)**
 
-```
-TAI_KHOAN — Tài khoản (Q-01)
-├─1:n─ GIAO_DICH — Giao dịch ("ghi")
-├─1:n─ DANH_MUC — Danh mục ("có bộ riêng": bộ mặc định + tự tạo, BR-15)
-│      ├─1:n─ GIAO_DICH ("phân loại": mỗi giao dịch đúng 1 danh mục, BR-02)
-│      ├─1:n─ MAU_DINH_KY ("dùng cho")
-│      └─1:n─ NGAN_SACH ("giới hạn", Q-05)
-├─1:n─ MAU_DINH_KY — Mẫu giao dịch định kỳ ("tạo")
-│      └─1:n─ LAN_DINH_KY — Lần định kỳ ("sinh ra")
-│             └─0..1:0..1─ GIAO_DICH ("ghi thành": chỉ lần "Đã ghi")
-├─1:n─ NGAN_SACH — Ngân sách ("đặt", Q-05)
-└─1:n─ TIN_NHAN_CHAT — Tin nhắn chat ("hỏi đáp")
-```
-
-> Xem chi tiết: [pfa-erd.html](../diagrams/pfa-erd.html)
+> Sơ đồ: [pfa-erd.html](../diagrams/pfa-erd.html)
 
 ## 6. Dịch vụ bên ngoài
 

@@ -31,7 +31,6 @@ source: glossary.md
 | BA | Business Analyst | Business analysis specialist | |
 | SRS | Software Requirements Specification | Software requirements specification | |
 | FRD | Functional Requirements Document | Functional requirements document | |
-| CR | Change Request | Request to change a document after baseline | |
 | User story | User story | Describes an outcome the user wants: "As a … I want … so that …" | Code `US-xx` |
 | Tiêu chí chấp nhận | Acceptance criteria | Conditions for accepting a story as done, written as Given / When / Then | Code `AC-n` |
 | Chờ xác nhận | Awaiting confirmation | State of a due occurrence in Confirm reminder mode, waiting for the user to Record / Skip | BR-14 |
@@ -39,7 +38,7 @@ source: glossary.md
 
 ## Identifier codes
 
-Codes stay unchanged across all documents (Discovery, SRS, User Story, Test case, CR) for traceability. Numbered continuously across the project.
+Codes stay unchanged across all documents (Discovery, SRS, User Story, Test case) for traceability. Numbered continuously across the project.
 
 | Code | Meaning | Example |
 |---|---|---|

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expense Tracking — Sequence</title>
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}
+header{background:#fff;border-bottom:1px solid #d0d7de;padding:16px 32px}
+h1{font-size:22px;margin:0 0 6px}.meta{font-size:13px;color:#57606a}.meta span+span:before{content:" · "}
+main{padding:16px 32px 48px;max-width:1400px}
+section{background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:16px 20px;margin:16px 0}
+h2{font-size:17px;margin:0 0 12px}
+.diagram{overflow:auto;text-align:center}.diagram img,.diagram svg{max-width:100%;height:auto}
+.mermaid-src{white-space:pre;font-family:monospace;color:#999;text-align:left}
+.error{color:#cf222e;background:#ffebe9;border:1px solid #ff8182;border-radius:6px;padding:10px;text-align:left;white-space:pre-wrap;font-family:monospace}
+.hint{font-size:12px;color:#57606a}
+details{margin-top:12px;font-size:13px}pre{background:#f6f8fa;padding:12px;overflow:auto;border-radius:6px}
+footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
+.bpmn-c{border:1px solid #eaeef2;border-radius:6px;background:#fff;position:relative}
+.bpmn-dl{font-size:13px;padding:6px 12px;border:1px solid #d0d7de;border-radius:6px;background:#f6f8fa;cursor:pointer}
+</style>
+</head>
+<body>
+<header><h1>Expense Tracking — Sequence</h1><div class="meta"><span>Nguồn: <a href="expense-tracking-sequence.md">expense-tracking-sequence.md</a></span><span>Trạng thái: draft</span><span>Cập nhật: 2026-12-22</span><span><a href="expense-tracking-sequence.en.html">English</a></span></div></header>
+<main>
+<section>
+<h2>1. F2.01 Đề xuất danh mục</h2>
+<div class="diagram mermaid-src" data-i="0">sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant A as App
+    participant AI as Dịch vụ AI
+    U-&gt;&gt;A: Mở ô danh mục
+    alt Ô đã có danh mục (BR-03)
+        A--&gt;&gt;U: SCR-03 chỉ có danh sách
+    else Ô đang trống
+        A-)AI: Gửi loại, số tiền, ghi chú (NFR-07)
+        A--&gt;&gt;U: Mở SCR-03 với danh sách, chờ đề xuất
+        alt Trả lời trong 3 giây (BR-03)
+            AI--&gt;&gt;A: 1 danh mục đề xuất
+            alt Đang hiện và cùng loại
+                A--&gt;&gt;U: Hiện đề xuất ở đầu danh sách
+            else Không hợp lệ
+                A--&gt;&gt;U: Hiện MSG-21
+            end
+        else Quá 3 giây hoặc lỗi (FR-34)
+            A--&gt;&gt;U: Hiện MSG-21, bỏ qua trả lời đến muộn
+        end
+    end
+    alt Giữ đề xuất
+        U-&gt;&gt;A: Chọn danh mục đề xuất
+        A--&gt;&gt;U: Điền ô, nguồn &quot;Giữ đề xuất&quot;
+    else Chọn danh mục có sẵn khác
+        U-&gt;&gt;A: Chọn danh mục
+        A--&gt;&gt;U: Điền ô, nguồn &quot;Tự chọn&quot;
+    else Tạo danh mục mới (F1.08)
+        U-&gt;&gt;A: Tạo và lưu danh mục mới
+        A--&gt;&gt;U: Điền ô, nguồn &quot;Tạo mới&quot;
+    end</div>
+<details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant A as App
+    participant AI as Dịch vụ AI
+    U-&gt;&gt;A: Mở ô danh mục
+    alt Ô đã có danh mục (BR-03)
+        A--&gt;&gt;U: SCR-03 chỉ có danh sách
+    else Ô đang trống
+        A-)AI: Gửi loại, số tiền, ghi chú (NFR-07)
+        A--&gt;&gt;U: Mở SCR-03 với danh sách, chờ đề xuất
+        alt Trả lời trong 3 giây (BR-03)
+            AI--&gt;&gt;A: 1 danh mục đề xuất
+            alt Đang hiện và cùng loại
+                A--&gt;&gt;U: Hiện đề xuất ở đầu danh sách
+            else Không hợp lệ
+                A--&gt;&gt;U: Hiện MSG-21
+            end
+        else Quá 3 giây hoặc lỗi (FR-34)
+            A--&gt;&gt;U: Hiện MSG-21, bỏ qua trả lời đến muộn
+        end
+    end
+    alt Giữ đề xuất
+        U-&gt;&gt;A: Chọn danh mục đề xuất
+        A--&gt;&gt;U: Điền ô, nguồn &quot;Giữ đề xuất&quot;
+    else Chọn danh mục có sẵn khác
+        U-&gt;&gt;A: Chọn danh mục
+        A--&gt;&gt;U: Điền ô, nguồn &quot;Tự chọn&quot;
+    else Tạo danh mục mới (F1.08)
+        U-&gt;&gt;A: Tạo và lưu danh mục mới
+        A--&gt;&gt;U: Điền ô, nguồn &quot;Tạo mới&quot;
+    end</code></pre></details>
+</section>
+</main>
+<footer>Tự sinh từ file .md — không sửa tay. Sinh lại: node _scripts/render-diagrams.js</footer>
+<script type="module">
+const els = document.querySelectorAll(".mermaid-src");
+if (els.length) {
+  let mermaid;
+  try { mermaid = (await import("https://cdn.jsdelivr.net/npm/mermaid@13/dist/mermaid.esm.min.mjs")).default; }
+  catch (e) { els.forEach(el => { el.className = "error"; el.textContent = "Không tải được thư viện Mermaid — cần kết nối Internet."; }); }
+  if (mermaid) {
+    mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "default" });
+    for (const el of els) {
+      const src = el.textContent;
+      try { const r = await mermaid.render("d" + el.dataset.i, src); el.className = "diagram"; el.innerHTML = r.svg; }
+      catch (e) { el.className = "error"; el.textContent = "Sơ đồ bị lỗi cú pháp" + ":\n" + (e && e.message ? e.message : e); }
+    }
+  }
+}
+const bs = document.querySelectorAll(".bpmn-c");
+if (bs.length) {
+  const loaded = await new Promise(ok => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/bpmn-js@17.11.1/dist/bpmn-modeler.production.min.js"; s.onload = () => ok(true); s.onerror = () => ok(false); document.head.appendChild(s); });
+  for (const el of bs) {
+    if (!loaded || !window.BpmnJS) { el.className = "error"; el.textContent = "Không tải được thư viện BPMN — cần kết nối Internet."; continue; }
+    const xml = document.querySelector('.bpmn-xml[data-i="' + el.dataset.i + '"]').value;
+    const v = new BpmnJS({ container: el, keyboard: { bindTo: document } });
+    try { await v.importXML(xml); const c = v.get("canvas"); const vb = c.viewbox().inner; const sc = Math.max(0.75, Math.min(1, (el.clientWidth - 24) / vb.width)); el.style.height = Math.ceil(vb.height * sc + 80) + "px"; c.resized(); c.viewbox({ x: vb.x - 110 / sc, y: vb.y - 30, width: el.clientWidth / sc, height: el.clientHeight / sc }); el.classList.add("bpmn-ok");
+      const btn = document.querySelector('.bpmn-dl[data-i="' + el.dataset.i + '"]');
+      if (btn) btn.onclick = async () => { const r = await v.saveXML({ format: true }); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([r.xml], { type: "application/xml" })); a.download = btn.dataset.name; a.click(); };
+    }
+    catch (e) { el.className = "error"; el.textContent = "Sơ đồ bị lỗi cú pháp" + ":\n" + (e && e.message ? e.message : e); }
+  }
+}
+</script>
+</body>
+</html>

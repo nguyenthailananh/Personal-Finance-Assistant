@@ -2,7 +2,7 @@
 type: diagram-erd
 feature: _product
 status: draft
-updated: 2026-12-20
+updated: 2026-12-22
 lang: en
 source: docs/_product/diagrams/pfa-erd.md
 sources:
@@ -12,7 +12,7 @@ sources:
   - docs/_product/feature-list.md
 ---
 
-# Personal Finance Assistant — Business data model
+# Personal Finance Assistant — ERD
 
 > View as diagrams: [pfa-erd.en.html](pfa-erd.en.html)
 
@@ -24,6 +24,7 @@ Not drawn, with reasons:
 - **Exported files (F3.03):** not stored.
 - **AI suggestions (F2.01):** not stored separately; only the "category source" on the transaction is stored — enough for F2.02 to learn.
 - **Per-module diagrams:** not needed yet — the overall ERD has room for the key information of every group.
+Notation (crow's foot): `‖` exactly 1 · `o|` 0 or 1 · `o<` 0 or many · solid line = identifying relationship (the child cannot exist on its own; only Recurring template — Recurring occurrence) · dashed line = non-identifying relationship.
 
 ## 1. Overall ERD
 
@@ -33,16 +34,16 @@ Not drawn, with reasons:
 
 ```mermaid
 erDiagram
-    TAI_KHOAN ||--o{ GIAO_DICH : "records"
-    TAI_KHOAN ||--o{ DANH_MUC : "has own set"
-    TAI_KHOAN ||--o{ MAU_DINH_KY : "creates"
-    TAI_KHOAN ||--o{ NGAN_SACH : "sets (Q-05)"
-    TAI_KHOAN ||--o{ TIN_NHAN_CHAT : "chats"
-    DANH_MUC ||--o{ GIAO_DICH : "classifies"
-    DANH_MUC ||--o{ MAU_DINH_KY : "used by"
-    DANH_MUC ||--o{ NGAN_SACH : "limits (Q-05)"
+    TAI_KHOAN ||..o{ GIAO_DICH : "records"
+    TAI_KHOAN ||..o{ DANH_MUC : "has own set"
+    TAI_KHOAN ||..o{ MAU_DINH_KY : "creates"
+    TAI_KHOAN ||..o{ NGAN_SACH : "sets (Q-05)"
+    TAI_KHOAN ||..o{ TIN_NHAN_CHAT : "chats"
+    DANH_MUC ||..o{ GIAO_DICH : "classifies"
+    DANH_MUC ||..o{ MAU_DINH_KY : "used by"
+    DANH_MUC ||..o{ NGAN_SACH : "limits (Q-05)"
     MAU_DINH_KY ||--o{ LAN_DINH_KY : "generates"
-    LAN_DINH_KY |o--o| GIAO_DICH : "recorded as"
+    LAN_DINH_KY |o..o| GIAO_DICH : "recorded as"
 
     TAI_KHOAN {
         string thiet_bi "1 device per account (BR-01)"

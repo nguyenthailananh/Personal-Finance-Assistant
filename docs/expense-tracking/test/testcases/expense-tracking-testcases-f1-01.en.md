@@ -1,7 +1,7 @@
 ---
 type: testcases
 feature: expense-tracking
-status: approved
+status: draft
 updated: 2026-12-21
 lang: en
 source: expense-tracking-testcases-f1-01.md

@@ -2,7 +2,7 @@
 type: product-scope
 feature: _product
 status: draft
-updated: 2026-12-13
+updated: 2026-12-22
 sources:
   - docs/_product/project-profile.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
@@ -59,7 +59,7 @@ Personal Finance Assistant là app mobile giúp người dùng cá nhân ghi l�
 └──────────────────────────────────────────────┘
 ```
 
-> Xem dạng hình: [pfa-context.html](diagrams/pfa-context.html) — mục 2 (Luồng module)
+Quy trình tổng từng luồng (vẽ chuẩn BPMN 2.0): [pfa-bpmn.html](diagrams/pfa-bpmn.html).
 
 ## 4. Giả định
 

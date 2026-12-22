@@ -1,7 +1,7 @@
 ---
 type: userstories
 feature: expense-tracking
-status: approved
+status: draft
 updated: 2026-12-21
 sources:
   - docs/_product/srs/pfa-srs.md

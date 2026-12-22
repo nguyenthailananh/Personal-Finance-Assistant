@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Personal Finance Assistant — Context</title>
+<title>Expense Tracking — State</title>
 <style>
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}
 header{background:#fff;border-bottom:1px solid #d0d7de;padding:16px 32px}
@@ -22,63 +22,42 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 </style>
 </head>
 <body>
-<header><h1>Personal Finance Assistant — Context</h1><div class="meta"><span>Nguồn: <a href="pfa-context.md">pfa-context.md</a></span><span>Trạng thái: draft</span><span>Cập nhật: 2026-12-20</span><span><a href="pfa-context.en.html">English</a></span></div></header>
+<header><h1>Expense Tracking — State</h1><div class="meta"><span>Nguồn: <a href="expense-tracking-state.md">expense-tracking-state.md</a></span><span>Trạng thái: draft</span><span>Cập nhật: 2026-12-22</span><span><a href="expense-tracking-state.en.html">English</a></span></div></header>
 <main>
 <section>
-<h2>1. Context</h2>
-<div class="diagram mermaid-src" data-i="0">flowchart LR
-    U[&quot;Người dùng&quot;]
-    P[&quot;Personal Finance Assistant&lt;br/&gt;app mobile, chỉ online&quot;]
-    AI[&quot;Dịch vụ AI&quot;]
-    PUSH[&quot;Dịch vụ thông báo đẩy&quot;]
-
-    U &lt;--&gt;|&quot;Đăng nhập, giao dịch, hỏi&lt;br/&gt;Báo cáo, đề xuất, trả lời&quot;| P
-    P &lt;--&gt;|&quot;Giao dịch, câu hỏi&lt;br/&gt;Đề xuất, câu trả lời&quot;| AI
-    P --&gt;|&quot;Nhắc định kỳ 8:00&quot;| PUSH
-    PUSH --&gt;|&quot;MSG-22, MSG-23&quot;| U</div>
-<details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart LR
-    U[&quot;Người dùng&quot;]
-    P[&quot;Personal Finance Assistant&lt;br/&gt;app mobile, chỉ online&quot;]
-    AI[&quot;Dịch vụ AI&quot;]
-    PUSH[&quot;Dịch vụ thông báo đẩy&quot;]
-
-    U &lt;--&gt;|&quot;Đăng nhập, giao dịch, hỏi&lt;br/&gt;Báo cáo, đề xuất, trả lời&quot;| P
-    P &lt;--&gt;|&quot;Giao dịch, câu hỏi&lt;br/&gt;Đề xuất, câu trả lời&quot;| AI
-    P --&gt;|&quot;Nhắc định kỳ 8:00&quot;| PUSH
-    PUSH --&gt;|&quot;MSG-22, MSG-23&quot;| U</code></pre></details>
-</section>
-<section>
-<h2>2. Luồng module</h2>
-<div class="diagram mermaid-src" data-i="1">flowchart LR
-    BD@{ shape: sm-circ }
-    style BD fill:#222,stroke:#222
-    DN[&quot;Đăng nhập / Tài khoản&lt;br/&gt;(Q-01)&quot;]
-    M1[&quot;F1 Expense Tracking&quot;]
-    M2[&quot;F2 AI Categorization&lt;br/&gt;Học từ lựa chọn [giả định]&quot;]
-    M3[&quot;F3 Finance Analytics&lt;br/&gt;Ngân sách? (Q-05)&quot;]
-    M4[&quot;F4 AI Chatbot&lt;br/&gt;Thêm qua chat? (Q-06)&quot;]
-
-    BD --&gt; DN
-    DN --&gt;|&quot;Đã đăng nhập&quot;| M1
-    M1 &lt;--&gt;|&quot;Giao dịch, nguồn danh mục&lt;br/&gt;1 đề xuất trong 3 giây&quot;| M2
-    M1 --&gt;|&quot;Giao dịch, danh mục&quot;| M3
-    M1 --&gt;|&quot;Giao dịch&quot;| M4
-    M3 --&gt;|&quot;Kết quả báo cáo&quot;| M4</div>
-<details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>flowchart LR
-    BD@{ shape: sm-circ }
-    style BD fill:#222,stroke:#222
-    DN[&quot;Đăng nhập / Tài khoản&lt;br/&gt;(Q-01)&quot;]
-    M1[&quot;F1 Expense Tracking&quot;]
-    M2[&quot;F2 AI Categorization&lt;br/&gt;Học từ lựa chọn [giả định]&quot;]
-    M3[&quot;F3 Finance Analytics&lt;br/&gt;Ngân sách? (Q-05)&quot;]
-    M4[&quot;F4 AI Chatbot&lt;br/&gt;Thêm qua chat? (Q-06)&quot;]
-
-    BD --&gt; DN
-    DN --&gt;|&quot;Đã đăng nhập&quot;| M1
-    M1 &lt;--&gt;|&quot;Giao dịch, nguồn danh mục&lt;br/&gt;1 đề xuất trong 3 giây&quot;| M2
-    M1 --&gt;|&quot;Giao dịch, danh mục&quot;| M3
-    M1 --&gt;|&quot;Giao dịch&quot;| M4
-    M3 --&gt;|&quot;Kết quả báo cáo&quot;| M4</code></pre></details>
+<h2>1. Lần định kỳ</h2>
+<div class="diagram mermaid-src" data-i="0">stateDiagram-v2
+    state &quot;Chưa đến hạn&quot; as ChuaDenHan
+    state &quot;Chờ xác nhận&quot; as ChoXacNhan
+    state &quot;Đã ghi&quot; as DaGhi
+    state &quot;Bỏ qua&quot; as BoQua
+    state &quot;Đã huỷ&quot; as DaHuy
+    [*] --&gt; ChuaDenHan : Tính lần kế tiếp (FR-25)
+    ChuaDenHan --&gt; DaGhi : Đến hạn [Tự động] / tạo giao dịch (FR-28)
+    ChuaDenHan --&gt; ChoXacNhan : Đến hạn [Nhắc xác nhận] / gửi MSG-22 (FR-29)
+    ChuaDenHan --&gt; [*] : Xoá mẫu (BR-18)
+    ChoXacNhan --&gt; DaGhi : Bấm Ghi nhận [có mạng] / tạo giao dịch (FR-30)
+    ChoXacNhan --&gt; BoQua : Bấm Bỏ qua (FR-30)
+    ChoXacNhan --&gt; DaHuy : Xoá mẫu / ẩn khỏi SCR-09 (BR-18)
+    DaGhi --&gt; [*]
+    BoQua --&gt; [*]
+    DaHuy --&gt; [*]</div>
+<details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>stateDiagram-v2
+    state &quot;Chưa đến hạn&quot; as ChuaDenHan
+    state &quot;Chờ xác nhận&quot; as ChoXacNhan
+    state &quot;Đã ghi&quot; as DaGhi
+    state &quot;Bỏ qua&quot; as BoQua
+    state &quot;Đã huỷ&quot; as DaHuy
+    [*] --&gt; ChuaDenHan : Tính lần kế tiếp (FR-25)
+    ChuaDenHan --&gt; DaGhi : Đến hạn [Tự động] / tạo giao dịch (FR-28)
+    ChuaDenHan --&gt; ChoXacNhan : Đến hạn [Nhắc xác nhận] / gửi MSG-22 (FR-29)
+    ChuaDenHan --&gt; [*] : Xoá mẫu (BR-18)
+    ChoXacNhan --&gt; DaGhi : Bấm Ghi nhận [có mạng] / tạo giao dịch (FR-30)
+    ChoXacNhan --&gt; BoQua : Bấm Bỏ qua (FR-30)
+    ChoXacNhan --&gt; DaHuy : Xoá mẫu / ẩn khỏi SCR-09 (BR-18)
+    DaGhi --&gt; [*]
+    BoQua --&gt; [*]
+    DaHuy --&gt; [*]</code></pre></details>
 </section>
 </main>
 <footer>Tự sinh từ file .md — không sửa tay. Sinh lại: node _scripts/render-diagrams.js</footer>

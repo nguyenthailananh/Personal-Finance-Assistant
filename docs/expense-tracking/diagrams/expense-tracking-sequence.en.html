@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Expense Tracking — States</title>
+<title>Expense Tracking — Sequence</title>
 <style>
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}
 header{background:#fff;border-bottom:1px solid #d0d7de;padding:16px 32px}
@@ -22,42 +22,74 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 </style>
 </head>
 <body>
-<header><h1>Expense Tracking — States</h1><div class="meta"><span>Source: <a href="expense-tracking-states.en.md">expense-tracking-states.en.md</a></span><span>Status: approved</span><span>Updated: 2026-12-21</span><span><a href="expense-tracking-states.html">Tiếng Việt</a></span></div></header>
+<header><h1>Expense Tracking — Sequence</h1><div class="meta"><span>Source: <a href="expense-tracking-sequence.en.md">expense-tracking-sequence.en.md</a></span><span>Status: draft</span><span>Updated: 2026-12-22</span><span><a href="expense-tracking-sequence.html">Tiếng Việt</a></span></div></header>
 <main>
 <section>
-<h2>1. Recurring occurrence</h2>
-<div class="diagram mermaid-src" data-i="0">stateDiagram-v2
-    state &quot;Not yet due&quot; as ChuaDenHan
-    state &quot;Awaiting confirmation&quot; as ChoXacNhan
-    state &quot;Recorded&quot; as DaGhi
-    state &quot;Skipped&quot; as BoQua
-    state &quot;Cancelled&quot; as DaHuy
-    [*] --&gt; ChuaDenHan : Next occurrence calculated (FR-25)
-    ChuaDenHan --&gt; DaGhi : 8:00 or on saving template, Automatic (FR-28)
-    ChuaDenHan --&gt; ChoXacNhan : 8:00 or on saving template, Confirm reminder (FR-29)
-    ChuaDenHan --&gt; [*] : Template deleted (BR-18)
-    ChoXacNhan --&gt; DaGhi : Record or edit then record (FR-30)
-    ChoXacNhan --&gt; BoQua : Skip (FR-30)
-    ChoXacNhan --&gt; DaHuy : Template deleted (BR-18)
-    DaGhi --&gt; [*]
-    BoQua --&gt; [*]
-    DaHuy --&gt; [*]</div>
-<details><summary>Diagram source (mermaid)</summary><pre><code>stateDiagram-v2
-    state &quot;Not yet due&quot; as ChuaDenHan
-    state &quot;Awaiting confirmation&quot; as ChoXacNhan
-    state &quot;Recorded&quot; as DaGhi
-    state &quot;Skipped&quot; as BoQua
-    state &quot;Cancelled&quot; as DaHuy
-    [*] --&gt; ChuaDenHan : Next occurrence calculated (FR-25)
-    ChuaDenHan --&gt; DaGhi : 8:00 or on saving template, Automatic (FR-28)
-    ChuaDenHan --&gt; ChoXacNhan : 8:00 or on saving template, Confirm reminder (FR-29)
-    ChuaDenHan --&gt; [*] : Template deleted (BR-18)
-    ChoXacNhan --&gt; DaGhi : Record or edit then record (FR-30)
-    ChoXacNhan --&gt; BoQua : Skip (FR-30)
-    ChoXacNhan --&gt; DaHuy : Template deleted (BR-18)
-    DaGhi --&gt; [*]
-    BoQua --&gt; [*]
-    DaHuy --&gt; [*]</code></pre></details>
+<h2>1. F2.01 Category suggestion</h2>
+<div class="diagram mermaid-src" data-i="0">sequenceDiagram
+    autonumber
+    actor U as User
+    participant A as App
+    participant AI as AI service
+    U-&gt;&gt;A: Open the category field
+    alt Field already has a category (BR-03)
+        A--&gt;&gt;U: SCR-03 with the list only
+    else Field is empty
+        A-)AI: Send type, amount, note (NFR-07)
+        A--&gt;&gt;U: Open SCR-03 with the list, wait for suggestion
+        alt Answer within 3 seconds (BR-03)
+            AI--&gt;&gt;A: 1 suggested category
+            alt Visible and same type
+                A--&gt;&gt;U: Show suggestion at the top
+            else Invalid
+                A--&gt;&gt;U: Show MSG-21
+            end
+        else Over 3 seconds or error (FR-34)
+            A--&gt;&gt;U: Show MSG-21, ignore late answer
+        end
+    end
+    alt Keep suggestion
+        U-&gt;&gt;A: Pick the suggested category
+        A--&gt;&gt;U: Fill field, source &quot;Kept suggestion&quot;
+    else Pick another existing category
+        U-&gt;&gt;A: Pick a category
+        A--&gt;&gt;U: Fill field, source &quot;Picked&quot;
+    else Create a new category (F1.08)
+        U-&gt;&gt;A: Create and save a new category
+        A--&gt;&gt;U: Fill field, source &quot;Newly created&quot;
+    end</div>
+<details><summary>Diagram source (mermaid)</summary><pre><code>sequenceDiagram
+    autonumber
+    actor U as User
+    participant A as App
+    participant AI as AI service
+    U-&gt;&gt;A: Open the category field
+    alt Field already has a category (BR-03)
+        A--&gt;&gt;U: SCR-03 with the list only
+    else Field is empty
+        A-)AI: Send type, amount, note (NFR-07)
+        A--&gt;&gt;U: Open SCR-03 with the list, wait for suggestion
+        alt Answer within 3 seconds (BR-03)
+            AI--&gt;&gt;A: 1 suggested category
+            alt Visible and same type
+                A--&gt;&gt;U: Show suggestion at the top
+            else Invalid
+                A--&gt;&gt;U: Show MSG-21
+            end
+        else Over 3 seconds or error (FR-34)
+            A--&gt;&gt;U: Show MSG-21, ignore late answer
+        end
+    end
+    alt Keep suggestion
+        U-&gt;&gt;A: Pick the suggested category
+        A--&gt;&gt;U: Fill field, source &quot;Kept suggestion&quot;
+    else Pick another existing category
+        U-&gt;&gt;A: Pick a category
+        A--&gt;&gt;U: Fill field, source &quot;Picked&quot;
+    else Create a new category (F1.08)
+        U-&gt;&gt;A: Create and save a new category
+        A--&gt;&gt;U: Fill field, source &quot;Newly created&quot;
+    end</code></pre></details>
 </section>
 </main>
 <footer>Generated from the .md file — do not edit by hand. Regenerate: node _scripts/render-diagrams.js</footer>

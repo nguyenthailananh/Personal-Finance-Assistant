@@ -1,13 +1,13 @@
 ---
 type: testcases-index
 feature: expense-tracking
-status: approved
+status: draft
 updated: 2026-12-21
 sources:
   - docs/expense-tracking/frd/expense-tracking-frd.md
   - docs/expense-tracking/userstories/expense-tracking-userstories.md
   - docs/_product/srs/pfa-srs.md
-  - docs/expense-tracking/diagrams/expense-tracking-states.md
+  - docs/expense-tracking/diagrams/expense-tracking-state.md
 ---
 
 # Expense Tracking — Test Cases

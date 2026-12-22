@@ -1,8 +1,8 @@
 ---
 type: srs
 feature: _product
-status: approved
-updated: 2026-12-21
+status: draft
+updated: 2026-12-22
 lang: en
 source: docs/_product/srs/pfa-srs.md
 sources:
@@ -11,8 +11,7 @@ sources:
   - docs/_product/feature-list.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
   - docs/_shared/glossary.md
-  - docs/_product/diagrams/pfa-context.md
-  - docs/_product/diagrams/pfa-process.md
+  - docs/_product/diagrams/pfa-bpmn.md
   - docs/_product/diagrams/pfa-usecase.md
   - docs/_product/diagrams/pfa-erd.md
   - docs/expense-tracking/userstories/expense-tracking-userstories.md
@@ -66,71 +65,11 @@ See [glossary.en.md](../../_shared/glossary.en.md). Terms specific to this docum
 
 The user enters transactions in the app (Expense Tracking). When the category field is empty, the app asks the AI service to suggest a category (AI Categorization). Transaction data feeds reports (Finance Analytics) and the chatbot (AI Chatbot). Recurring transactions are recorded automatically or reminded via the push notification service at 8:00. Overall flow: [product-scope.en.md](../product-scope.en.md) section 3.
 
-**Context and module flow** (source: [pfa-context.en.md](../diagrams/pfa-context.en.md))
+Roles and external services: see the use case diagram in section 3. Module flow: `product-scope` section 3.
 
-```
-                                    ┌──────────────────────┐
-                                    │    AI service        │
-                                    └──────────────────────┘
-                                          ▲          │
-                    Transaction, question │          │ Suggestion, answer
-                                          │          ▼
-┌──────────────┐ Login, ask,    ┌──────────────────────────────┐              ┌──────────────────┐
-│ User         │ ─────────────► │ Personal Finance Assistant   │ Recurring    │ Push notification│
-│              │ transactions   │ mobile app, online only      │ ────────────►│ service          │
-│              │ ◄───────────── │                              │ reminder 8:00│                  │
-└──────────────┘ Reports,       └──────────────────────────────┘              └──────────────────┘
-       ▲         suggestion, answer                                                    │
-       └──────────────────────────────── MSG-22, MSG-23 ───────────────────────────────┘
+**Overall business processes (BPMN 2.0)**
 
-Module flow:
-  Login / Account (Q-01) ──Logged in──► F1 Expense Tracking
-  F1 ◄──► F2 AI Categorization — learns from choices [assumption]
-         (F1 sends transactions, category source · F2 returns 1 suggestion within 3 s)
-  F1 ──Transactions, categories──► F3 Finance Analytics — budget? (Q-05)
-  F1 ──Transactions──► F4 AI Chatbot — add via chat? (Q-06)
-  F3 ──Report results──► F4
-```
-
-> View details: [pfa-context.en.html](../diagrams/pfa-context.en.html)
-
-**Overall business processes** (source: [pfa-process.en.md](../diagrams/pfa-process.en.md))
-
-```
-■ = end · ∥ = in parallel
-
-1. Record a transaction with AI suggestion (F1.01, F1.07, F2.01, F2.02)
-   User       : Has an income / expense → Log in (Q-01) → Enter transaction
-   App        : Category field empty?
-                ├ Yes → send type, amount, note → AI service: suggest 1 category
-                │       → Answer within 3 seconds? ├ Yes → show suggestion at top
-                │                                  └ No  → show list with MSG-21
-                └ No  → go straight to picking
-   User       : Pick category, tap Save
-   App        : Online?
-                ├ No  → not saved, show MSG-05 ■
-                └ Yes → save transaction and category source → Saved (MSG-10) ■
-                        ∥ AI service: learn from category source [assumption] ■
-
-2. Recurring transactions at 8:00 (F1.10, F1.11)
-   System (scheduler) : [8:00 on due date] → get due templates (BR-12) → Automatic mode?
-     ├ Yes → App: record transaction → Push notification service: send MSG-23 ■
-     └ No  → App: add to Awaiting confirmation → Push notification service: send MSG-22
-             → User: open Awaiting confirmation list → User chooses?
-               ├ Record      → App: create transaction on due date ■
-               ├ Skip        → not created ■
-               └ Not handled → stays Awaiting confirmation (BR-14) ■
-
-3. View reports and ask the chatbot (F3.01, F3.02, F4.01, F4.02)
-   User       : Open report → App: compute report; budget? (Q-05) → Wants to ask more?
-     ├ No  → report viewed ■
-     └ Yes → User: ask chatbot → App: send question and figures
-             → AI service: answer → App: Answer received?
-               ├ Yes → show and save answer ■
-               └ No  → show MSG-09, keep question → back to asking the chatbot
-```
-
-> View details: [pfa-process.en.html](../diagrams/pfa-process.en.html)
+> Diagram: [pfa-bpmn.en.html](../diagrams/pfa-bpmn.en.html)
 
 ### 2.2 Actors
 
@@ -167,39 +106,9 @@ No administrator role in the current scope.
 
 ## 3. Functional requirements
 
-**Who can do what (whole product)** (source: [pfa-usecase.en.md](../diagrams/pfa-usecase.en.md))
+**Who can do what (whole product) — use case (UML 2.5)**
 
-```
-              ┌────────────── Personal Finance Assistant ──────────────┐
-              │ [1. Transactions]                                      │
-User ─────────┤ F1.01 Add transaction ──include──► F1.07 Pick category │
-              │ F1.06 Attach receipt photo ──extend──► F1.01           │
-User ─────────┤ F1.02 View list ◄──extend── F1.03 Filter / search      │
-User ─────────┤ F1.04 Edit transaction · F1.05 Delete transaction      │
-              │                                                        │
-              │ [2. Categories and AI suggestion]                      │
-User ─────────┤ F1.07 Pick category                                    │
-User ─────────┤ F1.09 Customise default categories                     │
-User ─────────┤ F1.08 Manage custom categories ──extend──► F1.07       │
-              │ F2.01 Suggest category ──extend──► F1.07               ├── AI service
-              │ F1.07 ──include──► F2.02 Learn from choices            │
-              │                    [assumption]                        │
-              │                                                        │
-              │ [3. Recurring transactions]                            │
-User ─────────┤ F1.10 Create / edit recurring ──include──► F1.07       │
-              │ F1.12 Suggest recurring (Q-16) ──extend──► F1.10       │
-User ─────────┤ F1.11 Confirm / skip an occurrence                     │
-Scheduler ────┤ F1.11 Record / remind at 8:00                          ├── Push notification service
-              │                                                        │
-              │ [4. Reports and Chatbot]                               │
-User ─────────┤ F3.01 Report by period · F3.02 by category             │
-User ─────────┤ F3.03 Export data · F3.04 Set budget (Q-05)            │
-User ─────────┤ F4.01 Ask about transactions, spending                 ├── AI service
-User ─────────┤ F4.02 Ask about reports, trends                        ├── AI service
-              └────────────────────────────────────────────────────────┘
-```
-
-> View details: [pfa-usecase.en.html](../diagrams/pfa-usecase.en.html)
+> Diagram: [pfa-usecase.en.html](../diagrams/pfa-usecase.en.html)
 
 Detailed flows, states and external-service calls of each function belong to the FRD, not the SRS.
 
@@ -356,23 +265,9 @@ No FR for F4.03 (Won't, pending Q-06).
 
 F2, F3, F4 read the groups above (**assumption**). Account (Q-01) and Budget (Q-05) are not listed in the table yet because their open questions are pending; the data diagram below still shows both groups, tagged with their question codes.
 
-**Data diagram for the whole product** (source: [pfa-erd.en.md](../diagrams/pfa-erd.en.md))
+**Data diagram for the whole product — ERD (crow's foot)**
 
-```
-TAI_KHOAN — Account (Q-01)
-├─1:n─ GIAO_DICH — Transaction ("records")
-├─1:n─ DANH_MUC — Category ("has its own set": defaults + custom, BR-15)
-│      ├─1:n─ GIAO_DICH ("classifies": each transaction exactly 1 category, BR-02)
-│      ├─1:n─ MAU_DINH_KY ("used by")
-│      └─1:n─ NGAN_SACH ("limits", Q-05)
-├─1:n─ MAU_DINH_KY — Recurring template ("creates")
-│      └─1:n─ LAN_DINH_KY — Recurring occurrence ("generates")
-│             └─0..1:0..1─ GIAO_DICH ("becomes": only "Recorded" occurrences)
-├─1:n─ NGAN_SACH — Budget ("sets", Q-05)
-└─1:n─ TIN_NHAN_CHAT — Chat message ("Q&A")
-```
-
-> View details: [pfa-erd.en.html](../diagrams/pfa-erd.en.html)
+> Diagram: [pfa-erd.en.html](../diagrams/pfa-erd.en.html)
 
 ## 6. External services
 

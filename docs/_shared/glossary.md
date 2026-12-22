@@ -29,7 +29,6 @@ links: []
 | BA | Business Analyst | Chuyên viên phân tích nghiệp vụ | |
 | SRS | Software Requirements Specification | Đặc tả yêu cầu phần mềm | |
 | FRD | Functional Requirements Document | Tài liệu yêu cầu chức năng | |
-| CR | Change Request | Yêu cầu thay đổi sau khi tài liệu đã chốt | |
 | User story | User story | Mô tả một kết quả người dùng muốn: "Là … tôi muốn … để …" | Mã `US-xx` |
 | Tiêu chí chấp nhận | Acceptance criteria | Điều kiện để chấp nhận một story là xong, viết Given / When / Then | Mã `AC-n` |
 | Chờ xác nhận | Awaiting confirmation | Trạng thái lần định kỳ chế độ Nhắc xác nhận đã đến hạn, chờ người dùng Ghi nhận / Bỏ qua | BR-14 |
@@ -37,7 +36,7 @@ links: []
 
 ## Mã định danh
 
-Mã giữ nguyên qua mọi tài liệu (Discovery, SRS, User Story, Test case, CR) để truy vết. Đánh số tiếp nối trong toàn dự án.
+Mã giữ nguyên qua mọi tài liệu (Discovery, SRS, User Story, Test case) để truy vết. Đánh số tiếp nối trong toàn dự án.
 
 | Mã | Ý nghĩa | Ví dụ |
 |---|---|---|

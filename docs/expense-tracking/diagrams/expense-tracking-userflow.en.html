@@ -22,363 +22,194 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 </style>
 </head>
 <body>
-<header><h1>Expense Tracking — User flow</h1><div class="meta"><span>Source: <a href="expense-tracking-userflow.en.md">expense-tracking-userflow.en.md</a></span><span>Status: in-review</span><span>Updated: 2026-12-21</span><span><a href="expense-tracking-userflow.html">Tiếng Việt</a></span></div></header>
+<header><h1>Expense Tracking — User flow</h1><div class="meta"><span>Source: <a href="expense-tracking-userflow.en.md">expense-tracking-userflow.en.md</a></span><span>Status: in-review</span><span>Updated: 2026-12-22</span><span><a href="expense-tracking-userflow.html">Tiếng Việt</a></span></div></header>
 <main>
 <section>
-<h2>1. Overall user flow</h2>
-<div class="diagram mermaid-src" data-i="0">flowchart TD
-    BD@{ shape: sm-circ }
-    style BD fill:#222,stroke:#222
-    KT@{ shape: fr-circ }
-    S01[&quot;SCR-01 Transaction list&quot;]
-    S02[&quot;SCR-02 Add / edit transaction&quot;]
-    S03[&quot;SCR-03 Choose category&quot;]
-    S04[&quot;SCR-04 Create / edit category&quot;]
-    S05[&quot;SCR-05 Filter&quot;]
-    S06[&quot;SCR-06 Manage categories&quot;]
-    S07[&quot;SCR-07 Recurring list&quot;]
-    S08[&quot;SCR-08 Create / edit recurring&quot;]
-    S09[&quot;SCR-09 Awaiting confirmation&quot;]
-    KHAC([&quot;More tab&quot;])
-    P22([&quot;Push notification MSG-22&quot;])
-    P23([&quot;Push notification MSG-23&quot;])
-    OBC([&quot;Reports&lt;br/&gt;Finance Analytics&quot;])
-    OAI([&quot;AI assistant&lt;br/&gt;AI Chatbot&quot;])
-    OLG([&quot;Login&lt;br/&gt;outside feature (Q-01)&quot;])
-    D10{{&quot;MSG-10 Saved&quot;}}
-    D20{{&quot;MSG-20 Delete transaction?&quot;}}
-    D24{{&quot;MSG-24 Move category&quot;}}
-    D28{{&quot;MSG-28 Delete category?&quot;}}
-    D13{{&quot;This only or&lt;br/&gt;following too? (BR-13)&quot;}}
-    D26{{&quot;MSG-26 Delete recurring?&quot;}}
-
-    S01 --&gt;|&quot;Tap +&quot;| S02
-    S01 --&gt;|&quot;Tap a transaction&quot;| S02
-    S01 --&gt;|&quot;Tap filter&quot;| S05
-    S05 --&gt;|&quot;Apply or close&quot;| S01
-    S01 --&gt;|&quot;Search / filter&lt;br/&gt;no results MSG-27&quot;| S01
-    S02 --&gt;|&quot;Open category field&quot;| S03
-    S03 --&gt;|&quot;No suggestion&lt;br/&gt;MSG-21&quot;| S03
-    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;transaction form&quot;| S02
-    S03 --&gt;|&quot;+ Create new category&quot;| S04
-    S04 --&gt;|&quot;Save, opened from&lt;br/&gt;transaction form&quot;| S02
-    S04 --&gt;|&quot;Save, opened from management&quot;| S06
-    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
-    S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
-    S02 --&gt;|&quot;Save when adding&quot;| D10
-    D10 --&gt;|&quot;Back to list&quot;| S01
-    D10 --&gt;|&quot;Add another&quot;| S02
-    S02 --&gt;|&quot;Save when editing&lt;br/&gt;MSG-11&quot;| S01
-    S02 --&gt;|&quot;Tap Delete&quot;| D20
-    D20 --&gt;|&quot;Delete, MSG-12&quot;| S01
-    D20 --&gt;|&quot;Cancel&quot;| S02
-    D20 --&gt;|&quot;Offline MSG-05&quot;| S02
-    S01 --&gt;|&quot;More tab&quot;| KHAC
-    KHAC --&gt;|&quot;Categories&quot;| S06
-    KHAC --&gt;|&quot;Recurring transactions&quot;| S07
-    S06 --&gt;|&quot;Create or edit&quot;| S04
-    S06 --&gt;|&quot;Hide / show default&quot;| S06
-    S06 --&gt;|&quot;Delete category in use&quot;| D24
-    D24 --&gt;|&quot;Pick category, confirm&quot;| S06
-    D24 --&gt;|&quot;Cancel [assumption]&quot;| S06
-    S06 --&gt;|&quot;Delete unused category&quot;| D28
-    D28 --&gt;|&quot;Delete or Cancel&quot;| S06
-    S07 --&gt;|&quot;Create new&quot;| S08
-    S07 --&gt;|&quot;20 templates reached&lt;br/&gt;MSG-08&quot;| S07
-    S07 --&gt;|&quot;Tap a template&quot;| S08
-    S08 --&gt;|&quot;Open category field&quot;| S03
-    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;recurring form&quot;| S08
-    S04 --&gt;|&quot;Save, opened from&lt;br/&gt;recurring form&quot;| S08
-    S08 --&gt;|&quot;Invalid data&lt;br/&gt;or offline&quot;| S08
-    S08 --&gt;|&quot;Save when creating&lt;br/&gt;MSG-13&quot;| S07
-    S08 --&gt;|&quot;Save when editing&quot;| D13
-    D13 --&gt;|&quot;This only&quot;| S07
-    D13 --&gt;|&quot;This and following&quot;| S07
-    S08 --&gt;|&quot;Delete template&quot;| D26
-    D26 --&gt;|&quot;Delete&quot;| S07
-    D26 --&gt;|&quot;Cancel&quot;| S08
-    S01 --&gt;|&quot;Tap suggestion bar&lt;br/&gt;(Q-16)&quot;| S08
-    S01 --&gt;|&quot;Tap pending bar&quot;| S09
-    P22 --&gt;|&quot;Tap notification&quot;| S09
-    S09 --&gt;|&quot;Record or Skip&quot;| S09
-    P23 --&gt;|&quot;Tap notification&quot;| S01
-    S01 --&gt;|&quot;Reports tab&quot;| OBC
-    S01 --&gt;|&quot;AI assistant tab&quot;| OAI
-    S01 --&gt;|&quot;Login on another device&lt;br/&gt;MSG-25&quot;| OLG
-    S09 --&gt;|&quot;Edit then record&quot;| S02
-    S02 --&gt;|&quot;Save when editing&lt;br/&gt;then recording&quot;| S09
-    S01 --&gt;|&quot;Offline MSG-05&lt;br/&gt;Retry&quot;| S01
-    BD --&gt; S01
-    OBC --&gt; KT
-    OAI --&gt; KT
-    OLG --&gt; KT</div>
-<details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
-    BD@{ shape: sm-circ }
-    style BD fill:#222,stroke:#222
-    KT@{ shape: fr-circ }
-    S01[&quot;SCR-01 Transaction list&quot;]
-    S02[&quot;SCR-02 Add / edit transaction&quot;]
-    S03[&quot;SCR-03 Choose category&quot;]
-    S04[&quot;SCR-04 Create / edit category&quot;]
-    S05[&quot;SCR-05 Filter&quot;]
-    S06[&quot;SCR-06 Manage categories&quot;]
-    S07[&quot;SCR-07 Recurring list&quot;]
-    S08[&quot;SCR-08 Create / edit recurring&quot;]
-    S09[&quot;SCR-09 Awaiting confirmation&quot;]
-    KHAC([&quot;More tab&quot;])
-    P22([&quot;Push notification MSG-22&quot;])
-    P23([&quot;Push notification MSG-23&quot;])
-    OBC([&quot;Reports&lt;br/&gt;Finance Analytics&quot;])
-    OAI([&quot;AI assistant&lt;br/&gt;AI Chatbot&quot;])
-    OLG([&quot;Login&lt;br/&gt;outside feature (Q-01)&quot;])
-    D10{{&quot;MSG-10 Saved&quot;}}
-    D20{{&quot;MSG-20 Delete transaction?&quot;}}
-    D24{{&quot;MSG-24 Move category&quot;}}
-    D28{{&quot;MSG-28 Delete category?&quot;}}
-    D13{{&quot;This only or&lt;br/&gt;following too? (BR-13)&quot;}}
-    D26{{&quot;MSG-26 Delete recurring?&quot;}}
-
-    S01 --&gt;|&quot;Tap +&quot;| S02
-    S01 --&gt;|&quot;Tap a transaction&quot;| S02
-    S01 --&gt;|&quot;Tap filter&quot;| S05
-    S05 --&gt;|&quot;Apply or close&quot;| S01
-    S01 --&gt;|&quot;Search / filter&lt;br/&gt;no results MSG-27&quot;| S01
-    S02 --&gt;|&quot;Open category field&quot;| S03
-    S03 --&gt;|&quot;No suggestion&lt;br/&gt;MSG-21&quot;| S03
-    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;transaction form&quot;| S02
-    S03 --&gt;|&quot;+ Create new category&quot;| S04
-    S04 --&gt;|&quot;Save, opened from&lt;br/&gt;transaction form&quot;| S02
-    S04 --&gt;|&quot;Save, opened from management&quot;| S06
-    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
-    S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
-    S02 --&gt;|&quot;Save when adding&quot;| D10
-    D10 --&gt;|&quot;Back to list&quot;| S01
-    D10 --&gt;|&quot;Add another&quot;| S02
-    S02 --&gt;|&quot;Save when editing&lt;br/&gt;MSG-11&quot;| S01
-    S02 --&gt;|&quot;Tap Delete&quot;| D20
-    D20 --&gt;|&quot;Delete, MSG-12&quot;| S01
-    D20 --&gt;|&quot;Cancel&quot;| S02
-    D20 --&gt;|&quot;Offline MSG-05&quot;| S02
-    S01 --&gt;|&quot;More tab&quot;| KHAC
-    KHAC --&gt;|&quot;Categories&quot;| S06
-    KHAC --&gt;|&quot;Recurring transactions&quot;| S07
-    S06 --&gt;|&quot;Create or edit&quot;| S04
-    S06 --&gt;|&quot;Hide / show default&quot;| S06
-    S06 --&gt;|&quot;Delete category in use&quot;| D24
-    D24 --&gt;|&quot;Pick category, confirm&quot;| S06
-    D24 --&gt;|&quot;Cancel [assumption]&quot;| S06
-    S06 --&gt;|&quot;Delete unused category&quot;| D28
-    D28 --&gt;|&quot;Delete or Cancel&quot;| S06
-    S07 --&gt;|&quot;Create new&quot;| S08
-    S07 --&gt;|&quot;20 templates reached&lt;br/&gt;MSG-08&quot;| S07
-    S07 --&gt;|&quot;Tap a template&quot;| S08
-    S08 --&gt;|&quot;Open category field&quot;| S03
-    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;recurring form&quot;| S08
-    S04 --&gt;|&quot;Save, opened from&lt;br/&gt;recurring form&quot;| S08
-    S08 --&gt;|&quot;Invalid data&lt;br/&gt;or offline&quot;| S08
-    S08 --&gt;|&quot;Save when creating&lt;br/&gt;MSG-13&quot;| S07
-    S08 --&gt;|&quot;Save when editing&quot;| D13
-    D13 --&gt;|&quot;This only&quot;| S07
-    D13 --&gt;|&quot;This and following&quot;| S07
-    S08 --&gt;|&quot;Delete template&quot;| D26
-    D26 --&gt;|&quot;Delete&quot;| S07
-    D26 --&gt;|&quot;Cancel&quot;| S08
-    S01 --&gt;|&quot;Tap suggestion bar&lt;br/&gt;(Q-16)&quot;| S08
-    S01 --&gt;|&quot;Tap pending bar&quot;| S09
-    P22 --&gt;|&quot;Tap notification&quot;| S09
-    S09 --&gt;|&quot;Record or Skip&quot;| S09
-    P23 --&gt;|&quot;Tap notification&quot;| S01
-    S01 --&gt;|&quot;Reports tab&quot;| OBC
-    S01 --&gt;|&quot;AI assistant tab&quot;| OAI
-    S01 --&gt;|&quot;Login on another device&lt;br/&gt;MSG-25&quot;| OLG
-    S09 --&gt;|&quot;Edit then record&quot;| S02
-    S02 --&gt;|&quot;Save when editing&lt;br/&gt;then recording&quot;| S09
-    S01 --&gt;|&quot;Offline MSG-05&lt;br/&gt;Retry&quot;| S01
-    BD --&gt; S01
-    OBC --&gt; KT
-    OAI --&gt; KT
-    OLG --&gt; KT</code></pre></details>
-</section>
-<section>
 <h2>1.1 Flow 1 — Add a transaction</h2>
-<div class="diagram mermaid-src" data-i="1">flowchart TD
-    BD@{ shape: sm-circ }
-    style BD fill:#222,stroke:#222
-    KT@{ shape: fr-circ }
+<div class="diagram mermaid-src" data-i="0">flowchart TD
+    classDef startNode fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef endNode fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    BD([&quot;Start&quot;]):::startNode
     S01[&quot;SCR-01 Transaction list&quot;]
     S02[&quot;SCR-02 Add / edit transaction&quot;]
     S03[&quot;SCR-03 Choose category&quot;]
     S04[&quot;SCR-04 Create / edit category&quot;]
     D10{{&quot;MSG-10 Saved&quot;}}
+    KT1([&quot;Done: back to SCR-01&quot;]):::endNode
 
-    S01 --&gt;|&quot;Tap +&quot;| S02
-    S02 --&gt;|&quot;Open category field&quot;| S03
-    S03 --&gt;|&quot;No suggestion&lt;br/&gt;MSG-21&quot;| S03
-    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;transaction form&quot;| S02
-    S03 --&gt;|&quot;+ Create new category&quot;| S04
-    S04 --&gt;|&quot;Save, opened from&lt;br/&gt;transaction form&quot;| S02
-    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
-    S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
-    S02 --&gt;|&quot;Save when adding&quot;| D10
-    D10 --&gt;|&quot;Back to list&quot;| S01
-    D10 --&gt;|&quot;Add another&quot;| S02
     BD --&gt; S01
-    S01 --&gt;|&quot;Done&quot;| KT</div>
+    S01 --&gt;|&quot;1. Tap +&quot;| S02
+    S02 --&gt;|&quot;2. Open category field&quot;| S03
+    S03 --&gt;|&quot;2a. No suggestion&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;3. Pick category&quot;| S02
+    S03 --&gt;|&quot;3a. + Create new category&quot;| S04
+    S04 --&gt;|&quot;3a1. Save category&quot;| S02
+    S04 --&gt;|&quot;3a2. Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
+    S02 --&gt;|&quot;4a. Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
+    S02 --&gt;|&quot;4. Save when adding&quot;| D10
+    D10 --&gt;|&quot;5. Back to list&quot;| KT1
+    D10 --&gt;|&quot;5a. Add another&quot;| S02</div>
 <details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
-    BD@{ shape: sm-circ }
-    style BD fill:#222,stroke:#222
-    KT@{ shape: fr-circ }
+    classDef startNode fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef endNode fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    BD([&quot;Start&quot;]):::startNode
     S01[&quot;SCR-01 Transaction list&quot;]
     S02[&quot;SCR-02 Add / edit transaction&quot;]
     S03[&quot;SCR-03 Choose category&quot;]
     S04[&quot;SCR-04 Create / edit category&quot;]
     D10{{&quot;MSG-10 Saved&quot;}}
+    KT1([&quot;Done: back to SCR-01&quot;]):::endNode
 
-    S01 --&gt;|&quot;Tap +&quot;| S02
-    S02 --&gt;|&quot;Open category field&quot;| S03
-    S03 --&gt;|&quot;No suggestion&lt;br/&gt;MSG-21&quot;| S03
-    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;transaction form&quot;| S02
-    S03 --&gt;|&quot;+ Create new category&quot;| S04
-    S04 --&gt;|&quot;Save, opened from&lt;br/&gt;transaction form&quot;| S02
-    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
-    S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
-    S02 --&gt;|&quot;Save when adding&quot;| D10
-    D10 --&gt;|&quot;Back to list&quot;| S01
-    D10 --&gt;|&quot;Add another&quot;| S02
     BD --&gt; S01
-    S01 --&gt;|&quot;Done&quot;| KT</code></pre></details>
+    S01 --&gt;|&quot;1. Tap +&quot;| S02
+    S02 --&gt;|&quot;2. Open category field&quot;| S03
+    S03 --&gt;|&quot;2a. No suggestion&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;3. Pick category&quot;| S02
+    S03 --&gt;|&quot;3a. + Create new category&quot;| S04
+    S04 --&gt;|&quot;3a1. Save category&quot;| S02
+    S04 --&gt;|&quot;3a2. Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
+    S02 --&gt;|&quot;4a. Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
+    S02 --&gt;|&quot;4. Save when adding&quot;| D10
+    D10 --&gt;|&quot;5. Back to list&quot;| KT1
+    D10 --&gt;|&quot;5a. Add another&quot;| S02</code></pre></details>
 </section>
 <section>
 <h2>1.2 Flow 2 — View, filter, search</h2>
-<div class="diagram mermaid-src" data-i="2">flowchart TD
-    BD@{ shape: sm-circ }
-    style BD fill:#222,stroke:#222
-    KT@{ shape: fr-circ }
+<div class="diagram mermaid-src" data-i="1">flowchart TD
+    classDef startNode fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef endNode fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    BD([&quot;Start&quot;]):::startNode
     S01[&quot;SCR-01 Transaction list&quot;]
     S05[&quot;SCR-05 Filter&quot;]
+    KT1([&quot;Done: list filtered&quot;]):::endNode
 
-    S01 --&gt;|&quot;Tap filter&quot;| S05
-    S05 --&gt;|&quot;Apply or close&quot;| S01
-    S01 --&gt;|&quot;Search / filter&lt;br/&gt;no results MSG-27&quot;| S01
-    S01 --&gt;|&quot;Offline MSG-05&lt;br/&gt;Retry&quot;| S01
     BD --&gt; S01
-    S01 --&gt;|&quot;Done&quot;| KT</div>
+    S01 --&gt;|&quot;1. Tap filter&quot;| S05
+    S05 --&gt;|&quot;2. Apply or close&quot;| KT1
+    S01 --&gt;|&quot;1a. Search / filter&lt;br/&gt;no results MSG-27&quot;| S01
+    S01 --&gt;|&quot;1b. Offline MSG-05&lt;br/&gt;Retry&quot;| S01</div>
 <details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
-    BD@{ shape: sm-circ }
-    style BD fill:#222,stroke:#222
-    KT@{ shape: fr-circ }
+    classDef startNode fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef endNode fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    BD([&quot;Start&quot;]):::startNode
     S01[&quot;SCR-01 Transaction list&quot;]
     S05[&quot;SCR-05 Filter&quot;]
+    KT1([&quot;Done: list filtered&quot;]):::endNode
 
-    S01 --&gt;|&quot;Tap filter&quot;| S05
-    S05 --&gt;|&quot;Apply or close&quot;| S01
-    S01 --&gt;|&quot;Search / filter&lt;br/&gt;no results MSG-27&quot;| S01
-    S01 --&gt;|&quot;Offline MSG-05&lt;br/&gt;Retry&quot;| S01
     BD --&gt; S01
-    S01 --&gt;|&quot;Done&quot;| KT</code></pre></details>
+    S01 --&gt;|&quot;1. Tap filter&quot;| S05
+    S05 --&gt;|&quot;2. Apply or close&quot;| KT1
+    S01 --&gt;|&quot;1a. Search / filter&lt;br/&gt;no results MSG-27&quot;| S01
+    S01 --&gt;|&quot;1b. Offline MSG-05&lt;br/&gt;Retry&quot;| S01</code></pre></details>
 </section>
 <section>
 <h2>1.3 Flow 3 — Edit, delete a transaction</h2>
-<div class="diagram mermaid-src" data-i="3">flowchart TD
-    BD@{ shape: sm-circ }
-    style BD fill:#222,stroke:#222
-    KT@{ shape: fr-circ }
+<div class="diagram mermaid-src" data-i="2">flowchart TD
+    classDef startNode fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef endNode fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    BD([&quot;Start&quot;]):::startNode
     S01[&quot;SCR-01 Transaction list&quot;]
     S02[&quot;SCR-02 Add / edit transaction&quot;]
     S03[&quot;SCR-03 Choose category&quot;]
     D20{{&quot;MSG-20 Delete transaction?&quot;}}
+    KT1([&quot;Done: edited, back to SCR-01&quot;]):::endNode
+    KT2([&quot;Done: deleted, back to SCR-01&quot;]):::endNode
 
-    S01 --&gt;|&quot;Tap a transaction&quot;| S02
-    S02 --&gt;|&quot;Open category field&quot;| S03
-    S03 --&gt;|&quot;No suggestion&lt;br/&gt;MSG-21&quot;| S03
-    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;transaction form&quot;| S02
-    S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
-    S02 --&gt;|&quot;Save when editing&lt;br/&gt;MSG-11&quot;| S01
-    S02 --&gt;|&quot;Tap Delete&quot;| D20
-    D20 --&gt;|&quot;Delete, MSG-12&quot;| S01
-    D20 --&gt;|&quot;Cancel&quot;| S02
-    D20 --&gt;|&quot;Offline MSG-05&quot;| S02
     BD --&gt; S01
-    S01 --&gt;|&quot;Done&quot;| KT</div>
+    S01 --&gt;|&quot;1. Tap a transaction&quot;| S02
+    S02 --&gt;|&quot;2. Open category field&quot;| S03
+    S03 --&gt;|&quot;2a. No suggestion&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;3. Pick category&quot;| S02
+    S02 --&gt;|&quot;4a. Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
+    S02 --&gt;|&quot;4. Save when editing, MSG-11&quot;| KT1
+    S02 --&gt;|&quot;1a. Tap Delete&quot;| D20
+    D20 --&gt;|&quot;1a1. Delete, MSG-12&quot;| KT2
+    D20 --&gt;|&quot;1a2. Cancel&quot;| S02
+    D20 --&gt;|&quot;1a3. Offline MSG-05&quot;| S02</div>
 <details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
-    BD@{ shape: sm-circ }
-    style BD fill:#222,stroke:#222
-    KT@{ shape: fr-circ }
+    classDef startNode fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef endNode fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    BD([&quot;Start&quot;]):::startNode
     S01[&quot;SCR-01 Transaction list&quot;]
     S02[&quot;SCR-02 Add / edit transaction&quot;]
     S03[&quot;SCR-03 Choose category&quot;]
     D20{{&quot;MSG-20 Delete transaction?&quot;}}
+    KT1([&quot;Done: edited, back to SCR-01&quot;]):::endNode
+    KT2([&quot;Done: deleted, back to SCR-01&quot;]):::endNode
 
-    S01 --&gt;|&quot;Tap a transaction&quot;| S02
-    S02 --&gt;|&quot;Open category field&quot;| S03
-    S03 --&gt;|&quot;No suggestion&lt;br/&gt;MSG-21&quot;| S03
-    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;transaction form&quot;| S02
-    S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
-    S02 --&gt;|&quot;Save when editing&lt;br/&gt;MSG-11&quot;| S01
-    S02 --&gt;|&quot;Tap Delete&quot;| D20
-    D20 --&gt;|&quot;Delete, MSG-12&quot;| S01
-    D20 --&gt;|&quot;Cancel&quot;| S02
-    D20 --&gt;|&quot;Offline MSG-05&quot;| S02
     BD --&gt; S01
-    S01 --&gt;|&quot;Done&quot;| KT</code></pre></details>
+    S01 --&gt;|&quot;1. Tap a transaction&quot;| S02
+    S02 --&gt;|&quot;2. Open category field&quot;| S03
+    S03 --&gt;|&quot;2a. No suggestion&lt;br/&gt;MSG-21&quot;| S03
+    S03 --&gt;|&quot;3. Pick category&quot;| S02
+    S02 --&gt;|&quot;4a. Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
+    S02 --&gt;|&quot;4. Save when editing, MSG-11&quot;| KT1
+    S02 --&gt;|&quot;1a. Tap Delete&quot;| D20
+    D20 --&gt;|&quot;1a1. Delete, MSG-12&quot;| KT2
+    D20 --&gt;|&quot;1a2. Cancel&quot;| S02
+    D20 --&gt;|&quot;1a3. Offline MSG-05&quot;| S02</code></pre></details>
 </section>
 <section>
 <h2>1.4 Flow 4 — Manage categories</h2>
-<div class="diagram mermaid-src" data-i="4">flowchart TD
-    BD@{ shape: sm-circ }
-    style BD fill:#222,stroke:#222
-    KT@{ shape: fr-circ }
+<div class="diagram mermaid-src" data-i="3">flowchart TD
+    classDef startNode fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef endNode fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    BD([&quot;Start&quot;]):::startNode
     S01[&quot;SCR-01 Transaction list&quot;]
     KHAC([&quot;More tab&quot;])
     S06[&quot;SCR-06 Manage categories&quot;]
     S04[&quot;SCR-04 Create / edit category&quot;]
     D24{{&quot;MSG-24 Move category&quot;}}
     D28{{&quot;MSG-28 Delete category?&quot;}}
+    KT1([&quot;Done: category saved&quot;]):::endNode
+    KT2([&quot;Done: moved and deleted&quot;]):::endNode
+    KT3([&quot;Done: back to SCR-06&quot;]):::endNode
 
-    S01 --&gt;|&quot;More tab&quot;| KHAC
-    KHAC --&gt;|&quot;Categories&quot;| S06
-    S06 --&gt;|&quot;Create or edit&quot;| S04
-    S06 --&gt;|&quot;Hide / show default&quot;| S06
-    S06 --&gt;|&quot;Delete category in use&quot;| D24
-    D24 --&gt;|&quot;Pick category, confirm&quot;| S06
-    D24 --&gt;|&quot;Cancel [assumption]&quot;| S06
-    S06 --&gt;|&quot;Delete unused category&quot;| D28
-    D28 --&gt;|&quot;Delete or Cancel&quot;| S06
-    S04 --&gt;|&quot;Save, opened from management&quot;| S06
-    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
     BD --&gt; S01
-    S06 --&gt;|&quot;Done&quot;| KT</div>
+    S01 --&gt;|&quot;1. More tab&quot;| KHAC
+    KHAC --&gt;|&quot;2. Categories&quot;| S06
+    S06 --&gt;|&quot;3. Create or edit&quot;| S04
+    S04 --&gt;|&quot;4. Save category&quot;| KT1
+    S04 --&gt;|&quot;4a. Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
+    S06 --&gt;|&quot;3a. Hide / show default&quot;| S06
+    S06 --&gt;|&quot;3b. Delete category in use&quot;| D24
+    D24 --&gt;|&quot;3b1. Pick replacement, confirm&quot;| KT2
+    D24 --&gt;|&quot;3b2. Cancel [assumption]&quot;| S06
+    S06 --&gt;|&quot;3c. Delete unused category&quot;| D28
+    D28 --&gt;|&quot;3c1. Delete or Cancel&quot;| KT3</div>
 <details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
-    BD@{ shape: sm-circ }
-    style BD fill:#222,stroke:#222
-    KT@{ shape: fr-circ }
+    classDef startNode fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef endNode fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    BD([&quot;Start&quot;]):::startNode
     S01[&quot;SCR-01 Transaction list&quot;]
     KHAC([&quot;More tab&quot;])
     S06[&quot;SCR-06 Manage categories&quot;]
     S04[&quot;SCR-04 Create / edit category&quot;]
     D24{{&quot;MSG-24 Move category&quot;}}
     D28{{&quot;MSG-28 Delete category?&quot;}}
+    KT1([&quot;Done: category saved&quot;]):::endNode
+    KT2([&quot;Done: moved and deleted&quot;]):::endNode
+    KT3([&quot;Done: back to SCR-06&quot;]):::endNode
 
-    S01 --&gt;|&quot;More tab&quot;| KHAC
-    KHAC --&gt;|&quot;Categories&quot;| S06
-    S06 --&gt;|&quot;Create or edit&quot;| S04
-    S06 --&gt;|&quot;Hide / show default&quot;| S06
-    S06 --&gt;|&quot;Delete category in use&quot;| D24
-    D24 --&gt;|&quot;Pick category, confirm&quot;| S06
-    D24 --&gt;|&quot;Cancel [assumption]&quot;| S06
-    S06 --&gt;|&quot;Delete unused category&quot;| D28
-    D28 --&gt;|&quot;Delete or Cancel&quot;| S06
-    S04 --&gt;|&quot;Save, opened from management&quot;| S06
-    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
     BD --&gt; S01
-    S06 --&gt;|&quot;Done&quot;| KT</code></pre></details>
+    S01 --&gt;|&quot;1. More tab&quot;| KHAC
+    KHAC --&gt;|&quot;2. Categories&quot;| S06
+    S06 --&gt;|&quot;3. Create or edit&quot;| S04
+    S04 --&gt;|&quot;4. Save category&quot;| KT1
+    S04 --&gt;|&quot;4a. Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
+    S06 --&gt;|&quot;3a. Hide / show default&quot;| S06
+    S06 --&gt;|&quot;3b. Delete category in use&quot;| D24
+    D24 --&gt;|&quot;3b1. Pick replacement, confirm&quot;| KT2
+    D24 --&gt;|&quot;3b2. Cancel [assumption]&quot;| S06
+    S06 --&gt;|&quot;3c. Delete unused category&quot;| D28
+    D28 --&gt;|&quot;3c1. Delete or Cancel&quot;| KT3</code></pre></details>
 </section>
 <section>
 <h2>1.5 Flow 5 — Recurring transactions</h2>
-<div class="diagram mermaid-src" data-i="5">flowchart TD
-    BD@{ shape: sm-circ }
-    style BD fill:#222,stroke:#222
-    KT@{ shape: fr-circ }
+<div class="diagram mermaid-src" data-i="4">flowchart TD
+    classDef startNode fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef endNode fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    BD([&quot;Start&quot;]):::startNode
     S01[&quot;SCR-01 Transaction list&quot;]
     KHAC([&quot;More tab&quot;])
     S07[&quot;SCR-07 Recurring list&quot;]
@@ -387,32 +218,35 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S04[&quot;SCR-04 Create / edit category&quot;]
     D13{{&quot;This only or&lt;br/&gt;following too? (BR-13)&quot;}}
     D26{{&quot;MSG-26 Delete recurring?&quot;}}
+    KT1([&quot;Done: template created&quot;]):::endNode
+    KT2([&quot;Done: this one edited&quot;]):::endNode
+    KT3([&quot;Done: this and following edited&quot;]):::endNode
+    KT4([&quot;Done: template deleted&quot;]):::endNode
 
-    S01 --&gt;|&quot;More tab&quot;| KHAC
-    KHAC --&gt;|&quot;Recurring transactions&quot;| S07
-    S07 --&gt;|&quot;Create new&quot;| S08
-    S07 --&gt;|&quot;20 templates reached&lt;br/&gt;MSG-08&quot;| S07
-    S07 --&gt;|&quot;Tap a template&quot;| S08
-    S08 --&gt;|&quot;Open category field&quot;| S03
-    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;recurring form&quot;| S08
-    S03 --&gt;|&quot;+ Create new category&quot;| S04
-    S04 --&gt;|&quot;Save, opened from&lt;br/&gt;recurring form&quot;| S08
-    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
-    S08 --&gt;|&quot;Invalid data&lt;br/&gt;or offline&quot;| S08
-    S08 --&gt;|&quot;Save when creating&lt;br/&gt;MSG-13&quot;| S07
-    S08 --&gt;|&quot;Save when editing&quot;| D13
-    D13 --&gt;|&quot;This only&quot;| S07
-    D13 --&gt;|&quot;This and following&quot;| S07
-    S08 --&gt;|&quot;Delete template&quot;| D26
-    D26 --&gt;|&quot;Delete&quot;| S07
-    D26 --&gt;|&quot;Cancel&quot;| S08
-    S01 --&gt;|&quot;Tap suggestion bar&lt;br/&gt;(Q-16)&quot;| S08
     BD --&gt; S01
-    S07 --&gt;|&quot;Done&quot;| KT</div>
+    S01 --&gt;|&quot;1. More tab&quot;| KHAC
+    KHAC --&gt;|&quot;2. Recurring transactions&quot;| S07
+    S07 --&gt;|&quot;3. Create new&quot;| S08
+    S07 --&gt;|&quot;3a. 20 templates reached&lt;br/&gt;MSG-08&quot;| S07
+    S07 --&gt;|&quot;3b. Tap a template&quot;| S08
+    S08 --&gt;|&quot;4. Open category field&quot;| S03
+    S03 --&gt;|&quot;5. Pick category&quot;| S08
+    S03 --&gt;|&quot;5a. + Create new category&quot;| S04
+    S04 --&gt;|&quot;5a1. Save category&quot;| S08
+    S04 --&gt;|&quot;5a2. Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
+    S08 --&gt;|&quot;6a. Invalid data&lt;br/&gt;or offline&quot;| S08
+    S08 --&gt;|&quot;6. Save when creating, MSG-13&quot;| KT1
+    S08 --&gt;|&quot;6b. Save when editing&quot;| D13
+    D13 --&gt;|&quot;6b1. This only&quot;| KT2
+    D13 --&gt;|&quot;6b2. This and following&quot;| KT3
+    S08 --&gt;|&quot;6c. Delete template&quot;| D26
+    D26 --&gt;|&quot;6c1. Delete&quot;| KT4
+    D26 --&gt;|&quot;6c2. Cancel&quot;| S08
+    S01 --&gt;|&quot;1a. Tap suggestion bar&lt;br/&gt;(Q-16)&quot;| S08</div>
 <details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
-    BD@{ shape: sm-circ }
-    style BD fill:#222,stroke:#222
-    KT@{ shape: fr-circ }
+    classDef startNode fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef endNode fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    BD([&quot;Start&quot;]):::startNode
     S01[&quot;SCR-01 Transaction list&quot;]
     KHAC([&quot;More tab&quot;])
     S07[&quot;SCR-07 Recurring list&quot;]
@@ -421,75 +255,76 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
     S04[&quot;SCR-04 Create / edit category&quot;]
     D13{{&quot;This only or&lt;br/&gt;following too? (BR-13)&quot;}}
     D26{{&quot;MSG-26 Delete recurring?&quot;}}
+    KT1([&quot;Done: template created&quot;]):::endNode
+    KT2([&quot;Done: this one edited&quot;]):::endNode
+    KT3([&quot;Done: this and following edited&quot;]):::endNode
+    KT4([&quot;Done: template deleted&quot;]):::endNode
 
-    S01 --&gt;|&quot;More tab&quot;| KHAC
-    KHAC --&gt;|&quot;Recurring transactions&quot;| S07
-    S07 --&gt;|&quot;Create new&quot;| S08
-    S07 --&gt;|&quot;20 templates reached&lt;br/&gt;MSG-08&quot;| S07
-    S07 --&gt;|&quot;Tap a template&quot;| S08
-    S08 --&gt;|&quot;Open category field&quot;| S03
-    S03 --&gt;|&quot;Pick, opened from&lt;br/&gt;recurring form&quot;| S08
-    S03 --&gt;|&quot;+ Create new category&quot;| S04
-    S04 --&gt;|&quot;Save, opened from&lt;br/&gt;recurring form&quot;| S08
-    S04 --&gt;|&quot;Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
-    S08 --&gt;|&quot;Invalid data&lt;br/&gt;or offline&quot;| S08
-    S08 --&gt;|&quot;Save when creating&lt;br/&gt;MSG-13&quot;| S07
-    S08 --&gt;|&quot;Save when editing&quot;| D13
-    D13 --&gt;|&quot;This only&quot;| S07
-    D13 --&gt;|&quot;This and following&quot;| S07
-    S08 --&gt;|&quot;Delete template&quot;| D26
-    D26 --&gt;|&quot;Delete&quot;| S07
-    D26 --&gt;|&quot;Cancel&quot;| S08
-    S01 --&gt;|&quot;Tap suggestion bar&lt;br/&gt;(Q-16)&quot;| S08
     BD --&gt; S01
-    S07 --&gt;|&quot;Done&quot;| KT</code></pre></details>
+    S01 --&gt;|&quot;1. More tab&quot;| KHAC
+    KHAC --&gt;|&quot;2. Recurring transactions&quot;| S07
+    S07 --&gt;|&quot;3. Create new&quot;| S08
+    S07 --&gt;|&quot;3a. 20 templates reached&lt;br/&gt;MSG-08&quot;| S07
+    S07 --&gt;|&quot;3b. Tap a template&quot;| S08
+    S08 --&gt;|&quot;4. Open category field&quot;| S03
+    S03 --&gt;|&quot;5. Pick category&quot;| S08
+    S03 --&gt;|&quot;5a. + Create new category&quot;| S04
+    S04 --&gt;|&quot;5a1. Save category&quot;| S08
+    S04 --&gt;|&quot;5a2. Invalid name MSG-07&lt;br/&gt;50 reached MSG-08&quot;| S04
+    S08 --&gt;|&quot;6a. Invalid data&lt;br/&gt;or offline&quot;| S08
+    S08 --&gt;|&quot;6. Save when creating, MSG-13&quot;| KT1
+    S08 --&gt;|&quot;6b. Save when editing&quot;| D13
+    D13 --&gt;|&quot;6b1. This only&quot;| KT2
+    D13 --&gt;|&quot;6b2. This and following&quot;| KT3
+    S08 --&gt;|&quot;6c. Delete template&quot;| D26
+    D26 --&gt;|&quot;6c1. Delete&quot;| KT4
+    D26 --&gt;|&quot;6c2. Cancel&quot;| S08
+    S01 --&gt;|&quot;1a. Tap suggestion bar&lt;br/&gt;(Q-16)&quot;| S08</code></pre></details>
 </section>
 <section>
 <h2>1.6 Flow 6 — Handle a due recurring occurrence</h2>
-<div class="diagram mermaid-src" data-i="6">flowchart TD
-    BD@{ shape: sm-circ }
-    style BD fill:#222,stroke:#222
-    KT@{ shape: fr-circ }
-    S01[&quot;SCR-01 Transaction list&quot;]
+<div class="diagram mermaid-src" data-i="5">flowchart TD
+    classDef startNode fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef endNode fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    BD([&quot;Start&quot;]):::startNode
+    BD2([&quot;Push MSG-22&quot;]):::startNode
+    BD3([&quot;Push MSG-23&quot;]):::startNode
     S09[&quot;SCR-09 Awaiting confirmation&quot;]
+    S01[&quot;SCR-01 Transaction list&quot;]
     S02[&quot;SCR-02 Add / edit transaction&quot;]
-    P22([&quot;Push notification MSG-22&quot;])
-    P23([&quot;Push notification MSG-23&quot;])
+    KT1([&quot;Done: recorded transaction shown&quot;]):::endNode
+    KT2([&quot;Done: occurrence handled&quot;]):::endNode
+    KT3([&quot;Done: recorded, back to SCR-09&quot;]):::endNode
 
-    S01 --&gt;|&quot;Tap pending bar&quot;| S09
-    P22 --&gt;|&quot;Tap notification&quot;| S09
-    S09 --&gt;|&quot;Record or Skip&quot;| S09
-    S09 --&gt;|&quot;Edit then record&quot;| S02
-    S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
-    S02 --&gt;|&quot;Save when editing&lt;br/&gt;then recording&quot;| S09
-    P23 --&gt;|&quot;Tap notification&quot;| S01
     BD --&gt; S01
-    BD --&gt; P22
-    BD --&gt; P23
-    S09 --&gt;|&quot;Done&quot;| KT
-    S01 --&gt;|&quot;Done&quot;| KT</div>
+    BD2 --&gt;|&quot;1a. Tap notification&quot;| S09
+    BD3 --&gt;|&quot;1b. Tap notification&quot;| KT1
+    S01 --&gt;|&quot;1. Tap pending bar&quot;| S09
+    S09 --&gt;|&quot;2. Record or Skip&quot;| KT2
+    S09 --&gt;|&quot;2a. Edit then record&quot;| S02
+    S02 --&gt;|&quot;2a2. Error MSG-01 to 06&quot;| S02
+    S02 --&gt;|&quot;2a1. Save when editing&lt;br/&gt;then recording&quot;| KT3</div>
 <details><summary>Diagram source (mermaid)</summary><pre><code>flowchart TD
-    BD@{ shape: sm-circ }
-    style BD fill:#222,stroke:#222
-    KT@{ shape: fr-circ }
-    S01[&quot;SCR-01 Transaction list&quot;]
+    classDef startNode fill:#DCFCE7,stroke:#16A34A,color:#14532D
+    classDef endNode fill:#FEE2E2,stroke:#DC2626,color:#7F1D1D
+    BD([&quot;Start&quot;]):::startNode
+    BD2([&quot;Push MSG-22&quot;]):::startNode
+    BD3([&quot;Push MSG-23&quot;]):::startNode
     S09[&quot;SCR-09 Awaiting confirmation&quot;]
+    S01[&quot;SCR-01 Transaction list&quot;]
     S02[&quot;SCR-02 Add / edit transaction&quot;]
-    P22([&quot;Push notification MSG-22&quot;])
-    P23([&quot;Push notification MSG-23&quot;])
+    KT1([&quot;Done: recorded transaction shown&quot;]):::endNode
+    KT2([&quot;Done: occurrence handled&quot;]):::endNode
+    KT3([&quot;Done: recorded, back to SCR-09&quot;]):::endNode
 
-    S01 --&gt;|&quot;Tap pending bar&quot;| S09
-    P22 --&gt;|&quot;Tap notification&quot;| S09
-    S09 --&gt;|&quot;Record or Skip&quot;| S09
-    S09 --&gt;|&quot;Edit then record&quot;| S02
-    S02 --&gt;|&quot;Error MSG-01 to 06&lt;br/&gt;200 reached MSG-08&quot;| S02
-    S02 --&gt;|&quot;Save when editing&lt;br/&gt;then recording&quot;| S09
-    P23 --&gt;|&quot;Tap notification&quot;| S01
     BD --&gt; S01
-    BD --&gt; P22
-    BD --&gt; P23
-    S09 --&gt;|&quot;Done&quot;| KT
-    S01 --&gt;|&quot;Done&quot;| KT</code></pre></details>
+    BD2 --&gt;|&quot;1a. Tap notification&quot;| S09
+    BD3 --&gt;|&quot;1b. Tap notification&quot;| KT1
+    S01 --&gt;|&quot;1. Tap pending bar&quot;| S09
+    S09 --&gt;|&quot;2. Record or Skip&quot;| KT2
+    S09 --&gt;|&quot;2a. Edit then record&quot;| S02
+    S02 --&gt;|&quot;2a2. Error MSG-01 to 06&quot;| S02
+    S02 --&gt;|&quot;2a1. Save when editing&lt;br/&gt;then recording&quot;| KT3</code></pre></details>
 </section>
 </main>
 <footer>Generated from the .md file — do not edit by hand. Regenerate: node _scripts/render-diagrams.js</footer>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Personal Finance Assistant — Data model nghiệp vụ</title>
+<title>Personal Finance Assistant — ERD</title>
 <style>
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#f6f7f9;color:#1f2328}
 header{background:#fff;border-bottom:1px solid #d0d7de;padding:16px 32px}
@@ -22,21 +22,21 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
 </style>
 </head>
 <body>
-<header><h1>Personal Finance Assistant — Data model nghiệp vụ</h1><div class="meta"><span>Nguồn: <a href="pfa-erd.md">pfa-erd.md</a></span><span>Trạng thái: draft</span><span>Cập nhật: 2026-12-20</span><span><a href="pfa-erd.en.html">English</a></span></div></header>
+<header><h1>Personal Finance Assistant — ERD</h1><div class="meta"><span>Nguồn: <a href="pfa-erd.md">pfa-erd.md</a></span><span>Trạng thái: draft</span><span>Cập nhật: 2026-12-22</span><span><a href="pfa-erd.en.html">English</a></span></div></header>
 <main>
 <section>
 <h2>1. ERD tổng</h2>
 <div class="diagram mermaid-src" data-i="0">erDiagram
-    TAI_KHOAN ||--o{ GIAO_DICH : &quot;ghi&quot;
-    TAI_KHOAN ||--o{ DANH_MUC : &quot;có bộ riêng&quot;
-    TAI_KHOAN ||--o{ MAU_DINH_KY : &quot;tạo&quot;
-    TAI_KHOAN ||--o{ NGAN_SACH : &quot;đặt (Q-05)&quot;
-    TAI_KHOAN ||--o{ TIN_NHAN_CHAT : &quot;hỏi đáp&quot;
-    DANH_MUC ||--o{ GIAO_DICH : &quot;phân loại&quot;
-    DANH_MUC ||--o{ MAU_DINH_KY : &quot;dùng cho&quot;
-    DANH_MUC ||--o{ NGAN_SACH : &quot;giới hạn (Q-05)&quot;
+    TAI_KHOAN ||..o{ GIAO_DICH : &quot;ghi&quot;
+    TAI_KHOAN ||..o{ DANH_MUC : &quot;có bộ riêng&quot;
+    TAI_KHOAN ||..o{ MAU_DINH_KY : &quot;tạo&quot;
+    TAI_KHOAN ||..o{ NGAN_SACH : &quot;đặt (Q-05)&quot;
+    TAI_KHOAN ||..o{ TIN_NHAN_CHAT : &quot;hỏi đáp&quot;
+    DANH_MUC ||..o{ GIAO_DICH : &quot;phân loại&quot;
+    DANH_MUC ||..o{ MAU_DINH_KY : &quot;dùng cho&quot;
+    DANH_MUC ||..o{ NGAN_SACH : &quot;giới hạn (Q-05)&quot;
     MAU_DINH_KY ||--o{ LAN_DINH_KY : &quot;sinh ra&quot;
-    LAN_DINH_KY |o--o| GIAO_DICH : &quot;ghi thành&quot;
+    LAN_DINH_KY |o..o| GIAO_DICH : &quot;ghi thành&quot;
 
     TAI_KHOAN {
         string thiet_bi &quot;1 thiết bị / tài khoản (BR-01)&quot;
@@ -75,16 +75,16 @@ footer{font-size:12px;color:#8c959f;padding:0 32px 24px}
         datetime thoi_diem
     }</div>
 <details><summary>Mã nguồn sơ đồ (mermaid)</summary><pre><code>erDiagram
-    TAI_KHOAN ||--o{ GIAO_DICH : &quot;ghi&quot;
-    TAI_KHOAN ||--o{ DANH_MUC : &quot;có bộ riêng&quot;
-    TAI_KHOAN ||--o{ MAU_DINH_KY : &quot;tạo&quot;
-    TAI_KHOAN ||--o{ NGAN_SACH : &quot;đặt (Q-05)&quot;
-    TAI_KHOAN ||--o{ TIN_NHAN_CHAT : &quot;hỏi đáp&quot;
-    DANH_MUC ||--o{ GIAO_DICH : &quot;phân loại&quot;
-    DANH_MUC ||--o{ MAU_DINH_KY : &quot;dùng cho&quot;
-    DANH_MUC ||--o{ NGAN_SACH : &quot;giới hạn (Q-05)&quot;
+    TAI_KHOAN ||..o{ GIAO_DICH : &quot;ghi&quot;
+    TAI_KHOAN ||..o{ DANH_MUC : &quot;có bộ riêng&quot;
+    TAI_KHOAN ||..o{ MAU_DINH_KY : &quot;tạo&quot;
+    TAI_KHOAN ||..o{ NGAN_SACH : &quot;đặt (Q-05)&quot;
+    TAI_KHOAN ||..o{ TIN_NHAN_CHAT : &quot;hỏi đáp&quot;
+    DANH_MUC ||..o{ GIAO_DICH : &quot;phân loại&quot;
+    DANH_MUC ||..o{ MAU_DINH_KY : &quot;dùng cho&quot;
+    DANH_MUC ||..o{ NGAN_SACH : &quot;giới hạn (Q-05)&quot;
     MAU_DINH_KY ||--o{ LAN_DINH_KY : &quot;sinh ra&quot;
-    LAN_DINH_KY |o--o| GIAO_DICH : &quot;ghi thành&quot;
+    LAN_DINH_KY |o..o| GIAO_DICH : &quot;ghi thành&quot;
 
     TAI_KHOAN {
         string thiet_bi &quot;1 thiết bị / tài khoản (BR-01)&quot;
