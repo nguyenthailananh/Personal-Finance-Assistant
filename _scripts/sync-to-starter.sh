@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Chép skill, rule, hook, settings.json sang repo mẫu ba-ai-workspace-starter (cùng thư mục cha).
+# Chép skill, rule, hook, settings.json, .mcp.json (Figma MCP) sang repo mẫu ba-ai-workspace-starter (cùng thư mục cha).
 # Dùng: bash _scripts/sync-to-starter.sh [đường-dẫn-repo-mẫu]
 # Không chép CLAUDE.md, README, docs/ — các file đó riêng cho từng repo.
 set -euo pipefail
@@ -12,6 +12,7 @@ for d in skills rules hooks; do
   cp -r ".claude/$d" "$DST/.claude/$d"
 done
 cp .claude/settings.json "$DST/.claude/settings.json"
+cp .mcp.json "$DST/.mcp.json"
 cp _scripts/check-before-push.sh "$DST/_scripts/check-before-push.sh"
 cp _scripts/render-diagrams.js "$DST/_scripts/render-diagrams.js"
 cp _scripts/render-testcases.js "$DST/_scripts/render-testcases.js"

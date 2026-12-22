@@ -348,7 +348,8 @@ const PRINT_JS = [
   '    else { fig = el.querySelector("img"); if (fig) { w = fig.naturalWidth; h = fig.naturalHeight; } }',
   '    if (!(fig && w > 1050 && w > h * 1.2)) return;',
   // Rất dài (vd BPMN): cắt thành n phần, mỗi phần 1 trang xoay, chồng nhau ~4% để nối mạch
-  '    const n = svg ? Math.min(4, Math.ceil(w / Math.max(1350, h * 1.39))) : 1; let at = el;',
+  '    // Vùng xoay ~945 x 680 px: chỉ cắt khi cả hình phải thu dưới 55% mà chiều cao còn chỗ phóng; mỗi phần nhắm cỡ ~75%',
+  '    const fit = Math.min(945 / w, 680 / h); const n = svg && fit < 0.55 && 680 / h > fit * 1.3 ? Math.min(4, Math.ceil(w / (945 / Math.min(0.75, 680 / h)))) : 1;',
   '    if (n > 1) { const vb = svg.viewBox.baseVal, sw = vb.width / n, ov = sw * 0.04;',
   '      for (let i = n - 1; i >= 0; i--) { const c = i ? el.cloneNode(false) : el; const sv = i ? svg.cloneNode(true) : svg; const x0 = Math.max(vb.x, vb.x + i * sw - ov), x1 = Math.min(vb.x + vb.width, vb.x + (i + 1) * sw + ov);',
   '        sv.setAttribute("viewBox", x0 + " " + vb.y + " " + (x1 - x0) + " " + vb.height); sv.setAttribute("width", x1 - x0);',

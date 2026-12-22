@@ -104,7 +104,7 @@ Quy tắc:
 
 ## Vẽ lên Figma (tuỳ chọn)
 
-> Đã chạy thật 2026-12-22 (Flow 2 expense-tracking, file "PFA Wireframe"). Figma MCP chính thức `https://mcp.figma.com/mcp`, khai báo trong `.mcp.json`.
+> Đã chạy thật 2026-12-22. Figma MCP chính thức `https://mcp.figma.com/mcp`, khai báo trong `.mcp.json`.
 
 1. **Kiểm tra kết nối.** ToolSearch "figma" → có `mcp__figma__whoami` thì gọi để biết tài khoản và gói. Không có tool hoặc báo cần Authenticate → **không** dừng skill: ghi file `.md` bình thường, cột Figma ghi "chưa vẽ", báo BA vào `/mcp` → figma → Authenticate rồi chạy lại `/wireframe {feature} {n}`.
 2. **Giới hạn gói.** Gói Starter (miễn phí): lệnh **đọc** (`get_screenshot`, `get_metadata`, `get_design_context`…) chỉ ~20 lần / tháng; lệnh ghi (`create_new_file`, `use_figma` vẽ) không bị chặn khi chạy thử. → Không gọi `get_screenshot`; chụp ảnh bằng `await node.screenshot()` **bên trong** `use_figma`.
