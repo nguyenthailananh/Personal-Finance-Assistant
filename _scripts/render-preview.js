@@ -215,9 +215,10 @@ function inlineLinked(body, src, docMap) {
 }
 
 // Ghi chú xám (blockquote: xem dạng hình, nguồn, viết ngày, cách làm việc…) là chuyện của người viết, người đọc không cần → bỏ.
-// Riêng dòng "> Sơ đồ:" chưa vẽ được (sơ đồ là mục khác trong trang) giữ thành dòng chữ thường để bấm nhảy tới.
+// Riêng dòng "> Sơ đồ:" chưa vẽ được (sơ đồ là mục khác trong trang) giữ thành dòng chữ thường để bấm nhảy tới;
+// dòng "> Figma:" của wireframe (link frame từng màn) cũng giữ — người đọc cần bấm sang hình vẽ.
 function dropNotes(body) {
-  return body.split('\n').filter(function (l) { return !/^>/.test(l) || /^>\s*(?:Sơ đồ|Diagram)\s*:/.test(l); })
+  return body.split('\n').filter(function (l) { return !/^>/.test(l) || /^>\s*(?:Sơ đồ|Diagram|Figma)\s*:/.test(l); })
     .map(function (l) { return l.replace(/^>\s*/, ''); }).join('\n').replace(/\n{3,}/g, '\n\n');
 }
 
@@ -228,6 +229,7 @@ function isTree(inner) {
 }
 
 // Khối ``` không ngôn ngữ còn ký tự vẽ khung → sơ đồ ASCII chưa có bản vẽ thật.
+// Wireframe (thư mục wireframes/) dùng ASCII làm bản gốc của màn hình → không tính.
 function asciiLeft(body) {
   const left = [];
   body.replace(/^```[ \t]*(?:text)?[ \t]*\n([\s\S]*?)^```[ \t]*$/gm, function (all, inner, off) {
@@ -258,12 +260,16 @@ function buildPage(opts) {
     const base = src || d.base;
     if (base) body = inlineLinked(inlineAscii(body, base), base, docMap);
     body = dropNotes(body);
-    asciiLeft(body).forEach(function (h) { ascii.push(path.relative(ROOT, base || '').replace(/\\/g, '/') + ' — "' + h + '"'); });
+    if (!/[\\/]wireframes[\\/]/.test(base || "")) asciiLeft(body).forEach(function (h) { ascii.push(path.relative(ROOT, base || '').replace(/\\/g, '/') + ' — "' + h + '"'); });
     if (base) {
       const htmlFile = base.replace(/\.md$/, '.html');
       const htmlRel = fs.existsSync(htmlFile) ? encodeURI(path.relative(outDir, htmlFile).replace(/\\/g, '/')) : '';
       body = takeDiagrams(body, diagrams, htmlRel, t);
-      body = body.replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, relLink(base, outDir, docMap, opts.en));
+      // Chỉ đổi link ngoài khối ``` — trong khối (vd wireframe ASCII "[ Lọc ](5)") là chữ vẽ, không phải link.
+      const rel = relLink(base, outDir, docMap, opts.en);
+      body = body.split(/(^```[^\n]*\n[\s\S]*?^```[ \t]*$)/m).map(function (part, k) {
+        return k % 2 ? part : part.replace(/\[([^\]]*)\]\(([^)\s]+)\)/g, rel);
+      }).join('');
     }
     (body.match(CODE_RE) || []).forEach(function (c) { used.add(c); });
     const h1 = body.match(/^# (.+)$/m);
@@ -281,9 +287,21 @@ function buildPage(opts) {
   return { t: t, sections: sections, toc: toc, diagrams: diagrams, used: used, ascii: ascii };
 }
 
+// Bản in: khổ A4, mỗi tài liệu sang trang mới, bảng xuống dòng thay vì cuộn ngang, ẩn chỗ chỉ dùng khi xem trên máy
+const PRINT_CSS = '@page{size:A4;margin:14mm 12mm}\n' +
+  'body{background:#fff;font-size:12px}main{margin:0;padding:0;max-width:none}\n' +
+  'section{border:0;border-radius:0;padding:0;margin:0;break-before:page}\n' +
+  '.cover{height:250mm;display:flex;flex-direction:column;justify-content:center;text-align:center}.cover h1{font-size:30px;margin:0 0 10px}.cover .sub{font-size:18px;color:#57606a;margin-bottom:40px}.cover table{margin:0 auto;font-size:13px;border-collapse:collapse;text-align:left}.cover td{padding:4px 12px}\n' +
+  '.toc{break-before:page}.toc h1{font-size:22px}.toc .grp{font-weight:600;margin:12px 0 4px;text-transform:uppercase;font-size:11px;color:#57606a}.toc a{display:flex;color:#1f2328;text-decoration:none;padding:2px 0}.toc a span.t{flex:1}\n' +
+  '.md table{display:table;width:100%;table-layout:auto;font-size:10.5px;word-break:break-word}.md tr,.dg,.md pre{break-inside:avoid}.md h2,.md h3,.md h4{break-after:avoid}\n' +
+  '.md td:first-child{white-space:nowrap}.dg:not(.bp) svg,.dg img{max-height:245mm;width:auto !important;max-width:100%}\n' +
+  '.md pre{white-space:pre-wrap;font-size:10px}a.code{color:inherit;border-bottom:0}.dg{cursor:default}.dg.bp{border:0}\n' +
+  '.hint,#zoom,footer,nav{display:none !important}\n';
+
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
-function renderHtml(page, title, otherHref, en) {
+// pr (chỉ render-export.js truyền): bản để in PDF — bỏ thanh mục lục bên trái, thêm trang bìa + mục lục ở đầu
+function renderHtml(page, title, otherHref, en, pr) {
   const t = page.t;
   const tocHtml = page.toc.map(function (x) {
     if (x.group !== undefined) return '<div class="grp">' + esc(x.group) + '</div>';
@@ -312,10 +330,11 @@ function renderHtml(page, title, otherHref, en) {
     '.dg{overflow:auto;text-align:center;cursor:zoom-in;margin:8px 0}.dg:not(.bp) svg,.dg img{max-width:100%;height:auto}.dg.bp{height:420px;cursor:default;border:1px solid #eaeef2}\n' +
     '.error{color:#cf222e;background:#ffebe9;border:1px solid #ff8182;border-radius:6px;padding:10px;white-space:pre-wrap;font-family:monospace;text-align:left}\n' +
     '.hint{font-size:12px;color:#57606a}#zoom{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9;overflow:auto;padding:24px;box-sizing:border-box}#zoom div{background:#fff;padding:16px;border-radius:8px;min-width:fit-content}#zoom svg,#zoom img{max-width:none;height:auto}\n' +
-    'footer{font-size:12px;color:#8c959f;margin-left:290px;padding:0 32px 24px}\n</style>\n' +
+    'footer{font-size:12px;color:#8c959f;margin-left:290px;padding:0 32px 24px}\n' + (pr ? PRINT_CSS : '') + '</style>\n' +
     (hasBpmn ? '<link rel="stylesheet" href="' + D.BPMN_CDN + '/assets/diagram-js.css">\n<link rel="stylesheet" href="' + D.BPMN_CDN + '/assets/bpmn-js.css">\n<link rel="stylesheet" href="' + D.BPMN_CDN + '/assets/bpmn-font/css/bpmn-embedded.css">\n' : '') +
-    '</head>\n<body>\n<nav><h2>' + esc(title) + '</h2>' + (otherHref ? '<a class="lang" href="' + esc(otherHref) + '">' + t.other + '</a>' : '') +
-    '<div class="hint">' + esc(t.zoom) + '</div>\n' + tocHtml + '\n</nav>\n<main>\n' + secHtml + '\n</main>\n<footer>' + esc(t.note) + '</footer>\n<div id="zoom"><div></div></div>\n' +
+    '</head>\n<body>\n' + (pr ? '<main>\n' + pr.cover + '\n' + secHtml + '\n</main>\n' :
+    '<nav><h2>' + esc(title) + '</h2>' + (otherHref ? '<a class="lang" href="' + esc(otherHref) + '">' + t.other + '</a>' : '') +
+    '<div class="hint">' + esc(t.zoom) + '</div>\n' + tocHtml + '\n</nav>\n<main>\n' + secHtml + '\n</main>\n<footer>' + esc(t.note) + '</footer>\n') + '<div id="zoom"><div></div></div>\n' +
     '<script id="data" type="application/json">' + json + '</script>\n' +
     '<script src="' + MARKED_CDN + '"></script>\n' +
     '<script type="module">\n' +
@@ -363,6 +382,7 @@ function renderHtml(page, title, otherHref, en) {
     '  }\n' +
     '}\n' +
     'if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }\n' +
+    'document.body.dataset.ready = "1";\n' +
     '</script>\n</body>\n</html>\n';
 }
 
@@ -400,6 +420,21 @@ function featureEntries(feature, t, en, srs, outFile) {
   return entries;
 }
 
+// Danh sách tài liệu của 1 trang: feature = 1 feature (kèm phần SRS của nó); không ghi = cả sản phẩm. Dùng chung với render-export.js
+function entriesFor(feature, en, out) {
+  const t = en ? UI.en : UI.vi;
+  const srs = findSrs();
+  if (feature) return featureEntries(feature, t, en, srs, out);
+  const prodDocs = ['project-profile.md', 'product-scope.md', 'feature-list.md'].map(function (n) { return path.join(DOCS, '_product', n); }).filter(fs.existsSync);
+  let entries = prodDocs.map(function (f) { return { file: f, group: t.product }; });
+  if (srs) entries.push({ file: srs, group: t.product });
+  walkMd(path.join(DOCS, '_product', 'diagrams')).forEach(function (f) { entries.push({ file: f, group: t.product }); });
+  features().forEach(function (fe) { entries = entries.concat(featureEntries(fe, t, en, null, out)); });
+  const gl = path.join(DOCS, '_shared', 'glossary.md');
+  if (fs.existsSync(gl)) entries.push({ file: gl, group: t.glossary });
+  return entries;
+}
+
 function write(outFile, page, title, otherHref, en) {
   fs.writeFileSync(outFile, renderHtml(page, title, otherHref, en), 'utf8');
   console.log('  → ' + path.relative(ROOT, outFile).replace(/\\/g, '/') + ' · ' + page.sections.length + ' mục · ' + page.diagrams.length + ' sơ đồ');
@@ -434,27 +469,19 @@ function main() {
     if (!featureDocs(feature).length) { console.log('❌ Feature ' + feature + ' chưa có tài liệu nào.'); process.exit(1); }
     console.log('📄 Preview feature ' + feature);
     [false, true].forEach(function (en) {
-      const t = en ? UI.en : UI.vi;
       const out = path.join(DOCS, feature, feature + '-preview' + (en ? '.en' : '') + '.html');
-      const page = buildPage({ out: out, en: en, docs: featureEntries(feature, t, en, srs, out) });
+      const page = buildPage({ out: out, en: en, docs: entriesFor(feature, en, out) });
       write(out, page, feature + ' — Preview', feature + '-preview' + (en ? '' : '.en') + '.html', en);
     });
     return;
   }
   console.log('📄 Preview cả sản phẩm (' + slug + ')');
   [false, true].forEach(function (en) {
-    const t = en ? UI.en : UI.vi;
     const out = path.join(DOCS, '_product', slug + '-preview' + (en ? '.en' : '') + '.html');
-    const prodDocs = ['project-profile.md', 'product-scope.md', 'feature-list.md'].map(function (n) { return path.join(DOCS, '_product', n); }).filter(fs.existsSync);
-    let entries = prodDocs.map(function (f) { return { file: f, group: t.product }; });
-    if (srs) entries.push({ file: srs, group: t.product });
-    walkMd(path.join(DOCS, '_product', 'diagrams')).forEach(function (f) { entries.push({ file: f, group: t.product }); });
-    features().forEach(function (fe) { entries = entries.concat(featureEntries(fe, t, en, null, out)); });
-    const gl = path.join(DOCS, '_shared', 'glossary.md');
-    if (fs.existsSync(gl)) entries.push({ file: gl, group: t.glossary });
-    const page = buildPage({ out: out, en: en, docs: entries });
+    const page = buildPage({ out: out, en: en, docs: entriesFor(null, en, out) });
     write(out, page, slug.toUpperCase() + ' — Preview', slug + '-preview' + (en ? '' : '.en') + '.html', en);
   });
 }
 
-main();
+if (require.main === module) main();
+module.exports = { UI: UI, DOCS: DOCS, ROOT: ROOT, SKIP_DIRS: SKIP_DIRS, entriesFor: entriesFor, buildPage: buildPage, renderHtml: renderHtml, features: features, featureDocs: featureDocs, findSrs: findSrs, productSlug: productSlug, readRaw: readRaw, splitFm: splitFm, esc: esc };
