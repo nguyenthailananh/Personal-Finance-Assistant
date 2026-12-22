@@ -16,6 +16,7 @@ cp _scripts/check-before-push.sh "$DST/_scripts/check-before-push.sh"
 cp _scripts/render-diagrams.js "$DST/_scripts/render-diagrams.js"
 cp _scripts/render-testcases.js "$DST/_scripts/render-testcases.js"
 cp _scripts/render-preview.js "$DST/_scripts/render-preview.js"
+cp _scripts/render-export.js "$DST/_scripts/render-export.js"
 
 echo "✅ Đã đồng bộ sang $DST. Thay đổi:"
 git -C "$DST" status --short .claude _scripts 2>/dev/null || true
