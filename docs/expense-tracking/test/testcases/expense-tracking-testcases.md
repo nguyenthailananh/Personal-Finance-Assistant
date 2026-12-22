@@ -13,9 +13,10 @@ sources:
 # Expense Tracking — Test Cases
 
 > Xem dạng bảng để review: [expense-tracking-testcases.html](expense-tracking-testcases.html) — sinh bằng `node _scripts/render-testcases.js docs/expense-tracking/test/testcases`.
-> Điều kiện chung cho mọi TC: đã đăng nhập (cách đăng nhập chờ Q-01); thiết bị có mạng (trừ bước tắt mạng ghi trong TC); tài khoản có bộ danh mục mặc định 10 Chi / 5 Thu (FR-21); môi trường test đặt được ngày giờ và giả lập dịch vụ AI / dịch vụ thông báo đẩy khi TC cần (Q-23). Số tiền nhập không có "đ", hiện trên app dạng `1.000.000 đ` (NFR-10).
 > Nguồn: FRD cập nhật 2026-12-21 · user story cập nhật 2026-12-21.
 > Viết ngày 2026-12-21, chia 2 lần để dễ duyệt: lần 1 F1.01 → F1.07, F2.01 (TC-001 → TC-067); lần 2 F1.08 → F1.11 (TC-068 → TC-149).
+
+**Điều kiện chung cho mọi TC:** đã đăng nhập (cách đăng nhập chờ Q-01); thiết bị có mạng (trừ bước tắt mạng ghi trong TC); tài khoản có bộ danh mục mặc định 10 Chi / 5 Thu (FR-21); môi trường test đặt được ngày giờ và giả lập dịch vụ AI / dịch vụ thông báo đẩy khi TC cần (Q-23). Số tiền nhập không có "đ", hiện trên app dạng `1.000.000 đ` (NFR-10).
 
 ## 1. Tổng quan
 

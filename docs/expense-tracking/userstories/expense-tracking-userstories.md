@@ -13,8 +13,9 @@ sources:
 
 # Expense Tracking — User Stories
 
-> Bản nháp backlog: đủ để đội phát triển đọc và ước lượng, cần refinement trước khi nhận việc.
-> Wireframe chưa có — AC trỏ mã màn `SCR-xx` theo [user flow](../diagrams/expense-tracking-userflow.md).
+Bản nháp backlog: đủ để đội phát triển đọc và ước lượng, cần refinement trước khi nhận việc.
+
+Wireframe chưa có — AC trỏ mã màn `SCR-xx` theo [user flow](../diagrams/expense-tracking-userflow.md).
 
 ## 1. Bảng tổng
 

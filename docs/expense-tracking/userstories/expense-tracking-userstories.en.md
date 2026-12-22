@@ -15,8 +15,9 @@ source: expense-tracking-userstories.md
 
 # Expense Tracking — User Stories
 
-> Backlog draft: enough for the development team to read and estimate; needs refinement before being picked up.
-> No wireframes yet — ACs point to screen codes `SCR-xx` from the [user flow](../diagrams/expense-tracking-userflow.en.md).
+Backlog draft: enough for the development team to read and estimate; needs refinement before being picked up.
+
+No wireframes yet — ACs point to screen codes `SCR-xx` from the [user flow](../diagrams/expense-tracking-userflow.en.md).
 
 ## 1. Summary table
 
