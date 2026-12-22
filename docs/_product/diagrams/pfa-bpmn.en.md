@@ -2,7 +2,7 @@
 type: diagram-bpmn
 feature: _product
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 lang: en
 source: docs/_product/diagrams/pfa-bpmn.md
 sources:
@@ -17,12 +17,6 @@ sources:
 > View as diagrams: [pfa-bpmn.en.html](pfa-bpmn.en.html) — the HTML page has a button to download the `.bpmn` file (open in Camunda Modeler / Bizagi / bpmn.io).
 
 Product-level overview diagrams, referenced from SRS section 2.1. **Notation (BPMN 2.0):** the product pool is split into lanes by role; each external service is a separate collapsed pool (black box), exchanging dashed message flows; solid sequence flows stay inside the product pool.
-
-Not drawn here, with reasons:
-
-- **Edit / delete transactions, manage categories:** detailed flows of single functions — drawn in `docs/expense-tracking/diagrams/expense-tracking-activity.en.md` when writing the FRD (`/frd`).
-- **Export data (F3.03):** 1 step, no branching.
-- **Input errors (MSG-01 → MSG-04, MSG-06 → MSG-08), the 200 transactions / day limit:** belong to the FRD; only error branches that change the course of the process are drawn here.
 
 ## 1. Record a transaction with AI suggestion
 

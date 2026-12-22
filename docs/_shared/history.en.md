@@ -8,3 +8,4 @@
 |---|---|---|---|---|
 | 2026-12-22 | Create / rewrite | `docs/expense-tracking/wireframes/expense-tracking-flow-2.md` | @nguyenthailananh |  |
 | 2026-12-22 | Create / rewrite | `docs/expense-tracking/wireframes/expense-tracking-wireframes.md` | @nguyenthailananh |  |
+| 2026-12-23 | Edit | `docs/_product/diagrams/pfa-bpmn.md` | @nguyenthailananh |  |

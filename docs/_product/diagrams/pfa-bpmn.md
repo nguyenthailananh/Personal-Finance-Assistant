@@ -2,7 +2,7 @@
 type: diagram-bpmn
 feature: _product
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 sources:
   - docs/_product/product-scope.md
   - docs/_product/project-profile.md
@@ -15,12 +15,6 @@ sources:
 > Xem dạng hình: [pfa-bpmn.html](pfa-bpmn.html) — trang HTML có nút tải file `.bpmn` (mở bằng Camunda Modeler / Bizagi / bpmn.io).
 
 Sơ đồ tổng cấp sản phẩm, đặt trong SRS mục 2.1. **Ký hiệu (BPMN 2.0):** khung sản phẩm chia làn theo vai trò; mỗi dịch vụ ngoài là một khung riêng thu gọn (hộp đen), trao đổi bằng mũi tên tin nhắn nét đứt; mũi tên luồng nét liền chỉ đi trong khung sản phẩm.
-
-Không vẽ ở đây, kèm lý do:
-
-- **Sửa / xoá giao dịch, quản lý danh mục:** luồng chi tiết của từng chức năng — vẽ ở `docs/expense-tracking/diagrams/expense-tracking-activity.md` khi viết FRD (`/frd`).
-- **Xuất dữ liệu (F3.03):** 1 bước, không rẽ nhánh.
-- **Lỗi nhập liệu (MSG-01 → MSG-04, MSG-06 → MSG-08), giới hạn 200 giao dịch / ngày:** thuộc FRD; ở đây chỉ vẽ nhánh lỗi làm đổi hướng quy trình.
 
 ## 1. Ghi giao dịch có AI đề xuất
 

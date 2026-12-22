@@ -60,8 +60,10 @@ footer{font-size:12px;color:#8c959f;margin-left:290px;padding:0 32px 24px}
 <script type="module">
 const data = JSON.parse(document.getElementById("data").textContent);
 const secs = document.querySelectorAll("section");
+const PR = false;
 if (!window.marked) { document.querySelectorAll(".md").forEach(el => { el.className = "error"; el.textContent = "Không tải được thư viện — cần kết nối Internet."; }); }
 else secs.forEach((s, i) => { const el = s.querySelector(".md"); if (el) el.innerHTML = marked.parse(data.md[i]); });
+if (PR) numberHeadings();
 const RE = /\b(?:FR|NFR|BR|MSG|US|TC|SCR|DEC|Q)-\d+\b|\bF\d\.\d{2}\b/g;
 const defs = {};
 const mark = (el, c) => { if (!defs[c]) { defs[c] = "c-" + c; el.id = el.id || defs[c]; if (el.id !== defs[c]) defs[c] = el.id; } };
@@ -96,10 +98,11 @@ for (const el of dgs) {
     el.classList.add("bp");
     const ok = window.BpmnJS || await new Promise(r => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/bpmn-js@17.11.1/dist/bpmn-navigated-viewer.production.min.js"; s.onload = () => r(true); s.onerror = () => r(false); document.head.appendChild(s); });
     if (!ok || !window.BpmnJS || !d.xml) { el.className = "error"; el.textContent = "Không tải được thư viện — cần kết nối Internet."; continue; }
-    try { const v = new BpmnJS({ container: el }); await v.importXML(d.xml); const c = v.get("canvas"); const bb = c.getActiveLayer().getBBox(); const sc = Math.max(0.6, Math.min(1, (el.clientWidth - 40) / bb.width)); el.style.height = Math.ceil(bb.height * sc + 40) + "px"; c.resized(); c.viewbox({ x: bb.x - 20 / sc, y: bb.y - 20 / sc, width: el.clientWidth / sc, height: el.clientHeight / sc }); } catch (e) { el.className = "error"; el.textContent = "Sơ đồ bị lỗi cú pháp"; }
+    try { const v = new BpmnJS({ container: el }); await v.importXML(d.xml); if (PR) { const r = await v.saveSVG(); el.classList.remove("bp"); el.innerHTML = r.svg; continue; } const c = v.get("canvas"); const bb = c.getActiveLayer().getBBox(); const sc = Math.max(0.6, Math.min(1, (el.clientWidth - 40) / bb.width)); el.style.height = Math.ceil(bb.height * sc + 40) + "px"; c.resized(); c.viewbox({ x: bb.x - 20 / sc, y: bb.y - 20 / sc, width: el.clientWidth / sc, height: el.clientHeight / sc }); } catch (e) { el.className = "error"; el.textContent = "Sơ đồ bị lỗi cú pháp"; }
   }
 }
 if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) el.scrollIntoView(); }
+if (PR) await paginate();
 document.body.dataset.ready = "1";
 </script>
 </body>
