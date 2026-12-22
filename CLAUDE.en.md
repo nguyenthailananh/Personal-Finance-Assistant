@@ -24,6 +24,7 @@ Each step reads the previous step's output as its source; `BR / MSG / Q / DEC` c
 |---|---|
 | Project context, competitors | `docs/_product/project-profile.md` |
 | VI ↔ EN glossary | `docs/_shared/glossary.md` |
+| Shared screen states (wireframe) | `docs/_shared/screen-patterns.md` |
 | Document history (written by hook, do not edit) | `docs/_shared/history.md` |
 | Product scope, end-to-end flow | `docs/_product/product-scope.md` |
 | Discovery Note | `docs/{feature}/discovery/{feature}-discovery.md` |
@@ -55,7 +56,7 @@ Frontmatter of every document: `type`, `feature`, `status` (`draft → in-review
 | `/diagram-erd` | Overview diagrams | `docs/_product/diagrams/{product}-erd.md` | Complete |
 | `/diagram-userflow` | User flow | `docs/{feature}/diagrams/{feature}-userflow.md` | Complete |
 | `/srs` | SRS | `docs/_product/srs/` | Complete |
-| `/wireframe` | Wireframe | `docs/{feature}/wireframes/` | Skeleton |
+| `/wireframe` | Wireframe | `docs/{feature}/wireframes/` | Complete |
 | `/user-story` | User Story | `docs/{feature}/userstories/` | Complete |
 | `/frd` | FRD | `docs/{feature}/frd/` | Complete |
 | `/test-cases` | Test case | `docs/{feature}/test/testcases/` | Complete |

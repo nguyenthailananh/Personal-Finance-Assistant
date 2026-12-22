@@ -71,7 +71,7 @@ Each step is a skill; each skill reads the outputs of earlier steps as its sourc
 | 4f | [/diagram-state](.claude/skills/diagram-state/SKILL.md) | `/diagram-state <feature>` | An object's states and which transitions are allowed / forbidden (e.g. a recurring occurrence: Awaiting confirmation → Recorded / Skipped / Cancelled) | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
 | 4g | [/diagram-userflow](.claude/skills/diagram-userflow/SKILL.md) | `/diagram-userflow <feature>` | A module's screens and how users move between them, including on errors; pre-split into flows for wireframing; start in green, end in red, numbered steps | Product Scope, Feature List, Discovery flows | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Complete |
 | 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs [module]` | Requirements spec for the whole product: what the system must do (FR), how well (NFR), rules, errors, messages. Asks first which module to detail; when done, asks which product-level diagrams to draw | Product Scope, Feature List, Discovery, diagrams, glossary | [_product/srs/](docs/_product/srs/) | Complete |
-| 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Draws each screen's layout following the user flow's flows — on hold | User flow, SRS | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Skeleton |
+| 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature> [flow number]` | Draws each screen's layout following the user flow's flows — numbered ASCII sketch, element table (fields, buttons, validation, navigation, MSG errors), screen states; also draws on Figma when connected | User flow, SRS | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Complete |
 | 7 | [/user-story](.claude/skills/user-story/SKILL.md) | `/user-story <feature>` | Requirements from the user's view: "As a user, I want… so that…", with acceptance criteria Given / When / Then — the conditions for "done right" | SRS, User flow, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Complete |
 | 8 | [/frd](.claude/skills/frd/SKILL.md) | `/frd <feature>` | Specifies each function in detail: what the user taps, what the app does step by step, where each error branches, data fields, messages; when done, asks which flow diagrams to draw (4d–4f) | SRS, User Story, User flow, ERD | [{feature}/frd/](docs/expense-tracking/frd/) | Complete |
 | 9 | [/test-cases](.claude/skills/test-cases/SKILL.md) | `/test-cases <feature>` | Turns the FRD + user stories into test scripts for QA: what to do, with which data, what counts as a pass; covers main flow, errors, boundary values, states. Gaps are marked "Need BA input", never invented. Comes with a review HTML page | FRD, acceptance criteria, BR, MSG | [{feature}/test/testcases/](docs/expense-tracking/test/testcases/) | Complete |
@@ -121,7 +121,7 @@ Personal-Finance-Assistant/
     ├── frd/                       ← SKILL.md + frd-template.md
     ├── test-cases/                ← SKILL.md + testcases-template.md
     ├── preview/                   ← SKILL.md (document viewer page)
-    └── wireframe/                 ← SKILL.md (skeleton)
+    └── wireframe/                 ← SKILL.md, wireframe-template.md
 ```
 
 | File / folder | Role |
@@ -140,6 +140,7 @@ Personal-Finance-Assistant/
 docs/
 ├── _shared/                       ← shared: glossary, history
 │   ├── glossary.md                ← VI ↔ EN terms, identifier codes
+│   ├── screen-patterns.md         ← shared screen states for wireframes
 │   └── history.md                 ← per-document history (written by hook)
 ├── _product/                      ← product level
 │   ├── project-profile.md         ← context, users, competitors, open-question tracker

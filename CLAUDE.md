@@ -24,6 +24,7 @@ Mỗi bước đọc output bước trước làm nguồn; mã `BR / MSG / Q / D
 |---|---|
 | Bối cảnh dự án, đối thủ | `docs/_product/project-profile.md` |
 | Thuật ngữ VI ↔ EN | `docs/_shared/glossary.md` |
+| Trạng thái màn hình dùng chung (wireframe) | `docs/_shared/screen-patterns.md` |
 | Lịch sử tài liệu (hook ghi, không sửa tay) | `docs/_shared/history.md` |
 | Phạm vi sản phẩm, luồng tổng | `docs/_product/product-scope.md` |
 | Discovery Note | `docs/{feature}/discovery/{feature}-discovery.md` |
@@ -55,7 +56,7 @@ Frontmatter mọi tài liệu: `type`, `feature`, `status` (`draft → in-review
 | `/diagram-erd` | Sơ đồ tổng | `docs/_product/diagrams/{product}-erd.md` | Hoàn thiện |
 | `/diagram-userflow` | User flow | `docs/{feature}/diagrams/{feature}-userflow.md` | Hoàn thiện |
 | `/srs` | SRS | `docs/_product/srs/` | Hoàn thiện |
-| `/wireframe` | Wireframe | `docs/{feature}/wireframes/` | Khung |
+| `/wireframe` | Wireframe | `docs/{feature}/wireframes/` | Hoàn thiện |
 | `/user-story` | User Story | `docs/{feature}/userstories/` | Hoàn thiện |
 | `/frd` | FRD | `docs/{feature}/frd/` | Hoàn thiện |
 | `/test-cases` | Test case | `docs/{feature}/test/testcases/` | Hoàn thiện |

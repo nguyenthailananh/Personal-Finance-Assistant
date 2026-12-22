@@ -2,7 +2,7 @@
 type: project-profile
 feature: _shared
 status: draft
-updated: 2026-12-21
+updated: 2026-12-22
 sources:
   - docs/_product/product-scope.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
@@ -115,3 +115,7 @@ Bảng theo dõi mọi câu hỏi mở của dự án (mã đánh số liên t�
 | Q-20 | Sửa mẫu định kỳ mà đổi chu kỳ, chế độ hoặc ngày bắt đầu thì có hỏi "Chỉ lần này / Lần này và các lần sau" không? (đề xuất: không hỏi, áp dụng từ lần tới) | Đã đóng | [FRD Expense Tracking](../expense-tracking/frd/expense-tracking-frd.md) (F1.10) | Không hỏi; áp dụng cho các lần chưa đến hạn, lần đang chờ giữ nguyên, lần tới tính lại theo chu kỳ mới — FR-26, BR-13 (BA chốt 2026-12-21) |
 | Q-21 | Tháng đang xem chưa có giao dịch nhưng tài khoản đã có giao dịch ở tháng khác thì danh sách hiện gì? (đề xuất: danh sách trống, tổng 0 đ, không thông báo) | Đã đóng | [FRD Expense Tracking](../expense-tracking/frd/expense-tracking-frd.md) (F1.02) | Danh sách trống, tổng thu / chi 0 đ, không thông báo — FR-09 (BA chốt 2026-12-21) |
 | Q-22 | Mẫu định kỳ có ngày bắt đầu là hôm nay nhưng tạo sau 8:00 thì lần đầu là hôm nay hay kỳ kế tiếp? | Đã đóng | [FRD Expense Tracking](../expense-tracking/frd/expense-tracking-frd.md) (F1.10, F1.11) | Lần đầu là hôm nay, xử lý ngay lúc lưu mẫu (Tự động: ghi; Nhắc xác nhận: vào "Chờ xác nhận"), không gửi thông báo đẩy — FR-23, FR-28, FR-29 (BA chốt 2026-12-21) |
+| Q-24 | Đổi tháng đang xem ở đâu — chỉ trong Bộ lọc (SCR-05), hay thêm nút ‹ › chuyển tháng ngay trên SCR-01? (đề xuất: chỉ trong Bộ lọc) | Mở | [Wireframe Expense Tracking](../expense-tracking/wireframes/expense-tracking-flow-2.md) (SCR-01) | |
+| Q-25 | Lọc theo danh mục chọn 1 hay nhiều danh mục? Danh sách danh mục có đổi theo loại Thu / Chi đang chọn không? (đề xuất: chọn nhiều; chỉ hiện danh mục cùng loại, "Tất cả" hiện cả hai nhóm) | Mở | [Wireframe Expense Tracking](../expense-tracking/wireframes/expense-tracking-flow-2.md) (SCR-05) | |
+| Q-26 | Nút "Lọc" có hiện số điều kiện đang lọc, vd "Lọc (2)", không? (đề xuất: có) | Mở | [Wireframe Expense Tracking](../expense-tracking/wireframes/expense-tracking-flow-2.md) (SCR-01) | |
+| Q-27 | Bộ lọc có nút "Xoá lọc" đưa về mặc định không? (đề xuất: có, chưa áp dụng cho tới khi bấm "Áp dụng") | Mở | [Wireframe Expense Tracking](../expense-tracking/wireframes/expense-tracking-flow-2.md) (SCR-05) | |

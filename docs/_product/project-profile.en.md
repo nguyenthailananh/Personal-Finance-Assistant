@@ -2,7 +2,7 @@
 type: project-profile
 feature: _shared
 status: draft
-updated: 2026-12-21
+updated: 2026-12-22
 sources:
   - docs/_product/product-scope.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
@@ -117,3 +117,7 @@ Tracker of every open question in the project (numbered continuously). Details l
 | Q-20 | When editing a recurring template changes the cycle, mode or start date, is "This occurrence only / This and following occurrences" asked? (proposed: don't ask, apply from the next occurrence) | Closed | [Expense Tracking FRD](../expense-tracking/frd/expense-tracking-frd.en.md) (F1.10) | Don't ask; applies to occurrences not yet due, the pending occurrence stays, the next one is recalculated with the new cycle — FR-26, BR-13 (BA decided 2026-12-21) |
 | Q-21 | The month being viewed has no transactions but the account has transactions in other months — what does the list show? (proposed: empty list, totals 0 đ, no message) | Closed | [Expense Tracking FRD](../expense-tracking/frd/expense-tracking-frd.en.md) (F1.02) | Empty list, income / expense totals 0 đ, no message — FR-09 (BA decided 2026-12-21) |
 | Q-22 | A recurring template whose start date is today but created after 8:00 — is the first occurrence today or the next period? | Closed | [Expense Tracking FRD](../expense-tracking/frd/expense-tracking-frd.en.md) (F1.10, F1.11) | The first occurrence is today, handled as soon as the template is saved (Automatic: recorded; Confirm reminder: "Awaiting confirmation"), no push notification — FR-23, FR-28, FR-29 (BA decided 2026-12-21) |
+| Q-24 | Where is the month being viewed changed — only in the Filter (SCR-05), or also via ‹ › month buttons directly on SCR-01? (proposed: Filter only) | Open | [Expense Tracking wireframe](../expense-tracking/wireframes/expense-tracking-flow-2.en.md) (SCR-01) | |
+| Q-25 | Does the category filter allow one or several categories? Does the category list change with the Income / Expense type selected? (proposed: several; show only categories of that type, "All" shows both groups) | Open | [Expense Tracking wireframe](../expense-tracking/wireframes/expense-tracking-flow-2.en.md) (SCR-05) | |
+| Q-26 | Should the "Lọc" (Filter) button show the number of active conditions, e.g. "Lọc (2)"? (proposed: yes) | Open | [Expense Tracking wireframe](../expense-tracking/wireframes/expense-tracking-flow-2.en.md) (SCR-01) | |
+| Q-27 | Does the filter have a "Xoá lọc" (Clear filter) button to reset to default? (proposed: yes, not applied until "Áp dụng" is tapped) | Open | [Expense Tracking wireframe](../expense-tracking/wireframes/expense-tracking-flow-2.en.md) (SCR-05) | |

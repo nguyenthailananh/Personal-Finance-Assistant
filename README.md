@@ -71,7 +71,7 @@ Mỗi bước là một skill; skill sau đọc đầu ra của các bước tr�
 | 4f | [/diagram-state](.claude/skills/diagram-state/SKILL.md) | `/diagram-state <feature>` | Các trạng thái của một đối tượng và chuyển nào được / bị cấm (vd lần định kỳ: Chờ xác nhận → Đã ghi / Bỏ qua / Đã huỷ) | Product Scope, Feature List, luồng Discovery | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
 | 4g | [/diagram-userflow](.claude/skills/diagram-userflow/SKILL.md) | `/diagram-userflow <feature>` | Các màn hình của một module và cách chuyển giữa chúng, kể cả khi lỗi; chia sẵn từng flow để vẽ wireframe; điểm bắt đầu tô xanh, kết thúc tô đỏ, bước đánh số | Product Scope, Feature List, luồng Discovery | [{feature}/diagrams/](docs/expense-tracking/diagrams/) | Hoàn thiện |
 | 5 | [/srs](.claude/skills/srs/SKILL.md) | `/srs [module]` | Đặc tả yêu cầu chung cho cả sản phẩm: hệ thống phải làm gì (FR), chạy tốt cỡ nào (NFR), quy tắc, lỗi, câu thông báo. Đầu buổi hỏi module nào viết chi tiết; viết xong hỏi muốn vẽ sơ đồ tổng nào | Product Scope, Feature List, Discovery, sơ đồ, glossary | [_product/srs/](docs/_product/srs/) | Hoàn thiện |
-| 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature>` | Vẽ khung từng màn hình theo các flow ở user flow — đang tạm dừng | User flow, SRS | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Khung |
+| 6 | [/wireframe](.claude/skills/wireframe/SKILL.md) | `/wireframe <feature> [số flow]` | Vẽ khung từng màn hình theo các flow ở user flow — hình ASCII đánh số phần tử, bảng phần tử (ô, nút, kiểm tra, điều hướng, lỗi MSG), trạng thái màn; vẽ thêm lên Figma nếu đã kết nối | User flow, SRS | [{feature}/wireframes/](docs/expense-tracking/wireframes/) | Hoàn thiện |
 | 7 | [/user-story](.claude/skills/user-story/SKILL.md) | `/user-story <feature>` | Yêu cầu theo góc nhìn người dùng: "Là người dùng, tôi muốn… để…", kèm tiêu chí chấp nhận Given / When / Then — điều kiện để coi là làm đúng | SRS, User flow, Wireframe | [{feature}/userstories/](docs/expense-tracking/userstories/) | Hoàn thiện |
 | 8 | [/frd](.claude/skills/frd/SKILL.md) | `/frd <feature>` | Đặc tả từng chức năng thật chi tiết: bấm gì, app làm gì từng bước, lỗi ở bước nào rẽ đi đâu, trường dữ liệu, câu thông báo; viết xong hỏi muốn vẽ sơ đồ luồng nào (4d–4f) | SRS, User Story, User flow, ERD | [{feature}/frd/](docs/expense-tracking/frd/) | Hoàn thiện |
 | 9 | [/test-cases](.claude/skills/test-cases/SKILL.md) | `/test-cases <feature>` | Biến FRD + user story thành kịch bản kiểm thử cho QA: làm gì, dữ liệu nào, thấy gì thì đạt; phủ luồng chính, lỗi, giá trị biên, trạng thái. Chỗ thiếu căn cứ ghi "Cần BA cấp", không bịa. Kèm trang HTML để review | FRD, tiêu chí chấp nhận, BR, MSG | [{feature}/test/testcases/](docs/expense-tracking/test/testcases/) | Hoàn thiện |
@@ -121,7 +121,7 @@ Personal-Finance-Assistant/
     ├── frd/                       ← SKILL.md + frd-template.md
     ├── test-cases/                ← SKILL.md + testcases-template.md
     ├── preview/                   ← SKILL.md (trang xem tài liệu)
-    └── wireframe/                 ← SKILL.md (khung)
+    └── wireframe/                 ← SKILL.md, wireframe-template.md
 ```
 
 | File / thư mục | Vai trò |
@@ -140,6 +140,7 @@ Personal-Finance-Assistant/
 docs/
 ├── _shared/                       ← dùng chung: thuật ngữ, lịch sử
 │   ├── glossary.md                ← thuật ngữ Việt ↔ Anh, mã định danh
+│   ├── screen-patterns.md         ← trạng thái màn hình dùng chung cho wireframe
 │   └── history.md                 ← lịch sử từng tài liệu (hook tự ghi)
 ├── _product/                      ← cấp sản phẩm
 │   ├── project-profile.md         ← bối cảnh, người dùng, đối thủ, bảng theo dõi câu hỏi
