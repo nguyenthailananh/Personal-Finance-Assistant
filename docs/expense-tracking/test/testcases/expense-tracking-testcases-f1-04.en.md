@@ -2,7 +2,7 @@
 type: testcases
 feature: expense-tracking
 status: draft
-updated: 2026-12-21
+updated: 2026-12-23
 lang: en
 source: expense-tracking-testcases-f1-04.md
 sources:
@@ -120,7 +120,7 @@ sources:
 | Priority | Medium |
 | Run | Automatable |
 | Preconditions | Today the account has created 200 manual transactions, including an Expense 50.000 đ "Ăn uống" with note "Cà phê sáng" (create: add 200 transactions via F1.01; source: FR-08, BR-17) |
-| Trace | F1.04 step 5 · FR-12, FR-08 · BR-17 · MSG-11 · SCR-02 |
+| Trace | F1.04 step 5 · US-07 AC-4 · FR-12, FR-08 · BR-17 · MSG-11 · SCR-02 |
 | Ready | Yes |
 
 | Step | Action | Data | Expected result |

@@ -2,7 +2,7 @@
 type: testcases-index
 feature: expense-tracking
 status: draft
-updated: 2026-12-21
+updated: 2026-12-23
 lang: en
 source: expense-tracking-testcases.md
 sources:
@@ -57,7 +57,7 @@ sources:
 | FR-09 | US-04 AC-3 | TC-024 | |
 | FR-09 | US-04 AC-4 | TC-026, TC-027 | |
 | FR-09 | US-04 AC-5 | TC-025 | |
-| FR-10 | US-05 AC-1 | TC-029, TC-030, TC-033, TC-038 | TC-030 not ready |
+| FR-10 | US-05 AC-1 | TC-029, TC-030, TC-033, TC-038 | TC-030 not ready; multi-select category and the "Xoá lọc" (Clear filter) button have no TC yet — await Q-25, Q-27 |
 | FR-10 | US-05 AC-2 | TC-034 | |
 | FR-10 | US-05 AC-3 | TC-036 | |
 | FR-11 | US-06 AC-1 | TC-031, TC-038 | |
@@ -68,7 +68,7 @@ sources:
 | FR-12 | US-07 AC-1 | TC-039, TC-045 | |
 | FR-12 | US-07 AC-2 | TC-040 | |
 | FR-12 | US-07 AC-3 | TC-041, TC-042, TC-043 | Shared TC-005 (MSG-01), TC-007 (MSG-04), TC-009 (type switch) |
-| FR-12 | — (FRD F1.04 step 5) | TC-044 | Editing does not count toward the 200 limit |
+| FR-12 | US-07 AC-4 | TC-044 | Editing does not count toward the 200 limit |
 | FR-13 | US-08 AC-1 | TC-046, TC-050 | |
 | FR-13 | US-08 AC-2 | TC-047 | |
 | FR-13 | US-08 AC-3 | TC-048 | |
@@ -311,3 +311,6 @@ sources:
 |---|---|---|---|
 | Q-01 | Which module owns login / sign-up / the one-device rule? | Common conditions; TC-086; NFR-06 and SRS error row 14 have no TC | BA / PO |
 | Q-23 | Can the test environment set the system date and time, simulate the AI service (slow answer, error, a chosen category) and simulate push notification service errors? | TC-001, TC-003, TC-007, TC-010, TC-022, TC-025, TC-029, TC-032 (date); TC-060, TC-065, TC-066, TC-067 (AI service); TC-102, TC-104, TC-106, TC-107, TC-121 and the F1.11 TCs that wait for / set the date and time (date); TC-136, TC-137 (push notification service) | Dev / QA |
+| Q-25 | Does the category filter pick one or several? Does the category list change with type Thu / Chi (Income / Expense)? | No multi-category TC written for F1.03 yet (US-05) | BA / PO |
+| Q-27 | Does the filter have a "Xoá lọc" (Clear filter) button that resets to default? | No "Xoá lọc" TC written for F1.03 yet (US-05) | BA / PO |
+| Q-28 | Does a transaction created by a recurring template show a secondary line when opened for editing? | TC-040 — if "yes", add a check for the secondary line | BA / PO |

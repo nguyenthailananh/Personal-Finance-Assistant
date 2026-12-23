@@ -2,7 +2,7 @@
 type: testcases-index
 feature: expense-tracking
 status: draft
-updated: 2026-12-21
+updated: 2026-12-23
 sources:
   - docs/expense-tracking/frd/expense-tracking-frd.md
   - docs/expense-tracking/userstories/expense-tracking-userstories.md
@@ -55,7 +55,7 @@ sources:
 | FR-09 | US-04 AC-3 | TC-024 | |
 | FR-09 | US-04 AC-4 | TC-026, TC-027 | |
 | FR-09 | US-04 AC-5 | TC-025 | |
-| FR-10 | US-05 AC-1 | TC-029, TC-030, TC-033, TC-038 | TC-030 chưa sẵn sàng |
+| FR-10 | US-05 AC-1 | TC-029, TC-030, TC-033, TC-038 | TC-030 chưa sẵn sàng; chọn nhiều danh mục và nút "Xoá lọc" chưa có TC — chờ Q-25, Q-27 |
 | FR-10 | US-05 AC-2 | TC-034 | |
 | FR-10 | US-05 AC-3 | TC-036 | |
 | FR-11 | US-06 AC-1 | TC-031, TC-038 | |
@@ -66,7 +66,7 @@ sources:
 | FR-12 | US-07 AC-1 | TC-039, TC-045 | |
 | FR-12 | US-07 AC-2 | TC-040 | |
 | FR-12 | US-07 AC-3 | TC-041, TC-042, TC-043 | Dùng chung TC-005 (MSG-01), TC-007 (MSG-04), TC-009 (đổi loại) |
-| FR-12 | — (FRD F1.04 bước 5) | TC-044 | Sửa không tính giới hạn 200 |
+| FR-12 | US-07 AC-4 | TC-044 | Sửa không tính giới hạn 200 |
 | FR-13 | US-08 AC-1 | TC-046, TC-050 | |
 | FR-13 | US-08 AC-2 | TC-047 | |
 | FR-13 | US-08 AC-3 | TC-048 | |
@@ -309,3 +309,6 @@ sources:
 |---|---|---|---|
 | Q-01 | Đăng nhập / đăng ký / quy tắc 1 thiết bị thuộc module nào? | Điều kiện chung; TC-086; NFR-06 và SRS dòng lỗi 14 chưa có TC | BA / PO |
 | Q-23 | Môi trường test có đặt được ngày giờ hệ thống, giả lập dịch vụ AI (trả lời chậm, báo lỗi, trả danh mục chỉ định) và giả lập dịch vụ thông báo đẩy lỗi không? | TC-001, TC-003, TC-007, TC-010, TC-022, TC-025, TC-029, TC-032 (ngày); TC-060, TC-065, TC-066, TC-067 (dịch vụ AI); TC-102, TC-104, TC-106, TC-107, TC-121 và các TC F1.11 chờ / đặt ngày giờ (ngày); TC-136, TC-137 (dịch vụ thông báo đẩy) | Dev / QA |
+| Q-25 | Lọc theo danh mục chọn 1 hay nhiều? Danh sách danh mục đổi theo loại Thu / Chi? | Chưa viết TC chọn nhiều danh mục cho F1.03 (US-05) | BA / PO |
+| Q-27 | Bộ lọc có nút "Xoá lọc" đưa về mặc định không? | Chưa viết TC "Xoá lọc" cho F1.03 (US-05) | BA / PO |
+| Q-28 | Giao dịch do định kỳ tạo có hiện dòng chữ phụ khi mở sửa không? | TC-040 — nếu "có" thì thêm kiểm dòng chữ phụ | BA / PO |

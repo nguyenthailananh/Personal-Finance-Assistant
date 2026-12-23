@@ -2,7 +2,7 @@
 type: testcases
 feature: expense-tracking
 status: draft
-updated: 2026-12-21
+updated: 2026-12-23
 lang: en
 source: expense-tracking-testcases-f1-03.md
 sources:
@@ -31,7 +31,7 @@ sources:
 
 | Step | Action | Data | Expected result |
 |---|---|---|---|
-| 1 | Tap the filter button on SCR-01 | — | SCR-05 opens with the default filter: 12/2026, both Income and Expense, all categories |
+| 1 | Tap "Lọc" (Filter) on SCR-01 | — | SCR-05 opens with the default filter: 12/2026, both Income and Expense, all categories |
 | 2 | Choose month, type, category, then tap "Áp dụng" (Apply) | `11/2026` · `Chi` (Expense) · `"Ăn uống"` | SCR-01 shows only the 50.000 đ "Ăn uống" transaction on 10/11/2026 |
 
 #### TC-030 — Income / expense totals while filtering
@@ -48,7 +48,7 @@ sources:
 
 | Step | Action | Data | Expected result |
 |---|---|---|---|
-| 1 | Tap the filter button, choose month, type, category, then tap "Áp dụng" (Apply) | `11/2026` · `Chi` (Expense) · `"Ăn uống"` | SCR-01 shows only the 50.000 đ "Ăn uống" transaction |
+| 1 | Tap "Lọc" (Filter), choose month, type, category, then tap "Áp dụng" (Apply) | `11/2026` · `Chi` (Expense) · `"Ăn uống"` | SCR-01 shows only the 50.000 đ "Ăn uống" transaction |
 | 2 | Look at the income / expense totals at the top of the list | — | Need BA input: whole-month totals for 11/2026 (income 15.000.000 đ, expense 250.000 đ) or only the filtered part (income 0 đ, expense 50.000 đ) |
 
 #### TC-031 — Note search ignores case and accents
@@ -81,7 +81,7 @@ sources:
 
 | Step | Action | Data | Expected result |
 |---|---|---|---|
-| 1 | Tap the filter button, choose month and type, then tap "Áp dụng" (Apply) | `12/2026` · `Chi` (Expense) | SCR-01 is filtered to 12/2026, type Expense |
+| 1 | Tap "Lọc" (Filter), choose month and type, then tap "Áp dụng" (Apply) | `12/2026` · `Chi` (Expense) | SCR-01 is filtered to 12/2026, type Expense |
 | 2 | Type a keyword in the search box | `cà phê` | Results include the Expense transaction on 10/10/2026; not the Income transaction on 10/12/2026 |
 
 #### TC-033 — Closing the filter without applying keeps the previous filter
@@ -98,8 +98,8 @@ sources:
 
 | Step | Action | Data | Expected result |
 |---|---|---|---|
-| 1 | Tap the filter button, choose month, type, category, then tap "Áp dụng" (Apply) | `11/2026` · `Chi` (Expense) · `"Ăn uống"` | SCR-01 shows only the 50.000 đ "Ăn uống" transaction |
-| 2 | Tap the filter button, change the type, close SCR-05 without tapping "Áp dụng" (Apply) | `Thu` (Income) | Back on SCR-01, still only the 50.000 đ "Ăn uống" transaction on 10/11/2026 |
+| 1 | Tap "Lọc" (Filter), choose month, type, category, then tap "Áp dụng" (Apply) | `11/2026` · `Chi` (Expense) · `"Ăn uống"` | SCR-01 shows only the 50.000 đ "Ăn uống" transaction |
+| 2 | Tap "Lọc" (Filter), change the type, tap "Đóng" (Close) on SCR-05 without tapping "Áp dụng" (Apply) | `Thu` (Income) | Back on SCR-01, still only the 50.000 đ "Ăn uống" transaction on 10/11/2026 |
 
 ## 2. Errors and exceptions
 
@@ -117,7 +117,7 @@ sources:
 
 | Step | Action | Data | Expected result |
 |---|---|---|---|
-| 1 | Tap the filter button, choose month, type, category, then tap "Áp dụng" (Apply) | `11/2026` · `Thu` (Income) · `"Thưởng"` (Bonus) | MSG-27 "Không tìm thấy giao dịch phù hợp" (No matching transactions found) appears |
+| 1 | Tap "Lọc" (Filter), choose month, type, category, then tap "Áp dụng" (Apply) | `11/2026` · `Thu` (Income) · `"Thưởng"` (Bonus) | MSG-27 "Không tìm thấy giao dịch phù hợp" (No matching transactions found) appears |
 
 #### TC-035 — Show "no results" when the search matches no note
 
@@ -149,7 +149,7 @@ sources:
 
 | Step | Action | Data | Expected result |
 |---|---|---|---|
-| 1 | Tap the filter button on SCR-01, choose the month | `11/2026` | SCR-05 shows 11/2026 |
+| 1 | Tap "Lọc" (Filter) on SCR-01, choose the month | `11/2026` | SCR-05 shows 11/2026 |
 | 2 | Turn off the device network (airplane mode) | — | The device shows no connection |
 | 3 | Tap "Áp dụng" (Apply) | — | MSG-05 "Không có kết nối mạng. Vui lòng thử lại" (No internet connection. Please try again) appears with a "Thử lại" (Retry) button; no transactions are shown |
 

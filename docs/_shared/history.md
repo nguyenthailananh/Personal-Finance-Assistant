@@ -14,3 +14,8 @@
 | 2026-12-23 | Sửa | `docs/expense-tracking/userstories/expense-tracking-userstories.md` | @nguyenthailananh |  |
 | 2026-12-23 | Sửa | `docs/_product/feature-list.md` | @nguyenthailananh |  |
 | 2026-12-23 | Sửa | `docs/expense-tracking/frd/expense-tracking-frd.md` | @nguyenthailananh |  |
+| 2026-12-23 | Sửa | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-03.md` | @nguyenthailananh | Test case đồng bộ theo FRD, user story: tên nút, TC-044 truy vết US-07 AC-4, Q-25/27/28 |
+| 2026-12-23 | Sửa | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-04.md` | @nguyenthailananh | Test case đồng bộ theo FRD, user story: tên nút, TC-044 truy vết US-07 AC-4, Q-25/27/28 |
+| 2026-12-23 | Sửa | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-05.md` | @nguyenthailananh | Test case đồng bộ theo FRD, user story: tên nút, TC-044 truy vết US-07 AC-4, Q-25/27/28 |
+| 2026-12-23 | Sửa | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-06.md` | @nguyenthailananh | Test case đồng bộ theo FRD, user story: tên nút, TC-044 truy vết US-07 AC-4, Q-25/27/28 |
+| 2026-12-23 | Sửa | `docs/expense-tracking/test/testcases/expense-tracking-testcases.md` | @nguyenthailananh | Test case đồng bộ theo FRD, user story: tên nút, TC-044 truy vết US-07 AC-4, Q-25/27/28 |

@@ -2,7 +2,7 @@
 type: testcases
 feature: expense-tracking
 status: draft
-updated: 2026-12-21
+updated: 2026-12-23
 sources:
   - docs/expense-tracking/frd/expense-tracking-frd.md
   - docs/expense-tracking/userstories/expense-tracking-userstories.md
@@ -51,7 +51,7 @@ sources:
 | Bước | Thao tác | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|
 | 1 | Bấm vào giao dịch "Có hoá đơn" ở SCR-01 | — | SCR-02 hiện ảnh hoadon.jpg |
-| 2 | Chọn thêm ảnh, chọn 1 ảnh | `hoadon-moi.png` | Form hiện hoadon-moi.png thay cho hoadon.jpg |
+| 2 | Bấm "Đổi ảnh", chọn 1 ảnh | `hoadon-moi.png` | Form hiện hoadon-moi.png thay cho hoadon.jpg |
 | 3 | Bấm "Lưu", rồi bấm lại vào giao dịch "Có hoá đơn" | — | Hiện MSG-11 "Đã cập nhật giao dịch"; mở lại thấy chỉ 1 ảnh là hoadon-moi.png |
 
 #### TC-053 — Gỡ ảnh thì giao dịch không còn ảnh
@@ -69,7 +69,7 @@ sources:
 | Bước | Thao tác | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|
 | 1 | Bấm vào giao dịch "Có hoá đơn" ở SCR-01 | — | SCR-02 hiện ảnh hoadon.jpg |
-| 2 | Gỡ ảnh | — | Form không còn ảnh |
+| 2 | Bấm "Gỡ ảnh" | — | Form không còn ảnh |
 | 3 | Bấm "Lưu", rồi bấm lại vào giao dịch "Có hoá đơn" | — | Hiện MSG-11 "Đã cập nhật giao dịch"; mở lại thấy giao dịch không có ảnh |
 
 ## 2. Lỗi và ngoại lệ

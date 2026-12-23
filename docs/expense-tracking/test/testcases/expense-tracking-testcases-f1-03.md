@@ -2,7 +2,7 @@
 type: testcases
 feature: expense-tracking
 status: draft
-updated: 2026-12-21
+updated: 2026-12-23
 sources:
   - docs/expense-tracking/frd/expense-tracking-frd.md
   - docs/expense-tracking/userstories/expense-tracking-userstories.md
@@ -29,7 +29,7 @@ sources:
 
 | Bước | Thao tác | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|
-| 1 | Bấm nút lọc ở SCR-01 | — | Mở SCR-05 với bộ lọc mặc định: tháng 12/2026, cả Thu và Chi, mọi danh mục |
+| 1 | Bấm "Lọc" ở SCR-01 | — | Mở SCR-05 với bộ lọc mặc định: tháng 12/2026, cả Thu và Chi, mọi danh mục |
 | 2 | Chọn tháng, loại, danh mục rồi bấm "Áp dụng" | `11/2026` · `Chi` · `"Ăn uống"` | SCR-01 chỉ hiện giao dịch 50.000 đ "Ăn uống" ngày 10/11/2026 |
 
 #### TC-030 — Tổng thu / tổng chi khi đang lọc
@@ -46,7 +46,7 @@ sources:
 
 | Bước | Thao tác | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|
-| 1 | Bấm nút lọc, chọn tháng, loại, danh mục rồi bấm "Áp dụng" | `11/2026` · `Chi` · `"Ăn uống"` | SCR-01 chỉ hiện giao dịch 50.000 đ "Ăn uống" |
+| 1 | Bấm "Lọc", chọn tháng, loại, danh mục rồi bấm "Áp dụng" | `11/2026` · `Chi` · `"Ăn uống"` | SCR-01 chỉ hiện giao dịch 50.000 đ "Ăn uống" |
 | 2 | Xem tổng thu / tổng chi ở đầu danh sách | — | Cần BA cấp: tổng của cả tháng 11/2026 (thu 15.000.000 đ, chi 250.000 đ) hay chỉ phần đã lọc (thu 0 đ, chi 50.000 đ) |
 
 #### TC-031 — Tìm ghi chú không phân biệt hoa thường và có dấu / không dấu
@@ -79,7 +79,7 @@ sources:
 
 | Bước | Thao tác | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|
-| 1 | Bấm nút lọc, chọn tháng và loại rồi bấm "Áp dụng" | `12/2026` · `Chi` | SCR-01 đang lọc tháng 12/2026, loại Chi |
+| 1 | Bấm "Lọc", chọn tháng và loại rồi bấm "Áp dụng" | `12/2026` · `Chi` | SCR-01 đang lọc tháng 12/2026, loại Chi |
 | 2 | Gõ từ khoá vào ô tìm | `cà phê` | Kết quả có giao dịch Chi ngày 10/10/2026; không có giao dịch Thu ngày 10/12/2026 |
 
 #### TC-033 — Đóng bộ lọc mà không áp dụng thì giữ bộ lọc cũ
@@ -96,8 +96,8 @@ sources:
 
 | Bước | Thao tác | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|
-| 1 | Bấm nút lọc, chọn tháng, loại, danh mục rồi bấm "Áp dụng" | `11/2026` · `Chi` · `"Ăn uống"` | SCR-01 chỉ hiện giao dịch 50.000 đ "Ăn uống" |
-| 2 | Bấm nút lọc, đổi loại, đóng SCR-05 mà không bấm "Áp dụng" | `Thu` | Quay về SCR-01, vẫn chỉ hiện giao dịch 50.000 đ "Ăn uống" ngày 10/11/2026 |
+| 1 | Bấm "Lọc", chọn tháng, loại, danh mục rồi bấm "Áp dụng" | `11/2026` · `Chi` · `"Ăn uống"` | SCR-01 chỉ hiện giao dịch 50.000 đ "Ăn uống" |
+| 2 | Bấm "Lọc", đổi loại, bấm "Đóng" ở SCR-05 mà không bấm "Áp dụng" | `Thu` | Quay về SCR-01, vẫn chỉ hiện giao dịch 50.000 đ "Ăn uống" ngày 10/11/2026 |
 
 ## 2. Lỗi và ngoại lệ
 
@@ -115,7 +115,7 @@ sources:
 
 | Bước | Thao tác | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|
-| 1 | Bấm nút lọc, chọn tháng, loại, danh mục rồi bấm "Áp dụng" | `11/2026` · `Thu` · `"Thưởng"` | Hiện MSG-27 "Không tìm thấy giao dịch phù hợp" |
+| 1 | Bấm "Lọc", chọn tháng, loại, danh mục rồi bấm "Áp dụng" | `11/2026` · `Thu` · `"Thưởng"` | Hiện MSG-27 "Không tìm thấy giao dịch phù hợp" |
 
 #### TC-035 — Báo không có kết quả khi tìm không khớp ghi chú nào
 
@@ -147,7 +147,7 @@ sources:
 
 | Bước | Thao tác | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|
-| 1 | Bấm nút lọc ở SCR-01, chọn tháng | `11/2026` | SCR-05 hiện tháng 11/2026 |
+| 1 | Bấm "Lọc" ở SCR-01, chọn tháng | `11/2026` | SCR-05 hiện tháng 11/2026 |
 | 2 | Tắt mạng thiết bị (bật chế độ máy bay) | — | Thiết bị báo không có mạng |
 | 3 | Bấm "Áp dụng" | — | Hiện MSG-05 "Không có kết nối mạng. Vui lòng thử lại" kèm nút "Thử lại"; không hiện giao dịch nào |
 

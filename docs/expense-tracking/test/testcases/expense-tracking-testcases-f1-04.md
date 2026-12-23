@@ -2,7 +2,7 @@
 type: testcases
 feature: expense-tracking
 status: draft
-updated: 2026-12-21
+updated: 2026-12-23
 sources:
   - docs/expense-tracking/frd/expense-tracking-frd.md
   - docs/expense-tracking/userstories/expense-tracking-userstories.md
@@ -118,7 +118,7 @@ sources:
 | Ưu tiên | Trung bình |
 | Cách chạy | Tự động được |
 | Điều kiện trước | Hôm nay tài khoản đã tạo 200 giao dịch nhập tay, trong đó có giao dịch Chi 50.000 đ "Ăn uống" ghi chú "Cà phê sáng" (tạo: thêm 200 giao dịch qua F1.01; nguồn: FR-08, BR-17) |
-| Truy vết | F1.04 bước 5 · FR-12, FR-08 · BR-17 · MSG-11 · SCR-02 |
+| Truy vết | F1.04 bước 5 · US-07 AC-4 · FR-12, FR-08 · BR-17 · MSG-11 · SCR-02 |
 | Sẵn sàng | Có |
 
 | Bước | Thao tác | Dữ liệu | Kết quả mong đợi |

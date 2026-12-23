@@ -2,7 +2,7 @@
 type: testcases
 feature: expense-tracking
 status: draft
-updated: 2026-12-21
+updated: 2026-12-23
 lang: en
 source: expense-tracking-testcases-f1-06.md
 sources:
@@ -53,7 +53,7 @@ sources:
 | Step | Action | Data | Expected result |
 |---|---|---|---|
 | 1 | Tap the "Có hoá đơn" transaction on SCR-01 | — | SCR-02 shows the hoadon.jpg photo |
-| 2 | Choose to add a photo, pick 1 photo | `hoadon-moi.png` | The form shows hoadon-moi.png in place of hoadon.jpg |
+| 2 | Tap "Đổi ảnh" (Change photo), pick 1 photo | `hoadon-moi.png` | The form shows hoadon-moi.png in place of hoadon.jpg |
 | 3 | Tap "Lưu" (Save), then tap the "Có hoá đơn" transaction again | — | MSG-11 "Đã cập nhật giao dịch" (Transaction updated) appears; reopening shows only 1 photo, hoadon-moi.png |
 
 #### TC-053 — Removing the photo leaves the transaction without a photo
@@ -71,7 +71,7 @@ sources:
 | Step | Action | Data | Expected result |
 |---|---|---|---|
 | 1 | Tap the "Có hoá đơn" transaction on SCR-01 | — | SCR-02 shows the hoadon.jpg photo |
-| 2 | Remove the photo | — | The form has no photo |
+| 2 | Tap "Gỡ ảnh" (Remove photo) | — | The form has no photo |
 | 3 | Tap "Lưu" (Save), then tap the "Có hoá đơn" transaction again | — | MSG-11 "Đã cập nhật giao dịch" appears; reopening shows the transaction has no photo |
 
 ## 2. Errors and exceptions

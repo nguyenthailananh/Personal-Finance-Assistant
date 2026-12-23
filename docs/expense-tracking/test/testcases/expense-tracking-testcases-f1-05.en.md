@@ -2,7 +2,7 @@
 type: testcases
 feature: expense-tracking
 status: draft
-updated: 2026-12-21
+updated: 2026-12-23
 lang: en
 source: expense-tracking-testcases-f1-05.md
 sources:
@@ -31,15 +31,15 @@ sources:
 
 | Step | Action | Data | Expected result |
 |---|---|---|---|
-| 1 | Tap the "Ghi nhầm" transaction on SCR-01 | — | SCR-02 opens in edit mode with a "Xoá" (Delete) button |
-| 2 | Tap "Xoá" (Delete) | — | The MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" (Delete this transaction? You can't restore it) dialog appears with [Huỷ] (Cancel) [Xoá] (Delete) |
+| 1 | Tap the "Ghi nhầm" transaction on SCR-01 | — | SCR-02 opens in edit mode with a "Xoá giao dịch" (Delete transaction) button |
+| 2 | Tap "Xoá giao dịch" (Delete transaction) | — | The MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" (Delete this transaction? You can't restore it) dialog appears with [Huỷ] (Cancel) [Xoá] (Delete) |
 | 3 | Choose [Xoá] (Delete) | — | MSG-12 "Đã xoá giao dịch" (Transaction deleted) appears; SCR-01 opens without the "Ghi nhầm" transaction; monthly expense total = X − 50.000 đ |
 
 #### TC-047 — Choosing [Huỷ] (Cancel) in the confirmation keeps the transaction
 
 | Item | Content |
 |---|---|
-| Purpose | Checks a mistaken tap on "Xoá" (Delete) can be backed out |
+| Purpose | Checks a mistaken tap on "Xoá giao dịch" (Delete transaction) can be backed out |
 | Type | Happy |
 | Priority | High |
 | Run | Automatable |
@@ -49,7 +49,7 @@ sources:
 
 | Step | Action | Data | Expected result |
 |---|---|---|---|
-| 1 | Tap the "Ghi nhầm" transaction on SCR-01, tap "Xoá" (Delete) | — | The MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" dialog appears |
+| 1 | Tap the "Ghi nhầm" transaction on SCR-01, tap "Xoá giao dịch" (Delete transaction) | — | The MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" dialog appears |
 | 2 | Choose [Huỷ] (Cancel) | — | The dialog closes; still on SCR-02 with the 50.000 "Ăn uống" "Ghi nhầm" transaction; MSG-12 does not appear |
 
 #### TC-048 — Deleting a transaction recorded by a template does not delete the template
@@ -66,7 +66,7 @@ sources:
 
 | Step | Action | Data | Expected result |
 |---|---|---|---|
-| 1 | Tap the "Gói cước" transaction on SCR-01, tap "Xoá" (Delete), choose [Xoá] (Delete) | — | MSG-12 "Đã xoá giao dịch" (Transaction deleted) appears |
+| 1 | Tap the "Gói cước" transaction on SCR-01, tap "Xoá giao dịch" (Delete transaction), choose [Xoá] (Delete) | — | MSG-12 "Đã xoá giao dịch" (Transaction deleted) appears |
 | 2 | Open SCR-07 | — | The "Gói cước" 200.000 đ template is still there, with its next due date |
 
 ## 2. Errors and exceptions
@@ -85,7 +85,7 @@ sources:
 
 | Step | Action | Data | Expected result |
 |---|---|---|---|
-| 1 | Tap the "Ghi nhầm" transaction on SCR-01, tap "Xoá" (Delete) | — | The MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" dialog appears |
+| 1 | Tap the "Ghi nhầm" transaction on SCR-01, tap "Xoá giao dịch" (Delete transaction) | — | The MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" dialog appears |
 | 2 | Turn off the device network (airplane mode) | — | The device shows no connection |
 | 3 | Choose [Xoá] (Delete) | — | MSG-05 "Không có kết nối mạng. Vui lòng thử lại" (No internet connection. Please try again) appears; still on SCR-02 with the "Ghi nhầm" transaction; MSG-12 does not appear |
 
@@ -105,5 +105,5 @@ sources:
 
 | Step | Action | Data | Expected result |
 |---|---|---|---|
-| 1 | Tap the "Ghi nhầm" transaction on SCR-01, tap "Xoá" (Delete) | — | The MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" dialog appears |
+| 1 | Tap the "Ghi nhầm" transaction on SCR-01, tap "Xoá giao dịch" (Delete transaction) | — | The MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" dialog appears |
 | 2 | Choose [Xoá] (Delete), time from the tap until MSG-12 appears | — | MSG-12 "Đã xoá giao dịch" appears within ≤ 2 seconds |

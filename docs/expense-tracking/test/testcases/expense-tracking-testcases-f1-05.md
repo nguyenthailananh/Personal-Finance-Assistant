@@ -2,7 +2,7 @@
 type: testcases
 feature: expense-tracking
 status: draft
-updated: 2026-12-21
+updated: 2026-12-23
 sources:
   - docs/expense-tracking/frd/expense-tracking-frd.md
   - docs/expense-tracking/userstories/expense-tracking-userstories.md
@@ -29,15 +29,15 @@ sources:
 
 | Bước | Thao tác | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|
-| 1 | Bấm vào giao dịch "Ghi nhầm" ở SCR-01 | — | Mở SCR-02 chế độ sửa, có nút "Xoá" |
-| 2 | Bấm "Xoá" | — | Hiện hộp MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" với [Huỷ] [Xoá] |
+| 1 | Bấm vào giao dịch "Ghi nhầm" ở SCR-01 | — | Mở SCR-02 chế độ sửa, có nút "Xoá giao dịch" |
+| 2 | Bấm "Xoá giao dịch" | — | Hiện hộp MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" với [Huỷ] [Xoá] |
 | 3 | Chọn [Xoá] | — | Hiện MSG-12 "Đã xoá giao dịch"; mở SCR-01, không còn giao dịch "Ghi nhầm"; tổng chi tháng = X − 50.000 đ |
 
 #### TC-047 — Chọn [Huỷ] ở hộp xác nhận thì giữ giao dịch
 
 | Mục | Nội dung |
 |---|---|
-| Mục đích | Kiểm rằng bấm nhầm "Xoá" vẫn rút lại được |
+| Mục đích | Kiểm rằng bấm nhầm "Xoá giao dịch" vẫn rút lại được |
 | Loại | Chính |
 | Ưu tiên | Cao |
 | Cách chạy | Tự động được |
@@ -47,7 +47,7 @@ sources:
 
 | Bước | Thao tác | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|
-| 1 | Bấm vào giao dịch "Ghi nhầm" ở SCR-01, bấm "Xoá" | — | Hiện hộp MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" |
+| 1 | Bấm vào giao dịch "Ghi nhầm" ở SCR-01, bấm "Xoá giao dịch" | — | Hiện hộp MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" |
 | 2 | Chọn [Huỷ] | — | Hộp đóng; vẫn ở SCR-02 với giao dịch 50.000 "Ăn uống" "Ghi nhầm"; không hiện MSG-12 |
 
 #### TC-048 — Xoá giao dịch do định kỳ ghi không xoá mẫu
@@ -64,7 +64,7 @@ sources:
 
 | Bước | Thao tác | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|
-| 1 | Bấm vào giao dịch "Gói cước" ở SCR-01, bấm "Xoá", chọn [Xoá] | — | Hiện MSG-12 "Đã xoá giao dịch" |
+| 1 | Bấm vào giao dịch "Gói cước" ở SCR-01, bấm "Xoá giao dịch", chọn [Xoá] | — | Hiện MSG-12 "Đã xoá giao dịch" |
 | 2 | Mở SCR-07 | — | Mẫu "Gói cước" 200.000 đ vẫn có, kèm ngày đến hạn tiếp theo |
 
 ## 2. Lỗi và ngoại lệ
@@ -83,7 +83,7 @@ sources:
 
 | Bước | Thao tác | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|
-| 1 | Bấm vào giao dịch "Ghi nhầm" ở SCR-01, bấm "Xoá" | — | Hiện hộp MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" |
+| 1 | Bấm vào giao dịch "Ghi nhầm" ở SCR-01, bấm "Xoá giao dịch" | — | Hiện hộp MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" |
 | 2 | Tắt mạng thiết bị (bật chế độ máy bay) | — | Thiết bị báo không có mạng |
 | 3 | Chọn [Xoá] | — | Hiện MSG-05 "Không có kết nối mạng. Vui lòng thử lại"; vẫn ở SCR-02 với giao dịch "Ghi nhầm"; không hiện MSG-12 |
 
@@ -103,5 +103,5 @@ sources:
 
 | Bước | Thao tác | Dữ liệu | Kết quả mong đợi |
 |---|---|---|---|
-| 1 | Bấm vào giao dịch "Ghi nhầm" ở SCR-01, bấm "Xoá" | — | Hiện hộp MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" |
+| 1 | Bấm vào giao dịch "Ghi nhầm" ở SCR-01, bấm "Xoá giao dịch" | — | Hiện hộp MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" |
 | 2 | Chọn [Xoá], đo thời gian từ lúc bấm tới khi MSG-12 hiện | — | MSG-12 "Đã xoá giao dịch" hiện trong ≤ 2 giây |

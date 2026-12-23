@@ -14,3 +14,8 @@
 | 2026-12-23 | Edit | `docs/expense-tracking/userstories/expense-tracking-userstories.md` | @nguyenthailananh |  |
 | 2026-12-23 | Edit | `docs/_product/feature-list.md` | @nguyenthailananh |  |
 | 2026-12-23 | Edit | `docs/expense-tracking/frd/expense-tracking-frd.md` | @nguyenthailananh |  |
+| 2026-12-23 | Edit | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-03.md` | @nguyenthailananh | Test cases synced with FRD, user stories: button names, TC-044 traces US-07 AC-4, Q-25/27/28 |
+| 2026-12-23 | Edit | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-04.md` | @nguyenthailananh | Test cases synced with FRD, user stories: button names, TC-044 traces US-07 AC-4, Q-25/27/28 |
+| 2026-12-23 | Edit | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-05.md` | @nguyenthailananh | Test cases synced with FRD, user stories: button names, TC-044 traces US-07 AC-4, Q-25/27/28 |
+| 2026-12-23 | Edit | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-06.md` | @nguyenthailananh | Test cases synced with FRD, user stories: button names, TC-044 traces US-07 AC-4, Q-25/27/28 |
+| 2026-12-23 | Edit | `docs/expense-tracking/test/testcases/expense-tracking-testcases.md` | @nguyenthailananh | Test cases synced with FRD, user stories: button names, TC-044 traces US-07 AC-4, Q-25/27/28 |
