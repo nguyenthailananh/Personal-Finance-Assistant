@@ -13,3 +13,4 @@
 | 2026-12-23 | Edit | `docs/expense-tracking/wireframes/expense-tracking-wireframes.md` | @nguyenthailananh |  |
 | 2026-12-23 | Edit | `docs/expense-tracking/userstories/expense-tracking-userstories.md` | @nguyenthailananh |  |
 | 2026-12-23 | Edit | `docs/_product/feature-list.md` | @nguyenthailananh |  |
+| 2026-12-23 | Edit | `docs/expense-tracking/frd/expense-tracking-frd.md` | @nguyenthailananh |  |

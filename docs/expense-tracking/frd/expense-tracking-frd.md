@@ -2,11 +2,12 @@
 type: frd
 feature: expense-tracking
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 sources:
   - docs/_product/srs/pfa-srs.md
   - docs/expense-tracking/userstories/expense-tracking-userstories.md
   - docs/expense-tracking/diagrams/expense-tracking-userflow.md
+  - docs/expense-tracking/wireframes/expense-tracking-wireframes.md
   - docs/_product/diagrams/pfa-erd.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
 ---
@@ -18,6 +19,7 @@ sources:
 - **Phạm vi:** 11 chức năng F1.01 → F1.11 của module Expense Tracking, cộng F2.01 (Đề xuất danh mục — module AI Categorization) vì màn chọn danh mục SCR-03 nằm trong user flow của Expense Tracking (như US-17).
 - **Không gồm:** F1.12 (FR-32 `[chi tiết hoá sau]`, chờ Q-16), F2.02 (FR-35 `[chi tiết hoá sau]`), F1.13 → F1.15 (Won't); bảng phần tử từng màn hình (thuộc `/wireframe`); test case (thuộc `/test-cases`); nhóm thông tin Tài khoản (chờ Q-01).
 - **Nguồn:** SRS mục 3.1, 3.2, 4, 7; user story US-01 → US-17; user flow (SCR-01 → SCR-09, bảng chuyển màn); ERD; Discovery mục 7–8.
+- **Màn hình:** tên nút, ô trong luồng theo [wireframe](../wireframes/expense-tracking-wireframes.md) (SCR-01, SCR-05: Flow 2; SCR-02, SCR-03: Flow 3); màn chưa có wireframe theo user flow.
 - **Cách đọc luồng:** bước chính đánh số `1, 2, 3…`; rẽ nhánh gắn vào bước nơi nó tách ra (`6a`, bước con `6a1`); `*a` là nhánh có thể xảy ra ở nhiều bước. Chức năng có nhiều luồng con dùng tiền tố chữ (`A1`, `B3a`). Nhắc ở tài liệu khác: `F1.01 bước 6a`.
 
 ## 2. Danh sách chức năng
@@ -26,9 +28,9 @@ sources:
 |---|---|---|---|---|---|---|---|
 | F1.01 | Thêm giao dịch | Người dùng | Bấm "+" | FR-01 → FR-08 | US-01 | SCR-01, SCR-02 | [Activity](../diagrams/expense-tracking-activity.md#1-f101-thêm-giao-dịch) |
 | F1.02 | Xem danh sách giao dịch | Người dùng | Mở tab Giao dịch | FR-09 | US-04 | SCR-01 | — |
-| F1.03 | Lọc, tìm giao dịch | Người dùng | Bấm nút lọc / gõ ô tìm | FR-10, FR-11 | US-05, US-06 | SCR-01, SCR-05 | — |
+| F1.03 | Lọc, tìm giao dịch | Người dùng | Bấm "Lọc" / gõ ô tìm | FR-10, FR-11 | US-05, US-06 | SCR-01, SCR-05 | — |
 | F1.04 | Sửa giao dịch | Người dùng | Bấm vào một giao dịch | FR-12 | US-07, US-04 | SCR-01, SCR-02, SCR-03 | — |
-| F1.05 | Xoá giao dịch | Người dùng | Bấm "Xoá" ở form sửa | FR-13 | US-08 | SCR-02, SCR-01 | — |
+| F1.05 | Xoá giao dịch | Người dùng | Bấm "Xoá giao dịch" ở form sửa | FR-13 | US-08 | SCR-02, SCR-01 | — |
 | F1.06 | Đính kèm ảnh hoá đơn | Người dùng | Chọn thêm ảnh ở form | FR-14 | US-03 | SCR-02 | — |
 | F1.07 | Chọn danh mục | Người dùng | Mở ô danh mục | FR-15, FR-16, FR-17 | US-02 | SCR-02, SCR-03, SCR-08 | — |
 | F1.08 | Danh mục tự tạo | Người dùng | Tạo / sửa / xoá ở SCR-06, tạo nhanh ở SCR-03 | FR-18, FR-19, FR-20 | US-09, US-10 | SCR-03, SCR-04, SCR-06 | — |
@@ -143,7 +145,7 @@ sources:
   - 3a2. Kết thúc.
 - **3b. Tháng đang xem chưa có giao dịch nhưng tài khoản đã có giao dịch ở tháng khác (FR-09; BA chốt 2026-12-21, Q-21):**
   - 3b1. App hiện danh sách trống, tổng thu, tổng chi = 0 đ, không hiện thông báo (không dùng MSG-29).
-  - 3b2. Người dùng vẫn chuyển tháng hoặc bấm "+" như bình thường.
+  - 3b2. Người dùng vẫn chuyển tháng (chuyển ở đâu: Q-24) hoặc bấm "+" như bình thường.
 
 **Quy tắc:** BR-06 — phải có mạng (áp cho cả xem — BA chốt 2026-12-20)
 
@@ -166,16 +168,16 @@ sources:
 |---|---|
 | Mô tả | Người dùng lọc giao dịch theo tháng / loại / danh mục, hoặc tìm theo ghi chú. |
 | Tác nhân | Người dùng |
-| Kích hoạt | A: bấm nút lọc trên SCR-01 · B: gõ từ khoá vào ô tìm trên SCR-01 |
+| Kích hoạt | A: bấm "Lọc" trên SCR-01 · B: gõ từ khoá vào ô tìm trên SCR-01 |
 | Điều kiện trước | Đang ở SCR-01 |
 | Kết quả khi thành công | SCR-01 chỉ hiện giao dịch khớp điều kiện, mới nhất lên đầu, nhóm theo ngày |
 | Bảo đảm khi thất bại | Danh sách và bộ lọc đang áp dụng không đổi |
 
 **Luồng chính — A. Lọc**
 
-1. Người dùng bấm nút lọc trên SCR-01.
+1. Người dùng bấm "Lọc" trên SCR-01.
 2. App mở SCR-05 với bộ lọc đang áp dụng (mặc định: tháng hiện tại, cả Thu và Chi, mọi danh mục).
-3. Người dùng chọn tháng, loại, danh mục rồi bấm "Áp dụng".
+3. Người dùng chọn tháng, loại, danh mục (chọn 1 hay nhiều danh mục: Q-25) rồi bấm "Áp dụng". Có nút "Xoá lọc" đưa về mặc định hay không: Q-27.
 4. App hiện ở SCR-01 các giao dịch khớp mọi điều kiện; tổng thu / chi tính theo tháng đã chọn (FR-10, NFR-02).
 
 **Luồng chính — B. Tìm theo ghi chú**
@@ -186,7 +188,7 @@ sources:
 
 **Rẽ nhánh & ngoại lệ**
 
-- **A2a. Người dùng đóng SCR-05 mà không áp dụng:**
+- **A2a. Người dùng bấm "Đóng" ở SCR-05 mà không áp dụng:**
   - A2a1. App giữ bộ lọc cũ, quay về SCR-01.
 - **A4a, B3a. Không có giao dịch nào khớp:**
   - App hiện MSG-27 ở màn trống (FR-10, FR-11).
@@ -220,7 +222,7 @@ sources:
 **Luồng chính**
 
 1. Người dùng bấm vào một giao dịch trên SCR-01.
-2. App mở SCR-02 ở chế độ sửa, điền sẵn dữ liệu, có thêm nút "Xoá" (F1.05).
+2. App mở SCR-02 ở chế độ sửa, điền sẵn dữ liệu, có thêm nút "Xoá giao dịch" (F1.05). Giao dịch do định kỳ tạo có hiện dòng chữ phụ báo nguồn hay không: Q-28.
 3. Người dùng sửa loại, số tiền, ngày, danh mục, ghi chú hoặc ảnh (F1.06, F1.07).
 4. Người dùng bấm "Lưu".
 5. App kiểm tra như F1.01 bước 6 và kết nối mạng (FR-12, BR-06). Giới hạn 200 giao dịch / ngày không áp dụng vì không tạo giao dịch mới.
@@ -246,6 +248,7 @@ sources:
 | Phần | FR | AC |
 |---|---|---|
 | Luồng chính | FR-12 | US-07 AC-1, US-04 AC-2 |
+| Bước 5 (không áp giới hạn 200) | FR-12 | US-07 AC-4 |
 | 3a, 5a, 5b | FR-12 (FR-03, FR-04, FR-06, FR-15, FR-16) | US-07 AC-3 |
 | 6a | FR-12 | US-07 AC-2 |
 
@@ -255,14 +258,14 @@ sources:
 |---|---|
 | Mô tả | Người dùng xoá hẳn một giao dịch ghi nhầm, có hỏi xác nhận. |
 | Tác nhân | Người dùng |
-| Kích hoạt | Bấm "Xoá" ở SCR-02 chế độ sửa |
+| Kích hoạt | Bấm "Xoá giao dịch" ở SCR-02 chế độ sửa |
 | Điều kiện trước | Đang mở một giao dịch ở chế độ sửa (F1.04 bước 2) |
 | Kết quả khi thành công | Giao dịch bị xoá hẳn (không có thùng rác); hiện MSG-12; tổng tháng tính lại |
 | Bảo đảm khi thất bại | Giao dịch còn nguyên |
 
 **Luồng chính**
 
-1. Người dùng bấm "Xoá" ở SCR-02.
+1. Người dùng bấm "Xoá giao dịch" ở SCR-02.
 2. App hiện hộp MSG-20 với [Huỷ] [Xoá].
 3. Người dùng chọn [Xoá].
 4. App kiểm tra kết nối mạng rồi xoá hẳn giao dịch (FR-13, BR-09).
@@ -310,9 +313,9 @@ sources:
 
 **Rẽ nhánh & ngoại lệ**
 
-- **1a. Giao dịch đã có ảnh, người dùng chọn ảnh khác (BA chốt 2026-12-20):**
+- **1a. Giao dịch đã có ảnh, người dùng bấm "Đổi ảnh" và chọn ảnh khác (BA chốt 2026-12-20):**
   - 1a1. Như bước 2–3; ảnh mới thay ảnh cũ ở bước 4.
-- **1b. Người dùng gỡ ảnh (BA chốt 2026-12-20):**
+- **1b. Người dùng bấm "Gỡ ảnh" (BA chốt 2026-12-20):**
   - 1b1. App bỏ ảnh khỏi form; sau khi lưu, giao dịch không còn ảnh.
 - **3a. Ảnh sai định dạng hoặc quá 5MB:**
   - 3a1. App hiện MSG-06, không đính kèm.
@@ -770,16 +773,16 @@ Mẫu không có ảnh, không có ngày kết thúc; tối đa 20 mẫu / tài 
 |---|---|---|---|
 | MSG-01 | "Vui lòng nhập số tiền" | Tại ô số tiền | F1.01 6a · F1.04 5a · F1.10 A5a · F1.11 C2b3 |
 | MSG-02 | "Số tiền phải từ 1.000 đến 10.000.000.000 đ" | Tại ô số tiền | F1.01 6b · F1.04 5a · F1.10 A5a · F1.11 C2b3 |
-| MSG-03 | "Vui lòng chọn danh mục" | Trên form (vị trí theo wireframe) | F1.01 6d · F1.04 5a · F1.07 \*b · F1.10 A5a |
-| MSG-04 | "Không thể chọn ngày trong tương lai" | Trên form (vị trí theo wireframe) | F1.01 6c · F1.04 5a |
+| MSG-03 | "Vui lòng chọn danh mục" | Ngay dưới ô danh mục (mẫu P-06) | F1.01 6d · F1.04 5a · F1.07 \*b · F1.10 A5a |
+| MSG-04 | "Không thể chọn ngày trong tương lai" | Ngay dưới ô ngày (mẫu P-06) | F1.01 6c · F1.04 5a |
 | MSG-05 | "Không có kết nối mạng. Vui lòng thử lại" | Trên màn đang mở; ở SCR-01 kèm nút "Thử lại" | F1.01 7b · F1.02 2a · F1.03 A4b, B2a · F1.04 5b · F1.05 4a · F1.08 A5c, B5a · F1.09 B4b, C2a · F1.10 A5b, B4b, C4a · F1.11 C3a |
-| MSG-06 | "Ảnh phải là JPG/PNG và không quá 5MB" | Trên form (vị trí theo wireframe) | F1.06 3a |
+| MSG-06 | "Ảnh phải là JPG/PNG và không quá 5MB" | Ngay dưới ô ảnh, giữ ảnh cũ (mẫu P-06) | F1.06 3a |
 | MSG-07 | "Tên danh mục phải từ 2–30 ký tự và chưa tồn tại" | Tại ô tên ở SCR-04 | F1.08 A5a · F1.09 B4a |
 | MSG-08 | "Bạn đã đạt giới hạn {số} {loại}" | Trên màn đang mở | F1.01 7a (200 giao dịch) · F1.08 A5b (50 danh mục) · F1.10 A2a (20 giao dịch định kỳ) |
 | MSG-10 | "Đã lưu giao dịch thành công" + [Về danh sách] [Thêm khoản khác] | Hộp thông báo kèm 2 nút | F1.01 9 |
-| MSG-11 | "Đã cập nhật giao dịch" | Theo wireframe | F1.04 7 |
-| MSG-12 | "Đã xoá giao dịch" | Theo wireframe | F1.05 5 |
-| MSG-13 | "Đã tạo giao dịch định kỳ" | Theo wireframe | F1.10 A7 |
+| MSG-11 | "Đã cập nhật giao dịch" | Thông báo ngắn cuối màn, tự ẩn (mẫu P-07) | F1.04 7 |
+| MSG-12 | "Đã xoá giao dịch" | Thông báo ngắn cuối màn, tự ẩn (mẫu P-07) | F1.05 5 |
+| MSG-13 | "Đã tạo giao dịch định kỳ" | Thông báo ngắn cuối màn, tự ẩn (mẫu P-07) | F1.10 A7 |
 | MSG-20 | "Xoá giao dịch này? Bạn không thể khôi phục lại" [Huỷ] [Xoá] | Hộp xác nhận | F1.05 2 |
 | MSG-21 | "Chưa có gợi ý, vui lòng chọn danh mục" | Dòng trên SCR-03 | F2.01 4a, 5a |
 | MSG-22 | "Hôm nay có khoản {tên} {số tiền} đ. Xác nhận ghi?" [Bỏ qua] [Ghi nhận] | Thông báo đẩy | F1.11 B3 |
@@ -841,6 +844,10 @@ Mọi SCR của user flow (SCR-01 → SCR-09) xuất hiện ở ≥ 1 bước. S
 |---|---|---|---|
 | Q-01 | Đăng nhập / đăng ký / quy tắc 1 thiết bị thuộc module nào? | F1.09 A (tạo bộ danh mục khi tạo tài khoản); dòng lỗi 14 | BA / PO |
 | Q-16 | Thế nào là "khoản chi lặp lại" để gợi ý tạo giao dịch định kỳ? | F1.12 (chưa đặc tả) | BA / PO |
+| Q-24 | Đổi tháng đang xem chỉ trong Bộ lọc hay thêm nút ‹ › trên SCR-01? (từ wireframe Flow 2) | F1.02 bước 3b2, F1.03 A | BA |
+| Q-25 | Lọc theo danh mục chọn 1 hay nhiều? Danh sách danh mục đổi theo loại Thu / Chi? (từ wireframe Flow 2) | F1.03 bước A3 — chặn | BA / PO |
+| Q-27 | Bộ lọc có nút "Xoá lọc" đưa về mặc định không? (từ wireframe Flow 2) | F1.03 bước A3 — chặn | BA / PO |
+| Q-28 | Giao dịch do định kỳ tạo có hiện dòng chữ phụ khi mở sửa không? (từ wireframe Flow 3) | F1.04 bước 2 — không chặn | BA |
 
 Đã chốt (BA chốt 2026-12-21): Q-20 — xem F1.10 bước B5a · Q-21 — F1.02 bước 3b · Q-22 — F1.11 nhánh A1b, B1b.
 
@@ -858,3 +865,4 @@ Mọi SCR của user flow (SCR-01 → SCR-09) xuất hiện ở ≥ 1 bước. S
 | 8 | Chu kỳ chỉ "mỗi 1" ngày / tuần / tháng / năm, không có ngày kết thúc; tuần theo thứ, tháng theo ngày của ngày bắt đầu; mẫu không có ảnh | SRS FR-23, BR-10, mục 5; ERD; US-12 AC-1, AC-5 | — | F1.10 |
 | 9 | Q-20: đổi chu kỳ, chế độ hoặc ngày bắt đầu thì không hỏi, áp dụng cho các lần chưa đến hạn; lần đang chờ giữ nguyên; lần tới tính lại (BA chốt 2026-12-21) | SRS FR-26, BR-13; US-13 AC-5, AC-6 | — | F1.10 |
 | 10 | Q-21: tháng đang xem trống → danh sách trống, 0 đ, không thông báo. Q-22: mẫu bắt đầu hôm nay, tạo sau 8:00 → xử lý lần hôm nay ngay lúc lưu, không gửi thông báo đẩy (BA chốt 2026-12-21) | SRS FR-09, FR-23, FR-28, FR-29; US-04 AC-5, US-12 AC-6; sơ đồ trạng thái, swimlane F1.11 | — | F1.02, F1.10, F1.11 |
+| 11 | Sửa giao dịch không áp giới hạn 200 giao dịch / ngày (F1.04 bước 5) | US-07 AC-4; TC-044 | User flow Flow 3 bước 4a và bảng chuyển màn dòng 13: bỏ MSG-08; dòng 18 đổi "Xoá" → "Xoá giao dịch" (`/diagram-userflow`). Ma trận test case dòng 69: trỏ US-07 AC-4 (`/test-cases`) | F1.04, F1.05 |

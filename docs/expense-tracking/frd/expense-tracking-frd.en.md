@@ -2,13 +2,14 @@
 type: frd
 feature: expense-tracking
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 lang: en
 source: expense-tracking-frd.md
 sources:
   - docs/_product/srs/pfa-srs.md
   - docs/expense-tracking/userstories/expense-tracking-userstories.md
   - docs/expense-tracking/diagrams/expense-tracking-userflow.md
+  - docs/expense-tracking/wireframes/expense-tracking-wireframes.md
   - docs/_product/diagrams/pfa-erd.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
 ---
@@ -20,6 +21,7 @@ sources:
 - **Scope:** the 11 functions F1.01 → F1.11 of the Expense Tracking module, plus F2.01 (Category suggestion — AI Categorization module), because the category picker SCR-03 is part of the Expense Tracking user flow (same as US-17).
 - **Not included:** F1.12 (FR-32 `[detail later]`, waits for Q-16), F2.02 (FR-35 `[detail later]`), F1.13 → F1.15 (Won't); per-screen element tables (belong to `/wireframe`); test cases (belong to `/test-cases`); the Account information group (waits for Q-01).
 - **Sources:** SRS sections 3.1, 3.2, 4, 7; user stories US-01 → US-17; user flow (SCR-01 → SCR-09, screen transition table); ERD; Discovery sections 7–8.
+- **Screens:** button and field names in the flows follow the [wireframes](../wireframes/expense-tracking-wireframes.en.md) (SCR-01, SCR-05: Flow 2; SCR-02, SCR-03: Flow 3); screens without a wireframe follow the user flow.
 - **How to read the flows:** main steps are numbered `1, 2, 3…`; a branch is attached to the step where it splits off (`6a`, sub-step `6a1`); `*a` is a branch that can happen at several steps. Functions with several sub-flows use a letter prefix (`A1`, `B3a`). Cite in other documents as `F1.01 step 6a`.
 
 ## 2. Function list
@@ -28,9 +30,9 @@ sources:
 |---|---|---|---|---|---|---|---|
 | F1.01 | Add a transaction | User | Tap "+" | FR-01 → FR-08 | US-01 | SCR-01, SCR-02 | [Activity](../diagrams/expense-tracking-activity.en.md#1-f101-add-a-transaction) |
 | F1.02 | View the transaction list | User | Open the Transactions tab | FR-09 | US-04 | SCR-01 | — |
-| F1.03 | Filter, search transactions | User | Tap the filter button / type in the search box | FR-10, FR-11 | US-05, US-06 | SCR-01, SCR-05 | — |
+| F1.03 | Filter, search transactions | User | Tap "Lọc" (Filter) / type in the search box | FR-10, FR-11 | US-05, US-06 | SCR-01, SCR-05 | — |
 | F1.04 | Edit a transaction | User | Tap a transaction | FR-12 | US-07, US-04 | SCR-01, SCR-02, SCR-03 | — |
-| F1.05 | Delete a transaction | User | Tap "Delete" on the edit form | FR-13 | US-08 | SCR-02, SCR-01 | — |
+| F1.05 | Delete a transaction | User | Tap "Xoá giao dịch" (Delete transaction) on the edit form | FR-13 | US-08 | SCR-02, SCR-01 | — |
 | F1.06 | Attach a receipt photo | User | Choose to add a photo on the form | FR-14 | US-03 | SCR-02 | — |
 | F1.07 | Choose a category | User | Open the category field | FR-15, FR-16, FR-17 | US-02 | SCR-02, SCR-03, SCR-08 | — |
 | F1.08 | Custom categories | User | Create / edit / delete on SCR-06, quick create on SCR-03 | FR-18, FR-19, FR-20 | US-09, US-10 | SCR-03, SCR-04, SCR-06 | — |
@@ -145,7 +147,7 @@ sources:
   - 3a2. End.
 - **3b. The month being viewed has no transactions but the account has transactions in other months (FR-09; BA decided 2026-12-21, Q-21):**
   - 3b1. The App shows an empty list, total income and total expense = 0 đ, no message (MSG-29 is not used).
-  - 3b2. The user can still switch months or tap "+" as usual.
+  - 3b2. The user can still switch months (where: Q-24) or tap "+" as usual.
 
 **Rules:** BR-06 — network required (also for viewing — BA decided 2026-12-20)
 
@@ -168,16 +170,16 @@ sources:
 |---|---|
 | Description | The user filters transactions by month / type / category, or searches by note. |
 | Actor | User |
-| Trigger | A: tap the filter button on SCR-01 · B: type a keyword in the search box on SCR-01 |
+| Trigger | A: tap "Lọc" (Filter) on SCR-01 · B: type a keyword in the search box on SCR-01 |
 | Preconditions | On SCR-01 |
 | Success outcome | SCR-01 shows only matching transactions, newest first, grouped by date |
 | Failure guarantee | The list and the active filter stay unchanged |
 
 **Main flow — A. Filter**
 
-1. The user taps the filter button on SCR-01.
+1. The user taps "Lọc" (Filter) on SCR-01.
 2. The App opens SCR-05 with the active filter (default: current month, both Income and Expense, all categories).
-3. The user chooses month, type, category and taps "Áp dụng" (Apply).
+3. The user chooses month, type, category (one or several categories: Q-25) and taps "Áp dụng" (Apply). Whether there is a "Xoá lọc" (Clear filter) button resetting to defaults: Q-27.
 4. The App shows on SCR-01 the transactions matching all conditions; income / expense totals are for the chosen month (FR-10, NFR-02).
 
 **Main flow — B. Search by note**
@@ -188,7 +190,7 @@ sources:
 
 **Branches & exceptions**
 
-- **A2a. The user closes SCR-05 without applying:**
+- **A2a. The user taps "Đóng" (Close) on SCR-05 without applying:**
   - A2a1. The App keeps the old filter and returns to SCR-01.
 - **A4a, B3a. No matching transactions:**
   - The App shows MSG-27 on an empty screen (FR-10, FR-11).
@@ -222,7 +224,7 @@ sources:
 **Main flow**
 
 1. The user taps a transaction on SCR-01.
-2. The App opens SCR-02 in edit mode, prefilled, with an extra "Xoá" (Delete) button (F1.05).
+2. The App opens SCR-02 in edit mode, prefilled, with an extra "Xoá giao dịch" (Delete transaction) button (F1.05). Whether a transaction created by a recurring template shows a sub-line about its source: Q-28.
 3. The user edits the type, amount, date, category, note or photo (F1.06, F1.07).
 4. The user taps "Lưu" (Save).
 5. The App checks as in F1.01 step 6, plus the network connection (FR-12, BR-06). The 200 transactions / day limit does not apply because no new transaction is created.
@@ -248,6 +250,7 @@ sources:
 | Part | FR | AC |
 |---|---|---|
 | Main flow | FR-12 | US-07 AC-1, US-04 AC-2 |
+| Step 5 (no 200 limit) | FR-12 | US-07 AC-4 |
 | 3a, 5a, 5b | FR-12 (FR-03, FR-04, FR-06, FR-15, FR-16) | US-07 AC-3 |
 | 6a | FR-12 | US-07 AC-2 |
 
@@ -257,14 +260,14 @@ sources:
 |---|---|
 | Description | The user permanently deletes a mistaken transaction, after confirming. |
 | Actor | User |
-| Trigger | Tap "Xoá" (Delete) on SCR-02 in edit mode |
+| Trigger | Tap "Xoá giao dịch" (Delete transaction) on SCR-02 in edit mode |
 | Preconditions | A transaction is open in edit mode (F1.04 step 2) |
 | Success outcome | The transaction is permanently deleted (no trash); MSG-12 is shown; monthly totals are recalculated |
 | Failure guarantee | The transaction is intact |
 
 **Main flow**
 
-1. The user taps "Xoá" on SCR-02.
+1. The user taps "Xoá giao dịch" (Delete transaction) on SCR-02.
 2. The App shows the MSG-20 dialog with [Cancel] [Delete].
 3. The user chooses [Delete].
 4. The App checks the network connection and permanently deletes the transaction (FR-13, BR-09).
@@ -312,9 +315,9 @@ sources:
 
 **Branches & exceptions**
 
-- **1a. The transaction already has a photo and the user picks another (BA decided 2026-12-20):**
+- **1a. The transaction already has a photo and the user taps "Đổi ảnh" (Change photo) and picks another (BA decided 2026-12-20):**
   - 1a1. As steps 2–3; the new photo replaces the old one at step 4.
-- **1b. The user removes the photo (BA decided 2026-12-20):**
+- **1b. The user taps "Gỡ ảnh" (Remove photo) (BA decided 2026-12-20):**
   - 1b1. The App removes the photo from the form; after saving, the transaction has no photo.
 - **3a. Wrong format or larger than 5MB:**
   - 3a1. The App shows MSG-06, does not attach.
@@ -772,16 +775,16 @@ Templates have no photo and no end date; at most 20 templates per account (BR-17
 |---|---|---|---|---|
 | MSG-01 | "Vui lòng nhập số tiền" | "Please enter the amount" | At the amount field | F1.01 6a · F1.04 5a · F1.10 A5a · F1.11 C2b3 |
 | MSG-02 | "Số tiền phải từ 1.000 đến 10.000.000.000 đ" | "Amount must be between 1,000 and 10,000,000,000 VND" | At the amount field | F1.01 6b · F1.04 5a · F1.10 A5a · F1.11 C2b3 |
-| MSG-03 | "Vui lòng chọn danh mục" | "Please choose a category" | On the form (position per wireframe) | F1.01 6d · F1.04 5a · F1.07 \*b · F1.10 A5a |
-| MSG-04 | "Không thể chọn ngày trong tương lai" | "You can't choose a future date" | On the form (position per wireframe) | F1.01 6c · F1.04 5a |
+| MSG-03 | "Vui lòng chọn danh mục" | "Please choose a category" | Right under the category field (pattern P-06) | F1.01 6d · F1.04 5a · F1.07 \*b · F1.10 A5a |
+| MSG-04 | "Không thể chọn ngày trong tương lai" | "You can't choose a future date" | Right under the date field (pattern P-06) | F1.01 6c · F1.04 5a |
 | MSG-05 | "Không có kết nối mạng. Vui lòng thử lại" | "No internet connection. Please try again" | On the open screen; on SCR-01 with a "Thử lại" (Retry) button | F1.01 7b · F1.02 2a · F1.03 A4b, B2a · F1.04 5b · F1.05 4a · F1.08 A5c, B5a · F1.09 B4b, C2a · F1.10 A5b, B4b, C4a · F1.11 C3a |
-| MSG-06 | "Ảnh phải là JPG/PNG và không quá 5MB" | "Photo must be JPG/PNG and no larger than 5MB" | On the form (position per wireframe) | F1.06 3a |
+| MSG-06 | "Ảnh phải là JPG/PNG và không quá 5MB" | "Photo must be JPG/PNG and no larger than 5MB" | Right under the photo field, old photo kept (pattern P-06) | F1.06 3a |
 | MSG-07 | "Tên danh mục phải từ 2–30 ký tự và chưa tồn tại" | "Category name must be 2–30 characters and not already exist" | At the name field on SCR-04 | F1.08 A5a · F1.09 B4a |
 | MSG-08 | "Bạn đã đạt giới hạn {số} {loại}" | "You have reached the limit of {number} {type}" | On the open screen | F1.01 7a (200 transactions) · F1.08 A5b (50 categories) · F1.10 A2a (20 recurring transactions) |
 | MSG-10 | "Đã lưu giao dịch thành công" + [Về danh sách] [Thêm khoản khác] | "Transaction saved" + [Back to list] [Add another] | Dialog with 2 buttons | F1.01 9 |
-| MSG-11 | "Đã cập nhật giao dịch" | "Transaction updated" | Per wireframe | F1.04 7 |
-| MSG-12 | "Đã xoá giao dịch" | "Transaction deleted" | Per wireframe | F1.05 5 |
-| MSG-13 | "Đã tạo giao dịch định kỳ" | "Recurring transaction created" | Per wireframe | F1.10 A7 |
+| MSG-11 | "Đã cập nhật giao dịch" | "Transaction updated" | Short notice at the bottom, auto-hides (pattern P-07) | F1.04 7 |
+| MSG-12 | "Đã xoá giao dịch" | "Transaction deleted" | Short notice at the bottom, auto-hides (pattern P-07) | F1.05 5 |
+| MSG-13 | "Đã tạo giao dịch định kỳ" | "Recurring transaction created" | Short notice at the bottom, auto-hides (pattern P-07) | F1.10 A7 |
 | MSG-20 | "Xoá giao dịch này? Bạn không thể khôi phục lại" [Huỷ] [Xoá] | "Delete this transaction? You can't restore it" [Cancel] [Delete] | Confirmation dialog | F1.05 2 |
 | MSG-21 | "Chưa có gợi ý, vui lòng chọn danh mục" | "No suggestion yet, please choose a category" | Line on SCR-03 | F2.01 4a, 5a |
 | MSG-22 | "Hôm nay có khoản {tên} {số tiền} đ. Xác nhận ghi?" [Bỏ qua] [Ghi nhận] | "Today you have {name} {amount} VND. Record it?" [Skip] [Record] | Push notification | F1.11 B3 |
@@ -843,6 +846,10 @@ Every SCR of the user flow (SCR-01 → SCR-09) appears in ≥ 1 step. SRS sectio
 |---|---|---|---|
 | Q-01 | Which module owns sign-in / sign-up / the 1-device rule? | F1.09 A (create the category set when the account is created); error row 14 | BA / PO |
 | Q-16 | What counts as a "repeating expense" for suggesting a recurring transaction? | F1.12 (not specified) | BA / PO |
+| Q-24 | Change the viewed month only in the Filter, or add ‹ › buttons on SCR-01? (from wireframe Flow 2) | F1.02 step 3b2, F1.03 A | BA |
+| Q-25 | Filter by one or several categories? Does the category list follow the Income / Expense type? (from wireframe Flow 2) | F1.03 step A3 — blocking | BA / PO |
+| Q-27 | Does the filter have a "Xoá lọc" (Clear filter) button resetting to defaults? (from wireframe Flow 2) | F1.03 step A3 — blocking | BA / PO |
+| Q-28 | Does a transaction created by a recurring template show a sub-line when opened for editing? (from wireframe Flow 3) | F1.04 step 2 — not blocking | BA |
 
 Closed (BA decided 2026-12-21): Q-20 — see F1.10 step B5a · Q-21 — F1.02 step 3b · Q-22 — F1.11 branches A1b, B1b.
 
@@ -860,3 +867,4 @@ Closed (BA decided 2026-12-21): Q-20 — see F1.10 step B5a · Q-21 — F1.02 st
 | 8 | Cycle is only "every 1" day / week / month / year, no end date; weekly by weekday, monthly by day of the start date; templates have no photo | SRS FR-23, BR-10, section 5; ERD; US-12 AC-1, AC-5 | — | F1.10 |
 | 9 | Q-20: changing the cycle, mode or start date does not ask and applies to occurrences not yet due; the pending occurrence stays; the next one is recalculated (BA decided 2026-12-21) | SRS FR-26, BR-13; US-13 AC-5, AC-6 | — | F1.10 |
 | 10 | Q-21: empty viewed month → empty list, 0 đ, no message. Q-22: template starting today, created after 8:00 → today's occurrence handled as soon as it is saved, no push notification (BA decided 2026-12-21) | SRS FR-09, FR-23, FR-28, FR-29; US-04 AC-5, US-12 AC-6; state diagram, F1.11 swimlane | — | F1.02, F1.10, F1.11 |
+| 11 | Editing a transaction is not subject to the 200 transactions / day limit (F1.04 step 5) | US-07 AC-4; TC-044 | User flow Flow 3 step 4a and transition table row 13: drop MSG-08; row 18 rename "Xoá" → "Xoá giao dịch" (`/diagram-userflow`). Test case matrix row 69: point to US-07 AC-4 (`/test-cases`) | F1.04, F1.05 |
