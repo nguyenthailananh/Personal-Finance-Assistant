@@ -2,7 +2,7 @@
 type: wireframe
 feature: expense-tracking
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 lang: en
 source: expense-tracking-flow-2.md
 sources:
@@ -109,8 +109,8 @@ The sketch shows an example after the user picked type Expense and 2 categories.
 │ ( ) All   (•) Expense   ( ) Income   │
 │ Category (5)                         │
 │ [x] Food & drink [x] Transport       │
-│ [ ] Shopping     [ ] Bills           │
-│ [ ] Entertainment [ ] Other          │
+│ [ ] Shopping     [ ] Entertainment   │
+│ [ ] Bills & utilities   [ ] Other    │
 │                                      │
 │ [   Clear   ](6)   [   Apply   ](7)  │
 └──────────────────────────────────────┘

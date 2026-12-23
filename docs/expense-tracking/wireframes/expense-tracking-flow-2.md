@@ -2,7 +2,7 @@
 type: wireframe
 feature: expense-tracking
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 sources:
   - docs/expense-tracking/diagrams/expense-tracking-userflow.md
   - docs/_product/srs/pfa-srs.md
@@ -99,8 +99,8 @@ Hình vẽ ví dụ lúc người dùng đã chọn loại Chi và 2 danh mục.
 │ ( ) Tất cả   (•) Chi   ( ) Thu       │
 │ Danh mục (5)                         │
 │ [x] Ăn uống     [x] Di chuyển        │
-│ [ ] Mua sắm     [ ] Hoá đơn          │
-│ [ ] Giải trí    [ ] Khác             │
+│ [ ] Mua sắm     [ ] Giải trí         │
+│ [ ] Hoá đơn & tiện ích   [ ] Khác    │
 │                                      │
 │ [  Xoá lọc  ](6)   [  Áp dụng  ](7)  │
 └──────────────────────────────────────┘

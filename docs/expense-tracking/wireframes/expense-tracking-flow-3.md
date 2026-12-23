@@ -181,5 +181,4 @@ Không có gợi ý:
 
 | Tài liệu | Chỗ | Lệch gì | Sửa bằng |
 |---|---|---|---|
-| `docs/expense-tracking/wireframes/expense-tracking-flow-2.md` | SCR-05 (5) danh mục "Hoá đơn" | Tên danh mục mặc định đúng là "Hoá đơn & tiện ích" (FRD F1.09) | `/wireframe expense-tracking 2` |
 | `docs/_product/srs/pfa-srs.md` | Mục 7 Thông báo | Chưa có câu cho giao dịch do định kỳ tạo khi mở sửa — chờ Q-28 | `/srs` sau khi chốt Q-28 |

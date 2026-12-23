@@ -22,3 +22,5 @@
 | 2026-12-23 | Sửa | `docs/expense-tracking/diagrams/expense-tracking-userflow.md` | @nguyenthailananh | User flow: tách dòng 57 'Lưu khi sửa' (không MSG-08), nút 'Xoá giao dịch', 'Lọc'; wireframe Flow 3 và FRD trỏ theo |
 | 2026-12-23 | Sửa | `docs/expense-tracking/wireframes/expense-tracking-flow-3.md` | @nguyenthailananh | User flow: tách dòng 57 'Lưu khi sửa' (không MSG-08), nút 'Xoá giao dịch', 'Lọc'; wireframe Flow 3 và FRD trỏ theo |
 | 2026-12-23 | Sửa | `docs/expense-tracking/frd/expense-tracking-frd.md` | @nguyenthailananh | User flow: tách dòng 57 'Lưu khi sửa' (không MSG-08), nút 'Xoá giao dịch', 'Lọc'; wireframe Flow 3 và FRD trỏ theo |
+| 2026-12-23 | Sửa | `docs/expense-tracking/wireframes/expense-tracking-flow-2.md` | @nguyenthailananh | Wireframe Flow 2: SCR-05 danh mục 'Hoá đơn & tiện ích'; gỡ ảnh Figma cũ của SCR-05 |
+| 2026-12-23 | Sửa | `docs/expense-tracking/wireframes/expense-tracking-flow-3.md` | @nguyenthailananh | Wireframe Flow 2: SCR-05 danh mục 'Hoá đơn & tiện ích'; gỡ ảnh Figma cũ của SCR-05 |

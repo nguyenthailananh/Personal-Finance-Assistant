@@ -198,5 +198,4 @@ No suggestion:
 
 | Document | Where | What differs | Fix with |
 |---|---|---|---|
-| `docs/expense-tracking/wireframes/expense-tracking-flow-2.md` | SCR-05 (5) category "Hoá đơn" | The default category is actually "Hoá đơn & tiện ích" (Bills & utilities) (FRD F1.09) | `/wireframe expense-tracking 2` |
 | `docs/_product/srs/pfa-srs.md` | Section 7 Messages | No message yet for a recurring-created transaction when editing — waiting on Q-28 | `/srs` after Q-28 is settled |

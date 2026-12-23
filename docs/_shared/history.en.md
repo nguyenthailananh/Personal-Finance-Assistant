@@ -22,3 +22,5 @@
 | 2026-12-23 | Edit | `docs/expense-tracking/diagrams/expense-tracking-userflow.md` | @nguyenthailananh | User flow: split row 57 'Save when editing' (no MSG-08), 'Xoá giao dịch' and 'Lọc' buttons; wireframe Flow 3 and FRD follow |
 | 2026-12-23 | Edit | `docs/expense-tracking/wireframes/expense-tracking-flow-3.md` | @nguyenthailananh | User flow: split row 57 'Save when editing' (no MSG-08), 'Xoá giao dịch' and 'Lọc' buttons; wireframe Flow 3 and FRD follow |
 | 2026-12-23 | Edit | `docs/expense-tracking/frd/expense-tracking-frd.md` | @nguyenthailananh | User flow: split row 57 'Save when editing' (no MSG-08), 'Xoá giao dịch' and 'Lọc' buttons; wireframe Flow 3 and FRD follow |
+| 2026-12-23 | Edit | `docs/expense-tracking/wireframes/expense-tracking-flow-2.md` | @nguyenthailananh | Wireframe Flow 2: SCR-05 category 'Hoá đơn & tiện ích'; removed outdated SCR-05 Figma image |
+| 2026-12-23 | Edit | `docs/expense-tracking/wireframes/expense-tracking-flow-3.md` | @nguyenthailananh | Wireframe Flow 2: SCR-05 category 'Hoá đơn & tiện ích'; removed outdated SCR-05 Figma image |
