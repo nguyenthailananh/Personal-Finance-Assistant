@@ -19,3 +19,6 @@
 | 2026-12-23 | Edit | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-05.md` | @nguyenthailananh | Test cases synced with FRD, user stories: button names, TC-044 traces US-07 AC-4, Q-25/27/28 |
 | 2026-12-23 | Edit | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-06.md` | @nguyenthailananh | Test cases synced with FRD, user stories: button names, TC-044 traces US-07 AC-4, Q-25/27/28 |
 | 2026-12-23 | Edit | `docs/expense-tracking/test/testcases/expense-tracking-testcases.md` | @nguyenthailananh | Test cases synced with FRD, user stories: button names, TC-044 traces US-07 AC-4, Q-25/27/28 |
+| 2026-12-23 | Edit | `docs/expense-tracking/diagrams/expense-tracking-userflow.md` | @nguyenthailananh | User flow: split row 57 'Save when editing' (no MSG-08), 'Xoá giao dịch' and 'Lọc' buttons; wireframe Flow 3 and FRD follow |
+| 2026-12-23 | Edit | `docs/expense-tracking/wireframes/expense-tracking-flow-3.md` | @nguyenthailananh | User flow: split row 57 'Save when editing' (no MSG-08), 'Xoá giao dịch' and 'Lọc' buttons; wireframe Flow 3 and FRD follow |
+| 2026-12-23 | Edit | `docs/expense-tracking/frd/expense-tracking-frd.md` | @nguyenthailananh | User flow: split row 57 'Save when editing' (no MSG-08), 'Xoá giao dịch' and 'Lọc' buttons; wireframe Flow 3 and FRD follow |

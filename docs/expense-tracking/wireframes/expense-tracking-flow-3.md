@@ -66,7 +66,7 @@ Một form cho 2 chế độ; mục này vẽ **chế độ sửa**: sửa một
 | 5 | Ngày | Ô chọn ngày | Có | Không ở tương lai | Điền sẵn, dạng dd/mm/yyyy | Mở lịch chọn ngày | Ngày tương lai → MSG-04 dưới ô (P-06) | FR-04, BR-05 |
 | 6 | Ghi chú | Ô nhập chữ | Không | Tối đa 200 ký tự | Điền sẵn (nếu có); bộ đếm "n/200" dưới ô | — | — | FR-02 |
 | 7 | Ảnh hoá đơn | Ảnh | Không | 1 ảnh JPG / PNG ≤ 5MB | Có ảnh: ảnh thu nhỏ + "Đổi ảnh", "Gỡ ảnh"; chưa có: nút "Thêm ảnh" [giả định] | Đổi ảnh → chọn ảnh mới thay ảnh cũ; Gỡ ảnh → bỏ ảnh khỏi form | Sai định dạng / quá 5MB → MSG-06 dưới ô, giữ ảnh cũ | FR-14 |
-| 8 | Nút "Lưu" | Nút chính | — | Bấm nhiều lần chỉ xử lý lần đầu | Luôn hiện | Hợp lệ → SCR-01 + MSG-11 (UF 17); lỗi → giữ form (UF 13). Không áp giới hạn 200 giao dịch / ngày | Mất mạng → MSG-05, giữ form (P-05) | FR-12, BR-06, BR-07 |
+| 8 | Nút "Lưu" | Nút chính | — | Bấm nhiều lần chỉ xử lý lần đầu | Luôn hiện | Hợp lệ → SCR-01 + MSG-11 (UF 17); lỗi → giữ form (UF 57). Không áp giới hạn 200 giao dịch / ngày | Mất mạng → MSG-05, giữ form (P-05) | FR-12, BR-06, BR-07 |
 | 9 | Nút "Xoá giao dịch" | Nút | — | — | Chỉ có ở chế độ sửa; nút viền, dưới nút Lưu | → hộp MSG-20 (UF 18) | — | FR-13, BR-09 |
 
 **Trạng thái của màn**
@@ -181,6 +181,5 @@ Không có gợi ý:
 
 | Tài liệu | Chỗ | Lệch gì | Sửa bằng |
 |---|---|---|---|
-| `docs/expense-tracking/diagrams/expense-tracking-userflow.md` | Mục 1.3 Flow 3, mũi tên "4a. Lỗi MSG-01 đến 06, đủ 200 MSG-08"; bảng chuyển màn dòng 13 cột "Flow · bước" có `3 · 4a` | Ghi MSG-08 (đủ 200 giao dịch / ngày) cho cả khi sửa, trái với FR-12 và FRD F1.04 bước 5 (sửa không áp giới hạn 200). Wireframe vẽ theo FRD | `/diagram-userflow expense-tracking` |
 | `docs/expense-tracking/wireframes/expense-tracking-flow-2.md` | SCR-05 (5) danh mục "Hoá đơn" | Tên danh mục mặc định đúng là "Hoá đơn & tiện ích" (FRD F1.09) | `/wireframe expense-tracking 2` |
 | `docs/_product/srs/pfa-srs.md` | Mục 7 Thông báo | Chưa có câu cho giao dịch do định kỳ tạo khi mở sửa — chờ Q-28 | `/srs` sau khi chốt Q-28 |

@@ -19,3 +19,6 @@
 | 2026-12-23 | Sửa | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-05.md` | @nguyenthailananh | Test case đồng bộ theo FRD, user story: tên nút, TC-044 truy vết US-07 AC-4, Q-25/27/28 |
 | 2026-12-23 | Sửa | `docs/expense-tracking/test/testcases/expense-tracking-testcases-f1-06.md` | @nguyenthailananh | Test case đồng bộ theo FRD, user story: tên nút, TC-044 truy vết US-07 AC-4, Q-25/27/28 |
 | 2026-12-23 | Sửa | `docs/expense-tracking/test/testcases/expense-tracking-testcases.md` | @nguyenthailananh | Test case đồng bộ theo FRD, user story: tên nút, TC-044 truy vết US-07 AC-4, Q-25/27/28 |
+| 2026-12-23 | Sửa | `docs/expense-tracking/diagrams/expense-tracking-userflow.md` | @nguyenthailananh | User flow: tách dòng 57 'Lưu khi sửa' (không MSG-08), nút 'Xoá giao dịch', 'Lọc'; wireframe Flow 3 và FRD trỏ theo |
+| 2026-12-23 | Sửa | `docs/expense-tracking/wireframes/expense-tracking-flow-3.md` | @nguyenthailananh | User flow: tách dòng 57 'Lưu khi sửa' (không MSG-08), nút 'Xoá giao dịch', 'Lọc'; wireframe Flow 3 và FRD trỏ theo |
+| 2026-12-23 | Sửa | `docs/expense-tracking/frd/expense-tracking-frd.md` | @nguyenthailananh | User flow: tách dòng 57 'Lưu khi sửa' (không MSG-08), nút 'Xoá giao dịch', 'Lọc'; wireframe Flow 3 và FRD trỏ theo |

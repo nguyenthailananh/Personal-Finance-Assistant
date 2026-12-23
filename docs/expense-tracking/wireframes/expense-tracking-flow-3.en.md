@@ -83,7 +83,7 @@ One form for 2 modes; this section draws **edit mode**: edit a recorded transact
 | 5 | Date | Date picker | Yes | Not in the future | Prefilled, dd/mm/yyyy | Opens the calendar | Future date → MSG-04 below the field (P-06) | FR-04, BR-05 |
 | 6 | Note | Text input | No | Max 200 characters | Prefilled (if any); counter "n/200" below the field | — | — | FR-02 |
 | 7 | Receipt image | Image | No | 1 JPG / PNG image ≤ 5MB | With image: thumbnail + "Đổi ảnh" (Change), "Gỡ ảnh" (Remove); none: "Thêm ảnh" (Add image) button [assumption] | Change → pick a new image replacing the old one; Remove → image taken off the form | Wrong format / over 5MB → MSG-06 below the field, old image kept | FR-14 |
-| 8 | "Lưu" (Save) button | Primary button | — | Repeated taps handled once | Always shown | Valid → SCR-01 + MSG-11 (UF 17); errors → form kept (UF 13). The 200 transactions / day limit does not apply | Offline → MSG-05, form kept (P-05) | FR-12, BR-06, BR-07 |
+| 8 | "Lưu" (Save) button | Primary button | — | Repeated taps handled once | Always shown | Valid → SCR-01 + MSG-11 (UF 17); errors → form kept (UF 57). The 200 transactions / day limit does not apply | Offline → MSG-05, form kept (P-05) | FR-12, BR-06, BR-07 |
 | 9 | "Xoá giao dịch" (Delete transaction) button | Button | — | — | Edit mode only; outlined, below Save | → dialog MSG-20 (UF 18) | — | FR-13, BR-09 |
 
 **Screen states**
@@ -198,6 +198,5 @@ No suggestion:
 
 | Document | Where | What differs | Fix with |
 |---|---|---|---|
-| `docs/expense-tracking/diagrams/expense-tracking-userflow.md` | Section 1.3 Flow 3, arrow "4a. Lỗi MSG-01 đến 06, đủ 200 MSG-08"; transition table row 13 column "Flow · bước" has `3 · 4a` | Shows MSG-08 (200 transactions / day reached) for editing too, contrary to FR-12 and FRD F1.04 step 5 (editing is not subject to the 200 limit). The wireframe follows the FRD | `/diagram-userflow expense-tracking` |
 | `docs/expense-tracking/wireframes/expense-tracking-flow-2.md` | SCR-05 (5) category "Hoá đơn" | The default category is actually "Hoá đơn & tiện ích" (Bills & utilities) (FRD F1.09) | `/wireframe expense-tracking 2` |
 | `docs/_product/srs/pfa-srs.md` | Section 7 Messages | No message yet for a recurring-created transaction when editing — waiting on Q-28 | `/srs` after Q-28 is settled |

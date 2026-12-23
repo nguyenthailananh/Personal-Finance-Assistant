@@ -2,7 +2,7 @@
 type: diagram-userflow
 feature: expense-tracking
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 lang: en
 source: docs/expense-tracking/diagrams/expense-tracking-userflow.md
 sources:
@@ -78,7 +78,7 @@ flowchart TD
 
 ### 1.3 Flow 3 — Edit, delete a transaction
 
-- **Transition table rows (section 4):** 2, 6–8, 13, 17–21
+- **Transition table rows (section 4):** 2, 6–8, 17–21, 57
 
 ```mermaid
 flowchart TD
@@ -97,9 +97,9 @@ flowchart TD
     S02 -->|"2. Open category field"| S03
     S03 -->|"2a. No suggestion<br/>MSG-21"| S03
     S03 -->|"3. Pick category"| S02
-    S02 -->|"4a. Error MSG-01 to 06<br/>200 reached MSG-08"| S02
+    S02 -->|"4a. Error MSG-01 to 06"| S02
     S02 -->|"4. Save when editing, MSG-11"| KT1
-    S02 -->|"1a. Tap Delete"| D20
+    S02 -->|"1a. Tap Delete transaction"| D20
     D20 -->|"1a1. Delete, MSG-12"| KT2
     D20 -->|"1a2. Cancel"| S02
     D20 -->|"1a3. Offline MSG-05"| S02
@@ -184,7 +184,7 @@ flowchart TD
 
 ### 1.6 Flow 6 — Handle a due recurring occurrence
 
-- **Transition table rows (section 4):** 13, 47–50, 54, 55
+- **Transition table rows (section 4):** 47–50, 54, 55, 57
 
 ```mermaid
 flowchart TD
@@ -215,7 +215,7 @@ flowchart TD
 | Code | Screen | Purpose | Function |
 |---|---|---|---|
 | SCR-01 | Transaction list (home screen) | View newest transactions by day, monthly income / expense totals; has "+" button, search box, filter button, "awaiting confirmation" bar, recurring suggestion bar | F1.02, F1.03, F1.12 |
-| SCR-02 | Add / edit transaction | One form, 2 modes: add (type = Expense, date = today) and edit (adds a "Delete" button) | F1.01, F1.04, F1.05, F1.06 |
+| SCR-02 | Add / edit transaction | One form, 2 modes: add (type = Expense, date = today) and edit (adds a "Xoá giao dịch" (Delete transaction) button) | F1.01, F1.04, F1.05, F1.06 |
 | SCR-03 | Choose category | AI suggestion at the top (when the field is empty), categories of the same type, "+ Tạo danh mục mới" (create new category) | F1.07, F2.01 |
 | SCR-04 | Create / edit category | Enter name, pick an icon from the built-in set, type (chosen only at creation, not changeable when editing); opened from SCR-03 or SCR-06 | F1.08, F1.09 |
 | SCR-05 | Filter | Choose month, Income / Expense, category | F1.03 |
@@ -245,7 +245,7 @@ Each row = 1 arrow on the flow diagrams (section 1); the "Flow · step" column g
 |---|---|---|---|---|---|---|
 | 1 | SCR-01 | SCR-02 | Tap "+" | Opens the add form, type = Expense, date = today | FR-01 | 1 · 1 |
 | 2 | SCR-01 | SCR-02 | Tap a transaction | Opens the form directly in edit mode; no separate "Transaction detail" screen (BA decided 2026-12-20) | FR-12 | 3 · 1 |
-| 3 | SCR-01 | SCR-05 | Tap the filter button | — | FR-10 | 2 · 1 |
+| 3 | SCR-01 | SCR-05 | Tap "Lọc" (Filter) | — | FR-10 | 2 · 1 |
 | 4 | SCR-05 | SCR-01 | Apply or close | List shown by the filter | FR-10 | 2 · 2 |
 | 5 | SCR-01 | SCR-01 | Search by note / filter | Searches all months, keeping the active type / category filter. No results → empty state with MSG-27 (shared by search and filter) | FR-10, FR-11, MSG-27 | 2 · 1a |
 | 6 | SCR-02 | SCR-03 | Open the category field | Field empty → call the AI service, a suggestion within ≤ 3 seconds is shown at the top | FR-17, FR-33, BR-03 | 1 · 2, 3 · 2 |
@@ -255,12 +255,12 @@ Each row = 1 arrow on the flow diagrams (section 1); the "Flow · step" column g
 | 10 | SCR-04 | SCR-02 | Save a valid category | Opened from SCR-03 of the transaction form → new category selected right away | FR-18 | 1 · 3a1 |
 | 11 | SCR-04 | SCR-06 | Save a valid category | Opened from SCR-06 | FR-18 | 4 · 4 |
 | 12 | SCR-04 | SCR-04 | Save | Duplicate / wrong-length name → MSG-07; 50 custom categories reached → MSG-08; offline → MSG-05 | FR-18, FR-19, MSG-07, MSG-08 | 1 · 3a2, 4 · 4a, 5 · 5a2 |
-| 13 | SCR-02 | SCR-02 | Enter / Save | Amount empty / invalid MSG-01, MSG-02; no category MSG-03; future date MSG-04; offline MSG-05; invalid photo MSG-06; 200 transactions that day reached MSG-08 → keep form | FR-03, FR-04, FR-06, FR-08, FR-14, FR-15, BR-06, BR-17 | 1 · 4a, 3 · 4a, 6 · 2a2 |
+| 13 | SCR-02 | SCR-02 | Enter / Save when adding | Amount empty / invalid MSG-01, MSG-02; no category MSG-03; future date MSG-04; offline MSG-05; invalid photo MSG-06; 200 transactions that day reached MSG-08 → keep form | FR-03, FR-04, FR-06, FR-08, FR-14, FR-15, BR-06, BR-17 | 1 · 4a |
 | 14 | SCR-02 | MSG-10 | Save when adding, valid | Save transaction + category source; repeated taps create only 1 (BR-07) | FR-05, FR-07 | 1 · 4 |
 | 15 | MSG-10 | SCR-01 | Tap [Về danh sách] (Back to list) | — | FR-05 | 1 · 5 |
 | 16 | MSG-10 | SCR-02 | Tap [Thêm khoản khác] (Add another) | Empty form, add mode | FR-05 | 1 · 5a |
 | 17 | SCR-02 | SCR-01 | Save when editing, valid | Shows MSG-11; a transaction created by recurring is edited alone (BR-19) | FR-12, MSG-11, BR-19 | 3 · 4 |
-| 18 | SCR-02 | MSG-20 | Tap "Delete" (edit mode) | — | FR-13 | 3 · 1a |
+| 18 | SCR-02 | MSG-20 | Tap "Xoá giao dịch" (Delete transaction) (edit mode) | — | FR-13 | 3 · 1a |
 | 19 | MSG-20 | SCR-01 | Tap [Xoá] (Delete) | Permanent delete, shows MSG-12; a transaction created by recurring is deleted alone (BR-19) | FR-13, BR-09, BR-19 | 3 · 1a1 |
 | 20 | MSG-20 | SCR-02 | Tap [Huỷ] (Cancel) | Not deleted | FR-13 | 3 · 1a2 |
 | 21 | MSG-20 | SCR-02 | Tap [Xoá] while offline | Not deleted, shows MSG-05 | FR-13, BR-06 | 3 · 1a3 |
@@ -297,8 +297,9 @@ Each row = 1 arrow on the flow diagrams (section 1); the "Flow · step" column g
 | 52 | SCR-01 | AI assistant | Tap the "AI assistant" tab | Goes to AI Chatbot | — | — |
 | 53 | SCR-01 | Login | (automatic) | Account logged in on another device → MSG-25, logged out; happens on any screen, drawn as 1 shared arrow from SCR-01 (BA decided 2026-12-20) | BR-01, MSG-25, Q-01 | — |
 | 54 | SCR-09 | SCR-02 | Choose to edit a row before recording | Form prefilled with the occurrence's details; date = due date, not editable (BA decided 2026-12-20) | FR-44, BR-14 | 6 · 2a |
-| 55 | SCR-02 | SCR-09 | Save when editing then recording, valid | Records the transaction like [Ghi nhận] (Record), no 200 / day limit; the row leaves SCR-09. Input error or offline → form kept (row 13) | FR-44, FR-30 | 6 · 2a1 |
+| 55 | SCR-02 | SCR-09 | Save when editing then recording, valid | Records the transaction like [Ghi nhận] (Record), no 200 / day limit; the row leaves SCR-09. Input error or offline → form kept (row 57) | FR-44, FR-30 | 6 · 2a1 |
 | 56 | SCR-01 | SCR-01 | Open the list / filter / search while offline | No stale data; show MSG-05 with a "Thử lại" (Retry) button (BA decided 2026-12-20) | FR-09, FR-10, FR-11, BR-06 | 2 · 1b |
+| 57 | SCR-02 | SCR-02 | Enter / Save when editing | Amount empty / invalid MSG-01, MSG-02; no category MSG-03; future date MSG-04; offline MSG-05; invalid photo MSG-06 → keep form. The 200 transactions / day limit does not apply (FRD F1.04 step 5) | FR-03, FR-04, FR-06, FR-12, FR-14, FR-15, BR-06 | 3 · 4a, 6 · 2a2 |
 
 **Not drawn on the diagram, with reasons:**
 

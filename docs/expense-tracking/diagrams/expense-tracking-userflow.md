@@ -2,7 +2,7 @@
 type: diagram-userflow
 feature: expense-tracking
 status: draft
-updated: 2026-12-22
+updated: 2026-12-23
 sources:
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
   - docs/_product/srs/pfa-srs.md
@@ -76,7 +76,7 @@ flowchart TD
 
 ### 1.3 Flow 3 — Sửa, xoá giao dịch
 
-- **Dòng bảng chuyển màn (mục 4):** 2, 6–8, 13, 17–21
+- **Dòng bảng chuyển màn (mục 4):** 2, 6–8, 17–21, 57
 
 ```mermaid
 flowchart TD
@@ -95,9 +95,9 @@ flowchart TD
     S02 -->|"2. Mở ô danh mục"| S03
     S03 -->|"2a. Không có đề xuất<br/>MSG-21"| S03
     S03 -->|"3. Chọn danh mục"| S02
-    S02 -->|"4a. Lỗi MSG-01 đến 06<br/>đủ 200 MSG-08"| S02
+    S02 -->|"4a. Lỗi MSG-01 đến 06"| S02
     S02 -->|"4. Lưu khi sửa, MSG-11"| KT1
-    S02 -->|"1a. Bấm Xoá"| D20
+    S02 -->|"1a. Bấm Xoá giao dịch"| D20
     D20 -->|"1a1. Xoá, MSG-12"| KT2
     D20 -->|"1a2. Huỷ"| S02
     D20 -->|"1a3. Mất mạng MSG-05"| S02
@@ -182,7 +182,7 @@ flowchart TD
 
 ### 1.6 Flow 6 — Xử lý lần định kỳ đến hạn
 
-- **Dòng bảng chuyển màn (mục 4):** 13, 47–50, 54, 55
+- **Dòng bảng chuyển màn (mục 4):** 47–50, 54, 55, 57
 
 ```mermaid
 flowchart TD
@@ -213,7 +213,7 @@ flowchart TD
 | Mã | Màn hình | Mục đích | Chức năng |
 |---|---|---|---|
 | SCR-01 | Danh sách giao dịch (màn hình chính) | Xem giao dịch mới nhất theo ngày, tổng thu / chi tháng; có nút "+", ô tìm, nút lọc, dải "khoản chờ xác nhận", dải gợi ý định kỳ | F1.02, F1.03, F1.12 |
-| SCR-02 | Thêm / sửa giao dịch | Một form cho 2 chế độ: thêm (loại = Chi, ngày = hôm nay) và sửa (có thêm nút "Xoá") | F1.01, F1.04, F1.05, F1.06 |
+| SCR-02 | Thêm / sửa giao dịch | Một form cho 2 chế độ: thêm (loại = Chi, ngày = hôm nay) và sửa (có thêm nút "Xoá giao dịch") | F1.01, F1.04, F1.05, F1.06 |
 | SCR-03 | Chọn danh mục | Đề xuất AI ở đầu (khi ô đang trống), danh mục cùng loại, "+ Tạo danh mục mới" | F1.07, F2.01 |
 | SCR-04 | Tạo / sửa danh mục | Nhập tên, chọn biểu tượng trong bộ có sẵn, loại (chỉ chọn khi tạo, không đổi khi sửa); mở từ SCR-03 hoặc SCR-06 | F1.08, F1.09 |
 | SCR-05 | Bộ lọc | Chọn tháng, Thu / Chi, danh mục | F1.03 |
@@ -243,7 +243,7 @@ Mỗi dòng = 1 mũi tên trên các hình flow (mục 1); cột "Flow · bướ
 |---|---|---|---|---|---|---|
 | 1 | SCR-01 | SCR-02 | Bấm "+" | Mở form thêm, loại = Chi, ngày = hôm nay | FR-01 | 1 · 1 |
 | 2 | SCR-01 | SCR-02 | Bấm vào một giao dịch | Mở thẳng form ở chế độ sửa; không có màn "Chi tiết giao dịch" riêng (BA chốt 2026-12-20) | FR-12 | 3 · 1 |
-| 3 | SCR-01 | SCR-05 | Bấm nút lọc | — | FR-10 | 2 · 1 |
+| 3 | SCR-01 | SCR-05 | Bấm "Lọc" | — | FR-10 | 2 · 1 |
 | 4 | SCR-05 | SCR-01 | Áp dụng hoặc đóng | Danh sách hiện theo bộ lọc | FR-10 | 2 · 2 |
 | 5 | SCR-01 | SCR-01 | Tìm theo ghi chú / lọc | Tìm trên mọi tháng, giữ điều kiện loại / danh mục đang lọc. Không có kết quả → trạng thái rỗng kèm MSG-27 (dùng chung cho tìm và lọc) | FR-10, FR-11, MSG-27 | 2 · 1a |
 | 6 | SCR-02 | SCR-03 | Mở ô danh mục | Ô đang trống → gọi dịch vụ AI, có đề xuất trong ≤ 3 giây thì hiện ở đầu | FR-17, FR-33, BR-03 | 1 · 2, 3 · 2 |
@@ -253,12 +253,12 @@ Mỗi dòng = 1 mũi tên trên các hình flow (mục 1); cột "Flow · bướ
 | 10 | SCR-04 | SCR-02 | Lưu danh mục hợp lệ | Mở từ SCR-03 của form giao dịch → danh mục mới được chọn luôn | FR-18 | 1 · 3a1 |
 | 11 | SCR-04 | SCR-06 | Lưu danh mục hợp lệ | Mở từ SCR-06 | FR-18 | 4 · 4 |
 | 12 | SCR-04 | SCR-04 | Lưu | Tên trùng / sai độ dài → MSG-07; đủ 50 danh mục tự tạo → MSG-08; mất mạng → MSG-05 | FR-18, FR-19, MSG-07, MSG-08 | 1 · 3a2, 4 · 4a, 5 · 5a2 |
-| 13 | SCR-02 | SCR-02 | Nhập / Lưu | Số tiền trống / sai MSG-01, MSG-02; chưa chọn danh mục MSG-03; ngày tương lai MSG-04; mất mạng MSG-05; ảnh sai MSG-06; đủ 200 giao dịch trong ngày MSG-08 → giữ form | FR-03, FR-04, FR-06, FR-08, FR-14, FR-15, BR-06, BR-17 | 1 · 4a, 3 · 4a, 6 · 2a2 |
+| 13 | SCR-02 | SCR-02 | Nhập / Lưu khi thêm | Số tiền trống / sai MSG-01, MSG-02; chưa chọn danh mục MSG-03; ngày tương lai MSG-04; mất mạng MSG-05; ảnh sai MSG-06; đủ 200 giao dịch trong ngày MSG-08 → giữ form | FR-03, FR-04, FR-06, FR-08, FR-14, FR-15, BR-06, BR-17 | 1 · 4a |
 | 14 | SCR-02 | MSG-10 | Lưu khi thêm, hợp lệ | Lưu giao dịch + nguồn danh mục; bấm nhiều lần chỉ tạo 1 (BR-07) | FR-05, FR-07 | 1 · 4 |
 | 15 | MSG-10 | SCR-01 | Bấm [Về danh sách] | — | FR-05 | 1 · 5 |
 | 16 | MSG-10 | SCR-02 | Bấm [Thêm khoản khác] | Form trống, chế độ thêm | FR-05 | 1 · 5a |
 | 17 | SCR-02 | SCR-01 | Lưu khi sửa, hợp lệ | Hiện MSG-11; giao dịch do định kỳ tạo chỉ sửa giao dịch đó (BR-19) | FR-12, MSG-11, BR-19 | 3 · 4 |
-| 18 | SCR-02 | MSG-20 | Bấm "Xoá" (chế độ sửa) | — | FR-13 | 3 · 1a |
+| 18 | SCR-02 | MSG-20 | Bấm "Xoá giao dịch" (chế độ sửa) | — | FR-13 | 3 · 1a |
 | 19 | MSG-20 | SCR-01 | Bấm [Xoá] | Xoá hẳn, hiện MSG-12; giao dịch do định kỳ tạo chỉ xoá giao dịch đó (BR-19) | FR-13, BR-09, BR-19 | 3 · 1a1 |
 | 20 | MSG-20 | SCR-02 | Bấm [Huỷ] | Không xoá | FR-13 | 3 · 1a2 |
 | 21 | MSG-20 | SCR-02 | Bấm [Xoá] khi mất mạng | Không xoá, hiện MSG-05 | FR-13, BR-06 | 3 · 1a3 |
@@ -295,8 +295,9 @@ Mỗi dòng = 1 mũi tên trên các hình flow (mục 1); cột "Flow · bướ
 | 52 | SCR-01 | Trợ lý AI | Bấm tab "Trợ lý AI" | Sang AI Chatbot | — | — |
 | 53 | SCR-01 | Đăng nhập | (tự động) | Tài khoản đăng nhập trên máy khác → MSG-25, đăng xuất; xảy ra ở mọi màn hình, chỉ vẽ 1 mũi tên chung từ SCR-01 (BA chốt 2026-12-20) | BR-01, MSG-25, Q-01 | — |
 | 54 | SCR-09 | SCR-02 | Chọn sửa một dòng trước khi ghi | Form điền sẵn thông tin của lần; ngày = ngày đến hạn, không đổi được (BA chốt 2026-12-20) | FR-44, BR-14 | 6 · 2a |
-| 55 | SCR-02 | SCR-09 | Lưu khi sửa rồi ghi, hợp lệ | Ghi giao dịch như [Ghi nhận], không áp giới hạn 200 / ngày; dòng biến khỏi SCR-09. Lỗi nhập hoặc mất mạng → giữ form (dòng 13) | FR-44, FR-30 | 6 · 2a1 |
+| 55 | SCR-02 | SCR-09 | Lưu khi sửa rồi ghi, hợp lệ | Ghi giao dịch như [Ghi nhận], không áp giới hạn 200 / ngày; dòng biến khỏi SCR-09. Lỗi nhập hoặc mất mạng → giữ form (dòng 57) | FR-44, FR-30 | 6 · 2a1 |
 | 56 | SCR-01 | SCR-01 | Mở danh sách / lọc / tìm khi mất mạng | Không hiện dữ liệu cũ; hiện MSG-05 kèm nút "Thử lại" (BA chốt 2026-12-20) | FR-09, FR-10, FR-11, BR-06 | 2 · 1b |
+| 57 | SCR-02 | SCR-02 | Nhập / Lưu khi sửa | Số tiền trống / sai MSG-01, MSG-02; chưa chọn danh mục MSG-03; ngày tương lai MSG-04; mất mạng MSG-05; ảnh sai MSG-06 → giữ form. Không áp giới hạn 200 giao dịch / ngày (FRD F1.04 bước 5) | FR-03, FR-04, FR-06, FR-12, FR-14, FR-15, BR-06 | 3 · 4a, 6 · 2a2 |
 
 **Không vẽ trên sơ đồ, kèm lý do:**
 
