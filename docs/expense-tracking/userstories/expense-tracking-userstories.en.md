@@ -2,10 +2,11 @@
 type: userstories
 feature: expense-tracking
 status: draft
-updated: 2026-12-21
+updated: 2026-12-23
 sources:
   - docs/_product/srs/pfa-srs.md
   - docs/expense-tracking/diagrams/expense-tracking-userflow.md
+  - docs/expense-tracking/wireframes/expense-tracking-wireframes.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
   - docs/_product/feature-list.md
   - docs/expense-tracking/frd/expense-tracking-frd.md
@@ -17,7 +18,7 @@ source: expense-tracking-userstories.md
 
 Backlog draft: enough for the development team to read and estimate; needs refinement before being picked up.
 
-No wireframes yet — ACs point to screen codes `SCR-xx` from the [user flow](../diagrams/expense-tracking-userflow.en.md).
+ACs point to screen codes `SCR-xx` from the [user flow](../diagrams/expense-tracking-userflow.en.md). For the layout and button names of SCR-01, SCR-05 see [wireframe Flow 2](../wireframes/expense-tracking-flow-2.en.md); SCR-02, SCR-03 see [wireframe Flow 3](../wireframes/expense-tracking-flow-3.en.md) — index: [expense-tracking-wireframes.en.md](../wireframes/expense-tracking-wireframes.en.md).
 
 ## 1. Summary table
 
@@ -28,7 +29,7 @@ No wireframes yet — ACs point to screen codes `SCR-xx` from the [user flow](..
 | US-03 | Attach a receipt photo | FR-14 | SCR-02 | Could | Flow 1 | Yes |
 | US-17 | Get an AI category suggestion | FR-33, FR-34 | SCR-03 | Must | Flow 1 | Yes |
 | US-04 | View transactions by month | FR-09 | SCR-01 | Must | Flow 2 | Yes |
-| US-05 | Filter transactions | FR-10 | SCR-01, SCR-05 | Should | Flow 2 | Yes |
+| US-05 | Filter transactions | FR-10 | SCR-01, SCR-05 | Should | Flow 2 | No — Q-25, Q-27 |
 | US-06 | Search transactions by note | FR-11 | SCR-01 | Should | Flow 2 | Yes |
 | US-07 | Edit a transaction | FR-12 | SCR-01, SCR-02, SCR-03 | Must | Flow 3 | Yes |
 | US-08 | Delete a transaction | FR-13 | SCR-02 | Must | Flow 3 | Yes |
@@ -41,7 +42,7 @@ No wireframes yet — ACs point to screen codes `SCR-xx` from the [user flow](..
 | US-15 | Have recurring items recorded automatically | FR-25, FR-28 | SCR-01 | Should | Flow 6 | Yes |
 | US-16 | Get reminded and confirm recurring items | FR-25, FR-29, FR-30, FR-31, FR-44 | SCR-09, SCR-01, SCR-02 | Should | Flow 6 | Yes |
 
-Total: 17 stories · 85 ACs (48 `[Happy]`, 37 `[Error]`) · all stories ready. US-17 belongs to function F2.01 (AI Categorization module) but is written here because screen SCR-03 is in the Expense Tracking user flow (BA decided 2026-12-20); `/user-story ai-categorization` points back to this story instead of rewriting it.
+Total: 17 stories · 86 ACs (49 `[Happy]`, 37 `[Error]`) · 16 stories ready; US-05 waits for Q-25, Q-27. US-17 belongs to function F2.01 (AI Categorization module) but is written here because screen SCR-03 is in the Expense Tracking user flow (BA decided 2026-12-20); `/user-story ai-categorization` points back to this story instead of rewriting it.
 
 ## 2. Stories by flow
 
@@ -375,7 +376,7 @@ Then the list is empty, total income and total expense = 0 đ, and no message is
 And the user can still switch to another month or tap "+"
 ```
 
-**Open questions:** None
+**Open questions:** Q-24 — change the viewed month only in the Filter, or also with ‹ › buttons on SCR-01 (UI detail, does not block the story)
 
 #### US-05 — Filter transactions
 
@@ -418,7 +419,10 @@ When the user applies a filter
 Then MSG-05 "Không có kết nối mạng. Vui lòng thử lại" (No network connection. Please try again) appears with a "Thử lại" (Retry) button, and no old data is shown
 ```
 
-**Open questions:** None
+**Open questions:**
+- Q-25 — filter by one or several categories; does the category list change with the selected Income / Expense type (blocks the story: ACs to add from the answer)
+- Q-27 — does the filter have a "Xoá lọc" (Clear filter) button resetting to defaults (blocks the story)
+- Q-26 — does the "Lọc" (Filter) button show the number of active conditions, e.g. "Lọc (2)" (UI detail, does not block)
 
 #### US-06 — Search transactions by note
 
@@ -528,7 +532,16 @@ Then <message> appears and the transaction does not change
 | Pick a future date | MSG-04 "Không thể chọn ngày trong tương lai" (Cannot choose a future date) |
 | Offline | MSG-05 "Không có kết nối mạng. Vui lòng thử lại" (No network connection. Please try again) |
 
-**Open questions:** None
+**AC-4 [Happy] — FR-12, BR-17**
+
+```gherkin
+Given the user has already created 200 transactions today
+When they edit an existing transaction with valid data and tap "Lưu" (Save)
+Then the transaction is updated and MSG-11 "Đã cập nhật giao dịch" (Transaction updated) appears
+And MSG-08 is not shown (the 200 transactions / day limit applies to new transactions only)
+```
+
+**Open questions:** Q-28 — when opening a transaction created by a recurring template for editing, is a sub-line "Tạo từ giao dịch định kỳ …" (Created from recurring transaction …) shown (UI detail, does not block the story; the behaviour is already in AC-2)
 
 #### US-08 — Delete a transaction
 
@@ -550,7 +563,7 @@ Then <message> appears and the transaction does not change
 
 ```gherkin
 Given the user has a transaction open (SCR-02, edit mode)
-When they tap "Xoá" (Delete) and choose [Xoá] (Delete) in dialog MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" (Delete this transaction? You cannot restore it)
+When they tap "Xoá giao dịch" (Delete transaction) and choose [Xoá] (Delete) in dialog MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại" (Delete this transaction? You cannot restore it)
 Then the transaction is permanently deleted (no trash)
 And MSG-12 "Đã xoá giao dịch" (Transaction deleted) appears, the list is shown again and the month totals are recalculated
 ```
@@ -1224,6 +1237,11 @@ SRS section 3.1 error rows without an AC: row 14 (MSG-25, logged out because of 
 |---|---|---|---|
 | Q-01 | Which module owns sign-in / sign-up / the 1-device rule? | No story blocked (error row 14 has no AC yet) | BA / PO |
 | Q-16 | What counts as a "repeated expense" for suggesting a recurring transaction? | No story yet for FR-32 | BA / PO |
+| Q-24 | Change the viewed month only in the Filter, or add ‹ › buttons on SCR-01? (from wireframe Flow 2) | Does not block (US-04) | BA |
+| Q-25 | Filter by one or several categories? Does the category list follow the Income / Expense type? (from wireframe Flow 2) | US-05 | BA / PO |
+| Q-26 | Does the "Lọc" (Filter) button show "Lọc (n)"? (from wireframe Flow 2) | Does not block (US-05) | BA |
+| Q-27 | Does the filter have a "Xoá lọc" (Clear filter) button? (from wireframe Flow 2) | US-05 | BA / PO |
+| Q-28 | Does a transaction created by a recurring template show a sub-line when opened for editing? (from wireframe Flow 3) | Does not block (US-07) | BA |
 
 **Applied to the SRS** (decided by the BA while writing user stories, added to `pfa-srs.md` on 2026-12-20):
 

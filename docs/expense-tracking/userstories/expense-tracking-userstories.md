@@ -2,10 +2,11 @@
 type: userstories
 feature: expense-tracking
 status: draft
-updated: 2026-12-21
+updated: 2026-12-23
 sources:
   - docs/_product/srs/pfa-srs.md
   - docs/expense-tracking/diagrams/expense-tracking-userflow.md
+  - docs/expense-tracking/wireframes/expense-tracking-wireframes.md
   - docs/expense-tracking/discovery/expense-tracking-discovery.md
   - docs/_product/feature-list.md
   - docs/expense-tracking/frd/expense-tracking-frd.md
@@ -15,7 +16,7 @@ sources:
 
 Bản nháp backlog: đủ để đội phát triển đọc và ước lượng, cần refinement trước khi nhận việc.
 
-Wireframe chưa có — AC trỏ mã màn `SCR-xx` theo [user flow](../diagrams/expense-tracking-userflow.md).
+AC trỏ mã màn `SCR-xx` theo [user flow](../diagrams/expense-tracking-userflow.md). Bố cục, tên nút của SCR-01, SCR-05 xem [wireframe Flow 2](../wireframes/expense-tracking-flow-2.md); SCR-02, SCR-03 xem [wireframe Flow 3](../wireframes/expense-tracking-flow-3.md) — mục lục: [expense-tracking-wireframes.md](../wireframes/expense-tracking-wireframes.md).
 
 ## 1. Bảng tổng
 
@@ -26,7 +27,7 @@ Wireframe chưa có — AC trỏ mã màn `SCR-xx` theo [user flow](../diagrams/
 | US-03 | Đính kèm ảnh hoá đơn | FR-14 | SCR-02 | Could | Flow 1 | Có |
 | US-17 | Nhận đề xuất danh mục từ AI | FR-33, FR-34 | SCR-03 | Must | Flow 1 | Có |
 | US-04 | Xem giao dịch theo tháng | FR-09 | SCR-01 | Must | Flow 2 | Có |
-| US-05 | Lọc giao dịch | FR-10 | SCR-01, SCR-05 | Should | Flow 2 | Có |
+| US-05 | Lọc giao dịch | FR-10 | SCR-01, SCR-05 | Should | Flow 2 | Chưa — Q-25, Q-27 |
 | US-06 | Tìm giao dịch theo ghi chú | FR-11 | SCR-01 | Should | Flow 2 | Có |
 | US-07 | Sửa giao dịch | FR-12 | SCR-01, SCR-02, SCR-03 | Must | Flow 3 | Có |
 | US-08 | Xoá giao dịch | FR-13 | SCR-02 | Must | Flow 3 | Có |
@@ -39,7 +40,7 @@ Wireframe chưa có — AC trỏ mã màn `SCR-xx` theo [user flow](../diagrams/
 | US-15 | Được tự ghi khoản định kỳ | FR-25, FR-28 | SCR-01 | Should | Flow 6 | Có |
 | US-16 | Được nhắc và xác nhận khoản định kỳ | FR-25, FR-29, FR-30, FR-31, FR-44 | SCR-09, SCR-01, SCR-02 | Should | Flow 6 | Có |
 
-Tổng: 17 story · 85 AC (48 `[Chính]`, 37 `[Lỗi]`) · mọi story sẵn sàng. US-17 thuộc chức năng F2.01 (module AI Categorization) nhưng viết ở đây vì màn SCR-03 nằm trong user flow của Expense Tracking (BA chốt 2026-12-20); `/user-story ai-categorization` trỏ về story này, không viết lại.
+Tổng: 17 story · 86 AC (49 `[Chính]`, 37 `[Lỗi]`) · 16 story sẵn sàng; US-05 chờ Q-25, Q-27. US-17 thuộc chức năng F2.01 (module AI Categorization) nhưng viết ở đây vì màn SCR-03 nằm trong user flow của Expense Tracking (BA chốt 2026-12-20); `/user-story ai-categorization` trỏ về story này, không viết lại.
 
 ## 2. Story theo flow
 
@@ -373,7 +374,7 @@ Then danh sách trống, tổng thu, tổng chi = 0 đ, không hiện thông bá
 And người dùng vẫn chuyển sang tháng khác hoặc bấm "+" được
 ```
 
-**Câu hỏi mở:** Không có
+**Câu hỏi mở:** Q-24 — đổi tháng đang xem chỉ trong Bộ lọc hay có thêm nút ‹ › trên SCR-01 (chi tiết giao diện, không chặn story)
 
 #### US-05 — Lọc giao dịch
 
@@ -416,7 +417,10 @@ When người dùng áp dụng bộ lọc
 Then hiện MSG-05 "Không có kết nối mạng. Vui lòng thử lại" kèm nút "Thử lại", không hiện dữ liệu cũ
 ```
 
-**Câu hỏi mở:** Không có
+**Câu hỏi mở:**
+- Q-25 — lọc theo danh mục chọn 1 hay nhiều danh mục; danh sách danh mục có đổi theo loại Thu / Chi đang chọn không (chặn story: cần thêm AC theo câu trả lời)
+- Q-27 — bộ lọc có nút "Xoá lọc" đưa về mặc định không (chặn story)
+- Q-26 — nút "Lọc" có hiện số điều kiện đang lọc, vd "Lọc (2)" (chi tiết giao diện, không chặn)
 
 #### US-06 — Tìm giao dịch theo ghi chú
 
@@ -526,7 +530,16 @@ Then hiện <thông báo> và giao dịch không thay đổi
 | Chọn ngày ở tương lai | MSG-04 "Không thể chọn ngày trong tương lai" |
 | Mất mạng | MSG-05 "Không có kết nối mạng. Vui lòng thử lại" |
 
-**Câu hỏi mở:** Không có
+**AC-4 [Chính] — FR-12, BR-17**
+
+```gherkin
+Given hôm nay người dùng đã tạo 200 giao dịch
+When sửa một giao dịch đã có với dữ liệu hợp lệ rồi bấm "Lưu"
+Then giao dịch được cập nhật, hiện MSG-11 "Đã cập nhật giao dịch"
+And không hiện MSG-08 (giới hạn 200 giao dịch / ngày chỉ áp cho giao dịch mới)
+```
+
+**Câu hỏi mở:** Q-28 — giao dịch do định kỳ tạo, khi mở sửa có hiện dòng chữ phụ "Tạo từ giao dịch định kỳ …" không (chi tiết giao diện, không chặn story; hành vi đã có ở AC-2)
 
 #### US-08 — Xoá giao dịch
 
@@ -548,7 +561,7 @@ Then hiện <thông báo> và giao dịch không thay đổi
 
 ```gherkin
 Given người dùng đang mở một giao dịch (SCR-02, chế độ sửa)
-When bấm "Xoá" rồi chọn [Xoá] ở hộp MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại"
+When bấm "Xoá giao dịch" rồi chọn [Xoá] ở hộp MSG-20 "Xoá giao dịch này? Bạn không thể khôi phục lại"
 Then giao dịch bị xoá hẳn (không có thùng rác)
 And hiện MSG-12 "Đã xoá giao dịch", quay về danh sách và tổng tháng được tính lại
 ```
@@ -1222,6 +1235,11 @@ Dòng lỗi SRS mục 3.1 không có AC: dòng 14 (MSG-25, bị đăng xuất do
 |---|---|---|---|
 | Q-01 | Đăng nhập / đăng ký / quy tắc 1 thiết bị thuộc module nào? | Không chặn story nào (dòng lỗi 14 chưa có AC) | BA / PO |
 | Q-16 | Thế nào là "khoản chi lặp lại" để gợi ý tạo giao dịch định kỳ? | Chưa có story cho FR-32 | BA / PO |
+| Q-24 | Đổi tháng đang xem chỉ trong Bộ lọc hay thêm nút ‹ › trên SCR-01? (từ wireframe Flow 2) | Không chặn (US-04) | BA |
+| Q-25 | Lọc theo danh mục chọn 1 hay nhiều? Danh sách danh mục đổi theo loại Thu / Chi? (từ wireframe Flow 2) | US-05 | BA / PO |
+| Q-26 | Nút "Lọc" có hiện "Lọc (n)" không? (từ wireframe Flow 2) | Không chặn (US-05) | BA |
+| Q-27 | Bộ lọc có nút "Xoá lọc" không? (từ wireframe Flow 2) | US-05 | BA / PO |
+| Q-28 | Giao dịch do định kỳ tạo có hiện dòng chữ phụ khi mở sửa không? (từ wireframe Flow 3) | Không chặn (US-07) | BA |
 
 **Đã cập nhật vào SRS** (BA chốt khi viết user story, đưa vào `pfa-srs.md` ngày 2026-12-20):
 

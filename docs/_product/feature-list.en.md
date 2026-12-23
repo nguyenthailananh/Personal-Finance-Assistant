@@ -2,7 +2,7 @@
 type: feature-list
 feature: _product
 status: draft
-updated: 2026-12-21
+updated: 2026-12-23
 sources:
   - docs/_product/product-scope.md
   - docs/_product/project-profile.md
@@ -98,7 +98,7 @@ Personal Finance Assistant
 |---|---|---|---|---|---|---|
 | F1.01 | ✅ | ✅ | | ✅ | ✅ | ◐ |
 | F1.02 | ✅ | ✅ | | ✅ | ✅ | ✅ |
-| F1.03 | ✅ | ✅ | | ✅ | ✅ | ◐ |
+| F1.03 | ✅ | ✅ | | ◐ | ✅ | ◐ |
 | F1.04 | ✅ | ✅ | | ✅ | ✅ | ✅ |
 | F1.05 | ✅ | ✅ | | ✅ | ✅ | ✅ |
 | F1.06 | ✅ | ✅ | | ✅ | ✅ | ✅ |

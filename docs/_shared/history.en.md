@@ -11,3 +11,5 @@
 | 2026-12-23 | Edit | `docs/_product/diagrams/pfa-bpmn.md` | @nguyenthailananh |  |
 | 2026-12-23 | Create / rewrite | `docs/expense-tracking/wireframes/expense-tracking-flow-3.md` | @nguyenthailananh |  |
 | 2026-12-23 | Edit | `docs/expense-tracking/wireframes/expense-tracking-wireframes.md` | @nguyenthailananh |  |
+| 2026-12-23 | Edit | `docs/expense-tracking/userstories/expense-tracking-userstories.md` | @nguyenthailananh |  |
+| 2026-12-23 | Edit | `docs/_product/feature-list.md` | @nguyenthailananh |  |
